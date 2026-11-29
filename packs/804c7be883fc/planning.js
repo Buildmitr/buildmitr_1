@@ -1,4 +1,4 @@
-/* bm-build:e47c3eaef9be */
+/* bm-build:804c7be883fc */
 /* BuildMitr page code: planning */
 function whoPickOpen(ids){ids=ids.filter(id=>TS().some(t=>t.id===id));if(!ids.length)return;const one=ids.length===1,t=one?TS().find(x=>x.id===ids[0]):null;
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="whoPickForm" data-ids="${esc(ids.join(','))}">
@@ -365,6 +365,47 @@ function dsSecForm(){const l=dsSecs();
     <div id="dsSecRows">${l.map(x=>`<div class="dle-row"><input data-dssec value="${esc(x)}" data-old="${esc(x)}" maxlength="40"><button type="button" class="btn sm ghost" data-dssecdel aria-label="Remove">${ico('x')}</button></div>`).join('')}</div>
     <button type="button" class="btn sm" id="dsSecAdd">${ico('plus')}<span>Add section</span></button></div>
   <div class="pane-f"><button class="btn pri">${ico('check')}<span>Save</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;}
+function stCellMove(el,dr,dc){const td=el.closest('td'),tr=td&&td.parentElement;if(!tr)return false;const ci=[...tr.children].indexOf(td);
+  let row=tr,col=ci;
+  if(dr){row=dr>0?tr.nextElementSibling:tr.previousElementSibling;while(row&&!row.querySelector('[data-st]'))row=dr>0?row.nextElementSibling:row.previousElementSibling;}
+  if(!row)return false;
+  const cells=[...row.children];const pick=i=>cells[i]&&cells[i].querySelector('[data-st],[data-stwho]');
+  let x=pick(col);if(dc){let i=col+dc;while(cells[i]&&!pick(i))i+=dc;x=pick(i);}
+  if(!x)return false;x.focus();try{if(x.select&&x.type!=='date')x.select();}catch(_){}x.scrollIntoView({block:'nearest',inline:'nearest'});return true;}
+function stMoveSel(d){if(!stCanMove())return;const sel=S.stSel||new Set();if(!sel.size){toast('Tick the rows to move.');return;}
+  const pick=[...sel].filter(id=>stShown().includes(id));const levels=new Set(pick.map(id=>wbsParent(wbsOf(TS().find(x=>x.id===id)))));
+  if(levels.size>1){toast('Tick rows of the same level to move them together.');return;}
+  const sib=stSibs(pick[0]);const ids=sib.slice();const shown=sib;if(d<0){for(let i=1;i<ids.length;i++)if(sel.has(ids[i])&&!sel.has(ids[i-1])){[ids[i-1],ids[i]]=[ids[i],ids[i-1]];}}
+  else{for(let i=ids.length-2;i>=0;i--)if(sel.has(ids[i])&&!sel.has(ids[i+1])){[ids[i+1],ids[i]]=[ids[i],ids[i+1]];}}
+  stReorder(sib,ids,d<0?'Moved up':'Moved down');}
+async function stCopy(){const ids=stShown().filter(id=>(S.stSel||new Set()).has(id));if(!ids.length){toast('Tick the rows to copy.');return;}
+  S.stClip={col:TC(),ids};const DS=S.view==='designsched';
+  const tsv=ids.map(id=>{const t=TS().find(x=>x.id===id);return [t.wbs||'',t.title||'',...(DS?[secOf(t)]:[]),t.start||'',t.due||'',t.start&&t.due?dDiff(t.due,t.start)+1:'',t.progress??'',t.status||'',t.pred||''].map(v=>String(v).replace(/[\t\n]/g,' ')).join('\t');}).join('\n');
+  try{await navigator.clipboard.writeText(tsv);}catch(_){}
+  toast(`${ids.length} row${ids.length>1?'s':''} copied — tick a row and tap Paste below (you can also paste into Excel)`);render();}
+async function stPaste(){const clip=S.stClip;if(!clip||clip.col!==TC()){toast('Copy rows first.');return;}if(S.proj==='all'){toast('Pick a project at the top to paste rows.');return;}
+  const src=clip.ids.map(id=>TS().find(x=>x.id===id)).filter(Boolean);if(!src.length){toast('The copied rows are no longer there.');return;}
+  const shown=stShown(),sel=S.stSel||new Set();const anchorId=[...shown].reverse().find(id=>sel.has(id))||shown[shown.length-1];const anchor=TS().find(x=>x.id===anchorId);
+  const used=new Set(TS().filter(x=>x.project===S.proj).map(x=>String(x.wbs||'')));const w0=String(anchor&&anchor.wbs||'').trim();let n=1;
+  const out=src.map(t=>{let w='';if(w0){while(used.has(w0+'.'+n))n++;w=w0+'.'+n;used.add(w);}return {...stCopyFields(t),project:S.proj,wbs:w,progress:0,status:'Not started',pred:'',by:ME.id,at:Date.now()};});
+  if(await write(async()=>{for(const c of out)await db.collection(TC()).add(c);},`${out.length} row${out.length>1?'s':''} pasted below${w0?' '+w0:''}`)){S.stSel=new Set();render();}}
+async function stMerge(btn){const ids=stShown().filter(id=>(S.stSel||new Set()).has(id));if(ids.length<2){toast('Tick 2 or more rows to merge.');return;}
+  if(!(S.stMergeSure&&Date.now()-S.stMergeSure<8000)){S.stMergeSure=Date.now();render();return;}S.stMergeSure=0;
+  if(ids.some(id=>{const r=TS().find(x=>x.id===id);return r&&(r.calId||r.calTid);})){toast('A ticked row comes from the calendar — change it in the calendar instead of merging.');return;}
+  const rs=ids.map(id=>TS().find(x=>x.id===id)).filter(Boolean),k=rs[0],others=rs.slice(1);
+  const st=rs.map(r=>r.start).filter(Boolean).sort()[0]||'',du=rs.map(r=>r.due).filter(Boolean).sort().slice(-1)[0]||'';
+  const dur=r=>r.start&&r.due?dDiff(r.due,r.start)+1:1,tot=rs.reduce((s,r)=>s+dur(r),0);
+  const prog=Math.round(rs.reduce((s,r)=>s+(r.status==='Completed'?100:+r.progress||0)*dur(r),0)/tot);
+  const notes=rs.map(r=>r.notes).filter(Boolean).join('\n');const com=rs.flatMap(r=>r.comments||[]);
+  const own=new Set(rs.map(wbsOf).filter(Boolean)),links=[...new Set(rs.flatMap(r=>String(r.pred||'').split(/[,;\s]+/)).filter(x=>x&&!own.has(x.replace(/((FS|SS|FF|SF)?([+-]\d+\s*d?)?)$/i,''))))].join(', ');
+  const st0=prog>=100?'Completed':prog>0?'In progress':(k.status==='On hold'?'On hold':'Not started');
+  const keep={...recOf(k),title:rs.map(r=>r.title).filter(Boolean).join(' + ').slice(0,300),start:st,due:du,progress:prog,status:trGate(TC(),k,st0),pred:links,
+    ...whoSet(rs.flatMap(whoAll)),...(notes?{notes}:{}),...(com.length?{comments:com}:{})};
+  const map={};others.forEach(r=>{if(String(r.wbs||'').trim())map[String(r.wbs).trim()]=String(k.wbs||'').trim();});
+  const out=[[TC(),k.id,keep],...others.map(r=>[TC(),r.id,{...recOf(r),mergedInto:k.id,mergedAt:Date.now(),mergedBy:ME.id}])];
+  const gone=new Set(others.map(r=>r.id));['milestones','forms','documents'].forEach(c=>(D[c]||[]).filter(x=>x.task&&gone.has(x.task)).forEach(x=>out.push([c,x.id,{...recOf(x),task:k.id}])));
+  TS().filter(x=>x.project===k.project&&!ids.includes(x.id)&&x.pred).forEach(x=>{const np=[...new Set(predMap(x.pred,map).split(/\s*,\s*/).filter(Boolean))].join(', ');if(np!==x.pred)out.push([TC(),x.id,{...recOf(x),pred:np}]);});
+  if(await write(()=>dbBatch(out),`${rs.length} rows merged into ${k.wbs||'one'}`)){audit('edited',TC(),k.id,`Merged ${others.map(r=>r.wbs||r.title).join(', ')} into ${k.wbs||k.title}`);S.stSel=new Set();render();}}
 function schedShiftDialog(){
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="ssForm"><div class="pane-h"><h2>Shift schedule</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
    <div class="pane-b"><p class="code">Moves every activity of ${S.proj==='all'?'the chosen project':esc(pname(S.proj))} that starts on or after a date — for example after rain, a holiday or a delay in approvals.</p>
