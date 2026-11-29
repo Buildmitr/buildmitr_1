@@ -1,4 +1,4 @@
-/* bm-build:2e9bdd300370 */
+/* bm-build:a0f1a40367c0 */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fd(new Date(d.rel.at).toISOString().slice(0,10)))}">${ico('eye')} Visible to site & client</span>`

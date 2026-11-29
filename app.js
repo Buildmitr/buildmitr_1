@@ -1,10 +1,10 @@
-/* bm-build:7930bd1e39e9 */
+/* bm-build:a0f1a40367c0 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='7930bd1e39e9';
+const BM_BUILD='a0f1a40367c0';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -2509,7 +2509,8 @@ function vLogin(){
   const lgOrgFix=LG.fixedOrg?`<div class="lg-orgfix">${ico('building-2')}<span>Organisation: <b data-notr>${esc(lgOrgN||'from your invite link')}</b></span></div>`:'';
   if(step==='email'&&LG.mode==='pw')body=`<form id="lgPwForm" class="lg-form"><h2>Sign in${lgOrgN?` to <span data-notr>${esc(lgOrgN)}</span>`:''}</h2>
     <label>Email<input id="lgEmail" type="email" inputmode="email" autocomplete="username" required value="${esc(LG.email)}" placeholder="name@example.com"></label>
-    <label>Password<input id="lgPw" type="password" autocomplete="current-password" required placeholder="Your password"></label>${err}
+    <label ${LG.need2?'hidden':''}>Password<input id="lgPw" type="password" autocomplete="current-password" ${LG.need2?'':'required'} placeholder="Your password"></label>
+    ${LG.need2?`<label>6-digit code from your email<input id="lgCode2" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="123456"></label><button type="button" class="btn ghost sm" id="lgNewCode2">Send a new code</button>`:''}${err}
     <button class="btn pri lg-go" ${LG.busy?'disabled':''}>${LG.busy?'Checking…':'Sign in'}</button>
     <button type="button" class="btn ghost sm" id="lgUseCode">First time or forgot password?</button>
     ${gsiOK()?`<div id="gsiWrap"><div class="lg-or"><span>or</span></div><div id="gsiBtn" class="gsi-btn"></div></div>`:''}
@@ -2611,12 +2612,17 @@ async function gsiDone(resp){
   LG.email=j.user.email;LG.owner=!!j.owner;LG.hasPw=!!j.hasPw;LG.busy=false;if(!j.hasPw)LG.askPw=true;   // a password too, for the Windows / Android apps
   await cloudEnter(j.user,j.org||null,j.mems,j.data?{rows:j.data.rows,now:j.data.now}:null);
 }
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#lgNewCode2');if(!b||!LG.need2||!LG.pw2)return;e.preventDefault();b.disabled=true;
+  try{await gasApi('loginPw',{email:LG.email,password:LG.pw2});}catch(x){if(x.code==='rate'){LG.need2=false;LG.pw2='';}lgSet('email',x.code==='need_code2'?'A new code is on its way — check your email (it can take a minute).':x.message);}});
 async function lgPwLogin(){
-  LG.email=((document.getElementById('lgEmail')||{}).value||'').trim().toLowerCase();const pw=(document.getElementById('lgPw')||{}).value||'';
+  const em=((document.getElementById('lgEmail')||{}).value||'').trim().toLowerCase();if(LG.need2&&em!==LG.email){LG.need2=false;LG.pw2='';}LG.email=em;
+  const pw=(document.getElementById('lgPw')||{}).value||LG.pw2||'',code2=((document.getElementById('lgCode2')||{}).value||'').trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(LG.email)){lgSet('email','Please enter a valid email address.');return;}
   if(!pw){lgSet('email','Enter your password.');return;}
+  if(LG.need2&&!/^\d{6}$/.test(code2)){lgSet('email','Enter the 6-digit code from your email.');return;}
   LG.busy=true;render();let j;
-  const so=(()=>{try{return localStorage.getItem('bm-org')||'';}catch(_){return '';}})();try{j=await gasApi('loginPw',{email:LG.email,password:pw,org:so});}catch(e){lgSet('email',e.message);return;}
+  const so=(()=>{try{return localStorage.getItem('bm-org')||'';}catch(_){return '';}})();try{j=await gasApi('loginPw',{email:LG.email,password:pw,org:so,...(LG.need2?{code2}:{})});}catch(e){if(['need_code2','bad_code2','code2_expired','code2_wait'].includes(e.code)){LG.need2=true;LG.pw2=pw;}else{LG.need2=false;LG.pw2='';}lgSet('email',e.message);return;}
+  LG.need2=false;LG.pw2='';
   CLOUD.token=j.token;try{localStorage.setItem('bm-token',j.token);}catch(_){}
   LG.owner=!!j.owner;LG.hasPw=true;await cloudEnter(j.user,j.org||null,j.mems,j.data?{rows:j.data.rows,now:j.data.now}:null);
 }
@@ -5099,9 +5105,41 @@ function dvBox(){if(!S.cloud||S.demo)return '';if(DV.list===null&&!DV.busy&&!DV.
     ${L.length>1?`<div class="srow"><button type="button" class="btn sm warn" id="dvOutAll">${ico('log-out')}<span>Sign out all other devices</span></button><span class="code">Use this if a phone is lost or someone else used your login.</span></div>`:''}</div>`;}
 {const _vs=vSettings;vSettings=function(){const h=_vs.apply(this,arguments);const box=dvBox();if(!box)return h;const i=h.indexOf('<div class="box"><div class="box-h">'+ico('eye'));return i<0?h+box:h.slice(0,i)+box+h.slice(i);};}
 
+/* ---- Settings → Security (two-step sign-in, account deletion request) and My notifications ---- */
+const SEC={d:null,busy:false};
+async function secLoad(){if(SEC.busy||!S.cloud||S.demo)return;SEC.busy=true;try{SEC.d=await gasApi('secGet',{});}catch(e){SEC.d=/Unknown/i.test(e.message)?{err:'old'}:null;SEC.retry=Date.now()+30000;}SEC.busy=false;if(S.view==='settings')render();}
+const myNPrefs=()=>((D.nprefs||[]).find(x=>x.id===ME.id+'_n')||{});
+function secBox(){if(!S.cloud||S.demo||!ME.id)return '';if(!SEC.d&&!SEC.busy&&!(SEC.retry>Date.now()))setTimeout(secLoad,0);if(!SEC.d)return `<div class="box"><div class="box-h">${ico('shield')}<h2>Security</h2></div><div class="srow"><span class="code">Loading…</span></div></div>`;const d=SEC.d;if(d.err==='old')return '';const isCl=curRole()==='Client';
+  const adm=isAdmin(),on=!!d.twoStep,pr=myNPrefs(),dig=pr.dig,bell=pr.bell||'all';
+  const seg=(attr,val,txt,cur)=>`<button type="button" class="seg-b ${cur?'on':''} v" data-${attr}="${val}">${txt}</button>`;
+  return `<div class="box"><div class="box-h">${ico('shield')}<h2>Security</h2></div>
+    <div class="srow" style="flex-wrap:wrap;gap:8px"><span style="flex:1;min-width:200px"><b>Two-step sign-in</b><div class="code">When you sign in with your password, BuildMitr also asks for a 6-digit code sent to ${esc(ME.email||'your email')}.${adm&&!on?' <b>Recommended for admins.</b>':''}</div></span>
+      <div class="seg">${seg('twostep','0','Off',!on)}${seg('twostep','1','On',on)}</div></div>
+    <div class="srow" style="flex-wrap:wrap;gap:8px"><span style="flex:1;min-width:200px"><b>Delete my account</b><div class="code">${d.delReq?'Request sent on '+esc(new Date(d.delReq).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))+'. Your company admin and BuildMitr will contact you.':'Sends a request to your company admin and BuildMitr. Nothing is deleted automatically — company records you made stay with the company.'}</div></span>
+      ${d.delReq?'':`<button type="button" class="btn sm" id="secDel">${ico('trash-2')}<span>Request account deletion</span></button>`}</div></div>
+  ${isCl?'':`<div class="box"><div class="box-h">${ico('bell')}<h2>My notifications</h2></div>
+    <div class="srow" style="flex-wrap:wrap;gap:8px"><span style="flex:1;min-width:200px"><b>Daily summary email</b><div class="code">The morning (and evening, if your admin turned it on) summary of your work.</div></span>
+      <div class="seg">${seg('npdig','std','As my admin set',dig===undefined)}${seg('npdig','1','Send to me',dig===true)}${seg('npdig','0','Don’t send',dig===false)}</div></div>
+    <div class="srow" style="flex-wrap:wrap;gap:8px"><span style="flex:1;min-width:200px"><b>Alerts I see</b><div class="code">In the bell, the Alerts page and the dashboard. Urgent alerts always show.</div></span>
+      <div class="seg">${seg('npbell','all','Everything',bell==='all')}${seg('npbell','mine','Mine + urgent',bell==='mine')}${seg('npbell','high','Only urgent',bell==='high')}</div></div></div>`}`;}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-twostep],[data-npdig],[data-npbell],#secDel');if(!b)return;const d=b.dataset;
+  if(d.twostep!==undefined){let pw='';if(d.twostep==='0'){pw=prompt('Enter your password to turn two-step sign-in off (leave empty if you sign in with Google or an email code only):');if(pw===null)return;}try{SEC.d=Object.assign(SEC.d||{},await gasApi('twoStep',{on:d.twostep==='1',password:pw}));toast(d.twostep==='1'?'Two-step sign-in is on: next time you sign in with your password you will also need a code from your email.':'Two-step sign-in is off.');}catch(x){toast(x.message);}render();return;}
+  if(d.npdig!==undefined||d.npbell!==undefined){const cur={...myNPrefs()};delete cur.id;if(d.npdig!==undefined){if(d.npdig==='std')delete cur.dig;else cur.dig=d.npdig==='1';}if(d.npbell)cur.bell=d.npbell;
+    if(await write(()=>db.doc('nprefs/'+ME.id+'_n').set(cur),'Saved')){const i=(D.nprefs||[]).findIndex(x=>x.id===ME.id+'_n');const rec={...cur,id:ME.id+'_n'};if(i>=0)D.nprefs[i]=rec;else (D.nprefs=D.nprefs||[]).push(rec);render();}return;}
+  if(b.id==='secDel'){if(!confirm('Send a request to delete your BuildMitr account?\n\nYour company admin and BuildMitr will contact you. Nothing is deleted automatically.'))return;
+    const note=(prompt('Anything you want to add? (optional)')||'').slice(0,500);try{SEC.d=Object.assign(SEC.d||{},{delReq:(await gasApi('delRequest',{note})).at});toast('Request sent. We emailed you a confirmation.');}catch(x){toast(x.message);}render();}});
+{const _vs2=vSettings;vSettings=function(){const h=_vs2.apply(this,arguments);const box=secBox();return box?h+box:h;};}
+/* bell: each person's choice */
+{const _ca=computeAlerts;computeAlerts=function(){const a=_ca.apply(this,arguments);try{const bl=myNPrefs().bell;if(!bl||bl==='all'||!Array.isArray(a))return a;return a.filter(x=>x.sev==='high'||(bl==='mine'&&((x.who&&x.who===ME.id)||/^Assign someone/.test(x.txt||''))));}catch(_){return a;}};}
 /* ---- Team (admin): invite code and sign out everywhere ---- */
 function teamAuthBtns(r){if(!S.cloud||S.demo||WT.srv!==true||!isAdmin()||!CANW||!r.email||r.account===ME.id||r.role==='Admin'&&!ME.isOwner)return '';
-  return `${r.account?`<button class="btn sm ghost" data-tout="${esc(r.id)}" title="Sign out of all devices">${ico('log-out')}</button>`:''}`;}
+  return `${r.account&&isAdmin()?`<button class="btn sm ghost" data-tdev="${esc(r.id)}" title="Devices and sign-ins">${ico('monitor')}</button>`:''}${r.account?`<button class="btn sm ghost" data-tout="${esc(r.id)}" title="Sign out of all devices">${ico('log-out')}</button>`:''}`;}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-tdev]');if(!b)return;e.preventDefault();const r=D.team.find(x=>x.id===b.dataset.tdev);if(!r)return;let j;
+  try{j=await gasApi('devicesOf',{email:r.email});}catch(x){toast(x.message);return;}
+  const f=t=>t?new Date(+t).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'—';
+  document.getElementById('layer').innerHTML=`<div class="drawer qa-drawer"><div class="pane" style="height:auto;max-height:100%"><div class="pane-h"><h2>${esc(r.name||r.email)} — devices</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+    <div class="pane-b">${(j.devices||[]).length?(j.devices||[]).map(d=>`<div class="srow"><span style="flex:1;min-width:0"><b>${esc(d.label||'Device')}</b><div class="code">First signed in ${esc(f(d.created))} · last used ${esc(f(d.last))}${d.how?' · '+esc(d.how==='pw'?'password':d.how==='code'?'email code':d.how):''}</div></span></div>`).join(''):'<p class="code">Not signed in on any device.</p>'}
+    <div class="srow" style="border:0"><button type="button" class="btn sm warn" data-tout="${esc(r.id)}">${ico('log-out')}<span>Sign out of all devices</span></button></div></div></div></div>`;});
 async function teamInvite(id){const r=D.team.find(x=>x.id===id);if(!r)return;toast('Making the invite code…');let j;
   try{j=await gasApi('invite',{email:r.email});}catch(e){toast(e.message);return;}
   const until=new Date(j.expires).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
@@ -5680,7 +5718,7 @@ async function atCert(tid){const t=D.team.find(x=>x.id===tid);if(!t)return;toast
    cal = scheduled work (title, project, dates, repeat, people). caldone = each person's own "done" tick for one day.
    The project schedules (construction and design tasks), approved leave and holidays are shown too.
    Work assigned to someone appears in their My day on that day automatically. */
-COLS.push('cal','caldone');['cal','caldone'].forEach(c=>{if(!D[c])D[c]=[];});
+COLS.push('cal','caldone','nprefs');['cal','caldone','nprefs'].forEach(c=>{if(!D[c])D[c]=[];});
 {const g=NAV[0].items;if(!g.some(x=>x[0]==='calendar')){const i=g.findIndex(x=>x[0]==='dashboard');g.splice(i>=0?i+1:1,0,['calendar','calendar','Calendar','క్యాలెండర్']);}}
 Object.keys(ROLE_VIEWS).forEach(r=>{const a=ROLE_VIEWS[r];if(Array.isArray(a)&&r!=='none'&&r!=='Client'&&!a.includes('calendar'))a.push('calendar');});
 EDIT_TIE.calendar='calendar';
