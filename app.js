@@ -1,10 +1,10 @@
-/* bm-build:0749ec5bf45f */
+/* bm-build:1a0b54cd715c */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='0749ec5bf45f';
+const BM_BUILD='1a0b54cd715c';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -992,6 +992,7 @@ const TS=()=>D[TC()]||[];
 const whoAll=t=>t?[...new Set([t.who,...(Array.isArray(t.who2)?t.who2:[])].filter(Boolean))]:[];
 const isWho=(t,u)=>!!u&&whoAll(t).includes(u);
 const whoNm=t=>whoAll(t).map(u=>pnm(u)).filter(x=>x&&x!=='—').join(', ');
+const calShown=t=>!!(t&&t.calId)&&(D.cal||[]).some(c=>c.id===t.calId&&!t.coTask&&(c.who||[]).includes(t.who));   // the calendar work itself already shows this person's work; a task the other company was given (or picked its person for) shows as a task
 const whoSet=ids=>{const a=[...new Set((ids||[]).filter(Boolean))];return {who:a[0]||'',who2:a.slice(1)};};
 /* ---- shared projects: the other company's people (name and role only) and which company does each activity ---- */
 const SHP={d:null,at:0,busy:false};
@@ -1005,7 +1006,7 @@ const orgNm=o=>{if(!o)return '';if(SHP.d&&o===SHP.d.me)return SHP.d.meName||orgN
 /* the "Assigned to" box of a task form: people of both companies in a shared project, and which company does it */
 function whoBoxHtml(pid,sel,forOrg){try{shpLoad();}catch(_){}S._whoPid=pid||null;let h;try{h=whoChecks(sel,'whof');}finally{S._whoPid=null;}
   const co=shpCompanies(pid);
-  return (co.length?`<label class="code" style="display:flex;gap:6px;align-items:center;margin-bottom:6px">Company doing this<select data-forg aria-label="Company doing this"><option value="">— not set</option>${co.map(([o,n])=>`<option value="${esc(o)}" ${forOrg===o?'selected':''}>${esc(n)}</option>`).join('')}</select></label><div class="code" style="margin-bottom:4px">People of both companies</div>`:'')+h;}
+  return (co.length?`<label class="code" style="display:flex;gap:6px;align-items:center;margin-bottom:6px">Company doing this<select data-forg aria-label="Company doing this"><option value="">— not set</option>${co.map(([o,n])=>`<option value="${esc(o)}" ${forOrg===o?'selected':''}>${esc(n)}</option>`).join('')}</select></label><div class="code" style="margin-bottom:4px">Your people — for the other company, choose it above; their admin picks their person</div>`:'')+h;}
 /* changing the project in a task form refreshes the people list (the other company's people appear for a shared project) */
 document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='f-project')return;const box=document.getElementById('f-who');if(!box||!box.querySelector('[data-whobox],[data-forg]')&&!box.querySelector('input[name=whof]'))return;
   const sel=whoPicked(box,'whof'),co=(box.querySelector('[data-forg]')||{}).value;box.innerHTML=whoBoxHtml(t.value,sel,co);});
@@ -1444,7 +1445,7 @@ function computeAlerts(){
       add('med',`Assign someone: “${x.title}” — ${orgNm(sh.owner)} gave it to your company`,canView(v)?v:'myday',x.project,x.start||'');}));}}}catch(_){}
   try{if(isAdmin()&&S.cloud){if(!SHR.data)setTimeout(()=>shrLoad(),0);((SHR.data||{}).invites||[]).forEach(x=>A_.push({sev:'med',txt:`${x.from} wants to share project ${x.name} with you — accept on Projects`,view:'projects',pid:'',d:'',who:''}));}}catch(_){}
   // a task made from Calendar work alerts only while that work is still on the calendar; tasks of a project with no date never alert
-  const calLive=x=>{if(!projLive(x.project))return false;if(!x.calId)return true;return (D.cal||[]).some(c=>c.id===x.calId);};
+  const calLive=x=>{if(!projLive(x.project))return false;if(!x.calId)return true;return calShown(x)||!!x.coTask||!!(x.forOrg&&x.forOrg===(CLOUD&&CLOUD.org));};   // the other company's calendar work: they only have the task
   D.tasks.filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&(bossA||isWho(x,ME.id))).forEach(x=>add('high',`Task late: ${x.title} (due ${fd(x.due)})${x.who&&bossA?' — '+pnm(x.who):''}`,canView('tasks')?'tasks':'myday',x.project,x.due,x.who));
   (D.dtasks||[]).filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&isWho(x,ME.id)).forEach(x=>add('high',`Design task late: ${x.title} (due ${fd(x.due)})`,canView('designsched')?'designsched':'myday',x.project,x.due,x.who));
   D.tasks.filter(x=>x.status!=='Completed'&&n(x.progress)>=100&&gateMissing(x).length).forEach(x=>add('med',`${x.title}: waiting for approved ${gateMissing(x).join(', ')}`,'forms',x.project));
@@ -3565,7 +3566,7 @@ const schDupKey=t=>[t.project,String(t.title||'').trim().toLowerCase(),t.start||
 function schDups(ts){const seen={},d=[];ts.forEach(t=>{const k=schDupKey(t);if(seen[k])d.push(t);else seen[k]=t;});return d;}
 /* section drop-down (design schedule) + "assigned to" filter */
 function schPeople(o){const own=D.team.filter(t=>t.account&&t.role!=='Client'&&t.status!=='Removed');const out=own.slice();   // + the other company's people, only where tasks are given out in a shared project
-  if(S._whoPid||(o&&o.partner))shpOf(S._whoPid||S.proj).forEach(x=>(x.people||[]).forEach(p=>{if(!out.some(q=>q.account===p.id))out.push({account:p.id,name:p.name+' · '+x.orgName,role:p.role,partner:x.org});}));return out;}
+  return out;}   // the other company of a shared project is given work as a company ("Company doing this"); its own admin picks the person
 function schFilterBar(all,DS){const secs=[...new Set([...dsSecs(),...all.map(secOf)])].filter(x=>all.some(t=>secOf(t)===x)||dsSecs().includes(x));
   const cnt=x=>all.filter(t=>secOf(t)===x).length,ppl=schPeople({partner:true});
   return `<div class="box sch-f">${DS?`<label class="code">Section<select id="dsSec"><option value="all">All sections (${all.length})</option>${secs.map(x=>`<option value="${esc(x)}" ${S.dsSec===x?'selected':''}>${esc(x)} (${cnt(x)})</option>`).join('')}</select></label>`:''}
@@ -5193,7 +5194,9 @@ const ROUTINE_DEF={'Site engineer':['Safety check — helmets, scaffolding, edge
 const routineFor=role=>{const r=(D.routine||[]).find(x=>x.id===ROLE_KEY(role));return r&&Array.isArray(r.items)?r.items:(ROUTINE_DEF[role]||[]);};
 const meRole=()=>{const t=myTeamRec();return t?t.role:curRole();};
 const tmOf=uid=>D.team.find(t=>t.account===uid);
-const pnm=uid=>{if(!uid)return '—';const t=tmOf(uid);if(t&&t.name)return t.name;const p=shpPerson(uid);return p?p.name+' ('+p.orgName+')':nm(uid);};
+let SHP_MISS=0;const SHP_SEEN=new Set();const pnm=uid=>{if(!uid)return '—';const t=tmOf(uid);if(t&&t.name)return t.name;const p=shpPerson(uid);
+  if(!p&&SHP.d&&(SHP.d.list||[]).length&&!SHP_SEEN.has(uid)&&!(D.members||[]).some(m=>m.id===uid)){SHP_SEEN.add(uid);if(Date.now()-SHP_MISS>30000){SHP_MISS=Date.now();setTimeout(()=>{try{shpLoad(true);}catch(_){}},0);}}   // a new unknown person (the other company just picked someone): fetch names once   // the other company just picked someone: fetch their name
+  return p?p.name+' ('+p.orgName+')':nm(uid);};
 const staffList=()=>D.team.filter(t=>t.role!=='Client'&&t.role!=='Admin'&&t.status!=='Removed'&&t.account);
 const tmOfDay=ms=>new Date(ms).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'});
 const minOfDay=ms=>{const d=new Date(ms);return d.getHours()*60+d.getMinutes();};
@@ -5234,7 +5237,7 @@ function vMyDay(){
   const routine=R.length?`<div class="box"><div class="box-h">${ico('clipboard-check')}<h2>Daily routine</h2><span class="pill ${done.size>=R.length?'p-green':'p-grey'}">${R.filter(x=>done.has(x)).length}/${R.length}</span></div>
     ${R.map(x=>`<label class="md-chk"><input type="checkbox" data-mdrt="${esc(x)}" ${done.has(x)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div>`:'';
   /* today's work: tasks assigned to me + my own tasks */
-  const mine=[...(D.tasks||[]).filter(x=>isWho(x,ME.id)).map(x=>({...x,src:'tasks'})),...(D.dtasks||[]).filter(x=>isWho(x,ME.id)).map(x=>({...x,src:'dtasks'})),...(D.ptask||[]).filter(x=>x.user===ME.id).map(x=>({...x,src:'ptask'})),...calMine(d0),...calMissed()].filter(x=>!x.calId)
+  const mine=[...(D.tasks||[]).filter(x=>isWho(x,ME.id)).map(x=>({...x,src:'tasks'})),...(D.dtasks||[]).filter(x=>isWho(x,ME.id)).map(x=>({...x,src:'dtasks'})),...(D.ptask||[]).filter(x=>x.user===ME.id).map(x=>({...x,src:'ptask'})),...calMine(d0),...calMissed()].filter(x=>!calShown(x))
     .filter(x=>x.status!=='Completed'&&x.status!=='Resolved'&&x.status!=='For review'&&!x.done);
   const inRev=[...(D.tasks||[]).filter(x=>isWho(x,ME.id)&&x.status==='For review').map(x=>({...x,src:'tasks'})),...(D.dtasks||[]).filter(x=>isWho(x,ME.id)&&x.status==='For review').map(x=>({...x,src:'dtasks'}))];
   const dueOf=x=>x.due||x.start||'';const ov=mine.filter(x=>dueOf(x)&&dueOf(x)<d0),td=mine.filter(x=>!dueOf(x)||(x.start||d0)<=d0&&dueOf(x)>=d0),up=mine.filter(x=>!ov.includes(x)&&!td.includes(x));
@@ -5399,15 +5402,14 @@ function calSortRows(xs,rowFn){const tm=(a,b)=>(a.src==='cal'?0:1)-(b.src==='cal
 const calPn=x=>{const n=x.project?pname(x.project):'';return n&&n!=='—'?n:((x.c&&x.c.pn)||x.pn||'');};
 const calColor=pid=>{if(!pid)return '#64748b';const i=PJ().findIndex(p=>p.id===pid);return CAL_PAL[(i<0?0:i)%CAL_PAL.length];};
 const calCanEdit=c=>CANW0&&canEditView('calendar')&&(!c||isAdmin()||curRole()==='Project manager'||c.by===ME.id);
-const calPeople=pid=>{const own=D.team.filter(t=>t.account&&t.role!=='Client'&&t.status!=='Removed');if(!pid)return own;const out=own.slice();   // + the other company's people when the project is shared
-  shpOf(pid).forEach(x=>(x.people||[]).forEach(p=>{if(!out.some(q=>q.account===p.id))out.push({account:p.id,name:p.name,role:p.role,partner:x.org,orgName:x.orgName});}));return out;};
+const calPeople=pid=>D.team.filter(t=>t.account&&t.role!=='Client'&&t.status!=='Removed');   // own team only — the other company of a shared project is chosen as a company
 const calIsPartner=u=>!!u&&!D.team.some(t=>t.account===u)&&!(D.members||[]).some(m=>m.id===u);   // not on our team = the other company's person (works before the share list has loaded)
 function calPplHtml(pid,who){const ppl=calPeople(pid);[...who].forEach(u=>{if(u&&!ppl.some(p=>p.account===u))ppl.push({account:u,name:pnm(u),role:'',partner:'x',orgName:'Other company'});});   // keep people already given this work even if the share list is not loaded
   return ppl.map(p=>`<label class="pl-chk"><input type="checkbox" name="who" value="${esc(p.account)}" ${who.has(p.account)?'checked':''}> ${esc(p.name)} <span class="code">${esc(p.partner?(p.orgName||'')+(p.role?' · '+p.role:''):(p.role||''))}</span></label>`).join('')||'<span class="code">Add your team first (Team).</span>';}
 document.addEventListener('change',e=>{const t=e.target;if(!t||t.name!=='project'||!t.closest||!t.closest('#calForm'))return;const f=t.closest('#calForm'),box=f.querySelector('#calPpl');if(!box)return;
   const who=new Set([...f.querySelectorAll('input[name=who]:checked')].map(x=>x.value));box.innerHTML=calPplHtml(t.value,who);calShpNote();});
-function calShpNote(){const f=document.getElementById('calForm');if(!f)return;const n=f.querySelector('#calShp');if(!n)return;const pid=f.elements.project.value,co=shpCompanies(pid);
-  n.textContent=co.length?`Shared project — people of ${co.map(c=>c[1]).join(' and ')} are listed. The other company's people get it as a task in their My day.`:'';}
+function calShpNote(){const f=document.getElementById('calForm');if(!f)return;const n=f.querySelector('#calShp');if(!n)return;const pid=f.elements.project.value,co=shpCompanies(pid),sel0=f.querySelector('[name=forOrg]'),cur=sel0?sel0.value:(f.dataset.forg||'');
+  n.innerHTML=co.length?`<label class="code" style="display:flex;gap:6px;align-items:center">Company doing this<select name="forOrg" aria-label="Company doing this"><option value="">— not set</option>${co.map(([o,nn])=>`<option value="${esc(o)}" ${cur===o?'selected':''}>${esc(nn)}</option>`).join('')}</select></label><span class="code">Give it to the other company here — it goes to them as a task and their admin picks their person.</span>`:'';}
 const calDone=(cid,date,uid)=>(D.caldone||[]).find(x=>x.id===`${uid||ME.id}_${cid}_${date}`);
 const ymOf=d=>d.slice(0,7);
 function calAddM(ym,k){const [y,m]=ym.split('-').map(Number);const d=new Date(y,m-1+k,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
@@ -5431,7 +5433,7 @@ function calItems(from,to){
   const inP=r=>inProj(r)||(r.who||[]).includes(ME.id);
   (D.cal||[]).filter(c=>inP(c)&&(calWhoOK(c.who)||(!calAll()&&c.by===ME.id))).forEach(c=>days.forEach(d=>{if(calOn(c,d))out.push({src:'cal',id:c.id,c,date:d,title:c.title,project:c.project,who:c.who||[],kind:c.kind,time:c.time});}));
   if(CAL.sched)[['tasks','Site'],['dtasks','Design']].forEach(([col,lab])=>{if(!canView(col==='tasks'?'schedule':'designsched')&&!canView(col))return;
-    (D[col]||[]).filter(t=>!t.calId&&inProj(t)&&t.status!=='Completed'&&(t.start||t.due)&&calWhoOK(whoAll(t))).forEach(t=>{const a=t.start||t.due,b=t.due&&t.due>=a?t.due:a;
+    (D[col]||[]).filter(t=>!calShown(t)&&inProj(t)&&t.status!=='Completed'&&(t.start||t.due)&&calWhoOK(whoAll(t))).forEach(t=>{const a=t.start||t.due,b=t.due&&t.due>=a?t.due:a;
       days.forEach(d=>{if(d>=a&&d<=b)out.push({src:col,id:t.id,date:d,title:t.title,project:t.project,who:whoAll(t),kind:lab+' schedule',first:d===a||d===from,last:d===b});});});});
   return out;}
 function calLeaves(d){return (D.leave||[]).filter(l=>l.status==='Approved'&&l.from<=d&&(l.to||l.from)>=d);}
@@ -5519,7 +5521,7 @@ function vCalendar(){try{setTimeout(calBackfill,1500);}catch(_){}
 
 /* ---------------- add / change scheduled work ---------------- */
 function calForm(c,date,task){c=c||{};try{Promise.resolve(shpLoad()).then(()=>{const f=document.getElementById('calForm'),box=f&&f.querySelector('#calPpl');if(!box)return;const w=new Set([...f.querySelectorAll('input[name=who]:checked')].map(x=>x.value));box.innerHTML=calPplHtml(f.elements.project.value,w);calShpNote();}).catch(()=>{});}catch(_){}const who=new Set(c.who||(c.id||isAdmin()?[]:[ME.id])),pid=c.project||(S.proj!=='all'?S.proj:'');
-  document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="calForm" data-id="${esc(c.id||'')}"><div class="pane-h"><h2>${c.id?'Change task':'New task'}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+  document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="calForm" data-id="${esc(c.id||'')}" data-forg="${esc(c.forOrg||'')}"><div class="pane-h"><h2>${c.id?'Change task':'New task'}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
   <div class="pane-b fhead" style="display:grid;gap:12px">
     <label class="wide">What work<input name="title" required maxlength="120" value="${esc(c.title||'')}" placeholder="e.g. First floor slab concreting, Elevation drawings to client"></label>
     <label>Project<select name="project"><option value="">Office / no project</option>${PJ().map(p=>`<option value="${esc(p.id)}" ${pid===p.id?'selected':''}>${esc(pname(p.id))}</option>`).join('')}</select></label>
@@ -5585,7 +5587,8 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='calForm
   const att=f.elements.att&&f.elements.att.files;if(att&&att.length){if(!A){toast('File upload needs Contributor access.');return;}
     for(const file of [...att]){if(file.size>10*1048576){toast(file.name+' is over 10 MB');continue;}toast('Uploading '+file.name+'…');try{const r=await A.upload(file,{type:fileType(file.name)||file.type||'application/octet-stream'});files.push({id:r.id,name:file.name,type:fileType(file.name)||file.type});}catch(e){toast(file.name+': '+(e.message||'upload failed'));}}}
   const mk=!!(f.elements.mktask&&f.elements.mktask.checked);
-  const rec={files,mkTask:mk,title:g('title'),project:g('project'),pn:g('project')?pname(g('project')):'',kind:g('kind'),start,end:!rep&&end&&end>start?end:'',time:g('time'),repeat:rep,until:rep?g('until'):'',who,notes:g('notes'),skip:old.skip||[]};
+  const fo=f.elements.forOrg?f.elements.forOrg.value:(g('project')===(old.project||'')?(old.forOrg||''):'');   // company list not loaded: keep the company if the project is unchanged
+  const rec={files,mkTask:mk,forOrg:fo,title:g('title'),project:g('project'),pn:g('project')?pname(g('project')):'',kind:g('kind'),start,end:!rep&&end&&end>start?end:'',time:g('time'),repeat:rep,until:rep?g('until'):'',who,notes:g('notes'),skip:old.skip||[]};
   if(!rec.title)return;
   const ok=await write(()=>db.doc('cal/'+id).set(rec),f.dataset.id?'Saved':`Scheduled${who.length?' — sent to '+who.map(u=>pnm(u)).join(', '):''}`);
   if(ok){CAL.sel=start;CAL.m=ymOf(start);closeLayer();render();const n=await calSyncTasks({...old,...rec,id,by:old.by||ME.id});if(n)toast(`Scheduled — ${n} task${n>1?'s':''} created / updated for ${who.map(u=>pnm(u)).join(', ')}`);}});
@@ -5719,7 +5722,7 @@ function actLog(c,id,prev,next){
       if(ns==='Changes requested'&&(ns!==ps||(last&&last.k==='back'))&&whoAll(next).some(u=>u!==ME.id))return add('returned',`Corrections for you: “${tt}”${last&&last.t?' — '+String(last.t).slice(0,160):''}`,whoAll(next).filter(u=>u!==ME.id),next.project);
       if(ns!==ps&&ns===TR_DONE(c)&&ps==='For review'&&whoAll(next).some(u=>u!==ME.id))return add('approved',`Approved: “${tt}”`,whoAll(next).filter(u=>u!==ME.id),next.project);
       if(last&&last.k==='note'){const to=[...whoAll(next),next.by].filter((u,i,a)=>u&&u!==ME.id&&a.indexOf(u)===i);if(to.length)return add('comment',`${tt}: “${String(last.t||'file added').slice(0,160)}”`,to,next.project);}}
-    if(c==='tasks'||c==='dtasks'){const nw=whoAll(next).filter(u=>!isWho(prev,u));if(!nw.length||next.calId)return;
+    if(c==='tasks'||c==='dtasks'){const nw=whoAll(next).filter(u=>!isWho(prev,u));if(!nw.length||calShown(next))return;
       return add('assigned',`${c==='dtasks'?'Design task':'Task'} given to ${nw.map(u=>pnm(u)).join(', ')}: ${next.title||''}${next.due?' (due '+fd(next.due)+')':''}`,nw,next.project);}
     if(c==='cal'){const nw=(next.who||[]).filter(u=>!(prev&&prev.who||[]).includes(u));if(!nw.length)return;
       return add('scheduled',`Work scheduled for ${nw.map(u=>pnm(u)).join(', ')}: ${next.title||''} (${fd(next.start)}${next.time?' '+next.time:''})`,nw,next.project);}
@@ -5738,20 +5741,24 @@ function bellCount(pid){const s=actSeen(),inP=p=>pid==='all'||!p||p===pid;
 const CAL_DESIGN=['Design work','Approval / submission','Office work','Meeting'];
 function calTaskCol(kind){const pref=CAL_DESIGN.includes(kind)?'dtasks':'tasks',alt=pref==='tasks'?'dtasks':'tasks';
   const can=c=>CANW0&&canEditView(c);return can(pref)?pref:can(alt)?alt:'';}
-const calTid=(cid,u)=>`cal_${cid}_${u}`.replace(/[^\w-]/g,'_').slice(0,120);
+const calTid=(cid,u)=>u==='@co'?`cal_${cid}_co`.replace(/[^\w-]/g,'_').slice(0,120):`cal_${cid}_${u}`.replace(/[^\w-]/g,'_').slice(0,120);
 const calLinked=cid=>[...(D.tasks||[]).map(t=>['tasks',t]),...(D.dtasks||[]).map(t=>['dtasks',t])].filter(([,t])=>t.calId===cid);
 function calTaskRec(c,u,old){const rep=c.repeat?((CAL_REP.find(r=>r[0]===c.repeat)||[])[1]||''):'';
   return {...(old||{}),project:c.project||'',title:c.title+(rep?' ('+rep.toLowerCase()+')':''),start:c.start,due:c.repeat?(c.until||''):(c.end&&c.end>c.start?c.end:c.start),
-    who:u,...(calIsPartner(u)&&shpPerson(u)?{forOrg:shpPerson(u).org}:{}),status:(old&&old.status)||'Not started',progress:(old&&old.progress)||0,calId:c.id,kind:c.kind||'',notes:c.notes||'',files:c.files||[],by:(old&&old.by)||c.by||ME.id,...(old?{}:{disc:'Calendar work'})};}
+    who:u==='@co'?((old&&old.who)||''):u,...(u==='@co'?{forOrg:c.forOrg,coTask:1}:calIsPartner(u)&&shpPerson(u)?{forOrg:shpPerson(u).org}:{}),status:(old&&old.status)||'Not started',progress:(old&&old.progress)||0,calId:c.id,kind:c.kind||'',notes:c.notes||'',files:c.files||[],by:(old&&old.by)||c.by||ME.id,...(old?{}:{disc:'Calendar work'})};}
 const calTasksOn=()=>orgMain().calTasks!==false;   // Settings: does calendar work create tasks (for work that did not choose)?
 const calWantsTask=c=>c&&c.mkTask!==undefined?!!c.mkTask:calTasksOn();
-async function calSyncTasks(c){if(!c||!c.id)return 0;const pw=(c.who||[]).filter(calIsPartner);
+async function calSyncTasks(c){if(!c||!c.id)return 0;if(c.by&&calIsPartner(c.by)&&(shpPerson(c.by)||c.forOrg===(CLOUD&&CLOUD.org)))return 0;   // calendar work of the other company (seen in a shared project): only that company keeps its tasks
+  const mineCo=c.forOrg&&c.forOrg===(CLOUD&&CLOUD.org);const pw=(c.who||[]).filter(calIsPartner);
+  const coT=!!(c.forOrg&&c.project&&c.forOrg!==(CLOUD&&CLOUD.org));   // given to the other company: one task for that company, their admin assigns it
+  if(coT)pw.push('@co');
   if(!calWantsTask(c)&&!pw.length){if(c.mkTask===false&&calLinked(c.id).length)await calDropTasks(c.id);return 0;}
-  const wants=calWantsTask(c),tw=wants?(c.who||[]):pw;const col=calTaskCol(c.kind);if(pw.length&&!col&&!calLinked(c.id).length)toast('The other company\'s people get calendar work as a task — you need permission to add tasks for that.');const have=calLinked(c.id),out=[],del=[];
-  tw.forEach(u=>{const ex=have.find(([,t])=>t.who===u);if(ex&&ex[0]!==col&&col){del.push(ex);}
-    const k=col||(ex&&ex[0]);if(!k||!(CANW0&&canEditView(k)))return;const old=ex&&ex[0]===k?ex[1]:null;
-    const rec=calTaskRec(c,u,old);if(old&&['project','title','start','due','who','notes','kind','forOrg'].every(f=>String(old[f]||'')===String(rec[f]||''))&&JSON.stringify(old.files||[])===JSON.stringify(rec.files||[]))return;out.push([k,old?old.id:calTid(c.id,u),rec]);});
-  have.forEach(ex=>{if(!tw.includes(ex[1].who)&&(wants||c.mkTask===false||calIsPartner(ex[1].who)))del.push(ex);});
+  const wants=calWantsTask(c),tw=wants?[...(c.who||[]),...(coT?['@co']:[])]:pw;const col=calTaskCol(c.kind);if(pw.length&&!col&&!calLinked(c.id).length)toast('The other company\'s people get calendar work as a task — you need permission to add tasks for that.');const have=calLinked(c.id),out=[],del=[];
+  const ck=t=>t.coTask?'@co':t.who;   // the company task keeps its key after their admin assigns someone
+  tw.forEach(u=>{const ex=have.find(([,t])=>ck(t)===u);if(ex&&ex[0]!==col&&col){del.push(ex);}
+    const k=col||(ex&&ex[0]);if(!k||!(CANW0&&canEditView(k)))return;const old=ex&&ex[0]===k?ex[1]:(u==='@co'&&ex?{...ex[1]}:null);   // the company task keeps its person and progress when it moves between design and site
+    const rec=calTaskRec(c,u,old);if(old&&ex&&ex[0]===k&&['project','title','start','due','who','notes','kind','forOrg'].every(f=>String(old[f]||'')===String(rec[f]||''))&&JSON.stringify(old.files||[])===JSON.stringify(rec.files||[]))return;out.push([k,old?old.id:calTid(c.id,u),rec]);});
+  have.forEach(ex=>{const k=ck(ex[1]);if(k==='@co'&&mineCo)return;if(!tw.includes(k)&&(wants||c.mkTask===false||calIsPartner(k)))del.push(ex);});
   try{if(out.length)await dbBatch(out);for(const [k,t] of del)if(CANW0&&canEditView(k))await db.doc(k+'/'+t.id).delete();}catch(_){}
   return out.length;}
 async function calDropTasks(cid){for(const [k,t] of calLinked(cid))if(CANW0&&canEditView(k)){try{await db.doc(k+'/'+t.id).delete();}catch(_){}}}
