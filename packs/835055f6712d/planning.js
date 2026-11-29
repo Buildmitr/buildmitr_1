@@ -1,4 +1,4 @@
-/* bm-build:8a5d2b979024 */
+/* bm-build:835055f6712d */
 /* BuildMitr page code: planning */
 function setRows(rows,source){
   rows=rows.filter(r=>r&&Object.values(r).some(v=>String(v??'').trim()!==''));
@@ -339,7 +339,7 @@ function schedEdit(id){
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="seForm" data-task="${esc(id)}">
    <div class="pane-h"><h2>Edit activity</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
    <div class="pane-b">
-    <label>Activity<input name="title" value="${esc(t.title||'')}" required></label>
+    <label>Activity<textarea name="title" class="one-line" rows="1" required>${esc(t.title||'')}</textarea></label>
     <div class="grid2" style="gap:10px"><label>Start<input type="date" name="start" value="${esc(t.start||'')}"></label><label>Finish<input type="date" name="due" value="${esc(t.due||'')}"></label></div>
     <div class="grid2" style="gap:10px"><label>Progress %<input name="progress" inputmode="numeric" value="${esc(t.progress??'')}"></label>
       <label>Status<select name="status">${MOD.tasks.fields.find(f=>f.k==='status').o.map(o=>`<option ${t.status===o?'selected':''}>${o}</option>`).join('')}</select></label></div>

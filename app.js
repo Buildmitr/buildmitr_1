@@ -1,10 +1,10 @@
-/* bm-build:843acea6e124 */
+/* bm-build:835055f6712d */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='843acea6e124';
+const BM_BUILD='835055f6712d';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"planning":["setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","schedShiftDialog","dsOpen","dsDraw"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -405,6 +405,7 @@ function demoData(){
    const g4='owner+marketing';
    msg('_co',g4,'tmPriya','3 new leads from the Kokapet campaign today. One wants a site visit on Sunday.',[OW],0.5*H);
    seen('_co',g4,'tmPriya',0.5*H);
+   [[p1,g1],[p1,g2],[p1,g3],['_co',g4]].forEach(([pid,g],i)=>X.chatgroups.push({id:'drg'+i,project:pid,grp:g,by:'dm1',at:T-9*H}));
    X.chatgroups.push({id:'dpg1',project:p1,name:'Slab casting team',mm:{[OW]:'admin','tmRavi':'admin','tmSuresh':'member','tmKavya':'view'},by:'dm1',creator:OW,at:T-8*H});
    msg(p1,'g:dpg1',OW,'Created this group for Monday\'s GF roof slab pour. Ravi is admin and can add the bar bender and RMC supplier.',[],7*H);
    msg(p1,'g:dpg1','tmRavi','RMC booked: 32 cubic metres M25, pump at 8:30 AM. Suresh please arrange 2 vibrators.',['tmSuresh'],6.5*H);
@@ -1893,19 +1894,18 @@ function myThreads(){
   const me=myChatId(),cat=myCat(),isOwn=cat==='owner';
   const pids=[CO,...PJ().map(p=>p.id)];const out=[];
   pids.forEach(pid=>{
-    const custom=D.chatgroups.filter(g=>g.project===pid&&g.grp).map(g=>g.grp.split('+'));
-    const used=new Set(D.chats.filter(c=>c.project===pid&&!String(c.grp).startsWith('g:')).map(c=>c.grp));
-    const list=[...(pid===CO?CHAT_PRESETS.co:CHAT_PRESETS.proj),...custom,...[...used].map(g=>g.split('+'))];
+    /* groups are made by the admin (+ Group); a removed group is only switched off — its messages stay in the data */
+    const list=D.chatgroups.filter(g=>g.project===pid&&g.grp&&!g.off).map(g=>g.grp.split('+'));
     const seen=new Set();
-    list.forEach(cats=>{const g=grpKey(cats);if(seen.has(g))return;seen.add(g);
+    list.forEach(cats=>{const g=grpKey(cats);if(seen.has(g))return;seen.add(g);const since=rgSince(pid,g);
       if(!isOwn&&!g.split('+').includes(cat))return;
       if(pid===CO&&cat==='client')return;
       if(pid!==CO&&!isOwn&&!projOK(pid))return;
-      const key=thKey(pid,g);const msgs=D.chats.filter(c=>c.project===pid&&c.grp===g&&visMsg(key,c)).sort((a,b)=>a.at-b.at);
+      const key=thKey(pid,g);const msgs=D.chats.filter(c=>c.project===pid&&c.grp===g&&n(c.at)>=since&&visMsg(key,c)).sort((a,b)=>a.at-b.at);
       const ls=lastSeen(key,me);const unread=msgs.filter(m=>m.from!==me&&m.at>ls).length;
       const mentioned=msgs.some(m=>m.from!==me&&m.at>ls&&(m.mentions||[]).includes(me));
       out.push({pid,g,key,msgs,last:msgs[msgs.length-1],unread,mentioned,archived:isArch(key)});});
-    D.chatgroups.filter(d=>d.project===pid&&d.mm).forEach(d=>{
+    D.chatgroups.filter(d=>d.project===pid&&d.mm&&!d.off).forEach(d=>{
       if(!(chatRole(me)==='Admin'||(d.mm||{})[me]))return;
       const g='g:'+d.id,key=thKey(pid,g);const msgs=D.chats.filter(c=>c.project===pid&&c.grp===g&&visMsg(key,c)).sort((a,b)=>a.at-b.at);
       const ls=lastSeen(key,me);const unread=msgs.filter(m=>m.from!==me&&m.at>ls).length;
@@ -1915,6 +1915,16 @@ function myThreads(){
   return out;
 }
 const pgDoc=g=>D.chatgroups.find(x=>x.id===String(g).slice(2));
+/* a role group made again after it was removed starts empty: older messages stay in the data but are not shown */
+const rgSince=(pid,g)=>{const ds=D.chatgroups.filter(x=>x.project===pid&&x.grp===g&&!x.off);return ds.length?Math.min(...ds.map(x=>n(x.since)||0)):0;};
+const rgDocs=(pid,g)=>D.chatgroups.filter(x=>x.project===pid&&x.grp===g&&!x.off);
+const isChatAdmin=()=>CANW&&myCat()==='owner';   // admin or project manager — the same people who see + Group
+/* remove = switch the group off (never deleted); its chat leaves everyone's list */
+async function chatGroupsOff(docs,what){const by=ME.id,at=Date.now();const done=[];
+  for(const d of docs){if(await write(()=>db.doc('chatgroups/'+d.id).update({off:true,offAt:at,offBy:by}),null))done.push(d);}
+  if(done.length)audit('removed','chatgroups',done.map(d=>d.id).join(','),done.map(d=>d.name||grpLabel(d.grp||'')).join(', '));
+  if(done.length===docs.length)toast(what);else if(done.length)toast(`Removed ${done.length} of ${docs.length} groups — try again for the rest.`);
+  return done.length===docs.length;}
 const pgMode=(g,id)=>{const d=pgDoc(g);return d&&d.mm?d.mm[id]||'':'';};
 const canEditPG=d=>!!d&&(chatRole(myChatId())==='Admin'||(d.mm||{})[myChatId()]==='admin');
 const canSendIn=g=>!String(g).startsWith('g:')||chatRole(myChatId())==='Admin'||['admin','member'].includes(pgMode(g,myChatId()));
@@ -3436,8 +3446,8 @@ async function schedApply(t,patch,mode){if(patch&&patch.status)patch.status=trGa
 }
 /* → planning: schedEdit */
 document.addEventListener('submit',async e=>{if(e.target.id!=='seForm')return;e.preventDefault();const f=e.target,t=TS().find(x=>x.id===f.dataset.task);if(!t)return;
-  const g=k=>f.elements[k].value;const patch={title:g('title').trim(),start:g('start'),due:g('due'),progress:g('progress')===''?'':Math.max(0,Math.min(100,n(g('progress')))),status:g('status'),who:g('who'),resource:g('resource'),notes:g('notes')};
-  if(patch.status==='Completed')patch.progress=100;if(patch.start&&patch.due&&patch.due<patch.start){toast('Finish is before start.');return;}
+  const g=k=>f.elements[k].value;const patch={title:g('title').replace(/\s*\n+\s*/g,' ').trim(),start:g('start'),due:g('due'),progress:g('progress')===''?'':Math.max(0,Math.min(100,n(g('progress')))),status:g('status'),who:g('who'),resource:g('resource'),notes:g('notes')};
+  if(!patch.title){toast('Enter the activity name');return;}if(patch.status==='Completed')patch.progress=100;if(patch.start&&patch.due&&patch.due<patch.start){toast('Finish is before start.');return;}
   if(await schedApply(t,patch,g('mode'))){document.getElementById('layer').innerHTML='';render();}},true);
 /* table editing */
 Object.assign(ICONS,{'list-ordered':ICONS['list-ordered']||'<path d="M10 12h11"/><path d="M10 18h11"/><path d="M10 6h11"/><path d="M4 10h2"/><path d="M4 6h1v4"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>'});
@@ -3470,7 +3480,7 @@ function schedTable(ts,DS){
   <div class="tbl-wrap"><table class="pl-tbl st-tbl"><thead><tr><th><input type="checkbox" id="stAll" aria-label="Select all" ${sel.size&&sel.size===ts.length?'checked':''}></th><th>No.</th><th>Activity</th>${DS?'<th>Section</th>':''}<th>Assigned to</th><th>Start</th><th>Finish</th><th class="num">Days</th><th class="num">Progress</th><th>Status</th><th>After</th><th></th></tr></thead><tbody>
   ${ts.map(t=>`<tr class="${dups.has(t.id)?'st-dup':''}"><td><input type="checkbox" data-stsel="${t.id}" ${sel.has(t.id)?'checked':''} aria-label="Select ${esc(t.title||'')}"></td>
     <td><input data-st="${t.id}:wbs" value="${esc(t.wbs||'')}" style="width:62px" aria-label="Number"></td>
-    <td><input data-st="${t.id}:title" value="${esc(t.title||'')}" style="min-width:220px;width:100%" aria-label="Activity">${S.proj==='all'?`<div class="code">${esc(pname(t.project))}</div>`:''}${dups.has(t.id)?'<span class="pill p-red">Duplicate</span>':''}</td>
+    <td><textarea data-st="${t.id}:title" class="one-line" rows="1" style="width:100%" aria-label="Activity">${esc(t.title||'')}</textarea>${S.proj==='all'?`<div class="code">${esc(pname(t.project))}</div>`:''}${dups.has(t.id)?'<span class="pill p-red">Duplicate</span>':''}</td>
     ${DS?`<td><select data-st="${t.id}:disc" aria-label="Section">${[...new Set([...dsSecs(),secOf(t)])].map(x=>`<option ${secOf(t)===x?'selected':''}>${esc(x)}</option>`).join('')}</select></td>`:''}
     <td><select data-st="${t.id}:who" aria-label="Assigned to" style="max-width:150px"><option value="">—</option>${PPL.map(p=>`<option value="${esc(p.account)}" ${t.who===p.account?'selected':''}>${esc(p.name)}</option>`).join('')}</select></td>
     <td><input type="date" data-st="${t.id}:start" value="${esc(t.start||'')}" aria-label="Start"></td><td><input type="date" data-st="${t.id}:due" value="${esc(t.due||'')}" aria-label="Finish"></td>
@@ -3503,7 +3513,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     S.stSure=0;if(await write(async()=>{for(const id of ids)await db.doc(TC()+'/'+id).delete();},`${ids.length} activit${ids.length>1?'ies':'y'} deleted`)){S.stSel=new Set();render();}return;}});
 document.addEventListener('change',async e=>{const t0=e.target;if(t0.id==='st-mode'){S.stMode=t0.value;return;}
   const k=t0.dataset&&t0.dataset.st;if(!k)return;const [id,fld]=k.split(':');const t=TS().find(x=>x.id===id);if(!t)return;
-  let v=t0.value;if(fld==='progress')v=v===''?'':Math.max(0,Math.min(100,n(v)));if(fld==='title'&&!v.trim()){t0.value=t.title;return;}
+  let v=t0.value;if(fld==='progress')v=v===''?'':Math.max(0,Math.min(100,n(v)));if(fld==='title'){v=v.replace(/\s*\n+\s*/g,' ').trim();if(!v){t0.value=t.title;try{fitOneLine(t0);}catch(_){}return;}}
   if(fld==='days'){const d=Math.round(n(v));if(!t.start||!(d>=1)){toast(t.start?'Days must be 1 or more':'Set the start date first');t0.value=t.start&&t.due?dDiff(t.due,t.start)+1:'';return;}await schedApply(t,{due:addD(t.start,d-1)},S.stMode||'linked');return;}
   if(fld==='disc'||fld==='who'){await write(()=>db.doc(TC()+'/'+id).update({[fld]:v}),fld==='who'?(v?'Assigned to '+pnm(v):'Unassigned'):'Moved to '+v);if(fld==='disc')render();return;}
   if(fld==='wbs'||fld==='pred'){v=v.trim();await write(()=>db.doc(TC()+'/'+id).update({[fld]:v}),'Saved');return;}
@@ -6170,6 +6180,15 @@ document.addEventListener('submit',e=>{if(e.target.id==='spForm'){e.preventDefau
 
 function draw(){}
 function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2800);}
+/* one-line text boxes that wrap: a long name shows in full over several lines, the box grows with the text, Enter saves */
+{const fit=el=>{el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';};
+  const fitAll=()=>{const els=[...document.querySelectorAll('textarea.one-line')].filter(el=>el.dataset.fit!==el.value&&el.offsetParent!==null);   // hidden boxes wait until they show
+    els.forEach(el=>{el.style.height='auto';});const hs=els.map(el=>el.scrollHeight);els.forEach((el,i)=>{el.dataset.fit=el.value;el.style.height=(hs[i]+2)+'px';});};   // all reads, then all writes: one layout for a long schedule
+  window.fitOneLine=el=>{if(el){delete el.dataset.fit;fit(el);}else fitAll();};
+  document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('textarea.one-line'))fit(t);},true);
+  document.addEventListener('keydown',e=>{const t=e.target;if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'&&!e.shiftKey&&t&&t.matches&&t.matches('textarea.one-line')){e.preventDefault();const f=t.form;if(f&&f.id==='seForm'&&f.requestSubmit)f.requestSubmit();else t.blur();}},true);
+  new MutationObserver(fitAll).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+  window.addEventListener('resize',()=>{document.querySelectorAll('textarea.one-line').forEach(el=>{delete el.dataset.fit;});fitAll();});}
 /* drag & drop: a file dropped on any upload button or box goes into that upload, exactly as if it had been chosen */
 {let dzOn=null,dzInner=false;
   document.addEventListener('dragstart',()=>{dzInner=true;});document.addEventListener('dragend',()=>{dzInner=false;});   // pictures dragged inside the app are not uploads
@@ -6264,7 +6283,7 @@ document.addEventListener('click',e=>{
     OPENG.has(g)?OPENG.delete(g):OPENG.add(g);side();draw();return;}
   if(el.classList.contains('drawer')){if(e.target===el)closeLayer();return;}
   const d=el.dataset;
-  if(!d.del&&!d.reset&&!d.fdel&&!d.tdelx&&S.confirm)S.confirm=null;
+  if(!d.del&&!d.reset&&!d.fdel&&!d.tdelx&&!d.gdel&&!d.rgdel&&el.id!=='chatRmAll'&&S.confirm)S.confirm=null;
   if('close' in d){closeLayer();render();return;}
   if(el.id==='signOut'||el.id==='lgOut'){cloudSignOut();return;}
   if(el.id==='lgBack'){if(LG.signup){LG.signup=false;lgSet('signup');return;}lgSet('email');return;}
@@ -6327,7 +6346,11 @@ document.addEventListener('click',e=>{
   if(el.id==='chatNew'){openChatGroup();return;}
   if(el.id==='pgRoles'){openRoleGroup();return;}
   if(d.gedit){openChatGroup(D.chatgroups.find(x=>x.id===d.gedit));return;}
-  if(d.gdel){if(S.confirm!=='gdel'){S.confirm='gdel';openChatGroup(D.chatgroups.find(x=>x.id===d.gdel));return;}S.confirm=null;const g=D.chatgroups.find(x=>x.id===d.gdel);write(()=>db.doc('chatgroups/'+d.gdel).delete(),'Group deleted').then(ok=>{if(ok){audit('deleted','chatgroups',d.gdel,g?g.name:'');closeLayer();S.chatThread=null;render();}});return;}
+  if(d.gdel){if(S.confirm!=='gdel'){S.confirm='gdel';openChatGroup(D.chatgroups.find(x=>x.id===d.gdel));return;}S.confirm=null;const g=D.chatgroups.find(x=>x.id===d.gdel);if(!g)return;chatGroupsOff([g],'Group deleted').then(ok=>{if(ok){closeLayer();S.chatThread=null;S.chatPpl=false;render();}});return;}
+  if(d.rgdel){if(!isChatAdmin())return;if(S.confirm!=='rgdel'){S.confirm='rgdel';render();return;}S.confirm=null;const [pid,g]=d.rgdel.split('|');const ds=rgDocs(pid,g);if(!ds.length)return;
+    chatGroupsOff(ds,'Group deleted').then(ok=>{if(ok){S.chatThread=null;S.chatPpl=false;render();}});return;}
+  if(el.id==='chatRmAll'){if(!isChatAdmin())return;if(S.confirm!=='chatRmAll'){S.confirm='chatRmAll';render();return;}S.confirm=null;
+    const myPids=new Set([CO,...PJ().map(p=>p.id)]);const ds=D.chatgroups.filter(g=>!g.off&&(g.grp||g.mm)&&myPids.has(g.project));if(!ds.length)return;chatGroupsOff(ds,'All groups removed — tap + Group in a project to make new ones').then(()=>{S.chatThread=null;S.chatPpl=false;render();});return;}
   if(d.rarole){S.raRole=d.rarole;render();return;}
   if(d.ramode){S.raMode=d.ramode;render();return;}
   if(d.raperson){S.raMode='person';S.raPerson=d.raperson;if(S.view!=='roleaccess'){S.view='roleaccess';render();scrollTo(0,0);}else render();return;}
@@ -6448,7 +6471,8 @@ document.addEventListener('submit',async e=>{
       :await write(async()=>{const r=await db.collection('chatgroups').add({project:pid,name,mm,by:ME.id,creator:me,at:Date.now()});nid=r.id;},'Group created');
     if(ok){audit(d?'edited':'created','chatgroups',nid,`${name}: ${Object.keys(mm).map(chatName).join(', ')}`);closeLayer();S.chatProj=pid;S.chatThread=thKey(pid,'g:'+nid);S.chatPpl=false;render();}return;}
   if(e.target.id==='chatGrpForm'){const pid=document.getElementById('cg-proj').value;const cats=['owner',...[...e.target.querySelectorAll('input:checked')].map(x=>x.value)].filter(c=>!(pid==='_co'&&c==='client'));if(cats.length<2){toast('Pick at least one more role.');return;}const g=grpKey(cats);
-    if(!D.chatgroups.some(x=>x.project===pid&&x.grp===g))await write(()=>db.collection('chatgroups').add({project:pid,grp:g,by:ME.id,at:Date.now()}));closeLayer();S.chatProj=pid;S.chatThread=thKey(pid,g);render();return;}
+    if(!rgDocs(pid,g).length){const k=thKey(pid,g);const pr=myPrefs();   // made again: it starts fresh, so it is not still archived for you
+      if(await write(()=>db.collection('chatgroups').add({project:pid,grp:g,by:ME.id,at:Date.now(),since:Date.now()}))&&(pr.archived||[]).includes(k))savePrefs({archived:(pr.archived||[]).filter(x=>x!==k)});}closeLayer();S.chatProj=pid;S.chatThread=thKey(pid,g);render();return;}
   if(e.target.id==='lostForm'){const r=(e.target.querySelector('input[name=lr]:checked')||{}).value||'Other';const id=e.target.dataset.id;closeLayer();await moveLead(id,'Lost',r);render();return;}
   if(e.target.id==='aiCfgForm'){const g=id=>document.getElementById(id);aiAdminLoad({dailyLimit:+g('ai-lim').value,maxInputChars:+g('ai-in').value,maxOutputTokens:+g('ai-out').value,model:g('ai-model').value.trim(),enabled:g('ai-on').checked}).then(()=>toast('AI settings saved'));return;}
   if(e.target.id==='aiForm'){const t=document.getElementById('aiText');const v=t.value;t.value='';aiAsk(v);return;}
