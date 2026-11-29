@@ -1,4 +1,4 @@
-/* bm-build:8a5d2b979024 */
+/* bm-build:ae1918adb3f5 */
 /* BuildMitr page code: planning */
 function setRows(rows,source){
   rows=rows.filter(r=>r&&Object.values(r).some(v=>String(v??'').trim()!==''));
@@ -343,7 +343,7 @@ function schedEdit(id){
     <div class="grid2" style="gap:10px"><label>Start<input type="date" name="start" value="${esc(t.start||'')}"></label><label>Finish<input type="date" name="due" value="${esc(t.due||'')}"></label></div>
     <div class="grid2" style="gap:10px"><label>Progress %<input name="progress" inputmode="numeric" value="${esc(t.progress??'')}"></label>
       <label>Status<select name="status">${MOD.tasks.fields.find(f=>f.k==='status').o.map(o=>`<option ${t.status===o?'selected':''}>${o}</option>`).join('')}</select></label></div>
-    <label>Assigned to<select name="who"><option value="">—</option>${D.members.map(m=>`<option value="${esc(m.id)}" ${t.who===m.id?'selected':''}>${esc(nm(m.id))}</option>`).join('')}</select></label>
+    <div><div class="code" style="margin-bottom:4px">Assigned to — tick one or more people</div>${whoChecks(whoAll(t),'whoc')}</div>
     <label>Resource / gang<input name="resource" value="${esc(t.resource||'')}"></label>
     <label>If the finish date changes<select name="mode"><option value="linked" ${hasLinks?'selected':''}>Move the linked activities that follow (${hasLinks})</option><option value="later" ${hasLinks?'':'selected'}>Move all later activities of this project</option><option value="none">Move only this activity</option></select></label>
     <label>Notes<textarea name="notes" rows="3">${esc(t.notes||'')}</textarea></label>
