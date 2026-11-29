@@ -1,4 +1,4 @@
-/* bm-build:bb883e2458b7 */
+/* bm-build:7930bd1e39e9 */
 /* BuildMitr page code: reports */
 function vReports(){
   const ps=S.proj==='all'?PJ():PJ().filter(p=>p.id===S.proj);
@@ -21,7 +21,7 @@ function vReports(){
     ${[['Unpaid invoices (to receive)','invIn',1],['Payment stages coming due (incl. GST)','msIn',1],['Open purchase orders (to pay)','poOut',-1],['Labour at current rate (to pay)','labOut',-1]].map(([l,k,sg])=>`<tr><td>${l}</td>${[30,60,90].map(w=>`<td class="num" style="color:${sg<0?'var(--red-ink)':'inherit'}">${sg<0?'−':''}${inr(cf[w][k])}</td>`).join('')}</tr>`).join('')}
     <tr><td><b>Net cash position</b></td>${[30,60,90].map(w=>`<td class="num"><b style="color:${cf[w].net<0?'var(--red-ink)':'var(--green-ink)'}">${inr(cf[w].net)}</b></td>`).join('')}</tr></tbody></table></div></div>
   <div class="box"><div class="box-h">${ico('package')}<h2>Material rate history</h2></div>${rh.length?`<div class="tbl-wrap"><table><thead><tr><th>Material</th><th>Unit</th><th class="num">Latest</th><th class="num">Average</th><th class="num">Lowest</th><th class="num">Highest</th><th class="num">Change vs avg</th><th>Last bought</th></tr></thead><tbody>${rh.map(r=>`<tr><td><b>${esc(r.material)}</b></td><td>${esc(r.unit)}</td><td class="num">${inr(r.last)}</td><td class="num">${inr(r.avg)}</td><td class="num">${inr(r.min)}</td><td class="num">${inr(r.max)}</td><td class="num"><span class="pill ${r.jump>=10?'p-red':r.jump<=-5?'p-green':'p-grey'}">${r.jump>0?'+':''}${r.jump}%</span></td><td class="code">${fd(r.lastDate)} · ${esc(r.lastVendor)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Record material received with a rate to see price trends.</div>'}</div>`;
-  const exp=Object.keys(MOD).map(k=>`<button class="btn sm" data-export="${k}">${ico('download')}${esc(MOD[k].label)}</button>`).join('');
+  const exp=Object.keys(MOD).filter(k=>k!=='posts'||isMkt()).map(k=>`<button class="btn sm" data-export="${k}">${ico('download')}${esc(MOD[k].label)}</button>`).join('');
   return header(label('reports'))+`
   <div class="box"><div class="box-h">${ico('file-bar-chart')}<h2>Project summary</h2></div>
   ${rows.length?`<div class="tbl-wrap"><table><thead><tr><th>Project</th><th>Progress</th><th class="num">Open issues</th><th class="num">DPRs</th><th class="num">BOQ value</th><th class="num">Work done (₹)</th><th class="num">Approved changes</th><th class="num">Man-days</th><th class="num">Material value</th><th class="num">Received</th><th class="num">Paid out</th><th class="num">Balance</th></tr></thead>

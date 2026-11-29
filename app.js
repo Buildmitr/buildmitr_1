@@ -1,10 +1,10 @@
-/* bm-build:2e9bdd300370 */
+/* bm-build:7930bd1e39e9 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='2e9bdd300370';
+const BM_BUILD='7930bd1e39e9';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -87,7 +87,7 @@ const MOD={
   team:{label:'Team',te:'టీమ్',icon:'users',noProject:true,actions:['call','invite'],fields:[
     {k:'name',l:'Name',t:'text',req:1,list:1},{k:'phone',l:'Mobile (WhatsApp)',t:'text',req:1,list:1},{k:'email',l:'Email',t:'text'},
     {k:'role',l:'Role',t:'select',o:['Admin','Project manager','Site engineer','Supervisor','Accountant','Storekeeper','Architect','Structural engineer','Sub-contractor','Marketing','Client'],req:1,list:1},
-    {k:'jtitle',l:'Job title',t:'text',list:1},
+    {k:'crole',l:'Company role (made on the Role access page)',t:'select',o:[''],list:1},{k:'jtitle',l:'Job title',t:'text',list:1},
     {k:'access',l:'Access',t:'select',o:['Full access','Add & edit entries','View only'],req:1,list:1},
     {k:'projects',l:'Projects',t:'projects',list:1},{k:'account',l:'Linked app account (after they open the app)',t:'member',list:1},
     {k:'status',l:'Status',t:'select',o:['Invited','Active','Inactive'],list:1}]},
@@ -194,7 +194,9 @@ const MOD={
     {k:'project',l:'Project',t:'project',req:1,list:1},{k:'title',l:'Title',t:'text',req:1,list:1},
     {k:'cat',l:'Type',t:'select',o:['Architectural drawing','Structural drawing','Electrical / plumbing','3D view / render','Interior drawing','Approval / permit','Agreement','BOQ / estimate','Report','Other'],list:1},{k:'disc',l:'Drawings library section',t:'select',o:['Architecture','Structure','MEP','3D views','Interiors']},
     {k:'rev',l:'Revision',t:'text',list:1},{k:'status',l:'Status',t:'select',o:['Draft','For approval','Approved','Superseded'],list:1},{k:'files',l:'Files (DWG, PDF, photos and more — up to 10 MB each)',t:'files',list:1},
-    {k:'link',l:'Or link (Drive / Dropbox for DWG, Revit, Excel)',t:'url',list:1},{k:'notes',l:'Notes',t:'textarea'}]},
+    {k:'link',l:'Or link (Drive / Dropbox for DWG, Revit, Excel)',t:'url',list:1},
+    {k:'capp',l:'Client approval — choose “Waiting” to ask the client (the drawing must be approved and released first)',t:'select',o:['','Waiting'],list:1},{k:'notes',l:'Notes',t:'textarea'}],
+    extra:[{l:'Client comments',f:r=>r.cnote?esc(String(r.cnote).slice(0,80)):''}]},
   campaigns:{label:'Campaigns',te:'ప్రచారాలు',icon:'megaphone',noProject:true,fields:[
     {k:'project',l:'Client',t:'project',mk:1,list:1},{k:'name',l:'Campaign name',t:'text',req:1,list:1},{k:'channel',l:'Channel',t:'select',o:CAMP_CH,req:1,list:1},{k:'branch',l:'Branch',t:'select',o:BRANCHES,list:1,nomk:1},
     {k:'objective',l:'Objective',t:'select',o:['Leads','Sales','Website traffic','Awareness / reach','Engagement','App installs','Messages / WhatsApp'],mk:1},
@@ -1117,9 +1119,11 @@ function fieldInput(f,v){
 }
 function openForm(k,id,preset){
   const isP=k==='projects';
-  const m=isP?{label:mktOnly()?'Client project':'Project',fields:[
+  let m=isP?{label:mktOnly()?'Client project':'Project',fields:[
     {k:'prefix',l:'Project code / prefix',t:'text'},{k:'name',l:'Project name',t:'text',req:1},{k:'ptype',l:'Type of project',t:'select',o:['Residential house','Villa','Apartment','Commercial / office','Industrial / factory','Warehouse','Restaurant / café','Hotel','Hospital / clinic','School / college','Retail / showroom']},{k:'description',l:'Description',t:'textarea'},
     {k:'start',l:'Start date',t:'date'},{k:'end',l:'End date',t:'date'},{k:'client',l:'Client',t:'client'},{k:'value',l:mktOnly()?'Monthly fee / retainer (₹, before GST)':'Contract value (₹, before GST)',t:'money'},{k:'area',l:'Built-up area (sq.ft)',t:'number'},{k:'nfloors',l:'Number of floors above ground (incl. ground floor)',t:'number',max:40},{k:'base',l:'Below / stilt',t:'select',o:['None','Cellar','Stilt floor','Cellar + Stilt floor']},{k:'loc',l:'Site location (pin on map)',t:'location'},{k:'address',l:'Site address (fills in from the pin, you can edit)',t:'textarea'},...(id||!isAdmin()?[]:[{k:'tpl',l:'Start from a template (adds schedule with checklists, payment stages and budget)',t:'select',o:['None',...Object.keys(PTPL)]}])]}:modOf(k);
+  if(k==='team'){m={...m,fields:m.fields.slice()};const cr=crolesAll();const f0=m.fields.find(f=>f.k==='crole');if(!cr.length&&!(id&&(D.team.find(x=>x.id===id)||{}).crole))m.fields=m.fields.filter(f=>f.k!=='crole');else if(f0)f0.o=['',...cr.map(c=>c.n),...(id&&(D.team.find(x=>x.id===id)||{}).crole&&!cr.some(c=>c.n===(D.team.find(x=>x.id===id)||{}).crole)?[(D.team.find(x=>x.id===id)||{}).crole]:[])];}
+  if(k==='documents'&&id){const cur=(D.documents.find(x=>x.id===id)||{}).capp;if(cur&&!['','Waiting'].includes(cur)){m={...m,fields:m.fields.map(f=>f.k==='capp'?{...f,o:['',cur,'Waiting'],l:'Client approval — the client answered “'+cur+'”. Choose “Waiting” to ask again (e.g. for a new revision)'}:f)};}}
   if(isP&&mktOnly())m.fields=m.fields.filter(f=>!['area','nfloors','base','tpl','loc'].includes(f.k)).map(f=>f.k==='ptype'?{...f,l:'Type of work',o:MKT_PTYPES}:f.k==='address'?{...f,l:'Client address'}:f.k==='name'?{...f,l:'Client / brand name'}:f).concat(MKT_PFIELDS);
   const r=id?D[k].find(x=>x.id===id):null;
   DRAFT.k=k;DRAFT.id=id||null;DRAFT.fields=m.fields;DRAFT.photos={};DRAFT.files={};DRAFT.fresh=new Set();DRAFT.removed=[];
@@ -1540,7 +1544,7 @@ function curRole(){
   return ROLE_VIEWS[t.role]?t.role:'Supervisor';
 }
 const fullAccess=()=>ROLE_VIEWS[curRole()]===V_ALL;
-const canView=v=>{if(v==='settings'||v==='install')return true;if(v==='customize')return isAdmin();if(v==='attend'&&!S.viewAs&&!S.viewAsPerson&&ME.id&&(D.team||[]).some(t=>t.mgr===ME.id&&t.status!=='Removed'))return true;if(v==='notices')return !['Client','none'].includes(curRole());if(v==='docmaker')v='invoices';if(v==='drawlib')v='documents';if(v==='orgs')return isSuperAdmin();const r=curRole();const a=ROLE_VIEWS[r];{const t=curPerson();if(t&&t.role!=='Admin'){const po=personOv(t.id);if(po&&po[v]&&v!=='roleaccess')return po[v]!=='h';}}if(a===V_ALL)return true;if(v==='roleaccess')return false;const o=raOverride(r);if(o&&o[v])return o[v]!=='h';return (a||[]).includes(v);};
+const canView=v=>{if(v==='settings'||v==='install')return true;if(v==='customize')return isAdmin();if(v==='attend'&&!S.viewAs&&!S.viewAsPerson&&ME.id&&(D.team||[]).some(t=>t.mgr===ME.id&&t.status!=='Removed'))return true;if(v==='notices')return !['Client','none'].includes(curRole());if(v==='docmaker')v='invoices';if(v==='drawlib')v='documents';if(v==='orgs')return isSuperAdmin();const r=curRole();const a=ROLE_VIEWS[r];if(MONEY_V.includes(v)&&moneyHidden())return false;{const t=curPerson();if(t&&t.role!=='Admin'){const po=personOv(t.id);if(po&&po[v]&&v!=='roleaccess')return po[v]!=='h';}}{const c=curCrole(),co=c?raOverride(c):null;if(co&&co[v]&&v!=='roleaccess')return co[v]!=='h';}if(a===V_ALL)return true;if(v==='roleaccess')return false;const o=raOverride(r);if(o&&o[v])return o[v]!=='h';return (a||[]).includes(v);};
 const homeView=()=>{const r=curRole();if(r==='Client')return 'client';if(r!=='none'&&!fullAccess()&&canView('myday'))return 'myday';{const u=UI_OF[r];if(u==='site'&&canView('sitehome'))return 'sitehome';if(u==='design'&&canView('desk'))return 'desk';}if(r==='none')return 'noaccess';const a=ROLE_VIEWS[r];if(a===V_ALL)return 'dashboard';const pref=[UI_OF[r]==='site'?'sitehome':UI_OF[r]==='design'?'desk':r==='Marketing'?'mktdash':'dashboard','dashboard',...a,...NAV.flatMap(g=>g.items.map(i=>i[0]))].find(v=>canView(v)&&!(UI_ONLY[v]&&UI_ONLY[v]!==UI_OF[r]));return pref||'noaccess';};
 function myProjSet(){
   if(S.viewAsPerson){const t=D.team.find(x=>x.id===S.viewAsPerson);if(t)return (t.projects||[]).includes('all')?'all':new Set(t.projects||[]);}
@@ -2090,10 +2094,17 @@ function vCPay(){
     <div><h3 class="code">BILLS</h3>${inv.length?inv.map(i=>`<div class="srow"><div style="flex:1"><b>${esc(i.no||'')}</b><div class="code">${fd(i.date)}</div></div><b>${inr(invTotal(i))}</b>${cell(MOD.invoices.fields.find(f=>f.k==='status'),i)}<button class="btn sm ghost" data-doc="invoices:${i.id}" aria-label="Download bill">${ico('file-down')}</button></div>`).join(''):'<div class="code">—</div>'}
     <h3 class="code" style="margin-top:12px">PAYMENTS RECEIVED</h3>${paid.length?paid.sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<div class="srow"><span style="flex:1">${fd(x.date)} ${x.mode?'· '+esc(x.mode):''}</span><b>${inr(x.amount)}</b></div>`).join(''):'<div class="code">—</div>'}</div></div></div>`;}).join('');
 }
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-dapp]');if(!b)return;const [id,st]=b.dataset.dapp.split('|');const d=D.documents.find(x=>x.id===id);if(!d)return;
+  let note='';if(st==='Changes requested'){note=(prompt('What should change in “'+(d.title||'this drawing')+'”?')||'').trim();if(!note)return;}
+  b.disabled=true;if(await write(()=>db.doc('documents/'+id).update({capp:st,cnote:note}),st==='Approved'?'Approved — thank you':'Sent back to the office with your comments')){d.capp=st;d.cnote=note;render();}else b.disabled=false;});
 function vCDocs(){
   const ids=new Set(PJ().map(p=>p.id));const docs=D.documents.filter(d=>ids.has(d.project)&&d.status==='Approved'&&relOK(d));
+  const wait=docs.filter(d=>d.capp==='Waiting');
+  const waitBox=wait.length?`<div class="box"><div class="box-h">${ico('check')}<h2>Waiting for your approval</h2><span class="code">${wait.length}</span></div>${wait.map(d=>`<div class="srow" style="flex-wrap:wrap;gap:6px"><div style="flex:1;min-width:160px"><b>${esc(d.title)}</b> <span class="code">${esc(d.rev||'')} · ${esc(pname(d.project))}</span></div>
+    ${(d.files||[]).map(f=>`<a class="btn sm" href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico('file-text')}Open</a>`).join('')}${safeUrl(d.link)?`<a class="btn sm" href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Open</a>`:''}
+    <button type="button" class="btn sm pri" data-dapp="${esc(d.id)}|Approved">${ico('check')}Approve</button><button type="button" class="btn sm" data-dapp="${esc(d.id)}|Changes requested">${ico('pencil')}Ask for changes</button></div>`).join('')}</div>`:'';
   const cats=[...new Set(docs.map(d=>d.cat||'Other'))];
-  return clientHead('Drawings & documents')+(docs.length?cats.map(c=>`<div class="box"><div class="box-h">${ico('folder-open')}<h2>${esc(c)}</h2></div>${docs.filter(d=>(d.cat||'Other')===c).map(d=>`<div class="srow"><div style="flex:1;min-width:0"><b>${esc(d.title)}</b> <span class="code">${esc(d.rev||'')}</span></div>${(d.files||[]).map(f=>`<a class="btn sm" href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico('file-text')}Open</a>`).join('')}${d.link?`<a class="btn sm" href="${esc(d.link)}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Open</a>`:''}</div>`).join('')}</div>`).join('')
+  return clientHead('Drawings & documents')+waitBox+(docs.length?cats.map(c=>`<div class="box"><div class="box-h">${ico('folder-open')}<h2>${esc(c)}</h2></div>${docs.filter(d=>(d.cat||'Other')===c).map(d=>`<div class="srow"><div style="flex:1;min-width:0"><b>${esc(d.title)}</b> <span class="code">${esc(d.rev||'')}</span></div>${(d.files||[]).map(f=>`<a class="btn sm" href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico('file-text')}Open</a>`).join('')}${safeUrl(d.link)?`<a class="btn sm" href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Open</a>`:''}${d.capp&&d.capp!=='Waiting'?` <span class="pill ${d.capp==='Approved'?'p-green':'p-red'}">${d.capp==='Approved'?'You approved':'Changes asked'}</span>`:''}</div>`).join('')}</div>`).join('')
     :`<div class="box hero-empty">${ico('folder-open')}<h2>No drawings yet</h2><p>Drawings appear here once the office approves and releases them.</p></div>`);
 }
 
@@ -2116,7 +2127,16 @@ function raDefaultEdit(role,k){
   if(['Architect','Structural engineer','Draftsman','Senior architect'].includes(role))return ['documents','issues','changes','forms','dtasks','designsched','calendar'].includes(k)||(k==='projects'&&['Architect','Senior architect'].includes(role));
   return true;
 }
+/* company roles (Role access → Add role): a named role on top of a base role, e.g. "Video editor" based on Architect */
+const crolesAll=()=>{const l=((D.org||[]).find(o=>o.id==='main')||{}).croles;return Array.isArray(l)?l.filter(x=>x&&x.n&&ROLE_VIEWS[x.base]&&x.base!=='Admin'):[];};
+const croleBase=n=>(crolesAll().find(x=>x.n===n)||{}).base||'';
+function curCrole(){if(S.viewAsPerson){const t=curPerson();return t&&t.crole&&croleBase(t.crole)===t.role?t.crole:'';}if(S.viewAs)return S.viewAsCrole&&croleBase(S.viewAsCrole)===S.viewAs?S.viewAsCrole:'';if(isAdmin())return '';const t=myTeamRec();return t&&t.crole&&croleBase(t.crole)===t.role?t.crole:'';}
+const MONEY_V=['payments','invoices','docmaker','budget','budgetva','milestones','wages','advances','po','quotes','balances','cpay','sitepay'];
+/* "$money" (false = never sees money) and "$own" (only the work given to them) from the person, then the company role, then the role */
+function raFlag(f){const t=curPerson();const po=t&&t.role!=='Admin'?personOv(t.id):null;if(po&&po[f]!==undefined)return po[f];const c=curCrole(),co=c?raOverride(c):null;if(co&&co[f]!==undefined)return co[f];const ro=raOverride(curRole());return ro&&ro[f]!==undefined?ro[f]:undefined;}
+const moneyHidden=()=>!isAdmin()&&!S.web&&raFlag('$money')===false||(!!S.viewAs&&raFlag('$money')===false);
 function raVal(role,k){
+  {const b=croleBase(role);if(b){const o=raOverride(role);if(o&&o[k])return o[k];return raVal(b,k);}}
   const def=ROLE_VIEWS[role];if(def===V_ALL)return 'e';
   const o=raOverride(role);if(o&&o[k])return o[k];
   if(!(def||[]).includes(k))return 'h';
@@ -2125,14 +2145,15 @@ function raVal(role,k){
 function canEditView(k){
   if(k==='drawlib')k='documents';if(k==='docmaker')k='invoices';   // screens that work on another screen's records
   const r=curRole();if(r==='none')return false;const t=curPerson();const pv=t&&t.role!=='Admin'?personOv(t.id):null;
-  const val=kk=>pv&&pv[kk]?pv[kk]:raVal(r,kk);
-  if(!pv&&fullAccess())return true;
+  const cr=curCrole();if(MONEY_V.includes(k)&&moneyHidden())return false;
+  const val=kk=>pv&&pv[kk]?pv[kk]:raVal(cr||r,kk);
+  if(!pv&&!cr&&fullAccess())return true;
   const v=val(k);if(v==='e')return true;
   const tie=EDIT_TIE[k];return tie?val(tie)==='e'&&v!=='h':false;
 }
 /* the screens shown in the grid for one role, grouped like the menu */
 function raGroups(role){
-  const ui=UI_OF[role]||'owner';const out=[];
+  const ui=UI_OF[croleBase(role)||role]||'owner';const out=[];
   const ok=k=>!RA_SKIP.has(k)&&(!UI_ONLY[k]||UI_ONLY[k]===ui);
   const top=NAV.filter(g=>!g.g).flatMap(g=>g.items.map(i=>i[0])).filter(ok);
   if(top.length)out.push(['Main',top]);
@@ -2153,8 +2174,14 @@ function vRoleAccess(){
   `<div class="note">${ico('shield')}<span>Choose what each role can see and change. <b>Hidden</b> removes the screen from their menu, <b>View only</b> lets them look without changing anything, and <b>Add & edit</b> lets them add entries. Changes apply straight away for everyone with that role. Use <b>Preview</b> to check exactly what they see.</span></div>
   <div class="ra-roles">${RA_MAIN.map(r=>`<button class="ra-chip ${role===r?'on':''}" data-rarole="${esc(r)}"><b>${esc(r)}</b><span>${cnt(r)} screens${raOverride(r)?' · custom':''}</span></button>`).join('')}</div>
   <div class="ra-roles small"><span class="code">Other roles:</span>${RA_MORE.map(r=>`<button class="ra-chip sm ${role===r?'on':''}" data-rarole="${esc(r)}">${esc(r)}${raOverride(r)?' ·':''}</button>`).join('')}</div>
-  <div class="box"><div class="box-h">${ico('user')}<h2>${esc(role)}</h2><span class="pill ${custom?'p-blue':'p-grey'}">${custom?'Custom':'Default'}</span>
-    <button class="btn sm" data-viewas="${esc(role)}">${ico('eye')}Preview</button>${admin?`<button class="btn sm" data-raall="v">Show all</button><button class="btn sm" data-raall="h">Hide all</button>${custom?`<button class="btn sm" data-rareset="1">Reset to default</button>`:''}`:''}</div>
+  <div class="ra-roles small"><span class="code">Your company's roles:</span>${crolesAll().map(x=>`<button class="ra-chip sm ${role===x.n?'on':''}" data-rarole="${esc(x.n)}">${esc(x.n)} <span class="code">(${esc(roleLbl(x.base))})</span></button>`).join('')||'<span class="code">none yet</span>'}
+    ${admin?`<button class="btn sm" data-croleadd="1">${ico('plus')}Add a role</button>${CROLE_SUGG().filter(x=>!crolesAll().some(c=>c.n===x.n)).length?`<button class="btn sm" data-crolesugg="1">${ico('sparkles')}Add suggested roles</button>`:''}`:''}</div>
+  <div id="croleBox" hidden class="box"><div class="srow" style="flex-wrap:wrap;gap:8px"><label style="flex:1;min-width:180px">Name of the role<input id="croleName" maxlength="40" placeholder="e.g. Video editor"></label>
+    <label style="min-width:180px">Starts with the access of<select id="croleBase">${['Project manager','Site engineer','Supervisor','Accountant','Storekeeper','Architect','Structural engineer','Marketing','Sub-contractor'].filter(r=>ROLE_VIEWS[r]).map(r=>`<option value="${esc(r)}">${esc(roleLbl(r))}</option>`).join('')}</select></label>
+    <button class="btn pri" data-croleok="1">${ico('check')}Add</button></div><p class="code" style="padding:0 16px 10px">Then choose below what this role sees, and pick it for each person on the Team page (Company role).</p></div>
+  ${raSwitches(role,'role')}
+  <div class="box"><div class="box-h">${ico('user')}<h2>${esc(role)}</h2>${croleBase(role)?`<span class="code">based on ${esc(roleLbl(croleBase(role)))}</span>`:''}<span class="pill ${custom?'p-blue':'p-grey'}">${custom?'Custom':'Default'}</span>
+    <button class="btn sm" data-viewas="${esc(croleBase(role)||role)}" data-viewcrole="${esc(croleBase(role)?role:'')}">${ico('eye')}Preview</button>${admin?`<button class="btn sm" data-raall="v">Show all</button><button class="btn sm" data-raall="h">Hide all</button>${custom?`<button class="btn sm" data-rareset="1">Reset to default</button>`:''}`:''}</div>
     ${groups.map(([g,ks])=>`<div class="ra-g">${esc(g.split(' › ').map(trG).join(' › '))}</div>${ks.map(k=>`<div class="srow ra-row"><span style="flex:1;min-width:150px;display:flex;gap:10px;align-items:center">${ico(icon(k)||'folder')}${esc(label(k))}</span>${seg(k)}</div>`).join('')}`).join('')}
     ${admin?'':'<div class="note" style="margin:12px 16px">Only the admin can change role access.</div>'}
   </div>
@@ -2171,7 +2198,7 @@ function vPersonAccess(){
   const seg=k=>{const v=raValP(t,k);const ed=raEditable(k);const own=po[k]&&po[k]!==raVal(t.role,k);
     const b=(val,txt)=>`<button class="seg-b ${v===val?'on':''} ${val}" ${admin?`data-rap="${esc(k)}|${val}"`:'disabled'}>${txt}</button>`;
     return `${own?`<span class="pill p-blue" title="Role default: ${esc({h:'Hidden',v:'View only',e:'Add & edit'}[raVal(t.role,k)])}">Only for ${esc((t.name||'').split(' ')[0])}</span>`:''}<div class="seg">${b('h','Hidden')}${b('v',ed?'View only':'Show')}${ed?b('e','Add & edit'):''}</div>`;};
-  return header(label('roleaccess'))+raModeBar()+
+  return header(label('roleaccess'))+raModeBar()+raSwitches(t,'person')+
   `<div class="note">${ico('shield')}<span>Set limits for one person. Each person starts with their role's access; anything you change here applies <b>only to that person</b> and is marked in blue. <b>Reset to role</b> removes their personal limits.</span></div>
   <div class="ra-roles">${ppl.map(p=>`<button class="ra-chip ${p.id===t.id?'on':''}" data-raperson="${p.id}"><b>${esc(p.name||'—')}</b><span>${esc(p.role||'')}${personOv(p.id)?' · custom':''}</span></button>`).join('')}</div>
   <div class="box"><div class="box-h">${ico('user')}<h2>${esc(t.name||'')}</h2><span class="code">${esc(t.role||'')}${t.phone?' · '+esc(t.phone):''}</span><span class="pill ${nCustom?'p-blue':'p-grey'}">${nCustom?nCustom+' personal limits':'Same as role'}</span>
@@ -2182,20 +2209,53 @@ function vPersonAccess(){
 }
 async function raSetPerson(pid,changes){
   const t=D.team.find(x=>x.id===pid);if(!t)return;const cur={...(personOv(pid)||{})};
-  Object.entries(changes).forEach(([k,v])=>{if(v===raVal(t.role,k))delete cur[k];else cur[k]=v;});
-  const ok=Object.keys(cur).length?await write(()=>db.doc('roleaccess/'+PKEY(pid)).set({person:pid,role:t.role,name:t.name,v:cur,by:ME.id,at:Date.now()}),'Access updated for '+(t.name||'this person'))
+  Object.entries(changes).forEach(([k,v])=>{if(k[0]==='$'){if(v===null)delete cur[k];else cur[k]=v;return;}if(v===raVal(t.crole&&croleBase(t.crole)===t.role?t.crole:t.role,k))delete cur[k];else cur[k]=v;});
+  const ok=Object.keys(cur).length?await write(()=>db.doc('roleaccess/'+PKEY(pid)).set({person:pid,role:t.role,name:t.name,v:cur,srv:1,by:ME.id,at:Date.now()}),'Access updated for '+(t.name||'this person'))
     :await write(()=>db.doc('roleaccess/'+PKEY(pid)).delete(),(t.name||'This person')+' now follows the '+t.role+' role');
   if(ok)audit('edited','roleaccess',PKEY(pid),`${t.name}: ${Object.entries(changes).map(([k,v])=>`${label(k)} → ${{h:'hidden',v:'view only',e:'add & edit'}[v]}`).join(', ').slice(0,300)}`);
 }
+/* the standard access (no admin changes): base role defaults; a company role starts from its base role's current access */
+function raStd(role,k){const b=croleBase(role);if(b)return raVal(b,k);const def=ROLE_VIEWS[role];if(def===V_ALL)return 'e';if(!(def||[]).includes(k))return 'h';return raEditable(k)&&raDefaultEdit(role,k)?'e':'v';}
 async function raSet(role,changes){
   const groups=raGroups(role).flatMap(g=>g[1]);const cur={};
-  groups.forEach(k=>cur[k]=raVal(role,k));Object.assign(cur,changes);
+  groups.forEach(k=>cur[k]=raVal(role,k));{const prev=raOverride(role)||{};Object.keys(prev).filter(k=>k[0]==='$').forEach(k=>cur[k]=prev[k]);}
+  Object.entries(changes).forEach(([k,v])=>{if(k[0]==='$'&&v===null)delete cur[k];else cur[k]=v;});
   /* keep linked detail screens in step */
   ['project','form','alerts'].forEach(k=>{cur[k]=raVal(role,k);});
   if(Object.entries(cur).some(([k,v])=>v!=='h'&&!['project','form','alerts'].includes(k))){if(cur.forms!=='h'&&cur.form==='h')cur.form='v';}
-  const ok=await write(()=>db.doc('roleaccess/'+ROLE_KEY(role)).set({role,v:cur,by:ME.id,at:Date.now()}),'Access updated for '+role);
-  if(ok)audit('edited','roleaccess',ROLE_KEY(role),`${role}: ${Object.entries(changes).map(([k,v])=>`${label(k)} → ${{h:'hidden',v:'view only',e:'add & edit'}[v]}`).join(', ').slice(0,300)}`);
+  const x={...((raOverride(role)&&(D.roleaccess.find(o=>o.id===ROLE_KEY(role))||{}).x)||{})};   // what the admin changed from the standard: the server enforces only these
+  Object.entries(changes).forEach(([k,v])=>{if(k[0]==='$'){if(v===null)delete x[k];else x[k]=v;return;}if(v===raStd(role,k))delete x[k];else x[k]=v;});
+  const ok=await write(()=>db.doc('roleaccess/'+ROLE_KEY(role)).set({role,v:cur,x,by:ME.id,at:Date.now()}),'Access updated for '+role);
+  if(ok)audit('edited','roleaccess',ROLE_KEY(role),`${role}: ${Object.entries(changes).map(([k,v])=>`${k[0]==='$'?({$money:'Money',$own:'Only own work'}[k]||k):label(k)} → ${k[0]==='$'?(v===null?'standard':v?'on':'off'):{h:'hidden',v:'view only',e:'add & edit'}[v]}`).join(', ').slice(0,300)}`);
 }
+const CROLE_SUGG=()=>{const t=TP().types;return [...(t.includes('mkt')?[['Account manager','Project manager'],['Graphic designer','Architect'],['Video editor','Architect'],['Content writer','Architect'],['Social media manager','Marketing']]:[]),
+  ...(t.includes('arch')?[['Interior designer','Architect'],['3D visualiser','Architect']]:[]),...(t.includes('struct')?[['Structural designer','Structural engineer'],['Structural draftsman','Structural engineer']]:[]),
+  ...(t.includes('construct')||t.includes('pm')?[['Site supervisor','Supervisor'],['Quantity surveyor','Accountant'],['Safety officer','Site engineer']]:[])].map(([n,base])=>({n,base}));};
+/* Team form: choosing a company role sets its base role */
+document.addEventListener('change',e=>{const t=e.target;if(t.id!=='f-crole'||!t.value)return;const b=croleBase(t.value),r=document.getElementById('f-role');if(b&&r&&r.value!==b){r.value=b;r.dispatchEvent(new Event('change',{bubbles:true}));toast('Role set to '+roleLbl(b)+' — '+t.value+' starts with its access.');}});
+/* money & own-work switches for a role (role access) or one person */
+function raSwitches(x,kind){const admin=isAdmin()||S.demo;
+  const o=kind==='person'?(personOv(x.id)||{}):(raOverride(x)||{});const role=kind==='person'?x.role:(croleBase(x)||x);
+  if(role==='Admin'||(kind==='role'&&ROLE_VIEWS[role]===V_ALL&&!croleBase(x)))return '';
+  const mDef=['Project manager','Accountant','Client'].includes(role);const m=o.$money;const own=!!o.$own;
+  const at=kind==='person'?`data-rapf`:`data-raf`;
+  const b=(f,val,txt,on)=>`<button class="seg-b ${on?'on':''} ${val===false?'h':val===true?'e':'v'}" ${admin?`${at}="${f}|${val===null?'null':val}"`:'disabled'}>${txt}</button>`;
+  return `<div class="box"><div class="srow" style="flex-wrap:wrap;gap:8px"><span style="flex:1;min-width:200px">${ico('indian-rupee')} <b>Money</b><div class="code">Payments, invoices, budget, wages, purchase orders, priced sheets (BOQ, bills, accounts), agreements and project / contract values. When hidden, the server does not send them to ${kind==='person'?'this person':'this role'}. Changes reach a phone the next time BuildMitr is opened.</div></span>
+    <div class="seg">${b('$money',null,'Standard ('+(mDef?'shown':'project value hidden')+')',m===undefined)}${b('$money',false,'Hidden',m===false)}${b('$money',true,'Shown',m===true)}</div></div>
+    <div class="srow" style="flex-wrap:wrap;gap:8px"><span style="flex:1;min-width:200px">${ico('user')} <b>Only their own work</b><div class="code">Sees only the tasks, design tasks, posts and calendar work given to them or made by them.</div></span>
+    <div class="seg">${b('$own',null,'Off',!own)}${b('$own',true,'On',own)}</div></div></div>`;}
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-raf],[data-rapf],[data-croleadd],[data-croleok],[data-crolesugg]');if(!t||!isAdmin()&&!S.demo)return;const d=t.dataset;
+  const pv=v=>v==='null'?null:v==='true';
+  if(d.raf){const [f,v]=d.raf.split('|');await raSet(S.raRole,{[f]:pv(v)});render();return;}
+  if(d.rapf){const [f,v]=d.rapf.split('|');await raSetPerson(S.raPerson,{[f]:pv(v)});render();return;}
+  if(d.croleadd){const b=document.getElementById('croleBox');if(b)b.hidden=!b.hidden;return;}
+  const addRoles=async rs=>{const cur=crolesAll().slice();rs.forEach(r=>{if(!cur.some(c=>c.n.toLowerCase()===r.n.toLowerCase()))cur.push(r);});
+    const ok=await write(()=>db.doc('org/main').update({croles:cur}),rs.length===1?'Role added: '+rs[0].n:rs.length+' roles added');if(ok){const m=D.org.find(o=>o.id==='main');if(m)m.croles=cur;audit('edited','org','main','Company roles: '+rs.map(r=>r.n).join(', '));if(rs.length===1)S.raRole=rs[0].n;render();}};
+  if(d.croleok){const n=((document.getElementById('croleName')||{}).value||'').trim().replace(/\s+/g,' ').slice(0,40),base=(document.getElementById('croleBase')||{}).value||'';
+    if(!n){toast('Type a name for the role.');return;}if(Object.keys(ROLE_VIEWS).some(r=>ROLE_KEY(r)===ROLE_KEY(n))||crolesAll().some(c=>ROLE_KEY(c.n)===ROLE_KEY(n))||/^person/i.test(n)){toast('There is already a role with this name.');return;}
+    await addRoles([{n,base}]);return;}
+  if(d.crolesugg){await addRoles(CROLE_SUGG().filter(x=>!crolesAll().some(c=>c.n===x.n)));return;}
+});
 
 Object.assign(HI,{roleaccess:'रोल एक्सेस',adminpanel:'एडमिन पैनल',orgs:'संगठन'});
 /* ================= Messages (group chat with mentions & read ticks) ================= */
@@ -4438,7 +4498,7 @@ function vProjects(){
   const acts=(p,i)=>`${moveOK?`<button type="button" class="btn sm ghost" data-pmove="${p.id}|-1" ${i===0?'disabled':''} aria-label="Move ${esc(p.name)} up">${ico('arrow-up')}</button><button type="button" class="btn sm ghost" data-pmove="${p.id}|1" ${i===list.length-1?'disabled':''} aria-label="Move ${esc(p.name)} down">${ico('arrow-down')}</button>`:''}
     ${canEd&&!p.shared&&(admin||p.by===ME.id)?`<button type="button" class="btn sm ghost" data-edit="projects:${p.id}" aria-label="Edit ${esc(p.name)}">${ico('pencil')}</button>`:''}
     ${admin&&!p.shared?(p.archived?`<button type="button" class="btn sm ghost" data-parch="${p.id}|0">${ico('rotate-ccw')}<span>Restore</span></button>`:`<button type="button" class="btn sm ghost" data-parch="${p.id}|1" aria-label="Archive ${esc(p.name)}">${ico('archive')}</button>`)+`<button type="button" class="btn sm ghost warn" data-pdel="${p.id}" aria-label="Delete ${esc(p.name)}">${ico('trash-2')}</button>`:''}`;
-  const card=(p,i)=>{const s=stats(p);return `<div class="pcard-w"><button class="pcard" data-proj="${p.id}">${p.prefix?`<span class="code">${esc(p.prefix)}</span>`:''}<h3>${esc(p.name)}${p.archived?' <span class="pill p-grey">Archived</span>':''}${p.shared?` <span class="pill p-blue" title="Shared by ${esc(p.shared.name)}">${ico('share-2')} ${esc(p.shared.name)}</span>`:shrCount(p.id)?` <span class="pill p-blue">${ico('share-2')} Shared</span>`:''}</h3>
+  const card=(p,i)=>{const s=stats(p);return `<div class="pcard-w"><button class="pcard" data-proj="${p.id}">${p.prefix?`<span class="code">${esc(p.prefix)}</span>`:''}<h3>${esc(p.name)}${p.archived?' <span class="pill p-grey">Archived</span>':''}${p.shared?` <span class="pill p-blue" title="Shared by ${esc(p.shared.name)}">${ico('share-2')} ${esc(p.shared.name)}${p.shared.level==='view'?' · view only':p.shared.level==='comment'?' · comments only':''}</span>`:shrCount(p.id)?` <span class="pill p-blue">${ico('share-2')} Shared</span>`:''}</h3>
       <div class="meta"><span>${ico('map-pin')}${esc(p.address||'—')}</span>${p.loc?'<span class="pill p-green">Pinned</span>':''}</div>
       <div class="meta"><span>${ico('calendar')}${fd(p.start)} → ${fd(p.end)}</span><span>${ico('alert-triangle')}${s.open} open</span></div>
       <div style="display:flex;gap:8px;align-items:center"><div class="prog" style="flex:1"><i style="width:${s.pc}%"></i></div><span class="code">${s.pc}%</span></div></button>
@@ -4476,9 +4536,10 @@ function shrDialog(pid){
     <div class="pane-b"><p class="code">Share <b data-notr>${esc(pname(pid))}</b> with another company on BuildMitr. Their team can see and work on its tasks, design tasks, drawings, issues, site updates, calendar work, meetings and checklists. <b>Payments, invoices, budget, quotations and the project value stay with ${esc(orgName())}.</b></p>
       <label class="req">Email of the other company's admin<input name="email" type="email" inputmode="email" required placeholder="admin@theircompany.com"></label>
       <p class="code">They get an email and accept from their Projects page. You or they can stop sharing at any time.</p>
-      ${out.length?`<div class="tbl-wrap"><table><thead><tr><th>Shared with</th><th>Status</th><th></th></tr></thead><tbody>${out.map(x=>`<tr><td><b data-notr>${esc(x.to||x.email)}</b>${x.to?`<div class="code" data-notr>${esc(x.email)}</div>`:''}</td><td>${x.status==='Active'?'<span class="pill p-green">Sharing</span>':'<span class="pill p-amber">Waiting to accept</span>'}</td><td><button type="button" class="btn sm" data-shstop="${esc(x.id)}">${x.status==='Active'?'Stop sharing':'Cancel'}</button></td></tr>`).join('')}</tbody></table></div>`:''}
+      ${out.length?`<div class="tbl-wrap"><table><thead><tr><th>Shared with</th><th>Status</th><th></th></tr></thead><tbody>${out.map(x=>`<tr><td><b data-notr>${esc(x.to||x.email)}</b>${x.to?`<div class="code" data-notr>${esc(x.email)}</div>`:''}</td><td>${x.status==='Active'?'<span class="pill p-green">Sharing</span>':'<span class="pill p-amber">Waiting to accept</span>'}<div style="margin-top:4px"><select data-shlvl="${esc(x.id)}" aria-label="What they can do" style="width:auto">${[['work','Can add work'],['comment','Can comment only'],['view','View only']].map(([v,l])=>`<option value="${v}" ${(x.level||'work')===v?'selected':''}>${l}</option>`).join('')}</select></div></td><td><button type="button" class="btn sm" data-shstop="${esc(x.id)}">${x.status==='Active'?'Stop sharing':'Cancel'}</button></td></tr>`).join('')}</tbody></table></div>`:''}
     </div><div class="pane-f"><button type="button" class="btn" data-close>Close</button><button class="btn pri">${ico('send')}<span>Share</span></button></div></form></div>`;
 }
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.shlvl)return;shrAct('shareLevel',{id:t.dataset.shlvl,level:t.value},t.value==='view'?'They can now only view this project.':t.value==='comment'?'They can now add comments and issues only.':'They can now add work in this project.');});
 async function shrAct(a,args,msg){
   try{SHR.data=await gasApi(a,args);SHR.at=Date.now();toast(msg);}catch(e){toast(e.message||'Could not do that.');return false;}
   try{if(db&&db.reloadAll)await db.reloadAll();else if(db&&db.refreshNow)await db.refreshNow();}catch(_){}
@@ -6886,7 +6947,7 @@ document.addEventListener('click',e=>{
   if(d.quick){runQuick(d.quick);return;}
   if(d.raise){raiseInvoice(d.raise);return;}
   if(d.alertgo){const[v,pid]=d.alertgo.split('|');if(pid)S.proj=pid;S.view=v;render();scrollTo(0,0);return;}
-  if(d.viewas!==undefined){S.viewAsPerson=null;S.viewAs=d.viewas||null;S.view=homeView();render();scrollTo(0,0);return;}
+  if(d.viewas!==undefined){S.viewAsPerson=null;S.viewAs=d.viewas||null;S.viewAsCrole=d.viewcrole||'';S.view=homeView();render();scrollTo(0,0);return;}
   if(d.coapp){const[id,st]=d.coapp.split(':');write(()=>db.doc('changes/'+id).update({status:st,clientAt:Date.now(),clientBy:ME.id}),st==='Approved'?'Change approved — thank you':'Change rejected').then(ok=>{if(ok)audit(st.toLowerCase(),'changes',id,'By client');});return;}
   if(d.attmark){ATT.marks[d.attmark]=ATT.marks[d.attmark]===d.v?'':d.v;render();return;}
   if(d.attallset!==undefined){Object.keys(ATT.marks).forEach(k=>ATT.marks[k]=d.attallset);render();return;}
