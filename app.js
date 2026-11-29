@@ -1,10 +1,10 @@
-/* bm-build:bb883e2458b7 */
+/* bm-build:2e9bdd300370 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='bb883e2458b7';
+const BM_BUILD='2e9bdd300370';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -52,6 +52,9 @@ const CATS=['Material','Labour','Sub-contract','Equipment','Site expense','Desig
 const BRANCHES=['Hyderabad','Bangalore','Guntur','Other'];
 const LOST_REASONS=['Price too high','Chose another builder','Plan postponed','Loan not approved','Not reachable','Plot / approval issue','Other'];
 const TPL_KINDS=['First reply','Brochure','Site visit confirmation','Site visit reminder','Quotation follow-up','Follow-up day 1','Follow-up day 3','Follow-up day 7','Follow-up day 15','Review request','Referral thanks','Estimate'];
+const POST_ST=['Idea','Script / copy','Design / shoot','Editing','Internal review','Client review','Changes requested','Approved','Scheduled','Published'];
+const POST_PLAT=['Instagram','Facebook','YouTube','LinkedIn','X (Twitter)','WhatsApp','Google Business','Website / blog','Meta ads','Google ads','Other'];
+const POST_FMT=['Reel','Post','Carousel','Story','Short','Video','Blog / article','Ad creative','Email','Other'];
 const CAMP_CH=['Facebook ads','Instagram','Google','Website','YouTube','Expo / event','Hoardings / flyers','Newspaper','Referral drive','Other'];
 const MOD={
   clients:{label:'Clients',te:'క్లయింట్లు',icon:'contact',noProject:true,fields:[
@@ -193,9 +196,21 @@ const MOD={
     {k:'rev',l:'Revision',t:'text',list:1},{k:'status',l:'Status',t:'select',o:['Draft','For approval','Approved','Superseded'],list:1},{k:'files',l:'Files (DWG, PDF, photos and more — up to 10 MB each)',t:'files',list:1},
     {k:'link',l:'Or link (Drive / Dropbox for DWG, Revit, Excel)',t:'url',list:1},{k:'notes',l:'Notes',t:'textarea'}]},
   campaigns:{label:'Campaigns',te:'ప్రచారాలు',icon:'megaphone',noProject:true,fields:[
-    {k:'name',l:'Campaign name',t:'text',req:1,list:1},{k:'channel',l:'Channel',t:'select',o:CAMP_CH,req:1,list:1},{k:'branch',l:'Branch',t:'select',o:BRANCHES,list:1},
-    {k:'start',l:'Start',t:'date',list:1,def:'today'},{k:'end',l:'End',t:'date'},{k:'spend',l:'Amount spent (₹)',t:'money',list:1},{k:'notes',l:'Notes / target area',t:'textarea'}],
-    extra:[{l:'Leads',f:r=>campStats(r).leads},{l:'Won',f:r=>campStats(r).won},{l:'Cost / lead',f:r=>{const x=campStats(r);return x.cpl?inr(x.cpl):'—';}},{l:'Cost / booking',f:r=>{const x=campStats(r);return x.cpb?inr(x.cpb):'—';}}]},
+    {k:'project',l:'Client',t:'project',mk:1,list:1},{k:'name',l:'Campaign name',t:'text',req:1,list:1},{k:'channel',l:'Channel',t:'select',o:CAMP_CH,req:1,list:1},{k:'branch',l:'Branch',t:'select',o:BRANCHES,list:1,nomk:1},
+    {k:'objective',l:'Objective',t:'select',o:['Leads','Sales','Website traffic','Awareness / reach','Engagement','App installs','Messages / WhatsApp'],mk:1},
+    {k:'start',l:'Start',t:'date',list:1,def:'today'},{k:'end',l:'End',t:'date'},{k:'budget',l:'Budget (₹)',t:'money',mk:1},{k:'spend',l:'Amount spent (₹)',t:'money',list:1},
+    {k:'impr',l:'Impressions',t:'number',mk:1},{k:'clicks',l:'Clicks',t:'number',mk:1},{k:'mleads',l:'Leads / enquiries',t:'number',mk:1,list:1},{k:'conv',l:'Sales / conversions',t:'number',mk:1},{k:'sales',l:'Sales value (₹)',t:'money',mk:1},
+    {k:'notes',l:'Notes / target area',t:'textarea'}],
+    extra:[{l:'Leads',f:r=>campStats(r).leads,nomk:1},{l:'Won',f:r=>campStats(r).won,nomk:1},{l:'Cost / lead',f:r=>{const x=campStats(r);return x.cpl?inr(x.cpl):'—';},nomk:1},{l:'Cost / booking',f:r=>{const x=campStats(r);return x.cpb?inr(x.cpb):'—';},nomk:1},
+      {l:'CTR',f:r=>+r.impr>0&&r.clicks!==undefined&&r.clicks!==''?(100*(+r.clicks||0)/+r.impr).toFixed(2)+'%':'—',mk:1},{l:'Cost / lead',f:r=>+r.mleads>0&&+r.spend>0?inr(Math.round(+r.spend/+r.mleads)):'—',mk:1},{l:'ROAS',f:r=>+r.spend>0&&+r.sales>0?(+r.sales/+r.spend).toFixed(1)+'×':'—',mk:1}]},
+  posts:{label:'Posts & content',te:'పోస్టులు',icon:'calendar-check',fields:[
+    {k:'project',l:'Client',t:'project',req:1,list:1},{k:'title',l:'What is it (e.g. Reel – Diwali offer)',t:'text',req:1,list:1},
+    {k:'platform',l:'Platform',t:'select',o:POST_PLAT,req:1,list:1},{k:'format',l:'Format',t:'select',o:POST_FMT,list:1},
+    {k:'pdate',l:'Publish date',t:'date',req:1,list:1,def:'today'},{k:'ptime',l:'Publish time (optional)',t:'text'},
+    {k:'status',l:'Stage',t:'select',o:POST_ST,list:1},{k:'who',l:'Who is making it',t:'member',list:1},
+    {k:'caption',l:'Caption / copy / script',t:'textarea'},{k:'tags',l:'Hashtags / keywords',t:'text'},{k:'campaign',l:'Campaign (optional)',t:'text'},
+    {k:'mlink',l:'Design / video link (Drive, Canva, Figma…)',t:'url'},{k:'files',l:'Files (images, videos, PDFs)',t:'files'},
+    {k:'plink',l:'Published link (after posting)',t:'url'}]},
   visits:{label:'Site visits',te:'సైట్ విజిట్లు',icon:'map-pinned',noProject:true,
     wa:r=>{const l=D.leads.find(x=>x.id===r.lead);return l&&l.phone&&r.status==='Scheduled'?waTo(l.phone,tplText('Site visit confirmation',{name:firstName(l.name),date:fd(r.date),time:r.time||'',place:r.place||l.place||'',who:nm(r.who)})):'';},fields:[
     {k:'lead',l:'Customer (lead)',t:'lead',req:1,list:1},{k:'date',l:'Date',t:'date',req:1,list:1,def:'today'},{k:'time',l:'Time',t:'text',list:1},
@@ -224,7 +239,7 @@ const MOD={
 const MAT_KEYS=['received','requests','issue','returned','consumed','po'];
 const MAN_KEYS=['labour','attendance','vlabour','workupd','advances'];
 const NAV=[
-  {g:'',items:[['client','home','My home','నా ఇల్లు'],['cphotos','images','Progress photos','ప్రగతి ఫోటోలు'],['cpay','indian-rupee','Payments','చెల్లింపులు'],['cdocs','folder-open','Drawings & documents','డ్రాయింగ్‌లు'],['sitehome','home','Site home','సైట్ హోమ్'],['desk','pencil-ruler','Design desk','డిజైన్ డెస్క్'],['dashboard','layout-dashboard','Dashboard','డాష్‌బోర్డ్'],['orgs','building','Organisations','సంస్థలు'],['messages','message-circle','Messages','సందేశాలు'],['alerts','bell','Alerts','అలర్ట్‌లు'],['projects','building-2','Projects','ప్రాజెక్టులు'],['adminpanel','shield','Admin panel','అడ్మిన్ ప్యానెల్'],['team'],['roleaccess','shield','Role access','పాత్ర అనుమతులు']]},
+  {g:'',items:[['client','home','My home','నా ఇల్లు'],['cphotos','images','Progress photos','ప్రగతి ఫోటోలు'],['cpay','indian-rupee','Payments','చెల్లింపులు'],['cdocs','folder-open','Drawings & documents','డ్రాయింగ్‌లు'],['sitehome','home','Site home','సైట్ హోమ్'],['desk','pencil-ruler','Design desk','డిజైన్ డెస్క్'],['dashboard','layout-dashboard','Dashboard','డాష్‌బోర్డ్'],['agency','layout-grid','Agency dashboard','ఏజెన్సీ డాష్‌బోర్డ్'],['posts','calendar-check','Posts & content calendar','పోస్టుల క్యాలెండర్'],['orgs','building','Organisations','సంస్థలు'],['messages','message-circle','Messages','సందేశాలు'],['alerts','bell','Alerts','అలర్ట్‌లు'],['projects','building-2','Projects','ప్రాజెక్టులు'],['adminpanel','shield','Admin panel','అడ్మిన్ ప్యానెల్'],['team'],['roleaccess','shield','Role access','పాత్ర అనుమతులు']]},
   {g:'AI',items:[['agents','sparkles','AI Agents','AI ఏజెంట్లు']]},
   {g:'Leads & pipeline',items:[['pipeline','kanban','Pipeline board','పైప్‌లైన్'],['leads'],['visits'],['leadimp','file-up','Import leads','లీడ్స్ దిగుమతి']]},
   {g:'Follow-ups',items:[['followups','calendar-clock','Follow-ups due','ఫాలో-అప్‌లు'],['wtpl']]},
@@ -523,7 +538,7 @@ function cell(f,r){
     case 'task':{const t=D.tasks.find(x=>x.id===v);return t?esc(t.title):'—';}
     case 'projects':return (v||[]).includes('all')?'<span class="pill p-green">All projects</span>':(v||[]).length?(v||[]).map(id=>`<span class="pill p-grey" style="margin:1px">${esc(pname(id))}</span>`).join(' '):'—';
     case 'equipment':return esc(ename(v));
-    case 'url':return v?`<a class="btn sm" href="${esc(v)}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Open link</a>`:'—';
+    case 'url':return v&&/^https?:\/\//i.test(String(v).trim())?`<a class="btn sm" href="${esc(String(v).trim())}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Open link</a>`:v?esc(v):'—';
     case 'files':return (v||[]).length?`<div class="acts-f" style="display:flex;gap:6px;flex-wrap:wrap">${v.map(x=>`<span class="dl-f"><a class="btn sm" href="/_blob/${esc(x.id)}" target="_blank" rel="noopener" aria-label="${esc(x.name)}">${ico(fileIco(x))}${esc(x.name.length>22?x.name.slice(0,20)+'…':x.name)}</a><button type="button" class="btn sm ghost" data-fshare="${esc(x.id)}|${esc(x.name)}|${esc(x.type||'')}|${esc(r.title||x.name)}" aria-label="Share ${esc(x.name)}">${ico('share-2')}</button></span>`).join('')}</div>`:'—';
     case 'date':return fd(v);
     case 'money':return v?inr(v):'—';
@@ -584,7 +599,7 @@ const lmLim=k=>(S.lmN&&S.lmN[k])||LM_STEP;
 const lmMore=(k,n,span)=>n>lmLim(k)?`<tr class="lm-more"><td colspan="${span}" style="text-align:center"><button type="button" class="btn sm" data-lmmore="${esc(k)}">Show ${Math.min(LM_STEP,n-lmLim(k))} more <span class="code">(${n-lmLim(k)} not shown)</span></button></td></tr>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lmmore]');if(!b)return;const k=b.dataset.lmmore;S.lmN=S.lmN||{};S.lmN[k]=lmLim(k)+LM_STEP;render();});
 function vModule(k){
-  const m=MOD[k];
+  const m=modOf(k);
   let rows=D[k].filter(r=>m.noProject&&S.proj!=='all'?(k!=='labour'||r.project===S.proj):inProj(r));if(k==='documents')rows=rows.filter(relOK);
   if(k==='cameras')rows=rows.filter(camAllowed);
   const q=S.q.toLowerCase();
@@ -703,7 +718,7 @@ function vDashboard(){
   const siteBox=sp?`<div class="box"><div class="siteloc">${pc.length?`<button class="btn sm" data-go="cctv">${ico('cctv')}${pc.length} camera${pc.length>1?'s':''} · ${pc.filter(c=>c.status==='Online').length} online</button>`:''}${canView('invoices')&&CANW?`<button class="btn sm" data-dmnew="Quotation">${ico('file-text')}Quotation</button><button class="btn sm" data-dmnew="Tax invoice">${ico('receipt')}Invoice</button>`:''}${ico('map-pin')}<div style="flex:1;min-width:180px"><b>${esc(sp.name)}</b><div class="code">${esc(sp.address||'No address yet')}</div></div>${sl?mapButtons(sl,true):`${CANW?`<button class="btn sm" data-edit="projects:${sp.id}">${ico('map-pin')}Add map pin</button>`:''}`}</div></div>`:'';
   const al=computeAlerts().filter(a=>S.proj==='all'||!a.pid||a.pid===S.proj);
   const alBox=al.length?`<div class="box"><div class="box-h">${ico('bell')}<h2>Needs attention</h2><span class="pill p-red">${al.filter(a=>a.sev==='high').length} urgent</span><button class="btn sm" data-go="alerts">See all ${al.length}</button></div>${al.slice(0,4).map(a=>`<div class="siteloc" style="border-bottom:1px solid var(--line);padding:9px 16px"><span class="pill ${a.sev==='high'?'p-red':a.sev==='med'?'p-amber':'p-grey'}">${a.sev==='high'?'Urgent':a.sev==='med'?'Soon':'Info'}</span><span style="flex:1;min-width:180px">${esc(a.txt)}</span><button class="btn sm" data-alertgo="${a.view}|${a.pid||''}">Open</button></div>`).join('')}</div>`:'';
-  const SEC={notices:()=>ntBox(),site:()=>siteBox,suggest:()=>sugBox(),owner:()=>ownerBox(),week:()=>actWeekBox(),mkt:()=>mktBox(),
+  const SEC={notices:()=>ntBox(),agency:()=>isMkt()&&!isClientV()?agencyBox():'',site:()=>siteBox,suggest:()=>sugBox(),owner:()=>ownerBox(),week:()=>actWeekBox(),mkt:()=>mktBox(),
     tiles:()=>{const h=`
     ${dTile(openT.length,`Open tasks${late.length?` · <span style="color:var(--red-ink)">${late.length} late</span>`:''}`,'tasks')}
     ${dTile(openI.length,'Open issues','issues')}
@@ -747,14 +762,14 @@ const TYPE_PRE={
     cal:['Design work','Site visit','Inspection / checking','Meeting','Approval / submission','Office work','Other'],
     roleHide:['Storekeeper','Supervisor','Sub-contractor'],home:{sec:['site'],list:['dpr','req'],tile:['Workers on site today','Material requests pending','Equipment hours today']}},
   construct:{hide:[]},pm:{hide:[]},
-  mkt:{hide:[...SITE_ONLY,'survey','changes','drawlib','milestones'],
-    lbl:{designsched:'Content schedule',projects:'Client projects',desk:'Creative desk',tasks:'Tasks',issues:'Client feedback',content:'Content library',documents:'Files & briefs'},
+  mkt:{hide:[...SITE_ONLY,'survey','changes','drawlib','milestones','sitehome','cphotos','stdlib','forms','visits','sitepay','content','cflags','cctv'],
+    lbl:{designsched:'Content schedule',projects:'Client projects',desk:'Creative desk',tasks:'Tasks',issues:'Client feedback',documents:'Files & briefs',cdocs:'Files & briefs',client:'My home',pipeline:'New clients pipeline',leads:'Enquiries (new clients)',mktdash:'Our own marketing'},
     glbl:{'Planning':'Content planning','Progress & quality':'Work & feedback','Library':'Clients & files'},
     ds:['Strategy & planning','Script & copy','Shoot','Design','Editing','Client review','Posting & ads','Reports'],
     cal:['Script discussion','Shoot','Editing','Design','Client review','Posting','Ads campaign','Meeting','Reporting','Other'],
     roleHide:['Site engineer','Supervisor','Storekeeper','Sub-contractor','Structural engineer','Draftsman','Senior architect'],
     roleLbl:{'Project manager':'Account manager','Architect':'Creative (designer / editor / writer)','Marketing':'Social media & ads'},uiName:{design:'Creative desk'},
-    home:{sec:['site'],list:['dpr','req'],tile:['Workers on site today','Material requests pending','Equipment hours today']}}};
+    home:{sec:['site','owner'],list:['dpr','req'],tile:['Workers on site today','Material requests pending','Equipment hours today']}}};
 const MKT_KINDS=['Script discussion','Shoot','Editing','Design','Client review','Posting','Ads campaign','Reporting','Client presentation'];   // calendar kinds that are design-schedule work
 const orgTypes=()=>{try{const t=((D.org&&D.org.find(o=>o.id==='main'))||{}).types;return Array.isArray(t)?t.filter(x=>Object.prototype.hasOwnProperty.call(TYPE_PRE,x)):[];}catch(_){return [];}};
 let TPC={k:null,v:null};
@@ -771,7 +786,11 @@ function TPof(ts){
   return v;}
 const DS_SEC_DEF0=['Project management','Architecture','Structure','3D views','MEP','Interiors'];
 const CAL_KINDS0=['Site work','Design work','Site visit','Meeting','Inspection / checking','Concrete pour','Material delivery','Client payment','Approval / submission','Office work','Other'];
-const typeHid=k=>TP().hide.has(k)&&!((UIC().nav||{}).show||[]).includes(k);
+const MKT_NAV=['agency','posts'];   // marketing-agency screens: shown only to companies that do digital marketing
+const typeHid=k=>(TP().hide.has(k)||(MKT_NAV.includes(k)&&!TP().types.includes('mkt')))&&!((UIC().nav||{}).show||[]).includes(k);
+const isMkt=()=>TP().types.includes('mkt'),mktOnly=()=>TP().types.length===1&&TP().types[0]==='mkt';
+const fOn=f=>!(f.mk&&!isMkt())&&!(f.nomk&&mktOnly());   // fields only for agencies (mk) / not for agencies (nomk)
+const modOf=k=>{const m=MOD[k];if(!m||!(m.fields.some(f=>f.mk||f.nomk)||(m.extra||[]).some(f=>f.mk||f.nomk)))return m;return {...m,fields:m.fields.filter(fOn),extra:(m.extra||[]).filter(fOn)};};
 const roleLbl=r=>TP().roleLbl[r]||r;
 const NAV_KEEP=new Set(['settings']);   // always in the menu, so the admin can always get back to Customize
 const navHidden=k=>!NAV_KEEP.has(k)&&(((UIC().nav||{}).hide||[]).includes(k)||typeHid(k));
@@ -781,7 +800,7 @@ function navEff(ui){const u=(ui||UIC()).nav||{},mv=u.move||{},ord=u.order||{};
   Object.keys(mv).forEach(k=>{const it=all.find(i=>i[0]===k),dst=out.find(g=>g.g===mv[k]);if(it&&dst&&!dst.items.some(i=>i[0]===k))dst.items.push(it);});
   out.forEach(g=>{const o=ord[g.g||'_'];if(o&&o.length)g.items=g.items.slice().sort((a,b)=>{const ia=o.indexOf(a[0]),ib=o.indexOf(b[0]);return (ia<0?999:ia)-(ib<0?999:ib);});});
   return out;}
-const HOME_SECS=[['notices','Notices'],['site','Site location & cameras'],['suggest','Suggestions'],['owner','Owner summary'],['week','This week'],['mkt','Marketing summary'],['tiles','Number tiles'],['quotes','Quotations'],['review','Waiting for your review'],['flow','Approvals'],['cal','Calendar'],['lists','Lists: reports, issues, tasks, requests']];
+const HOME_SECS=[['notices','Notices'],['agency','Agency summary (digital marketing)'],['site','Site location & cameras'],['suggest','Suggestions'],['owner','Owner summary'],['week','This week'],['mkt','Marketing summary'],['tiles','Number tiles'],['quotes','Quotations'],['review','Waiting for your review'],['flow','Approvals'],['cal','Calendar'],['lists','Lists: reports, issues, tasks, requests']];
 const HOME_LISTS=[['dpr','Latest daily reports'],['issues','Open issues'],['tasks','Tasks due soon'],['req','Pending material requests']];
 const HOME_TILES=['Open tasks','Open issues','Workers on site today','Material requests pending','Received from clients','Paid out','Due on invoices','Lead follow-ups due','Equipment hours today'];
 function homeOrder(grp,keys){const h=UIC().home||{},o=h[grp+'Order']||[],sh=h[grp+'Show']||[],hide=[...(h[grp+'Hide']||[]),...(TP().home[grp]||[]).filter(k=>!sh.includes(k))];
@@ -840,6 +859,147 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#otypeSave');if(!b||S.view!=='customize'||!isAdmin())return;const types=(TYPE_SEL.v||orgTypes()).slice();b.disabled=true;
   const ok=await write(()=>db.doc('org/main').update({types}),'Saved — the app now fits '+(types.length?types.map(k=>(ORG_TYPES.find(x=>x[0]===k)||[])[1]).join(' + '):'every kind of work'));
   if(ok){const m=D.org.find(o=>o.id==='main');if(m)m.types=types;TPC={k:null,v:null};TYPE_SEL.v=null;audit('edited','org','main','Company type: '+(types.join(', ')||'none'));render();}else b.disabled=false;});
+/* ---- Digital marketing agency: posts & content calendar (with client approval), agency dashboard, monthly client report.
+   Shown to companies whose type includes "Digital marketing" (Customize app → Company type). */
+const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'';   // only web links: never javascript: / data:
+const MKT_PTYPES=['Social media management','Performance ads (Meta / Google)','Full digital marketing','Branding & design','Video production','Website / SEO','Influencer marketing','One-time campaign'];
+const MKT_PFIELDS=[{k:'platforms',l:'Platforms we handle (e.g. Instagram, Facebook, YouTube)',t:'text'},
+  {k:'dPosts',l:'Posts per month (promised)',t:'number'},{k:'dReels',l:'Reels / shorts per month',t:'number'},{k:'dStories',l:'Stories per month',t:'number'},
+  {k:'dVideos',l:'Long videos per month',t:'number'},{k:'dBlogs',l:'Blogs / articles per month',t:'number'},{k:'adBudget',l:'Ad budget per month (₹, client pays)',t:'money'}];
+const POST_PILL={'Idea':'p-grey','Script / copy':'p-grey','Design / shoot':'p-blue','Editing':'p-blue','Internal review':'p-amber','Client review':'p-amber','Changes requested':'p-red','Approved':'p-green','Scheduled':'p-green','Published':'p-green'};
+const POST_DONE=['Scheduled','Published'];
+const postLate=r=>r.pdate&&r.pdate<today()&&!POST_DONE.includes(r.status);
+const postKind=f=>({'Reel':'dReels','Short':'dReels','Story':'dStories','Video':'dVideos','Blog / article':'dBlogs'})[f]||'dPosts';
+const mon0=()=>today().slice(0,7);
+const monAdd=(m,n)=>{const d=new Date(m+'-01T00:00');d.setMonth(d.getMonth()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
+const monName=m=>new Date(m+'-01T00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+const isClientV=()=>curRole()==='Client';
+const postPill=r=>`<span class="pill ${POST_PILL[r.status]||'p-grey'}">${esc(r.status||'Idea')}</span>`;
+function postCard(r){const late=postLate(r);
+  return `<button type="button" class="pc-card ${late?'late':''}" data-post="${esc(r.id)}"><b>${esc(r.title||'')}</b><span class="code">${esc(pname(r.project))} · ${esc(r.platform||'')}${r.format?' · '+esc(r.format):''}</span>
+    <span class="pc-meta">${postPill(r)} <span class="code">${r.pdate?esc(fd(r.pdate)):''}${r.ptime?' '+esc(r.ptime):''}${r.who?' · '+esc(pnm(r.who)):''}</span>${late?' <b class="code" style="color:var(--red-ink)">late</b>':''}</span></button>`;}
+function vPosts(){
+  const tab=S.postTab||'cal',isC=isClientV();
+  const rows=(D.posts||[]).filter(r=>inProj(r)&&(!S.postPlat||r.platform===S.postPlat)&&(!S.postSt||r.status===S.postSt)).sort((a,b)=>String(a.pdate||'').localeCompare(String(b.pdate||'')));
+  const canAdd=!isC&&canEditView('posts');
+  const chips=[['cal','Calendar'],['board','Board'],['list','List']].map(([k,l])=>`<button type="button" class="fchip ${tab===k?'on':''}" data-posttab="${k}">${l}</button>`).join('');
+  const filt=`<select id="postPlat" aria-label="Platform" style="width:auto"><option value="">All platforms</option>${POST_PLAT.map(o=>`<option ${S.postPlat===o?'selected':''}>${esc(o)}</option>`).join('')}</select>
+    <select id="postSt" aria-label="Stage" style="width:auto"><option value="">All stages</option>${POST_ST.map(o=>`<option ${S.postSt===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  const waitC=rows.filter(r=>r.status==='Client review').length,chg=rows.filter(r=>r.status==='Changes requested').length,late=rows.filter(postLate).length;
+  const note=isC?`<div class="note">${ico('check')}<span>Posts your agency has sent for your review are here. Open one to <b>approve</b> it or <b>ask for changes</b>.</span></div>`
+    :`<div class="fchips" style="margin:0 0 10px">${waitC?`<span class="pill p-amber">${waitC} waiting for client</span>`:''}${chg?`<span class="pill p-red">${chg} changes requested</span>`:''}${late?`<span class="pill p-red">${late} late</span>`:''}</div>`;
+  let body='';
+  if(!rows.length)body=`<div class="box hero-empty">${ico('calendar-check')}<h2>${isC?'Nothing to review yet':'No posts planned yet'}</h2><p>${isC?'When your agency sends a post for your approval it appears here.':'Add each post, reel, story, video or blog with its platform and publish date. It moves through the stages — idea, script, design / shoot, editing, internal review, client review, approved, scheduled, published.'}</p>${canAdd?`<button class="btn pri" data-add="posts">${ico('plus')}Add post</button>`:''}</div>`;
+  else if(tab==='board'){
+    body=`<div class="pc-board">${POST_ST.map(st=>{const xs=rows.filter(r=>(r.status||'Idea')===st);return `<div class="pc-col"><div class="pc-colh">${esc(st)} <span class="code">${xs.length}</span></div>${xs.map(postCard).join('')}</div>`;}).join('')}</div>`;
+  }else if(tab==='list'){
+    body=`<div class="box"><div class="tbl-wrap"><table><thead><tr><th>Publish</th><th>Client</th><th>Post</th><th>Platform</th><th>Stage</th><th>Who</th></tr></thead><tbody>${rows.map(r=>`<tr data-post="${esc(r.id)}" style="cursor:pointer" class="${postLate(r)?'ov':''}"><td>${esc(fd(r.pdate||''))}</td><td>${esc(pname(r.project))}</td><td><b>${esc(r.title||'')}</b>${safeUrl(r.plink)?` <a href="${esc(safeUrl(r.plink))}" target="_blank" rel="noopener noreferrer" class="code">link</a>`:''}</td><td>${esc(r.platform||'')}${r.format?' · '+esc(r.format):''}</td><td>${postPill(r)}</td><td>${r.who?esc(pnm(r.who)):'—'}</td></tr>`).join('')}</tbody></table></div></div>`;
+  }else{
+    const m=S.postMon||mon0(),first=new Date(m+'-01T00:00'),startDow=(first.getDay()+6)%7,days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+    const cells=[];for(let i=0;i<startDow;i++)cells.push('<div class="pc-day off"></div>');
+    for(let d=1;d<=days;d++){const ds=m+'-'+String(d).padStart(2,'0'),xs=rows.filter(r=>r.pdate===ds);
+      cells.push(`<div class="pc-day ${ds===today()?'now':''}"><div class="pc-dn">${d}</div>${xs.slice(0,4).map(r=>`<button type="button" class="pc-chip ${POST_PILL[r.status]||'p-grey'} ${postLate(r)?'late':''}" data-post="${esc(r.id)}" title="${esc(r.title||'')}">${esc((r.platform||'').split(' ')[0])}: ${esc(r.title||'')}</button>`).join('')}${xs.length>4?`<span class="code">+${xs.length-4} more</span>`:''}</div>`);}
+    body=`<div class="box"><div class="srow"><button type="button" class="btn sm" data-postmon="-1" aria-label="Previous month">${ico('chevron-left')}</button><b style="flex:1;text-align:center">${esc(monName(m))}</b><button type="button" class="btn sm" data-postmon="1" aria-label="Next month">${ico('chevron-right')}</button></div>
+      <div class="pc-cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="pc-dh">${x}</div>`).join('')}${cells.join('')}</div></div>`;
+  }
+  return header(esc(label('posts')),canAdd?`<button class="btn pri" data-add="posts">${ico('plus')}Add post</button>`:'')+
+    `<div class="box"><div class="filters"><div class="fchips">${chips}</div>${filt}</div></div>${note}${body}`;
+}
+function postOpen(id){const r=(D.posts||[]).find(x=>x.id===id);if(!r)return;const isC=isClientV(),ed=!isC&&canEditView('posts');
+  const i=POST_ST.indexOf(r.status||'Idea'),next=i>=0&&i<POST_ST.length-1?POST_ST[i+1]:'';
+  const nextBtn=ed&&next&&next!=='Client review'&&!['Client review','Changes requested'].includes(r.status)?`<button type="button" class="btn" data-poststage="${esc(next)}">${ico('chevron-right')}Move to: ${esc(next)}</button>`:'';
+  const files=(r.files||[]).filter(f=>safeUrl(f.url||f.u)).map(f=>`<a class="btn sm" href="${esc(safeUrl(f.url||f.u))}" target="_blank" rel="noopener noreferrer">${ico('paperclip')}${esc(f.name||f.n||'File')}</a>`).join(' ');
+  document.getElementById('layer').innerHTML=`<div class="drawer"><div class="pane" id="postPane" data-id="${esc(r.id)}">
+    <div class="pane-h"><h2>${esc(r.title||'Post')}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+    <div class="pane-b" style="display:grid;gap:10px">
+      <div>${postPill(r)} <span class="code">${esc(pname(r.project))} · ${esc(r.platform||'')}${r.format?' · '+esc(r.format):''} · publish ${esc(fd(r.pdate||''))}${r.ptime?' '+esc(r.ptime):''}${r.who?' · '+esc(pnm(r.who)):''}</span></div>
+      ${r.caption?`<div class="box" style="margin:0;padding:10px;white-space:pre-wrap">${esc(r.caption)}${r.tags?`\n\n<span class="code">${esc(r.tags)}</span>`:''}</div>`:''}
+      ${safeUrl(r.mlink)?`<a class="btn" href="${esc(safeUrl(r.mlink))}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Open design / video</a>`:''}${files?`<div>${files}</div>`:''}
+      ${safeUrl(r.plink)?`<a class="btn" href="${esc(safeUrl(r.plink))}" target="_blank" rel="noopener noreferrer">${ico('external-link')}See the published post</a>`:''}
+      ${r.clientNote?`<div class="note">${ico('message-square')}<span><b>Client:</b> ${esc(r.clientNote)}</span></div>`:''}
+      ${isC&&r.status==='Client review'?`<label>Your comments (needed if you ask for changes)<textarea id="postNote" rows="3"></textarea></label>
+        <div class="srow"><button type="button" class="btn pri" data-postclient="Approved">${ico('check')}Approve</button><button type="button" class="btn" data-postclient="Changes requested">${ico('pencil')}Ask for changes</button></div>`:''}
+      ${ed?`<div class="srow" style="flex-wrap:wrap;gap:6px">${nextBtn}
+        ${!['Client review','Approved','Scheduled','Published'].includes(r.status)?`<button type="button" class="btn" data-poststage="Client review">${ico('send')}Send to client for approval</button>`:''}
+        ${r.status!=='Published'?`<button type="button" class="btn" data-postpub="1">${ico('check')}Mark published</button>`:''}
+        <button type="button" class="btn" data-edit="posts:${esc(r.id)}">${ico('pencil')}Edit</button><button type="button" class="btn" data-postdup="1">${ico('copy')}Duplicate</button></div>
+        <div id="postPubBox" hidden><label>Link to the published post<input id="postPubLink" type="url" placeholder="https://"></label><button type="button" class="btn pri" data-postpubok="1">${ico('check')}Save</button></div>`:''}
+    </div></div></div>`;}
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-post],[data-posttab],[data-postmon],[data-poststage],[data-postclient],[data-postpub],[data-postpubok],[data-postdup]');if(!t)return;const d=t.dataset;
+  if(d.post!==undefined&&!e.target.closest('a')){e.preventDefault();postOpen(d.post);return;}
+  if(d.posttab){S.postTab=d.posttab;render();return;}
+  if(d.postmon){S.postMon=monAdd(S.postMon||mon0(),+d.postmon);render();return;}
+  const pane=document.getElementById('postPane');if(!pane)return;const id=pane.dataset.id,r=(D.posts||[]).find(x=>x.id===id);if(!r)return;
+  if(d.poststage){if(await write(()=>db.doc('posts/'+id).update({status:d.poststage}),d.poststage==='Client review'?'Sent to the client for approval':'Moved to '+d.poststage)){r.status=d.poststage;audit('edited','posts',id,'Stage: '+d.poststage);render();postOpen(id);}return;}
+  if(d.postclient){const note=(document.getElementById('postNote')||{}).value||'';if(d.postclient==='Changes requested'&&!note.trim()){toast('Please write what should change.');return;}
+    if(await write(()=>db.doc('posts/'+id).update({status:d.postclient,clientNote:note.trim()}),d.postclient==='Approved'?'Approved — thank you':'Sent back to the agency with your comments')){r.status=d.postclient;r.clientNote=note.trim();render();postOpen(id);}return;}
+  if(d.postpub){const b=document.getElementById('postPubBox');if(b)b.hidden=false;return;}
+  if(d.postpubok){const l=((document.getElementById('postPubLink')||{}).value||'').trim();if(l&&!/^https?:\/\//i.test(l)){toast('Paste the full link starting with https://');return;}
+    if(await write(()=>db.doc('posts/'+id).update({status:'Published',plink:l||r.plink||'',pubAt:today()}),'Marked published')){r.status='Published';if(l)r.plink=l;render();postOpen(id);}return;}
+  if(d.postdup){const c={};['project','title','platform','format','ptime','who','caption','tags','campaign'].forEach(k=>{if(r[k]!==undefined)c[k]=r[k];});c.title=(r.title||'')+' (copy)';c.status='Idea';c.pdate=r.pdate||today();
+    closeLayer();openForm('posts',null,c);return;}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='postPlat'){S.postPlat=t.value;render();}else if(t.id==='postSt'){S.postSt=t.value;render();}});
+/* my posts in My day */
+function postsMine(){if(!(D.posts||[]).length||!ME)return '';const d0=today();
+  const xs=(D.posts||[]).filter(r=>r.who===ME.id&&!POST_DONE.includes(r.status)&&r.status!=='Client review').sort((a,b)=>String(a.pdate||'').localeCompare(String(b.pdate||'')));
+  if(!xs.length)return '';const near=xs.filter(r=>!r.pdate||r.pdate<=monAdd(mon0(),1)+'-31').slice(0,8);
+  return `<div class="box"><div class="box-h">${ico('calendar-check')}<h2>My posts</h2><span class="code">${xs.length} to make</span></div>${near.map(r=>`<div class="md-task ${r.pdate&&r.pdate<d0?'ov':''}"><div style="flex:1;min-width:0"><b>${esc(r.title||'')}</b><div class="code">${esc(pname(r.project))} · ${esc(r.platform||'')} · publish ${esc(fd(r.pdate||''))} · ${esc(r.status||'Idea')}</div></div><button type="button" class="btn sm" data-post="${esc(r.id)}">Open</button></div>`).join('')}</div>`;}
+/* client's home in an agency */
+function vClientMkt(){const t=myTeamRec(),ps=PJ(),xs=(D.posts||[]).filter(r=>ps.some(p=>p.id===r.project));
+  const wait=xs.filter(r=>r.status==='Client review'),pub=xs.filter(r=>r.status==='Published').sort((a,b)=>String(b.pdate||'').localeCompare(String(a.pdate||''))).slice(0,8),up=xs.filter(r=>['Approved','Scheduled'].includes(r.status)).sort((a,b)=>String(a.pdate||'').localeCompare(String(b.pdate||''))).slice(0,8);
+  const sec=(h,ic,ys,empty)=>`<div class="box"><div class="box-h">${ico(ic)}<h2>${h}</h2><span class="code">${ys.length}</span></div>${ys.length?`<div class="pc-list">${ys.map(postCard).join('')}</div>`:`<p class="code" style="padding:0 14px 12px">${empty}</p>`}</div>`;
+  return `${S.viewAs?previewBar():''}<div class="bar"><h1>${esc((t&&t.name)?'Welcome, '+t.name.split(' ')[0]:'My home')}</h1></div>`+
+    sec('Waiting for your approval','check-circle',wait,'Nothing to approve right now.')+sec('Coming up','calendar-days',up,'Nothing scheduled yet.')+sec('Recently published','send',pub,'Nothing published yet.');}
+/* agency dashboard */
+function mktMonth(m){const ps=PJ(),pin=r=>r.pdate&&r.pdate.startsWith(m);
+  return ps.map(p=>{const xs=(D.posts||[]).filter(r=>r.project===p.id),mx=xs.filter(pin);
+    const prom=['dPosts','dReels','dStories','dVideos','dBlogs'].reduce((s,k)=>s+(+p[k]||0),0);
+    const done=mx.filter(r=>r.status==='Published').length,sched=mx.filter(r=>r.status==='Scheduled').length;
+    const cs=(D.campaigns||[]).filter(c=>c.project===p.id&&(c.start||'').slice(0,7)===m);   // a campaign's spend and leads count in the month it started (add one entry per month for long campaigns)
+    const spend=cs.reduce((s,c)=>s+(+c.spend||0),0),leads=cs.reduce((s,c)=>s+(+c.mleads||0),0);
+    return {p,xs,mx,prom,done,sched,planned:mx.length,wait:xs.filter(r=>r.status==='Client review').length,chg:xs.filter(r=>r.status==='Changes requested').length,late:xs.filter(postLate).length,cs,spend,leads,fee:+p.value||0};}).filter(x=>x.xs.length||x.prom||x.fee||x.cs.length);}
+function vAgency(){const m=S.agMon||mon0(),rows=mktMonth(m);
+  const sum=k=>rows.reduce((s,x)=>s+(x[k]||0),0),spend=sum('spend'),leads=sum('leads');
+  const tile=(l,v,sub)=>`<div class="tile"><b>${v}</b><span>${esc(l)}${sub?` · ${esc(sub)}`:''}</span></div>`;
+  const tiles=`<div class="tiles">${tile('Monthly fees (retainers)',inr(sum('fee')),rows.filter(x=>x.fee).length+' clients')}${tile('Published this month',sum('done')+' / '+(sum('prom')||sum('planned')),sum('prom')?'promised: '+sum('prom'):'planned: '+sum('planned'))}
+    ${tile('Waiting for client approval',sum('wait'),'')}${tile('Changes requested',sum('chg'),'')}${tile('Late posts',sum('late'),'')}${tile('Ad spend · leads',inr(spend)+' · '+leads,leads&&spend?'cost / lead '+inr(Math.round(spend/leads)):'')}</div>`;
+  const bar=(a,b)=>{const pc=b?Math.min(100,Math.round(100*a/b)):0;return `<div class="prog" title="${pc}%"><i style="width:${pc}%"></i></div>`;};
+  const tbl=rows.length?`<div class="box"><div class="tbl-wrap"><table><thead><tr><th>Client</th><th>Delivered this month</th><th></th><th>Waiting</th><th>Changes</th><th>Late</th><th>Ad spend</th><th>Leads</th><th>Fee</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(pname(x.p.id))}</b><div class="code">${esc(x.p.ptype||'')}</div></td><td>${x.done}${x.sched?` <span class="code">+${x.sched} scheduled</span>`:''} / ${x.prom||x.planned}</td><td style="min-width:90px">${bar(x.done+x.sched,x.prom||x.planned)}</td>
+    <td>${x.wait||'—'}</td><td>${x.chg?`<b style="color:var(--red-ink)">${x.chg}</b>`:'—'}</td><td>${x.late?`<b style="color:var(--red-ink)">${x.late}</b>`:'—'}</td><td>${x.spend?inr(x.spend):'—'}</td><td>${x.leads||'—'}</td><td>${x.fee?inr(x.fee):'—'}</td>
+    <td><button type="button" class="btn sm" data-agrep="${esc(x.p.id)}">${ico('file-text')}Report</button></td></tr>`).join('')}</tbody></table></div></div>`
+    :`<div class="box hero-empty">${ico('layout-grid')}<h2>No client work yet</h2><p>Add your clients as projects (with the monthly fee and how many posts, reels and videos you promised), then plan their posts in <b>${esc(label('posts'))}</b> and their ads in <b>Campaigns</b>.</p><button class="btn pri" data-go="posts">${ico('calendar-check')}${esc(label('posts'))}</button></div>`;
+  return header(esc(label('agency')),`<button class="btn" data-go="posts">${ico('calendar-check')}${esc(label('posts'))}</button>`)+
+    `<div class="box"><div class="srow"><button type="button" class="btn sm" data-agmon="-1" aria-label="Previous month">${ico('chevron-left')}</button><b style="flex:1;text-align:center">${esc(monName(m))}</b><button type="button" class="btn sm" data-agmon="1" aria-label="Next month">${ico('chevron-right')}</button></div></div>${tiles}${tbl}`;}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-agmon],[data-agrep]');if(!t)return;
+  if(t.dataset.agmon){S.agMon=monAdd(S.agMon||mon0(),+t.dataset.agmon);render();return;}
+  if(t.dataset.agrep)mktReport(t.dataset.agrep,S.agMon||mon0());});
+function agencyBox(){const m=mon0(),rows=mktMonth(m),sum=k=>rows.reduce((s,x)=>s+(x[k]||0),0);
+  const xs=(D.posts||[]).filter(inProj),wait=xs.filter(r=>r.status==='Client review'),chg=xs.filter(r=>r.status==='Changes requested'),late=xs.filter(postLate);
+  const wk=xs.filter(r=>r.pdate>=today()&&r.pdate<=isoDate(new Date(Date.now()+6*864e5))&&!POST_DONE.includes(r.status));
+  const t=(v,l,go)=>`<button type="button" class="tile" data-go="${go}"><b>${v}</b><span>${esc(l)}</span></button>`;
+  const top=[...chg,...late.filter(r=>!chg.includes(r)),...wk.filter(r=>!chg.includes(r)&&!late.includes(r))].slice(0,6);
+  return `<div class="box"><div class="box-h">${ico('layout-grid')}<h2>Agency — ${esc(monName(m))}</h2><button class="btn sm" data-go="agency">Open agency dashboard</button></div>
+    <div class="tiles" style="padding:0 12px 12px">${t(sum('done')+' / '+(sum('prom')||sum('planned')),'Published this month','agency')}${t(wk.length,'Posts due this week','posts')}${t(wait.length,'Waiting for client approval','posts')}${t(chg.length,'Changes requested','posts')}${t(late.length,'Late posts','posts')}${t(inr(sum('fee')),'Monthly fees','agency')}</div>
+    ${top.length?`<div class="pc-list">${top.map(postCard).join('')}</div>`:''}</div>`;}
+/* monthly client report (print / save as PDF) */
+function mktReport(pid,m){const x=mktMonth(m).find(y=>y.p.id===pid);if(!x){toast('Nothing to report for this month.');return;}
+  const co=orgName(),p=x.p,pub=x.mx.filter(r=>r.status==='Published'),rest=x.mx.filter(r=>r.status!=='Published');
+  const fmt={};pub.forEach(r=>{fmt[r.format||'Post']=(fmt[r.format||'Post']||0)+1;});
+  const prom=[['Posts','dPosts'],['Reels / shorts','dReels'],['Stories','dStories'],['Long videos','dVideos'],['Blogs','dBlogs']].filter(([,k])=>+p[k]).map(([l,k])=>{const got=pub.filter(r=>postKind(r.format)===k).length;return `<tr><td>${esc(l)}</td><td>${+p[k]}</td><td>${got}</td></tr>`;}).join('');
+  const camp=x.cs.map(c=>{const ctr=+c.impr>0?(100*(+c.clicks||0)/+c.impr).toFixed(2)+'%':'—',cpl=+c.mleads>0&&+c.spend>0?inr(Math.round(+c.spend/+c.mleads)):'—',roas=+c.spend>0&&+c.sales>0?(+c.sales/+c.spend).toFixed(1)+'×':'—';
+    return `<tr><td>${esc(c.name||'')}<br><small>${esc(c.channel||'')}${c.objective?' · '+esc(c.objective):''}</small></td><td>${c.spend?inr(+c.spend):'—'}</td><td>${c.impr||'—'}</td><td>${c.clicks||'—'}</td><td>${ctr}</td><td>${c.mleads||'—'}</td><td>${cpl}</td><td>${roas}</td></tr>`;}).join('');
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>${esc(pname(pid))} – ${esc(monName(m))} report</title><style>body{font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#111;margin:28px}h1{font-size:20px;margin:0}h2{font-size:15px;margin:22px 0 6px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f1f4f2}small,.m{color:#555}a{color:#1f3a2e}</style></head><body>
+    <h1>${esc(pname(pid))} — monthly report</h1><div class="m">${esc(monName(m))} · prepared by ${esc(co)}</div>
+    <h2>Summary</h2><table><tr><th>Published</th><th>Scheduled / in progress</th><th>Ad spend</th><th>Leads</th><th>Cost per lead</th></tr><tr><td>${pub.length}</td><td>${rest.length}</td><td>${x.spend?inr(x.spend):'—'}</td><td>${x.leads||'—'}</td><td>${x.leads&&x.spend?inr(Math.round(x.spend/x.leads)):'—'}</td></tr></table>
+    ${prom?`<h2>Promised vs delivered</h2><table><tr><th>What</th><th>Promised</th><th>Published</th></tr>${prom}</table>`:''}
+    <h2>Content published</h2>${pub.length?`<table><tr><th>Date</th><th>Platform</th><th>Format</th><th>Post</th></tr>${pub.map(r=>`<tr><td>${esc(fd(r.pdate||''))}</td><td>${esc(r.platform||'')}</td><td>${esc(r.format||'')}</td><td>${esc(r.title||'')}${safeUrl(r.plink)?`<br><a href="${esc(safeUrl(r.plink))}">${esc(r.plink)}</a>`:''}</td></tr>`).join('')}</table>`:'<p>Nothing published this month.</p>'}
+    ${rest.length?`<h2>Planned / in progress</h2><table><tr><th>Date</th><th>Platform</th><th>Post</th><th>Stage</th></tr>${rest.map(r=>`<tr><td>${esc(fd(r.pdate||''))}</td><td>${esc(r.platform||'')}</td><td>${esc(r.title||'')}</td><td>${esc(r.status||'')}</td></tr>`).join('')}</table>`:''}
+    ${camp?`<h2>Ads</h2><table><tr><th>Campaign</th><th>Spend</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Leads</th><th>Cost / lead</th><th>ROAS</th></tr>${camp}</table>`:''}
+    </body></html>`;
+  const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';f.setAttribute('sandbox','allow-modals allow-same-origin');document.body.appendChild(f);f.srcdoc=html;
+  f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(_){toast('Printing is not available here.');}setTimeout(()=>f.remove(),60000);};}
+
 function cusMove(arr,k,d){const i=arr.indexOf(k),j=i+d;if(i<0||j<0||j>=arr.length)return arr;const a=arr.slice();a[i]=a[j];a[j]=k;return a;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-custab],[data-cusmv],[data-cushmv],[data-cusreset],#cusSave');if(!b||S.view!=='customize')return;const ds=b.dataset;
   if(ds.custab){S.cusTab=ds.custab;TYPE_SEL.v=null;render();return;}
@@ -957,9 +1117,10 @@ function fieldInput(f,v){
 }
 function openForm(k,id,preset){
   const isP=k==='projects';
-  const m=isP?{label:'Project',fields:[
+  const m=isP?{label:mktOnly()?'Client project':'Project',fields:[
     {k:'prefix',l:'Project code / prefix',t:'text'},{k:'name',l:'Project name',t:'text',req:1},{k:'ptype',l:'Type of project',t:'select',o:['Residential house','Villa','Apartment','Commercial / office','Industrial / factory','Warehouse','Restaurant / café','Hotel','Hospital / clinic','School / college','Retail / showroom']},{k:'description',l:'Description',t:'textarea'},
-    {k:'start',l:'Start date',t:'date'},{k:'end',l:'End date',t:'date'},{k:'client',l:'Client',t:'client'},{k:'value',l:'Contract value (₹, before GST)',t:'money'},{k:'area',l:'Built-up area (sq.ft)',t:'number'},{k:'nfloors',l:'Number of floors above ground (incl. ground floor)',t:'number',max:40},{k:'base',l:'Below / stilt',t:'select',o:['None','Cellar','Stilt floor','Cellar + Stilt floor']},{k:'loc',l:'Site location (pin on map)',t:'location'},{k:'address',l:'Site address (fills in from the pin, you can edit)',t:'textarea'},...(id||!isAdmin()?[]:[{k:'tpl',l:'Start from a template (adds schedule with checklists, payment stages and budget)',t:'select',o:['None',...Object.keys(PTPL)]}])]}:MOD[k];
+    {k:'start',l:'Start date',t:'date'},{k:'end',l:'End date',t:'date'},{k:'client',l:'Client',t:'client'},{k:'value',l:mktOnly()?'Monthly fee / retainer (₹, before GST)':'Contract value (₹, before GST)',t:'money'},{k:'area',l:'Built-up area (sq.ft)',t:'number'},{k:'nfloors',l:'Number of floors above ground (incl. ground floor)',t:'number',max:40},{k:'base',l:'Below / stilt',t:'select',o:['None','Cellar','Stilt floor','Cellar + Stilt floor']},{k:'loc',l:'Site location (pin on map)',t:'location'},{k:'address',l:'Site address (fills in from the pin, you can edit)',t:'textarea'},...(id||!isAdmin()?[]:[{k:'tpl',l:'Start from a template (adds schedule with checklists, payment stages and budget)',t:'select',o:['None',...Object.keys(PTPL)]}])]}:modOf(k);
+  if(isP&&mktOnly())m.fields=m.fields.filter(f=>!['area','nfloors','base','tpl','loc'].includes(f.k)).map(f=>f.k==='ptype'?{...f,l:'Type of work',o:MKT_PTYPES}:f.k==='address'?{...f,l:'Client address'}:f.k==='name'?{...f,l:'Client / brand name'}:f).concat(MKT_PFIELDS);
   const r=id?D[k].find(x=>x.id===id):null;
   DRAFT.k=k;DRAFT.id=id||null;DRAFT.fields=m.fields;DRAFT.photos={};DRAFT.files={};DRAFT.fresh=new Set();DRAFT.removed=[];
   if(k==='invoices'&&!r){preset={...(preset||{})};preset.no=preset.no||nextInvNo(preset.kind||'Tax invoice');preset.sac=preset.sac||orgVal('sac')||'995411';}
@@ -974,7 +1135,7 @@ function openForm(k,id,preset){
   const vals=r||preset||null;DRAFT.vals=vals;DRAFT.lead=preset&&preset._lead||null;DRAFT.ms=preset&&preset._ms||null;
   const body=m.fields.map(f=>`${f.sec?`<div class="f-sec">${esc(trW(f.sec))}</div>`:''}${f.t==='crew'||f.t==='matrows'||f.t==='workrows'?`<div class="f-grp"><span class="f-gl">${esc(trW(f.l))}</span>${fieldInput(f,vals?(f.t==='workrows'?(f.plan?dprPlan(vals):dprItems(vals)):vals[f.k]):undefined)}${k==='dpr'&&f.k==='items'?`<div id="dprCarry">${DRAFT.carry?`<div class="carry code">${ico('calendar')} Filled from the plan of ${fd(DRAFT.carry)} — change it to what was actually done today.</div>`:''}</div>`:''}</div>`:`<label class="${f.req?'req':''}" for="f-${f.k}">${esc(trW(f.l))}${fieldInput(f,vals?vals[f.k]:undefined)}</label>`}`).join('');
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="entryForm">
-    <div class="pane-h"><h2>${r?'Edit':isP?'Create':'Add'} ${esc((isP?'project':m.label.replace(/s$/,'')).toLowerCase())}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+    <div class="pane-h"><h2>${r?'Edit':isP?'Create':'Add'} ${esc((isP?(mktOnly()?'client project':'project'):k==='posts'?'post':m.label.replace(/s$/,'')).toLowerCase())}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
     <div class="pane-b">${body}</div>
     <div class="pane-f">${r&&!isP&&canDelFiles()?`<button type="button" class="btn ghost warn" data-fdelrec="${esc(k)}:${esc(id)}" style="margin-right:auto">${ico('trash-2')}<span>Delete</span></button>`:''}<button type="button" class="btn" data-close>Cancel</button><button class="btn pri">${r?'Save changes':isP?'Create project':'Save'}</button></div></form></div>`;
   draw();
@@ -1361,11 +1522,11 @@ const ROLE_VIEWS={
   'Supervisor':[...V_SITE,'agents'],
   'Storekeeper':['sitehome','dashboard','projects','project','inventory','po','received','requests','issue','returned','consumed','equipment','equiplog','forms','form','alerts','agents'],
   'Accountant':['dashboard','projects','project','invoices','clients','vendors','payments','balances','budget','budgetva','milestones','wages','advances','labour','attendance','received','po','reports','forms','form','alerts','agents'],
-  'Architect':['desk','dashboard','projects','project','documents','survey','boq','changes','designsched','dtasks','issues','dpr','cctv','forms','form','alerts','agents'],
+  'Architect':['desk','dashboard','projects','project','documents','survey','boq','changes','designsched','dtasks','issues','dpr','cctv','forms','form','alerts','agents','posts'],
   'Structural engineer':['desk','dashboard','projects','project','documents','survey','boq','changes','designsched','dtasks','issues','dpr','cctv','forms','form','alerts','agents'],
   'Sub-contractor':['sitehome','project','schedule','tasks','issues','dpr','attendance','attbulk','workupd','forms','form','alerts'],
-  'Marketing':['mktdash','pipeline','leads','visits','leadimp','followups','wtpl','estimator','packages','campaigns','content','reviews','referrals','portfolio','cflags','agents'],
-  'Client':['client','cphotos','cpay','cdocs','cctv','forms','form'],
+  'Marketing':['mktdash','pipeline','leads','visits','leadimp','followups','wtpl','estimator','packages','campaigns','content','reviews','referrals','portfolio','cflags','agents','posts','agency'],
+  'Client':['client','cphotos','cpay','cdocs','cctv','forms','form','posts'],
   'none':[],
 };
 Object.keys(ROLE_VIEWS).forEach(r=>{const a=ROLE_VIEWS[r];if(Array.isArray(a)&&r!=='none'&&!a.includes('messages'))a.push('messages');});
@@ -1397,6 +1558,7 @@ function vNoAccess(){
 
 /* ================= Client portal ================= */
 function vClient(){
+  if(mktOnly())return vClientMkt();
   const ps=PJ();
   const t=myTeamRec();
   const pm=D.team.find(x=>['Project manager','Admin','Site engineer'].includes(x.role)&&x.phone&&((x.projects||[]).includes('all')||ps.some(p=>(x.projects||[]).includes(p.id))));
@@ -2724,7 +2886,7 @@ const schWbsKey=w=>String(w||'~').split(/[.\-]/).map(x=>String(x).padStart(5,'0'
 
 /* ================= AI assistant ================= */
 const AI={sample:null,turns:[],busy:false,ctl:null};
-const AI_COLS=['projects','team','clients','vendors','leads',...Object.keys(MOD).filter(k=>!['team','clients','vendors','leads'].includes(k))];
+const AI_COLS=['projects','team','clients','vendors','leads',...Object.keys(MOD).filter(k=>!['team','clients','vendors','leads','posts'].includes(k))];
 function colFields(c){return c==='projects'?[{k:'prefix',l:'Project code',t:'text'},{k:'name',l:'Project name',t:'text',req:1},{k:'description',l:'Description',t:'textarea'},{k:'start',l:'Start date',t:'date'},{k:'end',l:'End date',t:'date'},{k:'client',l:'Client',t:'client'},{k:'address',l:'Site address',t:'textarea'}]:(MOD[c]||{}).fields||[];}
 function readable(c,r){const o={id:r.id};colFields(c).forEach(f=>{const v=r[f.k];if(v===undefined||v===''||v===null)return;
   o[f.k]=f.t==='project'?pname(v):f.t==='client'?cname(v):f.t==='vendor'?vname(v):f.t==='labour'?lname(v):f.t==='equipment'?ename(v):f.t==='member'?pnm(v):f.t==='projects'?((v||[]).includes('all')?'All projects':(v||[]).map(pname)):f.t==='photos'?`${v.length} photo(s)`:f.t==='files'?v.map(x=>x.name):f.t==='location'?(v?`${v.lat},${v.lng}`:''):(typeof v==='string'&&v.length>200?v.slice(0,200)+'…':v);});
@@ -5258,7 +5420,10 @@ const ROUTINE_DEF={'Site engineer':['Safety check — helmets, scaffolding, edge
   'Accountant':['Record payments received','Check bills & vendor payments due','Update material purchases'],
   'Storekeeper':['Record material received','Record material issued','Check low stock'],
   'Marketing':['Reply to new leads','Follow-ups due today','Post on social media']};
-const routineFor=role=>{const r=(D.routine||[]).find(x=>x.id===ROLE_KEY(role));return r&&Array.isArray(r.items)?r.items:(ROUTINE_DEF[role]||[]);};
+const ROUTINE_MKT={'Admin':['Check posts waiting for client approval','Check late posts','Review ad spend & leads'],'Project manager':['Check posts waiting for client approval','Send posts for client review','Check late posts','Update ad results (spend, leads)'],
+  'Architect':['Check client comments on your posts','Finish today\'s posts','Send finished work for internal review','Upload final files & links'],
+  'Marketing':['Schedule approved posts','Reply to comments & messages','Update ad results (spend, leads)','Mark posted work as published']};
+const routineFor=role=>{const r=(D.routine||[]).find(x=>x.id===ROLE_KEY(role));return r&&Array.isArray(r.items)?r.items:((mktOnly()&&ROUTINE_MKT[role])||ROUTINE_DEF[role]||[]);};
 const meRole=()=>{const t=myTeamRec();return t?t.role:curRole();};
 const tmOf=uid=>D.team.find(t=>t.account===uid);
 let SHP_MISS=0;const SHP_SEEN=new Set();const pnm=uid=>{if(!uid)return '—';const t=tmOf(uid);if(t&&t.name)return t.name;const p=shpPerson(uid);
@@ -5314,10 +5479,11 @@ function vMyDay(){
     ${x.src==='cal'?`<button type="button" class="btn sm" data-go="calendar" data-calday="${esc(x.date)}">${x.time?esc(x.time):'Calendar'}</button>`:x.src==='ptask'?`<button type="button" class="btn sm ghost" data-mdptdel="${esc(x.id)}" aria-label="Remove">${ico('x')}</button>`:`<button type="button" class="btn sm" data-go="${x.src==='dtasks'?'designsched':'schedule'}" ${x.project?`data-pid="${esc(x.project)}"`:''} data-mopen>Open</button>`}</div>`;
   const srt=xs=>[...xs].sort((a,b)=>(b.status==='Changes requested'?1:0)-(a.status==='Changes requested'?1:0)||(b.first?1:0)-(a.first?1:0)||String(dueOf(a)||'9999').localeCompare(String(dueOf(b)||'9999')));
   const grp=(n,xs)=>xs.length?`<div class="md-g">${n} · ${xs.length}</div>${srt(xs).map(trow).join('')}`:'';
-  const work=`<div class="box"><div class="box-h">${ico('list-checks')}<h2>Today's work</h2><span class="code">${doneToday.length}/${doneToday.length+td.length+ov.length} done</span></div>
+  let work=`<div class="box"><div class="box-h">${ico('list-checks')}<h2>Today's work</h2><span class="code">${doneToday.length}/${doneToday.length+td.length+ov.length} done</span></div>
     ${grp('Overdue',ov)}${grp('Today',td)}${grp('Coming up',up.slice(0,6))}${inRev.length?`<div class="md-g">Sent for review · ${inRev.length}</div>${inRev.map(x=>`<div class="md-task"><div style="flex:1;min-width:0"><b>${esc(x.title)}</b>${trBadge(x)}<div class="code">${x.project?esc(pname(x.project))+' · ':''}${x.doneFile?esc(x.doneFile):''}</div></div><button type="button" class="btn sm ghost" data-tropen="${x.src}|${esc(x.id)}">Details</button></div>`).join('')}`:''}${!mine.length&&!inRev.length?'<div class="empty">Nothing assigned to you. Add your own tasks below.</div>':''}
     ${MD.add?`<form id="mdAddForm" class="md-add"><input name="t" required placeholder="What do you need to do?" autofocus><input name="d" type="date" value="${d0}"><select name="p"><option value="">No project</option>${PJ().map(p=>`<option value="${p.id}">${esc(pname(p.id))}</option>`).join('')}</select><button class="btn sm pri">Add</button><button type="button" class="btn sm ghost" data-mdadd="0">Cancel</button></form>`
      :`<div class="srow"><button type="button" class="btn sm" data-mdadd="1">${ico('plus')}<span>Add a task</span></button></div>`}</div>`;
+  work+=postsMine();
   /* my projects with stage strip */
   const myP=PJ().filter(p=>!(t.projects||[]).length||(t.projects||[]).includes('all')||(t.projects||[]).includes(p.id)).slice(0,8);
   const projs=myP.length?`<div class="box"><div class="box-h">${ico('building-2')}<h2>My projects</h2></div>${myP.map(p=>`<div class="md-proj"><div class="srow" style="padding:0"><b style="flex:1">${esc(pname(p.id))}</b><span class="pill ${p.stages&&p.stages.Handover?'p-green':'p-blue'}">${esc((PSTAGES.slice().reverse().find(s=>(p.stages||{})[s]))||'New')}</span></div><div class="code">${esc([cname(p.client)!=='—'?cname(p.client):'',(p.services||[]).join(', '),p.ptype||''].filter(Boolean).join(' · '))}</div>${stageStrip(p,false)}</div>`).join('')}</div>`:'';
@@ -5693,7 +5859,7 @@ function wfBox(){try{setTimeout(calBackfill,1500);}catch(_){}
   const head=`<div class="box-h">${foldBtn(fk)}${ico('list-checks')}<h2>Work to do first</h2><span class="code">${xs.length} open${late?` · <span style="color:var(--red-ink)">${late} late</span>`:''}</span></div>`;
   if(folded(fk))return `<div class="box">${head}</div>`;
   const show=WF.all?xs:xs.slice(0,12);
-  return `<div class="box">${head}<div class="sch-f"><label class="code">Show<select id="wfType"><option value="all">Design & site</option><option value="Design" ${WF.type==='Design'?'selected':''}>Design / drawings</option><option value="Site" ${WF.type==='Site'?'selected':''}>Site work</option><option value="Calendar" ${WF.type==='Calendar'?'selected':''}>Calendar work</option></select></label>
+  return `<div class="box">${head}<div class="sch-f"><label class="code">Show<select id="wfType"><option value="all">${mktOnly()?'Content & tasks':'Design & site'}</option><option value="Design" ${WF.type==='Design'?'selected':''}>Design / drawings</option><option value="Site" ${WF.type==='Site'?'selected':''}>Site work</option><option value="Calendar" ${WF.type==='Calendar'?'selected':''}>Calendar work</option></select></label>
     <label class="code">Assigned to<select id="wfWho"><option value="all">Everyone</option><option value="me" ${WF.who==='me'?'selected':''}>Me</option><option value="none" ${WF.who==='none'?'selected':''}>Not assigned yet</option>${ppl.map(p=>`<option value="${esc(p.account)}" ${WF.who===p.account?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
     <span class="code">⭐ = do first (tap the star to set)</span></div>
   ${show.length?`<div class="tbl-wrap"><table class="wf-t"><thead><tr><th></th><th>Work</th><th>Type</th><th>Project</th><th>Assigned to</th><th>Due</th><th class="num">Done</th></tr></thead><tbody>
@@ -5877,7 +6043,7 @@ function qtBox(){const cols=qtCols();if(!S.ready||!cols.length||curRole()==='Cli
   const defCol=cols.includes(['design'].includes(uiOf())?'dtasks':'tasks')?(['design'].includes(uiOf())?'dtasks':'tasks'):cols[0];
   return `<div class="box qt ${QTO?'open':''}"><button type="button" class="m-only m-link qt-open" data-qtopen>${ico('plus')}<span><b>New task</b><small>Give work to someone or to yourself</small></span>${ico('chevron-down')}</button><form id="qtForm" class="qt-f" autocomplete="off">
     <span class="qt-i">${ico('list-checks')}</span>
-    <input name="title" required maxlength="140" placeholder="Create a task… e.g. Send GF plan to client" aria-label="Task">
+    <input name="title" required maxlength="140" placeholder="Create a task… e.g. ${mktOnly()?'Send the Diwali reel for client review':'Send GF plan to client'}" aria-label="Task">
     <select name="project" aria-label="Project">${PJ().length>1||!pid?'<option value="">Project…</option>':''}${PJ().map(p=>`<option value="${esc(p.id)}" ${pid===p.id?'selected':''}>${esc(pname(p.id))}</option>`).join('')}</select>
     <select name="who" aria-label="Assign to"><option value="">Assign to…</option><option value="${esc(ME.id)}">Me</option>${ppl.filter(p=>p.account!==ME.id).map(p=>`<option value="${esc(p.account)}">${esc(p.name)}${p.role?' · '+esc(p.role):''}</option>`).join('')}</select>
     <input type="date" name="due" value="${d0}" aria-label="Due date">
@@ -6316,7 +6482,7 @@ async function exportCsv(k){
     rows=stock().filter(inProj).map(s=>[pname(s.project),s.material,s.unit,s.received+s.tin,s.issued+s.tout,s.returned,s.consumed,s.store]);}
   else if(k==='wages'){headers=['Worker','Trade','Daily wage','Days','OT hours','Earned','Advances','To pay'];rows=wagesRows().map(r=>[r.name,r.trade,r.wage,r.days,r.ot,Math.round(r.gross),r.advance,Math.round(r.net)]);}
   else if(k==='balances'){const b=balanceRows();headers=['Type','Name','Billed','Paid / received','Balance'];rows=[...b.cli,...b.vend].map(r=>[r.kind,r.name,Math.round(r.billed),Math.round(r.paid),Math.round(r.bal)]);}
-  else{const m=MOD[k];const fs=m.fields.filter(f=>f.t!=='photos');headers=[...fs.map(f=>f.l),'Added by'];
+  else{const m=modOf(k);const fs=m.fields.filter(f=>f.t!=='photos');headers=[...fs.map(f=>f.l),'Added by'];
     rows=D[k].filter(r=>(m.noProject?true:inProj(r))&&(k!=='documents'||relOK(r))).map(r=>[...fs.map(f=>{const v=r[f.k];return f.t==='project'?pname(v):f.t==='member'?(f.multi?whoNm(r):pnm(v)):f.t==='vendor'?vname(v):f.t==='labour'?lname(v):f.t==='client'?cname(v):f.t==='equipment'?ename(v):f.t==='files'?(v||[]).map(x=>x.name).join('; '):f.t==='workrows'?(f.plan?dprPlan(r).map(x=>`${x.trade}: ${x.work.trim()}`).join(' | '):dprWork({...r,work:''}).replace(/\n/g,' | ')):f.t==='crew'?crewTxt(v):f.t==='matrows'?dprMats({mats:v}).map(x=>`${x.item} ${x.qty!==''&&x.qty!=null?x.qty:''} ${x.unit||''} (${x.kind||'Received'})`.replace(/\s+/g,' ')).join('; '):f.t==='projects'?((v||[]).includes('all')?'All projects':(v||[]).map(pname).join('; ')):v??'';}),nm(r.by)]);}
   const csv='﻿'+[headers,...rows].map(r=>r.map(v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(',')).join('\r\n');
   const pn=S.proj==='all'?'all-projects':(proj(S.proj)?.prefix||proj(S.proj)?.name||'project').replace(/[^\w-]+/g,'-');
@@ -6594,7 +6760,7 @@ function render(){
   const v=S.view;
   CANW=CANW0&&(!S.ready||['sitehome','desk','client','dashboard','project','noaccess'].includes(v)||canEditView(v));   // decided for THIS page before it is drawn
   const html=!S.ready?`<div class="box hero-empty"><h2>${S.stale?"Can't reach the server yet. Check your connection.":'Loading…'}</h2></div>`:
-    v==='agents'?(typeof vAgents==='function'?vAgents():`<div class="box hero-empty"><h2>Loading…</h2></div>`):v==='stdlib'?vStdLib():v==='customize'?vCustomize():v==='calendar'?vCalendar():v==='myday'?vMyDay():v==='attend'?vAttend():v==='dashboard'?vDashboard():v==='orgs'?(header(label('orgs'))+(isSuperAdmin()?orgsBox():`<div class="box hero-empty">${ico('shield')}<h2>Only the BuildMitr admin can open this page</h2></div>`)):v==='projects'?vProjects():v==='inventory'?vInventory():v==='reports'?vReports():v==='settings'?vSettings():v==='wages'?vWages():v==='balances'?vBalances():v==='budgetva'?vBudgetVA():v==='schedule'||v==='designsched'?vSchedule():v==='planner'?vPlanner():v==='drawlib'?vDrawLib():v==='docmaker'?vDocMaker():v==='worktime'?vWorkTime():v==='notices'?vNotices():v==='install'?vInstall():v==='cctv'?vCctv():v==='project'?vProject():v==='alerts'?vAlerts():v==='meetings'?vMeetings():v==='sitepay'?vSitePay():v==='attbulk'?vAttBulk():v==='client'?vClient():v==='noaccess'?vNoAccess():v==='audit'?vAudit():v==='forms'?vForms():v==='form'?vForm():v==='messages'?vMessages():v==='roleaccess'?vRoleAccess():v==='adminpanel'?vAdminPanel():v==='sitehome'?vSiteHome():v==='desk'?vDesk():v==='cphotos'?vCPhotos():v==='cpay'?vCPay():v==='cdocs'?vCDocs():v==='pipeline'?vPipeline():v==='followups'?vFollowups():v==='estimator'?vEstimator():v==='content'?vContent():v==='mktdash'?vMktDash():v==='leadimp'?vLeadImp():MOD[v]?(v==='tasks'?calIntoTasks(vModule(v)):vModule(v)):vDashboard();
+    v==='agents'?(typeof vAgents==='function'?vAgents():`<div class="box hero-empty"><h2>Loading…</h2></div>`):v==='stdlib'?vStdLib():v==='posts'?vPosts():v==='agency'?vAgency():v==='customize'?vCustomize():v==='calendar'?vCalendar():v==='myday'?vMyDay():v==='attend'?vAttend():v==='dashboard'?vDashboard():v==='orgs'?(header(label('orgs'))+(isSuperAdmin()?orgsBox():`<div class="box hero-empty">${ico('shield')}<h2>Only the BuildMitr admin can open this page</h2></div>`)):v==='projects'?vProjects():v==='inventory'?vInventory():v==='reports'?vReports():v==='settings'?vSettings():v==='wages'?vWages():v==='balances'?vBalances():v==='budgetva'?vBudgetVA():v==='schedule'||v==='designsched'?vSchedule():v==='planner'?vPlanner():v==='drawlib'?vDrawLib():v==='docmaker'?vDocMaker():v==='worktime'?vWorkTime():v==='notices'?vNotices():v==='install'?vInstall():v==='cctv'?vCctv():v==='project'?vProject():v==='alerts'?vAlerts():v==='meetings'?vMeetings():v==='sitepay'?vSitePay():v==='attbulk'?vAttBulk():v==='client'?vClient():v==='noaccess'?vNoAccess():v==='audit'?vAudit():v==='forms'?vForms():v==='form'?vForm():v==='messages'?vMessages():v==='roleaccess'?vRoleAccess():v==='adminpanel'?vAdminPanel():v==='sitehome'?vSiteHome():v==='desk'?vDesk():v==='cphotos'?vCPhotos():v==='cpay'?vCPay():v==='cdocs'?vCDocs():v==='pipeline'?vPipeline():v==='followups'?vFollowups():v==='estimator'?vEstimator():v==='content'?vContent():v==='mktdash'?vMktDash():v==='leadimp'?vLeadImp():MOD[v]?(v==='tasks'?calIntoTasks(vModule(v)):vModule(v)):vDashboard();
   try{document.body.setAttribute('data-ui',S.ready?uiOf():'owner');document.body.setAttribute('data-view',S.view);}catch(_){}
   document.getElementById('view').innerHTML=html+(S.ready&&HOME_VIEWS.includes(v)?signOutBar():'')+tabBar();draw();
   if(v==='adminpanel'&&S.cloud&&isAdmin())aiAdminLoad();

@@ -1,4 +1,4 @@
-/* bm-build:1a0b54cd715c */
+/* bm-build:2e9bdd300370 */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -98,6 +98,7 @@ function orgsBox(){
       <label class="code">Its admin's email<input id="on-email" type="email" required placeholder="admin@example.com"></label>
       <label class="code">Admin name<input id="on-aname" maxlength="80" placeholder="e.g. Ravi Kumar"></label>
       <label class="code">Admin mobile<input id="on-phone" type="tel" inputmode="tel" placeholder="98765 43210"></label>
+      <div class="code" style="flex-basis:100%">What the company does (sets its menus, stages and roles — its admin can change it later)<div class="fchips" style="margin-top:4px">${ORG_TYPES.map(([k,l])=>`<label class="fchip"><input type="checkbox" name="otype" value="${k}" style="width:auto"> ${esc(l)}</label>`).join('')}</div></div>
       <button class="btn pri">${ico('plus')}<span>Create organisation</span></button></form></div>`;
 }
 async function orgsLoad(q){
@@ -108,7 +109,7 @@ async function orgsLoad(q){
 function orgsDraw(){
   const box=document.getElementById('orgsList');if(!box)return;
   box.innerHTML=ORGS.length?ORGS.map(o=>`<div class="srow org-row"><span style="flex:1;min-width:210px"><b data-notr>${esc(o.name)}</b>${o.id===CLOUD.org?' <span class="pill p-green">Open now</span>':''}${o.hidden?' <span class="pill p-grey">Hidden from sign-up</span>':''}<br>
-      <span class="code" data-notr>${o.admins.length?o.admins.map(a=>esc(a.email)+(a.joined?'':' (not signed in yet)')).join(', '):'No admin yet'} · ${o.people} people · ${o.projects} projects</span></span>
+      <span class="code" data-notr>${o.admins.length?o.admins.map(a=>esc(a.email)+(a.joined?'':' (not signed in yet)')).join(', '):'No admin yet'} · ${o.people} people · ${o.projects} projects</span>${(o.types||[]).length?`<br><span class="code">${ico('briefcase')} ${esc(o.types.map(k=>(ORG_TYPES.find(x=>x[0]===k)||[])[1]).join(' + '))}</span>`:''}</span>
       ${o.id!==CLOUD.org?`<button type="button" class="btn sm" data-orgopen="${esc(o.id)}">${ico('log-in')}<span>Open</span></button>`:''}
       <button type="button" class="btn sm" data-orglink="${esc(o.id)}|${esc(o.name)}">${ico('link')}<span>Sign-in link</span></button>
       <button type="button" class="btn sm ghost" data-orgedit="${esc(o.id)}">${ico('pencil')}<span>Edit</span></button></div>
@@ -117,11 +118,13 @@ function orgsDraw(){
       <label class="code">Add / change admin email<input name="email" type="email" placeholder="admin@example.com"></label>
       <label class="code">Admin name<input name="aname" maxlength="80"></label><label class="code">Admin mobile<input name="phone" type="tel"></label>
       <label class="code" style="display:flex;gap:6px;align-items:center"><input name="hidden" type="checkbox" ${o.hidden?'checked':''} style="width:auto">Hide from the sign-up list</label>
+      <div class="code" style="flex-basis:100%">What the company does<div class="fchips" style="margin-top:4px">${ORG_TYPES.map(([k,l])=>`<label class="fchip"><input type="checkbox" name="otype" value="${k}" ${(o.types||[]).includes(k)?'checked':''} style="width:auto"> ${esc(l)}</label>`).join('')}</div></div>
       <button class="btn pri">${ico('check')}<span>Save</span></button></form>`).join(''):`<div class="empty">No organisations yet. Create the first one below.</div>`;
 }
 async function orgCreate(f){
   const v=id=>(f.querySelector('#'+id)||{}).value||'';const btn=f.querySelector('button');btn.disabled=true;
-  try{await gasApi('createOrg',{name:v('on-name').trim(),admin:{email:v('on-email').trim(),name:v('on-aname').trim(),phone:v('on-phone').trim()}});
+  const types=[...f.querySelectorAll('input[name=otype]:checked')].map(x=>x.value);
+  try{await gasApi('createOrg',{name:v('on-name').trim(),types,admin:{email:v('on-email').trim(),name:v('on-aname').trim(),phone:v('on-phone').trim()}});
     toast(`Organisation created. Its admin signs in with ${v('on-email').trim()} — their login code comes to you.`);f.reset();await orgsLoad();bmSet('bm-c-me',null);}
   catch(e){toast(e.message);}btn.disabled=false;
 }
@@ -129,6 +132,7 @@ async function orgSave(f){
   const id=f.dataset.orgform,o=ORGS.find(x=>x.id===id)||{},g=k=>(f.elements[k]||{}).value||'';const q={org:id};
   if(g('name').trim()&&g('name').trim()!==o.name)q.rename=g('name').trim();
   if(!!f.elements.hidden.checked!==!!o.hidden)q.hidden=!!f.elements.hidden.checked;
+  {const ty=[...f.querySelectorAll('input[name=otype]:checked')].map(x=>x.value);if(JSON.stringify(ty)!==JSON.stringify(o.types||[]))q.types=ty;}
   if(g('email').trim())q.admin={email:g('email').trim(),name:g('aname').trim(),phone:g('phone').trim()};
   const btn=f.querySelector('button');btn.disabled=true;
   if(await orgsLoad(q))toast('Saved');btn.disabled=false;
