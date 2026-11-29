@@ -1,10 +1,10 @@
-/* bm-build:394dbc0c051c */
+/* bm-build:98c02b1e8498 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='394dbc0c051c';
+const BM_BUILD='98c02b1e8498';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -862,7 +862,7 @@ function fieldInput(f,v){
     case 'date':return `<input id="${id}" type="date" value="${esc(v||(f.def==='today'?today():''))}" ${req}>`;
     case 'select':return sel(f.o.map(o=>[o,o]),v??(f.o[0]&&f.k==='status'?f.o[0]:''));
     case 'project':return sel(PJ().map(p=>[p.id,pname(p.id)]),v??(S.proj!=='all'&&f.k==='project'?S.proj:''));
-    case 'member':if(f.multi)return `<div id="${id}">${whoChecks(whoAll(DRAFT.vals||{who:v}),'whof')}</div>`;return sel(D.members.map(m=>[m.id,nm(m.id)]),v);
+    case 'member':if(f.multi){const pid=(DRAFT.vals&&DRAFT.vals.project)||(S.proj!=='all'?S.proj:'');return `<div id="${id}">${whoBoxHtml(pid,whoAll(DRAFT.vals||{who:v}),DRAFT.vals&&DRAFT.vals.forOrg)}</div>`;}return sel(D.members.map(m=>[m.id,nm(m.id)]),v);
     case 'vendor':return sel(D.vendors.map(x=>[x.id,x.name]),v);
     case 'lead':return sel(D.leads.map(x=>[x.id,`${x.name}${x.phone?' · '+x.phone:''}`]),v);
     case 'campaign':return sel(D.campaigns.map(x=>[x.id,`${x.name}${x.channel?' · '+x.channel:''}`]),v);
@@ -1002,6 +1002,13 @@ const shpOf=pid=>pid&&SHP.d?(SHP.d.list||[]).filter(x=>x.project===pid):[];
 const shpPerson=uid=>{if(!uid||!SHP.d)return null;for(const x of SHP.d.list||[]){const p=(x.people||[]).find(y=>y.id===uid);if(p)return {...p,orgName:x.orgName,org:x.org};}return null;};
 const shpCompanies=pid=>{const xs=shpOf(pid);if(!xs.length)return [];const seen=new Set();return [[SHP.d.me,SHP.d.meName||orgName()],...xs.map(x=>[x.org,x.orgName])].filter(([o])=>!seen.has(o)&&seen.add(o));};
 const orgNm=o=>{if(!o)return '';if(SHP.d&&o===SHP.d.me)return SHP.d.meName||orgName();const x=((SHP.d&&SHP.d.list)||[]).find(y=>y.org===o);return x?x.orgName:'Other company';};
+/* the "Assigned to" box of a task form: people of both companies in a shared project, and which company does it */
+function whoBoxHtml(pid,sel,forOrg){try{shpLoad();}catch(_){}S._whoPid=pid||null;let h;try{h=whoChecks(sel,'whof');}finally{S._whoPid=null;}
+  const co=shpCompanies(pid);
+  return (co.length?`<label class="code" style="display:flex;gap:6px;align-items:center;margin-bottom:6px">Company doing this<select data-forg aria-label="Company doing this"><option value="">— not set</option>${co.map(([o,n])=>`<option value="${esc(o)}" ${forOrg===o?'selected':''}>${esc(n)}</option>`).join('')}</select></label><div class="code" style="margin-bottom:4px">People of both companies</div>`:'')+h;}
+/* changing the project in a task form refreshes the people list (the other company's people appear for a shared project) */
+document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='f-project')return;const box=document.getElementById('f-who');if(!box||!box.querySelector('[data-whobox],[data-forg]')&&!box.querySelector('input[name=whof]'))return;
+  const sel=whoPicked(box,'whof'),co=(box.querySelector('[data-forg]')||{}).value;box.innerHTML=whoBoxHtml(t.value,sel,co);});
 const coPill=t=>t&&t.forOrg?`<span class="pill p-blue co-pill" title="Company doing this">${ico('building-2')}${esc(orgNm(t.forOrg))}</span>`:'';
 function whoPeople(extra){const L=(typeof schPeople==='function'?schPeople():[]).map(p=>[p.account,p.name]);const src=L.length?L:D.members.map(m=>[m.id,nm(m.id)]);
   (extra||[]).forEach(u=>{if(u&&!src.some(p=>p[0]===u))src.push([u,pnm(u)]);});return src;}
@@ -2385,6 +2392,7 @@ async function cloudEnter(user,orgId,mems,pre0){
     if(loaded.size===COLS.length&&!S.ready){S.ready=true;S.authStep=null;S.view=homeView();cloudAfterLoad();AI.gemini=true;{const f=document.getElementById('aiFab');f.hidden=false;document.getElementById('aiFabIco').innerHTML=ico('sparkles');}render();}refresh();}));
 }
 async function cloudAfterLoad(){
+  try{shpLoad(true);}catch(_){}   // people of the other company in shared projects, ready before any task form opens
   /* make sure the signed-in person has a Team card linked to their login */
   const me=CLOUD.user;
   if(isSuperAdmin())return;   // the BuildMitr admin is not added to each organisation's team
@@ -6755,7 +6763,7 @@ document.addEventListener('submit',async e=>{
     if(f.t==='files'){body[f.k]=DRAFT.files[f.k]||[];continue;}
     if(f.t==='location'){body[f.k]=DRAFT.loc||null;continue;}
     if(f.t==='tplmulti'){const box=document.getElementById('f-'+f.k);body[f.k]=box?[...box.querySelectorAll('input:checked')].map(x=>x.value):[];continue;}
-    if(f.t==='member'&&f.multi){const box=document.getElementById('f-'+f.k);if(box){Object.assign(body,whoSet(whoPicked(box,'whof')));}continue;}
+    if(f.t==='member'&&f.multi){const box=document.getElementById('f-'+f.k);if(box){Object.assign(body,whoSet(whoPicked(box,'whof')));const co=box.querySelector('[data-forg]');if(co)body.forOrg=co.value;}continue;}
     if(f.t==='projects'){const box=document.getElementById('f-'+f.k);body[f.k]=box?[...box.querySelectorAll('input:checked')].map(x=>x.value):[];continue;}
     let v=(document.getElementById('f-'+f.k)||{}).value;v=typeof v==='string'?v.trim():v;
     if((f.t==='number'||f.t==='money')&&v!=='')v=+v;
