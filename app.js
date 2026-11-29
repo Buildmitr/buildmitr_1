@@ -5197,8 +5197,8 @@ function calItems(from,to){
   const inP=r=>inProj(r)||(r.who||[]).includes(ME.id);
   (D.cal||[]).filter(c=>inP(c)&&(calWhoOK(c.who)||(!calAll()&&c.by===ME.id))).forEach(c=>days.forEach(d=>{if(calOn(c,d))out.push({src:'cal',id:c.id,c,date:d,title:c.title,project:c.project,who:c.who||[],kind:c.kind,time:c.time});}));
   if(CAL.sched)[['tasks','Site'],['dtasks','Design']].forEach(([col,lab])=>{if(!canView(col==='tasks'?'schedule':'designsched')&&!canView(col))return;
-    (D[col]||[]).filter(t=>!t.calId&&inProj(t)&&t.status!=='Completed'&&(t.start||t.due)&&calWhoOK(t.who?[t.who]:[])).forEach(t=>{const a=t.start||t.due,b=t.due&&t.due>=a?t.due:a;
-      days.forEach(d=>{if(d>=a&&d<=b)out.push({src:col,id:t.id,date:d,title:t.title,project:t.project,who:t.who?[t.who]:[],kind:lab+' schedule',first:d===a||d===from,last:d===b});});});});
+    (D[col]||[]).filter(t=>!t.calId&&inProj(t)&&t.status!=='Completed'&&(t.start||t.due)&&calWhoOK(whoAll(t))).forEach(t=>{const a=t.start||t.due,b=t.due&&t.due>=a?t.due:a;
+      days.forEach(d=>{if(d>=a&&d<=b)out.push({src:col,id:t.id,date:d,title:t.title,project:t.project,who:whoAll(t),kind:lab+' schedule',first:d===a||d===from,last:d===b});});});});
   return out;}
 function calLeaves(d){return (D.leave||[]).filter(l=>l.status==='Approved'&&l.from<=d&&(l.to||l.from)>=d);}
 function calLoad(d){const m={};calItems(d,d).forEach(x=>x.who.forEach(u=>m[u]=(m[u]||0)+1));return m;}
