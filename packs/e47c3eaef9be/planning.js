@@ -1,5 +1,13 @@
-/* bm-build:835055f6712d */
+/* bm-build:e47c3eaef9be */
 /* BuildMitr page code: planning */
+function whoPickOpen(ids){ids=ids.filter(id=>TS().some(t=>t.id===id));if(!ids.length)return;const one=ids.length===1,t=one?TS().find(x=>x.id===ids[0]):null;
+  document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="whoPickForm" data-ids="${esc(ids.join(','))}">
+   <div class="pane-h"><h2>${one?'Assign activity':`Assign ${ids.length} activities`}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+   <div class="pane-b" style="display:grid;gap:10px"><p class="code">${one?esc(t.title||''):`${ids.length} selected activities`} — tick everyone who should work on ${one?'it':'them'}. Each person sees it in their own work list.</p>
+    ${whoChecks(one?whoAll(t):[],'whoc')}
+    ${one?'':`<label class="code" style="display:flex;gap:6px;align-items:center"><input type="radio" name="whomode" value="add" checked style="width:auto">Add these people (keep the people already assigned)</label><label class="code" style="display:flex;gap:6px;align-items:center"><input type="radio" name="whomode" value="set" style="width:auto">Replace — only these people (none ticked = unassign)</label>`}
+   </div>
+   <div class="pane-f"><button class="btn pri">${ico('check')}<span>Save</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;}
 function setRows(rows,source){
   rows=rows.filter(r=>r&&Object.values(r).some(v=>String(v??'').trim()!==''));
   IMP.rows=rows;IMP.source=source;IMP.cols=[...new Set(rows.flatMap(r=>Object.keys(r)))];IMP.map={};
@@ -343,7 +351,7 @@ function schedEdit(id){
     <div class="grid2" style="gap:10px"><label>Start<input type="date" name="start" value="${esc(t.start||'')}"></label><label>Finish<input type="date" name="due" value="${esc(t.due||'')}"></label></div>
     <div class="grid2" style="gap:10px"><label>Progress %<input name="progress" inputmode="numeric" value="${esc(t.progress??'')}"></label>
       <label>Status<select name="status">${MOD.tasks.fields.find(f=>f.k==='status').o.map(o=>`<option ${t.status===o?'selected':''}>${o}</option>`).join('')}</select></label></div>
-    <label>Assigned to<select name="who"><option value="">—</option>${D.members.map(m=>`<option value="${esc(m.id)}" ${t.who===m.id?'selected':''}>${esc(nm(m.id))}</option>`).join('')}</select></label>
+    <div><div class="code" style="margin-bottom:4px">Assigned to — tick one or more people</div>${whoChecks(whoAll(t),'whoc')}</div>
     <label>Resource / gang<input name="resource" value="${esc(t.resource||'')}"></label>
     <label>If the finish date changes<select name="mode"><option value="linked" ${hasLinks?'selected':''}>Move the linked activities that follow (${hasLinks})</option><option value="later" ${hasLinks?'':'selected'}>Move all later activities of this project</option><option value="none">Move only this activity</option></select></label>
     <label>Notes<textarea name="notes" rows="3">${esc(t.notes||'')}</textarea></label>

@@ -1,4 +1,4 @@
-/* bm-build:835055f6712d */
+/* bm-build:e47c3eaef9be */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -48,6 +48,7 @@ function vAdminPanel(){
      <button class="btn" data-go="roleaccess">${ico('shield')}<span>Role access — what each role can see</span></button>
      <button class="btn" data-go="team">${ico('users')}<span>Team list</span></button>
      <button class="btn" data-go="settings">${ico('settings')}<span>Company settings</span></button>
+     <button class="btn" data-go="customize">${ico('sliders-horizontal')}<span>Customize app</span></button>
      <button class="btn" data-go="audit">${ico('history')}<span>Change history</span></button></div></div>`+
   (S.cloud?`<div class="box"><div class="box-h">${ico('sparkles')}<h2>AI assistant</h2></div><div id="aiAdminBox"><div class="srow"><span class="code">Loading…</span></div></div></div>`:'')+
   `<div class="box"><div class="box-h">${ico('lock')}<h2>How people sign in</h2></div><div class="srow"><span class="code" style="white-space:normal">New people enter email, name, role and mobile. Their 6-digit code is emailed only to the admin; when you share it, they join with the role they chose. After that they sign in with their own email and password. Forgot password? They ask you for a new code. Removing someone from the team ends their access and deletes their password.</span></div></div>`;

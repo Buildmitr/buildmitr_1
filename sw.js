@@ -1,7 +1,7 @@
 // BuildMitr offline support: keeps the app and its helper libraries on the phone
-const VER='buildmitr-v103',BUILD='38f764050136';   // BUILD is written by the website build on every deploy
+const VER='buildmitr-v103',BUILD='e47c3eaef9be';   // BUILD is written by the website build on every deploy
 const CACHE=VER+'-'+BUILD;
-const PACKS=["./packs/38f764050136/admin.js", "./packs/38f764050136/ai.js", "./packs/38f764050136/cameras.js", "./packs/38f764050136/chat.js", "./packs/38f764050136/drawings.js", "./packs/38f764050136/estimates.js", "./packs/38f764050136/extras.js", "./packs/38f764050136/forms.js", "./packs/38f764050136/library.js", "./packs/38f764050136/marketing.js", "./packs/38f764050136/meetings.js", "./packs/38f764050136/office.js", "./packs/38f764050136/planning.js", "./packs/38f764050136/reports.js"];   // the other pages' code files — written by the website build
+const PACKS=["./packs/e47c3eaef9be/admin.js", "./packs/e47c3eaef9be/ai.js", "./packs/e47c3eaef9be/cameras.js", "./packs/e47c3eaef9be/chat.js", "./packs/e47c3eaef9be/drawings.js", "./packs/e47c3eaef9be/estimates.js", "./packs/e47c3eaef9be/extras.js", "./packs/e47c3eaef9be/forms.js", "./packs/e47c3eaef9be/library.js", "./packs/e47c3eaef9be/marketing.js", "./packs/e47c3eaef9be/meetings.js", "./packs/e47c3eaef9be/office.js", "./packs/e47c3eaef9be/planning.js", "./packs/e47c3eaef9be/reports.js"];   // the other pages' code files — written by the website build
 const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./reports.js','./manifest.json'].concat(PACKS);
 const CORE_SET=new Set(CORE.map(p=>new URL(p,self.location).pathname));
 // a new version is saved only when the page, the app code and every page file are from the same build (checked by their build mark)
