@@ -1,10 +1,10 @@
-/* bm-build:1a0b54cd715c */
+/* bm-build:bb883e2458b7 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='1a0b54cd715c';
+const BM_BUILD='bb883e2458b7';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -84,6 +84,7 @@ const MOD={
   team:{label:'Team',te:'టీమ్',icon:'users',noProject:true,actions:['call','invite'],fields:[
     {k:'name',l:'Name',t:'text',req:1,list:1},{k:'phone',l:'Mobile (WhatsApp)',t:'text',req:1,list:1},{k:'email',l:'Email',t:'text'},
     {k:'role',l:'Role',t:'select',o:['Admin','Project manager','Site engineer','Supervisor','Accountant','Storekeeper','Architect','Structural engineer','Sub-contractor','Marketing','Client'],req:1,list:1},
+    {k:'jtitle',l:'Job title',t:'text',list:1},
     {k:'access',l:'Access',t:'select',o:['Full access','Add & edit entries','View only'],req:1,list:1},
     {k:'projects',l:'Projects',t:'projects',list:1},{k:'account',l:'Linked app account (after they open the app)',t:'member',list:1},
     {k:'status',l:'Status',t:'select',o:['Invited','Active','Inactive'],list:1}]},
@@ -273,7 +274,7 @@ const NFX={i:new Intl.NumberFormat('en-IN'),n:new Intl.NumberFormat('en-IN',{max
 const inr=n=>'₹'+NFX.i.format(Math.round(+n||0));
 const num=n=>NFX.n.format(+n||0);
 const cusTxt=v=>String(v).replace(/[<>"'`]/g,'');   // a company's own names are plain text
-const label=k=>{const c=UIC().lbl;return c&&c[k]?cusTxt(c[k]):label0(k);};
+const label=k=>{const c=UIC().lbl;return c&&c[k]?cusTxt(c[k]):(TP().lbl[k]||label0(k));};
 const label0=k=>{if(LANG==='hi'&&HI[k])return HI[k];if(LANG==='te'&&TE_X[k])return TE_X[k];const m=MOD[k];if(m)return LANG==='te'?m.te:m.label;for(const g of NAV)for(const it of g.items)if(it[0]===k&&it[2])return LANG==='te'?it[3]:it[2];return k;};
 const icon=k=>MOD[k]?MOD[k].icon:(NAV.flatMap(g=>g.items).find(i=>i[0]===k)||[])[1];
 
@@ -479,7 +480,7 @@ function side(){
   const NE=navEff();
   NE.forEach(g=>{if(g.g&&g.items.some(i=>i[0]===S.view)&&!OPENG.has('auto:'+S.view)){OPENG.add(g.g);const sp=SUPER.find(x=>x.groups.includes(g.g));if(sp)OPENG.add(sp.name);OPENG.add('auto:'+S.view);}});
   const navBtn=k=>`<button class="nav ${S.view===k?'on':''}" data-go="${k}" title="${esc(label(k))}">${ico(icon(k))}<span class="lbl">${esc(label(k))}</span>${k==='messages'?(()=>{const c=chatUnread();return c?`<span class="nbadge">${c}</span>`:'';})():''}</button>`;
-  let h=`<div class="side-top"><span class="brand">BuildMitr</span><button class="burger" id="burger" title="${COLLAPSED?'Open menu':'Collapse menu'}" aria-label="${COLLAPSED?'Open menu':'Collapse menu'}" aria-expanded="${!COLLAPSED}">${ico('menu')}</button></div><div class="org">${esc(orgName())}</div><div class="uibadge">${esc(UI_NAME[uiOf()])}${S.viewAs?' · preview':''}</div>`;
+  let h=`<div class="side-top"><span class="brand">BuildMitr</span><button class="burger" id="burger" title="${COLLAPSED?'Open menu':'Collapse menu'}" aria-label="${COLLAPSED?'Open menu':'Collapse menu'}" aria-expanded="${!COLLAPSED}">${ico('menu')}</button></div><div class="org">${esc(orgName())}</div><div class="uibadge">${esc((TP().uiName[uiOf()]||UI_NAME[uiOf()]))}${S.viewAs?' · preview':''}</div>`;
   const okItem=k=>navHidden(k)?false:k==='alerts'?false:UI_ONLY[k]?(uiOf()===UI_ONLY[k]&&canView(k)):k==='dashboard'&&['site','design'].includes(uiOf())?false:canView(k);
   const grpHtml=(g0,cls='')=>{const g={...g0,items:g0.items.filter(i=>okItem(i[0]))};if(!g.items.length)return '';const open=OPENG.has(g.g),active=g.items.some(i=>i[0]===S.view);
     return `<button class="gh ${cls} ${open?'open':''} ${active?'has':''}" data-grp="${esc(g.g)}" aria-expanded="${open}" title="${esc(trG(g.g))}">${ico(GROUP_ICON[g.g]||'folder')}<span class="lbl">${esc(trG(g.g))}</span>${ico('chevron-down','i chev')}</button>${open?`<div class="subs">${g.items.map(([k])=>navBtn(k)).join('')}</div>`:''}`;};
@@ -531,7 +532,7 @@ function cell(f,r){
     case 'workrows':{const ph=(Array.isArray(v)?v:[]).flatMap(wrPh);const t=[...new Set((Array.isArray(v)?v:[]).filter(x=>x&&x.work).map(x=>x.trade||'Other'))];return t.length?esc(t.join(', '))+(ph.length?` <span class="code">· ${ph.length} 📷</span>`:''):'—';}
     case 'matrows':return (v||[]).length?`${v.length} item${v.length>1?'s':''}`:'—';
     case 'photos':{const ph=Array.isArray(v)?v:[];return ph.length?`<div class="thumbs">${ph.map((id,i)=>i<3?`<a href="/_blob/${esc(id)}" target="_blank" rel="noopener"><img src="/_blob/${esc(id)}" alt="" loading="lazy"></a>`:i===3?`<a class="th-more" data-img href="/_blob/${esc(id)}" target="_blank" rel="noopener" aria-label="Photo 4 of ${ph.length}">+${ph.length-3}</a>`:`<a hidden data-img href="/_blob/${esc(id)}"></a>`).join('')}</div>`:'—';}
-    case 'select':return v?(STATUS_PILL[v]?`<span class="pill ${STATUS_PILL[v]}">${esc(v)}</span>`:esc(v)):'—';
+    case 'select':return v?(STATUS_PILL[v]?`<span class="pill ${STATUS_PILL[v]}">${esc(v)}</span>`:esc(f.k==='role'?roleLbl(v):v)):'—';
     case 'textarea':return v?esc(String(v).length>90?String(v).slice(0,90)+'…':v):'—';
     default:return esc(v||'—');
   }
@@ -730,8 +731,50 @@ function vDashboard(){
 /* ================= Customize app (admin: menus, home screen — the same for everyone in the company) ================= */
 /* the company's own layout is kept in org/main → ui; nothing is deleted: a hidden menu or card is only hidden */
 const UIC=()=>{try{return ((typeof D!=='undefined'&&D.org&&D.org.find(o=>o.id==='main'))||{}).ui||{};}catch(_){return {};}};
+/* ---- Company type: what the company does sets the menus, words, roles, schedule stages and calendar work it starts with.
+   Chosen by the company's admin (Customize app → Company type) or by the BuildMitr admin (Organisations). A company may have several types.
+   It only sets starting choices: anything the admin shows / hides / renames in Customize app wins, and no data is ever removed. */
+const ORG_TYPES=[['arch','Architectural design','Design studio: drawings, design schedule, approvals, client presentations'],
+  ['struct','Structural design','Structural consultancy: analysis, structural drawings, site checks'],
+  ['construct','Construction','Building on site: schedule, material, labour, equipment, daily reports'],
+  ['pm','Project management','Running projects for clients: schedule, budget, payments, quality'],
+  ['mkt','Digital marketing','Agency work: content schedule (script, shoot, edit, posting), campaigns, client approvals']];
+const SITE_ONLY=['cctv','cameras','inventory','po','received','requests','issue','returned','consumed','attbulk','labour','attendance','wages','advances','vlabour','workupd','equipment','equiplog','dpr','boq','schedule','planner','budget','budgetva','estimator','packages'];
+const TYPE_PRE={
+  arch:{hide:SITE_ONLY,ds:'def',cal:['Design work','Site visit','Meeting','Client presentation','Approval / submission','Office work','Other'],
+    roleHide:['Storekeeper','Supervisor','Sub-contractor'],home:{sec:['site'],list:['dpr','req'],tile:['Workers on site today','Material requests pending','Equipment hours today']}},
+  struct:{hide:SITE_ONLY,ds:['Project management','Analysis & design','Foundation','Columns','Beams & slabs','Staircase & others','Site checks'],
+    cal:['Design work','Site visit','Inspection / checking','Meeting','Approval / submission','Office work','Other'],
+    roleHide:['Storekeeper','Supervisor','Sub-contractor'],home:{sec:['site'],list:['dpr','req'],tile:['Workers on site today','Material requests pending','Equipment hours today']}},
+  construct:{hide:[]},pm:{hide:[]},
+  mkt:{hide:[...SITE_ONLY,'survey','changes','drawlib','milestones'],
+    lbl:{designsched:'Content schedule',projects:'Client projects',desk:'Creative desk',tasks:'Tasks',issues:'Client feedback',content:'Content library',documents:'Files & briefs'},
+    glbl:{'Planning':'Content planning','Progress & quality':'Work & feedback','Library':'Clients & files'},
+    ds:['Strategy & planning','Script & copy','Shoot','Design','Editing','Client review','Posting & ads','Reports'],
+    cal:['Script discussion','Shoot','Editing','Design','Client review','Posting','Ads campaign','Meeting','Reporting','Other'],
+    roleHide:['Site engineer','Supervisor','Storekeeper','Sub-contractor','Structural engineer','Draftsman','Senior architect'],
+    roleLbl:{'Project manager':'Account manager','Architect':'Creative (designer / editor / writer)','Marketing':'Social media & ads'},uiName:{design:'Creative desk'},
+    home:{sec:['site'],list:['dpr','req'],tile:['Workers on site today','Material requests pending','Equipment hours today']}}};
+const MKT_KINDS=['Script discussion','Shoot','Editing','Design','Client review','Posting','Ads campaign','Reporting','Client presentation'];   // calendar kinds that are design-schedule work
+const orgTypes=()=>{try{const t=((D.org&&D.org.find(o=>o.id==='main'))||{}).types;return Array.isArray(t)?t.filter(x=>Object.prototype.hasOwnProperty.call(TYPE_PRE,x)):[];}catch(_){return [];}};
+let TPC={k:null,v:null};
+function TP(){const ts=orgTypes(),k=ts.join(',');if(TPC.k===k)return TPC.v;TPC={k,v:TPof(ts)};return TPC.v;}
+function TPof(ts){
+  const P=ts.map(t=>TYPE_PRE[t]),all=(f,d)=>P.map(x=>x[f]||d);
+  const inter=ls=>ls.length?ls.reduce((a,b)=>a.filter(x=>b.includes(x))):[];
+  const uniq=ls=>{const o=[];ls.flat().forEach(x=>{if(!o.includes(x))o.push(x);});const i=o.indexOf('Other');if(i>=0){o.splice(i,1);o.push('Other');}return o;};
+  const mrg=f=>P.length===1?Object.assign({},P[0][f]||{}):{};   // names (e.g. marketing words) only when the company does just that one kind of work
+  const hm=g=>inter(P.map(x=>(x.home||{})[g]||[]));
+  const v=ts.length?{types:ts,hide:new Set(inter(all('hide',[]))),lbl:mrg('lbl'),glbl:mrg('glbl'),roleLbl:mrg('roleLbl'),uiName:mrg('uiName'),roleHide:inter(all('roleHide',[])),
+    ds:P.some(x=>x.ds)?uniq(P.filter(x=>x.ds).map(x=>x.ds==='def'?DS_SEC_DEF0:x.ds)):null,cal:P.some(x=>x.cal)?uniq(P.map(x=>x.cal||CAL_KINDS0)):null,home:{sec:hm('sec'),list:hm('list'),tile:hm('tile')}}
+    :{types:[],hide:new Set(),lbl:{},glbl:{},roleLbl:{},uiName:{},roleHide:[],ds:null,cal:null,home:{sec:[],list:[],tile:[]}};
+  return v;}
+const DS_SEC_DEF0=['Project management','Architecture','Structure','3D views','MEP','Interiors'];
+const CAL_KINDS0=['Site work','Design work','Site visit','Meeting','Inspection / checking','Concrete pour','Material delivery','Client payment','Approval / submission','Office work','Other'];
+const typeHid=k=>TP().hide.has(k)&&!((UIC().nav||{}).show||[]).includes(k);
+const roleLbl=r=>TP().roleLbl[r]||r;
 const NAV_KEEP=new Set(['settings']);   // always in the menu, so the admin can always get back to Customize
-const navHidden=k=>!NAV_KEEP.has(k)&&((UIC().nav||{}).hide||[]).includes(k);
+const navHidden=k=>!NAV_KEEP.has(k)&&(((UIC().nav||{}).hide||[]).includes(k)||typeHid(k));
 function navEff(ui){const u=(ui||UIC()).nav||{},mv=u.move||{},ord=u.order||{};
   const all=NAV.flatMap(g=>g.items),gs=new Set(NAV.map(g=>g.g));
   const out=NAV.map(g=>({...g,items:g.items.filter(i=>!(mv[i[0]]!==undefined&&gs.has(mv[i[0]])&&mv[i[0]]!==g.g))}));
@@ -741,9 +784,9 @@ function navEff(ui){const u=(ui||UIC()).nav||{},mv=u.move||{},ord=u.order||{};
 const HOME_SECS=[['notices','Notices'],['site','Site location & cameras'],['suggest','Suggestions'],['owner','Owner summary'],['week','This week'],['mkt','Marketing summary'],['tiles','Number tiles'],['quotes','Quotations'],['review','Waiting for your review'],['flow','Approvals'],['cal','Calendar'],['lists','Lists: reports, issues, tasks, requests']];
 const HOME_LISTS=[['dpr','Latest daily reports'],['issues','Open issues'],['tasks','Tasks due soon'],['req','Pending material requests']];
 const HOME_TILES=['Open tasks','Open issues','Workers on site today','Material requests pending','Received from clients','Paid out','Due on invoices','Lead follow-ups due','Equipment hours today'];
-function homeOrder(grp,keys){const h=UIC().home||{},o=h[grp+'Order']||[],hide=h[grp+'Hide']||[];
+function homeOrder(grp,keys){const h=UIC().home||{},o=h[grp+'Order']||[],sh=h[grp+'Show']||[],hide=[...(h[grp+'Hide']||[]),...(TP().home[grp]||[]).filter(k=>!sh.includes(k))];
   return keys.filter(k=>!hide.includes(k)).sort((a,b)=>{const ia=o.indexOf(a),ib=o.indexOf(b);return (ia<0?900+keys.indexOf(a):ia)-(ib<0?900+keys.indexOf(b):ib);});}
-const tileOff=l=>{const h=(UIC().home||{}).tileHide;if(!h||!h.length)return false;return h.includes(String(l).replace(/<[^>]*>/g,'').split(' · ')[0].trim());};
+const tileOff=l=>{const H=UIC().home||{},sh=H.tileShow||[],h=[...(H.tileHide||[]),...TP().home.tile.filter(t=>!sh.includes(t))];if(!h.length)return false;return h.includes(String(l).replace(/<[^>]*>/g,'').split(' · ')[0].trim());};
 /* the editor works on a copy (CUS) until the admin taps Save */
 let CUS=null,CUSB='';   // CUSB: the saved layout the copy was made from
 const cusNavGroups=()=>navEff(CUS);
@@ -753,7 +796,8 @@ function vCustomize(){
   {const cur=JSON.stringify(UIC());if(!CUS||JSON.stringify(CUS)===CUSB){CUS=JSON.parse(cur);CUS.nav=CUS.nav||{};CUS.home=CUS.home||{};CUSB=JSON.stringify(CUS);}}   // no unsaved edits: always start from the latest saved layout
   const tab=S.cusTab||'menu';const u=CUS;
   const dirty=JSON.stringify(CUS)!==CUSB;
-  const tabs=[['menu','Menu'],['home','Home screen']].map(([k,l])=>`<button class="fchip ${tab===k?'on':''}" data-custab="${k}">${l}</button>`).join('');
+  const tabs=[['type','Company type'],['menu','Menu'],['home','Home screen']].map(([k,l])=>`<button class="fchip ${tab===k?'on':''}" data-custab="${k}">${l}</button>`).join('');
+  if(tab==='type')return header('Customize app')+`<div class="box cus-bar"><div class="fchips">${tabs}</div></div>`+cusTypeHtml();
   const bar=`<div class="box cus-bar"><div class="fchips">${tabs}</div><span class="code" style="flex:1">${dirty?'Unsaved changes':'Everyone in your company sees this layout.'}</span>
     <button class="btn" data-cusreset="${tab}">${ico('rotate-ccw')}Back to default</button><button class="btn pri" id="cusSave" ${dirty?'':'disabled'}>${ico('save')}Save</button></div>`;
   let body='';
@@ -763,12 +807,14 @@ function vCustomize(){
     body=gs.map(g=>{if(!g.items.length&&!g.g)return '';
       return `<div class="box cus-g"><div class="box-h">${ico(GROUP_ICON[g.g]||'folder')}${g.g?`<input class="cus-gname" data-cusglbl="${esc(g.g)}" value="${esc(glbl[g.g]||'')}" placeholder="${esc(trG0(g.g))}" aria-label="Group name for ${esc(g.g)}">`:'<h2>Top of menu</h2>'}<span class="code">${g.items.length} item${g.items.length===1?'':'s'}</span></div>
       ${g.items.map((it,i)=>{const k=it[0],base=label0(k);const off=hide.includes(k)&&!NAV_KEEP.has(k);
-        return `<div class="cus-row ${off?'off':''}"><span class="cus-mv"><button class="btn sm ghost" data-cusmv="${esc(g.g||'_')}|${k}|-1" ${i?'':'disabled'} aria-label="Move up">${ico('arrow-up')}</button><button class="btn sm ghost" data-cusmv="${esc(g.g||'_')}|${k}|1" ${i<g.items.length-1?'':'disabled'} aria-label="Move down">${ico('arrow-down')}</button></span>${ico(icon(k)||'circle')}
+        const tOff=TP().hide.has(k)&&!(u.nav.show||[]).includes(k)&&!NAV_KEEP.has(k);const off2=off||tOff;
+        return `<div class="cus-row ${off2?'off':''}"><span class="cus-mv"><button class="btn sm ghost" data-cusmv="${esc(g.g||'_')}|${k}|-1" ${i?'':'disabled'} aria-label="Move up">${ico('arrow-up')}</button><button class="btn sm ghost" data-cusmv="${esc(g.g||'_')}|${k}|1" ${i<g.items.length-1?'':'disabled'} aria-label="Move down">${ico('arrow-down')}</button></span>${ico(icon(k)||'circle')}
           <input data-cuslbl="${k}" value="${esc(lbl[k]||'')}" placeholder="${esc(base)}" aria-label="Name for ${esc(base)}">
           ${g.g?`<select data-cusmove="${k}" aria-label="Group for ${esc(base)}">${gOpts.map(x=>`<option value="${esc(x)}" ${x===g.g?'selected':''}>${esc(glbl[x]||x)}</option>`).join('')}</select>`:''}
-          <label class="cus-sw">${NAV_KEEP.has(k)?'<span class="code">Always shown</span>':`<input type="checkbox" data-cushide="${k}" ${off?'':'checked'}> Show`}</label></div>`;}).join('')}</div>`;}).join('');
+          <label class="cus-sw">${NAV_KEEP.has(k)?'<span class="code">Always shown</span>':`<input type="checkbox" data-cushide="${k}" ${off2?'':'checked'}> Show${TP().hide.has(k)?' <span class="code" title="Hidden at the start for your company type">· type</span>':''}`}</label></div>`;}).join('')}</div>`;}).join('');
   }else{
-    const sh=u.home.secHide||[],th=u.home.tileHide||[],lh=u.home.listHide||[];
+    const hid=(g,own)=>[...own,...(TP().home[g]||[]).filter(k=>!(u.home[g+'Show']||[]).includes(k))];
+    const sh=hid('sec',u.home.secHide||[]),th=hid('tile',u.home.tileHide||[]),lh=hid('list',u.home.listHide||[]);
     const ordered=(grp,list)=>{const o=u.home[grp+'Order']||[];return list.slice().sort((a,b)=>{const ia=o.indexOf(a[0]),ib=o.indexOf(b[0]);return (ia<0?900+list.indexOf(a):ia)-(ib<0?900+list.indexOf(b):ib);});};
     const rows=(grp,list,hid)=>ordered(grp,list).map(([k,l],i,arr)=>`<div class="cus-row ${hid.includes(k)?'off':''}"><span class="cus-mv"><button class="btn sm ghost" data-cushmv="${grp}|${k}|-1" ${i?'':'disabled'} aria-label="Move up">${ico('arrow-up')}</button><button class="btn sm ghost" data-cushmv="${grp}|${k}|1" ${i<arr.length-1?'':'disabled'} aria-label="Move down">${ico('arrow-down')}</button></span><span style="flex:1">${esc(l)}</span><label class="cus-sw"><input type="checkbox" data-cushhide="${grp}|${k}" ${hid.includes(k)?'':'checked'}> Show</label></div>`).join('');
     body=`<div class="box"><div class="box-h">${ico('layout-dashboard')}<h2>Home screen cards</h2><span class="code">Order from top to bottom</span></div>${rows('sec',HOME_SECS,sh)}</div>
@@ -777,9 +823,26 @@ function vCustomize(){
   }
   return header('Customize app')+`<div class="note">${ico('sliders-horizontal')}<span>Rename, hide and reorder what your team sees. Hidden items are only hidden — no data is removed, and you can show them again any time.</span></div>`+bar+body;
 }
+const TYPE_SEL={v:null};
+function cusTypeHtml(){const cur=TYPE_SEL.v||orgTypes();const pv=TPof(cur.filter(x=>TYPE_PRE[x]));
+  const hid=[...pv.hide].filter(k=>NAV.some(g=>g.items.some(i=>i[0]===k))).map(k=>label0(k));
+  return `<div class="note">${ico('building-2')}<span>Choose what your company does. BuildMitr then shows the menus, work stages, roles and calendar work that fit — tick more than one if you do several things. Nothing is deleted, and you can still show, hide or rename anything in the Menu and Home screen tabs.</span></div>
+  <div class="box"><div class="box-h">${ico('briefcase')}<h2>What does ${esc(orgName())} do?</h2></div>
+  ${ORG_TYPES.map(([k,l,d])=>`<label class="cus-row" style="align-items:flex-start"><input type="checkbox" data-otype="${k}" ${cur.includes(k)?'checked':''} style="width:auto;margin-top:3px"><span style="flex:1"><b>${esc(l)}</b><br><span class="code">${esc(d)}</span></span></label>`).join('')}
+  <div class="srow"><span class="code" style="flex:1">${JSON.stringify(cur)!==JSON.stringify(orgTypes())?'Unsaved change — tap Save. ':''}${cur.length?'':'No type chosen: everything is shown, as now.'}</span><button class="btn pri" id="otypeSave" ${JSON.stringify(cur)===JSON.stringify(orgTypes())?'disabled':''}>${ico('save')}<span>Save company type</span></button></div></div>
+  ${cur.length?`<div class="box"><div class="box-h">${ico('eye')}<h2>What your team will see</h2></div>
+    <div class="srow" style="display:block"><b>Hidden from the menu</b><div class="code">${hid.length?esc(hid.join(', ')):'Nothing — all menus are shown.'}</div></div>
+    ${pv.ds?`<div class="srow" style="display:block"><b>${esc(pv.lbl.designsched||'Design schedule')} stages</b><div class="code">${esc(pv.ds.join(' → '))}</div></div>`:''}
+    ${pv.cal?`<div class="srow" style="display:block"><b>Calendar work types</b><div class="code">${esc(pv.cal.join(', '))}</div></div>`:''}
+    ${Object.keys(pv.roleLbl).length||pv.roleHide.length?`<div class="srow" style="display:block"><b>Team roles</b><div class="code">${esc(MOD.team.fields.find(f=>f.k==='role').o.filter(r=>!pv.roleHide.includes(r)).map(r=>pv.roleLbl[r]||r).join(', '))}</div></div>`:''}
+    ${Object.keys(pv.lbl).length?`<div class="srow" style="display:block"><b>Names</b><div class="code">${esc(Object.entries(pv.lbl).filter(([k,v])=>label0(k)!==v).map(([k,v])=>label0(k)+' → '+v).join(', '))}</div></div>`:''}</div>`:''}`;}
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.otype===undefined||S.view!=='customize')return;const cur=new Set(TYPE_SEL.v||orgTypes());t.checked?cur.add(t.dataset.otype):cur.delete(t.dataset.otype);TYPE_SEL.v=ORG_TYPES.map(x=>x[0]).filter(k=>cur.has(k));render();});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#otypeSave');if(!b||S.view!=='customize'||!isAdmin())return;const types=(TYPE_SEL.v||orgTypes()).slice();b.disabled=true;
+  const ok=await write(()=>db.doc('org/main').update({types}),'Saved — the app now fits '+(types.length?types.map(k=>(ORG_TYPES.find(x=>x[0]===k)||[])[1]).join(' + '):'every kind of work'));
+  if(ok){const m=D.org.find(o=>o.id==='main');if(m)m.types=types;TPC={k:null,v:null};TYPE_SEL.v=null;audit('edited','org','main','Company type: '+(types.join(', ')||'none'));render();}else b.disabled=false;});
 function cusMove(arr,k,d){const i=arr.indexOf(k),j=i+d;if(i<0||j<0||j>=arr.length)return arr;const a=arr.slice();a[i]=a[j];a[j]=k;return a;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-custab],[data-cusmv],[data-cushmv],[data-cusreset],#cusSave');if(!b||S.view!=='customize')return;const ds=b.dataset;
-  if(ds.custab){S.cusTab=ds.custab;render();return;}
+  if(ds.custab){S.cusTab=ds.custab;TYPE_SEL.v=null;render();return;}
   if(ds.cusmv){const [g,k,d]=ds.cusmv.split('|');const gs=cusNavGroups();const grp=gs.find(x=>(x.g||'_')===g);if(!grp)return;CUS.nav.order=CUS.nav.order||{};CUS.nav.order[g]=cusMove(grp.items.map(i=>i[0]),k,+d);render();return;}
   if(ds.cushmv){const [grp,k,d]=ds.cushmv.split('|');const list=grp==='sec'?HOME_SECS:HOME_LISTS;const o=CUS.home[grp+'Order']||[];const cur=list.map(x=>x[0]).sort((a,b)=>{const ia=o.indexOf(a),ib=o.indexOf(b);return (ia<0?900+list.findIndex(x=>x[0]===a):ia)-(ib<0?900+list.findIndex(x=>x[0]===b):ib);});CUS.home[grp+'Order']=cusMove(cur,k,+d);render();return;}
   if(ds.cusreset){if(ds.cusreset==='menu'){CUS.nav={};CUS.lbl={};CUS.glbl={};}else CUS.home={};render();return;}
@@ -789,10 +852,11 @@ document.addEventListener('change',e=>{const t=e.target;if(S.view!=='customize'|
   const set=(obj,key,val)=>{if(val)obj[key]=val;else delete obj[key];};
   if(ds.cuslbl!==undefined){CUS.lbl=CUS.lbl||{};set(CUS.lbl,ds.cuslbl,cusTxt(t.value).trim().slice(0,40));cusDirty();return;}
   if(ds.cusglbl!==undefined){CUS.glbl=CUS.glbl||{};set(CUS.glbl,ds.cusglbl,cusTxt(t.value).trim().slice(0,40));cusDirty();return;}
-  if(ds.cushide!==undefined){const h=new Set(CUS.nav.hide||[]);t.checked?h.delete(ds.cushide):h.add(ds.cushide);CUS.nav.hide=[...h];render();return;}
+  if(ds.cushide!==undefined){const k=ds.cushide,h=new Set(CUS.nav.hide||[]),sh=new Set(CUS.nav.show||[]);if(t.checked){h.delete(k);if(TP().hide.has(k))sh.add(k);}else{h.add(k);sh.delete(k);}CUS.nav.hide=[...h];CUS.nav.show=[...sh];if(!CUS.nav.show.length)delete CUS.nav.show;render();return;}
   if(ds.cusmove!==undefined){CUS.nav.move=CUS.nav.move||{};const home=NAV.find(g=>g.items.some(i=>i[0]===ds.cusmove));if(home&&home.g===t.value)delete CUS.nav.move[ds.cusmove];else CUS.nav.move[ds.cusmove]=t.value;render();return;}
-  if(ds.cushhide!==undefined){const [grp,k]=ds.cushhide.split('|');const h=new Set(CUS.home[grp+'Hide']||[]);t.checked?h.delete(k):h.add(k);CUS.home[grp+'Hide']=[...h];render();return;}
-  if(ds.custile!==undefined){const h=new Set(CUS.home.tileHide||[]);t.checked?h.delete(ds.custile):h.add(ds.custile);CUS.home.tileHide=[...h];render();return;}
+  const hsw=(grp,k,on)=>{const h=new Set(CUS.home[grp+'Hide']||[]),sh=new Set(CUS.home[grp+'Show']||[]);if(on){h.delete(k);if((TP().home[grp]||[]).includes(k))sh.add(k);}else{h.add(k);sh.delete(k);}CUS.home[grp+'Hide']=[...h];CUS.home[grp+'Show']=[...sh];};
+  if(ds.cushhide!==undefined){const [grp,k]=ds.cushhide.split('|');hsw(grp,k,t.checked);render();return;}
+  if(ds.custile!==undefined){hsw('tile',ds.custile,t.checked);render();return;}
 });
 
 /* ================= Reports & export ================= */
@@ -860,7 +924,8 @@ function fieldInput(f,v){
         <button type="button" class="btn sm" data-mradd>${ico('plus')}<span>Add material</span></button></div>`;}
     case 'number':case 'money':return `<input id="${id}" type="number" step="any" ${f.neg?'':'min="0"'} ${f.max?`max="${f.max}"`:''} inputmode="decimal" value="${esc(v??'')}" ${req}>`;
     case 'date':return `<input id="${id}" type="date" value="${esc(v||(f.def==='today'?today():''))}" ${req}>`;
-    case 'select':return sel(f.o.map(o=>[o,o]),v??(f.o[0]&&f.k==='status'?f.o[0]:''));
+    case 'select':if(f.k==='role'&&f.o.includes('Project manager')){const rh=TP().roleHide;return sel(f.o.filter(o=>o===v||!rh.includes(o)).map(o=>[o,roleLbl(o)]),v??'');}
+      return sel(f.o.map(o=>[o,o]),v??(f.o[0]&&f.k==='status'?f.o[0]:''));
     case 'project':return sel(PJ().map(p=>[p.id,pname(p.id)]),v??(S.proj!=='all'&&f.k==='project'?S.proj:''));
     case 'member':if(f.multi){const pid=(DRAFT.vals&&DRAFT.vals.project)||(S.proj!=='all'?S.proj:'');return `<div id="${id}">${whoBoxHtml(pid,whoAll(DRAFT.vals||{who:v}),DRAFT.vals&&DRAFT.vals.forOrg)}</div>`;}return sel(D.members.map(m=>[m.id,nm(m.id)]),v);
     case 'vendor':return sel(D.vendors.map(x=>[x.id,x.name]),v);
@@ -1029,8 +1094,10 @@ function vSchedule(){const DS=S.view==='designsched',VK=DS?'designsched':'schedu
   let ts=TS().filter(t=>inProj(t)&&(t.start||t.due)).map(t=>({...t,s:t.start||t.due,e:t.due||t.start})).sort((a,b)=>(a.wbs&&b.wbs&&a.project===b.project)?wbsKey(a.wbs).localeCompare(wbsKey(b.wbs)):a.s.localeCompare(b.s));
   const allTs=ts;if(DS&&S.dsSec&&S.dsSec!=='all')ts=ts.filter(t=>secOf(t)===S.dsSec);if(S.schWho&&S.schWho!=='all')ts=ts.filter(t=>S.schWho==='none'?!whoAll(t).length:isWho(t,S.schWho));if(S.schCo&&S.schCo!=='all')ts=ts.filter(t=>S.schCo==='none'?!t.forOrg:t.forOrg===S.schCo);
   const secBar=(DS||true)&&allTs.length?schFilterBar(allTs,DS):'';
-  const ed=CANW&&canEditView(S.view==='designsched'?'designsched':'tasks');const other=DS?(canView('schedule')?`<button class="btn" data-go="schedule">${ico('gantt-chart')}Construction schedule</button>`:''):(canView('designsched')?`<button class="btn" data-go="designsched">${ico('pen-tool')}Design schedule</button>`:'');
-  const btn=`${other}`+(CANW?`${DS?(ed?`<button class="btn" id="dsGen">${ico('sparkles')}Generate design schedule</button>`:''):isAdmin()?`<button class="btn" id="schedGen">${ico('gantt-chart')}Generate work schedule</button>`:''}${ed&&TS().some(t=>inProj(t)&&(t.start||t.due))?`<button class="btn ${S.schedTable?'pri':''}" id="schedTbl">${ico('pencil')}${S.schedTable?'Show timeline':'Edit as table'}</button><button class="btn" id="schedShift">${ico('arrow-left-right')}Shift schedule</button>`:''}${canView('documents')?`<button class="btn" data-go="drawlib">${ico('library')}Drawings library</button>`:''}${TS().some(t=>inProj(t))?`<button class="btn" id="schedXls">${ico('file-down')}Download Excel</button>`:''}<button class="btn" data-import="1">${ico('file-up')}Upload Excel</button><button class="btn pri" data-add="${TC()}">${ico('plus')}Add activity</button>`:'');
+  const ed=CANW&&canEditView(S.view==='designsched'?'designsched':'tasks');const MK=TP().types.length===1&&TP().types[0]==='mkt';   // a marketing company: content schedule, no house-design generator
+  const other=DS?(canView('schedule')&&!navHidden('schedule')?`<button class="btn" data-go="schedule">${ico('gantt-chart')}${esc(label('schedule'))}</button>`:''):(canView('designsched')&&!navHidden('designsched')?`<button class="btn" data-go="designsched">${ico('pen-tool')}${esc(label('designsched'))}</button>`:'');
+  const btn=`${other}`+(CANW?`${DS?(ed&&!MK?`<button class="btn" id="dsGen">${ico('sparkles')}Generate design schedule</button>`:''):isAdmin()?`<button class="btn" id="schedGen">${ico('gantt-chart')}Generate work schedule</button>`:''}${ed&&TS().some(t=>inProj(t)&&(t.start||t.due))?`<button class="btn ${S.schedTable?'pri':''}" id="schedTbl">${ico('pencil')}${S.schedTable?'Show timeline':'Edit as table'}</button><button class="btn" id="schedShift">${ico('arrow-left-right')}Shift schedule</button>`:''}${canView('documents')&&!navHidden('drawlib')?`<button class="btn" data-go="drawlib">${ico('library')}Drawings library</button>`:''}${TS().some(t=>inProj(t))?`<button class="btn" id="schedXls">${ico('file-down')}Download Excel</button>`:''}<button class="btn" data-import="1">${ico('file-up')}Upload Excel</button><button class="btn pri" data-add="${TC()}">${ico('plus')}Add activity</button>`:'');
+  if(!ts.length&&DS&&MK)return header(label(VK),btn)+`<div class="box hero-empty">${ico('pen-tool')}<h2>No content work planned yet</h2><p>Tap <b>Add activity</b> for each piece of work — for example “Script for Reel 1”, “Shoot at client site”, “Edit Reel 1”, “Client review”, “Post on Instagram”. Stages: ${esc(dsSecs().join(' → '))}. Work given from the Calendar also appears here.</p>${btn}</div>`;
   if(!ts.length)return header(label(VK),btn)+(DS?`<div class="box hero-empty">${ico('pen-tool')}<h2>No design schedule yet</h2><p>Tap <b>Generate design schedule</b>: choose the type of project (house, villa, apartment, office, factory, restaurant, hotel, hospital…) and BuildMitr lays out project management, architecture, 3D & elevation, structure, MEP and interior activities with dates. Everything can be edited afterwards.</p>${btn}</div>`:`<div class="box hero-empty">${ico('gantt-chart')}<h2>No scheduled activities</h2><p>Add tasks with a start and due date (for example "Footing excavation", "GF slab casting"). They appear here as a timeline with progress against today.</p>${btn}</div>`);
   const day=s=>new Date(s+'T00:00').getTime()/864e5;
   let min=Math.min(...ts.map(t=>day(t.s)),day(today()))-2,max=Math.max(...ts.map(t=>day(t.e)),day(today()))+3;
@@ -1609,7 +1676,7 @@ const WORDS={te:{'Add':'జోడించు','Save':'సేవ్','Cancel':'�
   hi:{'Add':'जोड़ें','Save':'सेव करें','Cancel':'रद्द करें','Edit':'बदलें','Search':'खोजें','Total':'कुल','Project':'प्रोजेक्ट','Date':'तारीख','Status':'स्थिति','Material':'सामग्री','Unit':'इकाई','Quantity':'मात्रा','Rate (₹ per unit)':'दर (₹ प्रति इकाई)','Vendor':'विक्रेता','Task':'काम','Assigned to':'किसको सौंपा','Start date':'शुरू तारीख','Due date':'अंतिम तारीख','Progress %':'प्रगति %','Notes':'नोट','Issue':'समस्या','Priority':'प्राथमिकता','Fix by':'कब तक ठीक करें','Details':'विवरण','Photos':'फोटो','Weather':'मौसम','Work done today':'आज किया गया काम','Plan for tomorrow':'कल की योजना','Hindrances':'रुकावटें','Site photos':'साइट फोटो','Worker':'मज़दूर','Attendance':'हाज़िरी','Overtime hours':'ओवरटाइम घंटे','Name':'नाम','Trade':'काम का प्रकार','Daily wage (₹)':'दैनिक मज़दूरी (₹)','Phone':'फ़ोन','Amount (₹)':'राशि (₹)','Type':'प्रकार','Mode':'तरीका','Issued to (gang / sub-contractor)':'किसको दिया','For which work':'किस काम के लिए','Used for (e.g. GF slab)':'किसमें लगा','Work item':'काम','Quantity done':'किया गया काम','Gang / contractor':'गैंग / ठेकेदार','Headcount':'लोगों की संख्या','Labour contractor':'लेबर ठेकेदार','Hours used':'घंटे','Diesel (litres)':'डीज़ल (लीटर)','Equipment':'मशीन','Needed by':'कब तक चाहिए','Bill / challan no.':'बिल / चालान नं.','entries':'एंट्री','Quick add':'जल्दी जोड़ें'}};
 const trW=s=>LANG==='en'?s:((WORDS[LANG]||{})[s]||s);
 const trG0=s=>LANG==='en'?s:((GRP_TR[LANG]||{})[s]||s);
-const trG=s=>{const c=UIC().glbl;return c&&c[s]?cusTxt(c[s]):trG0(s);};
+const trG=s=>{const c=UIC().glbl;return c&&c[s]?cusTxt(c[s]):(TP().glbl[s]||trG0(s));};
 
 /* ================= Backup & restore ================= */
 /* → admin: backupXlsx */
@@ -3326,8 +3393,8 @@ let FOLD={};try{FOLD=JSON.parse(localStorage.getItem('bm-fold')||'{}')||{};}catc
 const folded=k=>!!FOLD[k];
 const foldBtn=(k,open)=>`<button type="button" class="btn sm ghost fold-b" data-fold="${k}" aria-expanded="${!folded(k)}" aria-label="${folded(k)?'Open':'Close'}">${ico('chevron-down')}</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fold]');if(!b)return;const k=b.dataset.fold;FOLD[k]=!FOLD[k];try{localStorage.setItem('bm-fold',JSON.stringify(FOLD));}catch(_){}render();});
-const DS_SEC_DEF=['Project management','Architecture','Structure','3D views','MEP','Interiors'];
-const dsSecs=()=>{const l=orgMain().dsSecs;return Array.isArray(l)&&l.length?l:DS_SEC_DEF;};
+const DS_SEC_DEF=DS_SEC_DEF0;
+const dsSecs=()=>{const l=orgMain().dsSecs;return Array.isArray(l)&&l.length?l:(TP().ds||DS_SEC_DEF);};
 const secOf=t=>{const d=String(t.disc||'');return d==='3D & elevation'?'3D views':(d||'Other');};
 const inr2=x=>'₹'+(+x||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fdLong=s=>s?new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'';
@@ -5390,7 +5457,7 @@ COLS.push('cal','caldone');['cal','caldone'].forEach(c=>{if(!D[c])D[c]=[];});
 {const g=NAV[0].items;if(!g.some(x=>x[0]==='calendar')){const i=g.findIndex(x=>x[0]==='dashboard');g.splice(i>=0?i+1:1,0,['calendar','calendar','Calendar','క్యాలెండర్']);}}
 Object.keys(ROLE_VIEWS).forEach(r=>{const a=ROLE_VIEWS[r];if(Array.isArray(a)&&r!=='none'&&r!=='Client'&&!a.includes('calendar'))a.push('calendar');});
 EDIT_TIE.calendar='calendar';
-const CAL_KINDS=['Site work','Design work','Site visit','Meeting','Inspection / checking','Concrete pour','Material delivery','Client payment','Approval / submission','Office work','Other'];
+const CAL_KINDS=CAL_KINDS0;const calKinds=c=>{const l=(TP().cal||CAL_KINDS).slice();if(c&&c.kind&&!l.includes(c.kind))l.unshift(c.kind);return l;};
 const CAL_REP=[['','Does not repeat'],['daily','Every day'],['weekdays','Every working day'],['weekly','Every week'],['monthly','Every month'],['yearly','Every year']];
 const CAL_PAL=['#2f7d55','#2563eb','#c2410c','#7c3aed','#0e7490','#b91c1c','#a16207','#be185d','#4d7c0f','#475569'];
 const CAL={m:'',sel:'',mode:'month',who:'all',sched:true,sort:'time'};
@@ -5525,7 +5592,7 @@ function calForm(c,date,task){c=c||{};try{Promise.resolve(shpLoad()).then(()=>{c
   <div class="pane-b fhead" style="display:grid;gap:12px">
     <label class="wide">What work<input name="title" required maxlength="120" value="${esc(c.title||'')}" placeholder="e.g. First floor slab concreting, Elevation drawings to client"></label>
     <label>Project<select name="project"><option value="">Office / no project</option>${PJ().map(p=>`<option value="${esc(p.id)}" ${pid===p.id?'selected':''}>${esc(pname(p.id))}</option>`).join('')}</select></label>
-    <label>Type<select name="kind">${CAL_KINDS.map(k=>`<option ${(c.kind||(task&&['design','owner'].includes(uiOf())?'Design work':''))===k?'selected':''}>${esc(k)}</option>`).join('')}</select></label>
+    <label>Type<select name="kind">${calKinds(c).map(k=>`<option ${(c.kind||(task&&['design','owner'].includes(uiOf())?(TP().cal&&!TP().cal.includes('Design work')?TP().cal[0]:'Design work'):''))===k?'selected':''}>${esc(k)}</option>`).join('')}</select></label>
     <label>Date<input type="date" name="start" required value="${esc(c.start||date||today())}"></label>
     <label>Till (for work over many days)<input type="date" name="end" value="${esc(c.end||'')}"></label>
     <label>Time (optional)<input type="time" name="time" value="${esc(c.time||'')}"></label>
@@ -5738,7 +5805,7 @@ function bellCount(pid){const s=actSeen(),inP=p=>pid==='all'||!p||p===pid;
 /* ================= Calendar work → tasks =================
    Each person a calendar work is given to also gets a task (design kinds → design schedule tasks, others → site tasks),
    kept in step when the work is changed, moved, re-assigned, ticked done or deleted. Task id: cal_<work>_<person>. */
-const CAL_DESIGN=['Design work','Approval / submission','Office work','Meeting'];
+const CAL_DESIGN=['Design work','Approval / submission','Office work','Meeting',...MKT_KINDS];
 function calTaskCol(kind){const pref=CAL_DESIGN.includes(kind)?'dtasks':'tasks',alt=pref==='tasks'?'dtasks':'tasks';
   const can=c=>CANW0&&canEditView(c);return can(pref)?pref:can(alt)?alt:'';}
 const calTid=(cid,u)=>u==='@co'?`cal_${cid}_co`.replace(/[^\w-]/g,'_').slice(0,120):`cal_${cid}_${u}`.replace(/[^\w-]/g,'_').slice(0,120);

@@ -1,4 +1,4 @@
-/* bm-build:0749ec5bf45f */
+/* bm-build:bb883e2458b7 */
 /* BuildMitr page code: planning */
 function whoPickOpen(ids){ids=ids.filter(id=>TS().some(t=>t.id===id));if(!ids.length)return;const one=ids.length===1,t=one?TS().find(x=>x.id===ids[0]):null;{const ps=new Set(ids.map(id=>(TS().find(x=>x.id===id)||{}).project));S._whoPid=ps.size===1?[...ps][0]:null;}setTimeout(()=>{S._whoPid=null;},0);   // other company's people only when all ticked rows are in one shared project
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="whoPickForm" data-ids="${esc(ids.join(','))}">
@@ -352,7 +352,7 @@ function schedEdit(id){
     <div class="grid2" style="gap:10px"><label>Progress %<input name="progress" inputmode="numeric" value="${esc(t.progress??'')}"></label>
       <label>Status<select name="status">${MOD.tasks.fields.find(f=>f.k==='status').o.map(o=>`<option ${t.status===o?'selected':''}>${o}</option>`).join('')}</select></label></div>
     ${COS.length?`<label>Company doing this<select name="forOrg"><option value="">— not set</option>${COS.map(([o,n])=>`<option value="${esc(o)}" ${t.forOrg===o?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}
-    <div><div class="code" style="margin-bottom:4px">Assigned to — tick one or more people${COS.length?' (people of both companies)':''}</div>${whoChecks(whoAll(t),'whoc')}</div>
+    <div><div class="code" style="margin-bottom:4px">Assigned to — tick one or more people${COS.length?' (your people — for the other company choose it above; their admin picks their person)':''}</div>${whoChecks(whoAll(t),'whoc')}</div>
     <label>Resource / gang<input name="resource" value="${esc(t.resource||'')}"></label>
     <label>If the finish date changes<select name="mode"><option value="linked" ${hasLinks?'selected':''}>Move the linked activities that follow (${hasLinks})</option><option value="later" ${hasLinks?'':'selected'}>Move all later activities of this project</option><option value="none">Move only this activity</option></select></label>
     <label>Notes<textarea name="notes" rows="3">${esc(t.notes||'')}</textarea></label>
