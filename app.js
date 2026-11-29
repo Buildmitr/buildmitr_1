@@ -1,10 +1,10 @@
-/* bm-build:835055f6712d */
+/* bm-build:38f764050136 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='835055f6712d';
+const BM_BUILD='38f764050136';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"planning":["setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","schedShiftDialog","dsOpen","dsDraw"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -60,12 +60,12 @@ const MOD={
     {k:'name',l:'Vendor / firm name',t:'text',req:1,list:1},{k:'type',l:'Supplies',t:'select',o:['Material supplier','Labour contractor','Sub-contractor','Equipment hire','Other'],list:1},
     {k:'phone',l:'Phone',t:'text',list:1},{k:'gstin',l:'GSTIN',t:'text',list:1},{k:'address',l:'Address',t:'textarea'}]},
   tasks:{label:'Tasks',te:'పనులు',icon:'list-checks',fields:[
-    {k:'project',l:'Project',t:'project',req:1,list:1},{k:'wbs',l:'WBS / activity ID',t:'text',list:1},{k:'title',l:'Task',t:'text',req:1,list:1},{k:'who',l:'Assigned to',t:'member',list:1},
+    {k:'project',l:'Project',t:'project',req:1,list:1},{k:'wbs',l:'WBS / activity ID',t:'text',list:1},{k:'title',l:'Task',t:'text',req:1,list:1},{k:'who',l:'Assigned to (one or more)',t:'member',multi:1,list:1},
     {k:'resource',l:'Resource / gang (from schedule)',t:'text'},{k:'start',l:'Start date',t:'date'},{k:'due',l:'Due date',t:'date',list:1},{k:'progress',l:'Progress %',t:'number',list:1,max:100},
     {k:'status',l:'Status',t:'select',o:['Not started','In progress','Completed','On hold'],list:1},{k:'pred',l:'Predecessors',t:'text'},{k:'gates',l:'Checklists that must be approved before this can be marked Completed',t:'tplmulti',list:1},{k:'source',l:'Imported from',t:'text'},{k:'notes',l:'Notes',t:'textarea'}]},
   dtasks:{label:'Design activities',te:'డిజైన్ పనులు',icon:'pen-tool',fields:[
     {k:'project',l:'Project',t:'project',req:1,list:1},{k:'wbs',l:'No.',t:'text',list:1},{k:'title',l:'Activity',t:'text',req:1,list:1},
-    {k:'disc',l:'Section',t:'select',o:['Project management','Architecture','3D views','Structure','MEP','Interiors'],list:1},{k:'who',l:'Assigned to',t:'member',list:1},
+    {k:'disc',l:'Section',t:'select',o:['Project management','Architecture','3D views','Structure','MEP','Interiors'],list:1},{k:'who',l:'Assigned to (one or more)',t:'member',multi:1,list:1},
     {k:'start',l:'Start date',t:'date'},{k:'due',l:'Due date',t:'date',list:1},{k:'progress',l:'Progress %',t:'number',list:1,max:100},
     {k:'status',l:'Status',t:'select',o:['Not started','In progress','Completed','On hold'],list:1},{k:'pred',l:'Predecessors',t:'text'},{k:'resource',l:'Team / person',t:'text'},{k:'source',l:'Made from',t:'text'},{k:'notes',l:'Notes',t:'textarea'}]},
   issues:{label:'Issues & snags',te:'సమస్యలు & లోపాలు',icon:'alert-triangle',actions:['whatsapp'],fields:[
@@ -508,7 +508,7 @@ function cell(f,r){
   const v=r[f.k];
   switch(f.t){
     case 'project':return esc(pname(v));
-    case 'member':return esc(pnm(v));
+    case 'member':return f.multi?esc(whoNm(r)||'—'):esc(pnm(v));
     case 'lead':{const l=D.leads.find(x=>x.id===v);return l?esc(l.name):'—';}
     case 'campaign':{const c=D.campaigns.find(x=>x.id===v);return c?esc(c.name):'—';}
     case 'vendor':return esc(vname(v));
@@ -792,7 +792,7 @@ function fieldInput(f,v){
     case 'date':return `<input id="${id}" type="date" value="${esc(v||(f.def==='today'?today():''))}" ${req}>`;
     case 'select':return sel(f.o.map(o=>[o,o]),v??(f.o[0]&&f.k==='status'?f.o[0]:''));
     case 'project':return sel(PJ().map(p=>[p.id,pname(p.id)]),v??(S.proj!=='all'&&f.k==='project'?S.proj:''));
-    case 'member':return sel(D.members.map(m=>[m.id,nm(m.id)]),v);
+    case 'member':if(f.multi)return `<div id="${id}">${whoChecks(whoAll(DRAFT.vals||{who:v}),'whof')}</div>`;return sel(D.members.map(m=>[m.id,nm(m.id)]),v);
     case 'vendor':return sel(D.vendors.map(x=>[x.id,x.name]),v);
     case 'lead':return sel(D.leads.map(x=>[x.id,`${x.name}${x.phone?' · '+x.phone:''}`]),v);
     case 'campaign':return sel(D.campaigns.map(x=>[x.id,`${x.name}${x.channel?' · '+x.channel:''}`]),v);
@@ -836,7 +836,7 @@ function openForm(k,id,preset){
   if(k==='dpr'&&!r){const pid=(preset&&preset.project)||(S.proj!=='all'?S.proj:(PJ().length===1?PJ()[0].id:''));const pp=pid?prevPlan(pid,(preset&&preset.date)||today()):null;
     if(pp&&(!dprItems(preset||{}).length||preset._carry)){preset={...(preset||{}),project:pid,items:[...dprPlan(pp).map(x=>({trade:x.trade,work:x.work})),...dprItems(preset||{})]};DRAFT.carry=pp.date;}}
   DRAFT.carryRows=DRAFT.carry?JSON.stringify(dprPlan(prevPlan((preset||{}).project,(preset&&preset.date)||today())||{}).map(x=>[x.trade,x.work.trim()])):'';
-  const vals=r||preset||null;DRAFT.lead=preset&&preset._lead||null;DRAFT.ms=preset&&preset._ms||null;
+  const vals=r||preset||null;DRAFT.vals=vals;DRAFT.lead=preset&&preset._lead||null;DRAFT.ms=preset&&preset._ms||null;
   const body=m.fields.map(f=>`${f.sec?`<div class="f-sec">${esc(trW(f.sec))}</div>`:''}${f.t==='crew'||f.t==='matrows'||f.t==='workrows'?`<div class="f-grp"><span class="f-gl">${esc(trW(f.l))}</span>${fieldInput(f,vals?(f.t==='workrows'?(f.plan?dprPlan(vals):dprItems(vals)):vals[f.k]):undefined)}${k==='dpr'&&f.k==='items'?`<div id="dprCarry">${DRAFT.carry?`<div class="carry code">${ico('calendar')} Filled from the plan of ${fd(DRAFT.carry)} — change it to what was actually done today.</div>`:''}</div>`:''}</div>`:`<label class="${f.req?'req':''}" for="f-${f.k}">${esc(trW(f.l))}${fieldInput(f,vals?vals[f.k]:undefined)}</label>`}`).join('');
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="entryForm">
     <div class="pane-h"><h2>${r?'Edit':isP?'Create':'Add'} ${esc((isP?'project':m.label.replace(/s$/,'')).toLowerCase())}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
@@ -918,10 +918,35 @@ const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===10)d='91'+d;
    admin, project manager and senior (project) architect see both. */
 const TC=()=>S.view==='designsched'?'dtasks':'tasks';
 const TS=()=>D[TC()]||[];
+/* an activity can be given to several people: who = first person, who2 = the others */
+const whoAll=t=>t?[...new Set([t.who,...(Array.isArray(t.who2)?t.who2:[])].filter(Boolean))]:[];
+const isWho=(t,u)=>!!u&&whoAll(t).includes(u);
+const whoNm=t=>whoAll(t).map(u=>pnm(u)).filter(x=>x&&x!=='—').join(', ');
+const whoSet=ids=>{const a=[...new Set((ids||[]).filter(Boolean))];return {who:a[0]||'',who2:a.slice(1)};};
+function whoPeople(extra){const L=(typeof schPeople==='function'?schPeople():[]).map(p=>[p.account,p.name]);const src=L.length?L:D.members.map(m=>[m.id,nm(m.id)]);
+  (extra||[]).forEach(u=>{if(u&&!src.some(p=>p[0]===u))src.push([u,pnm(u)]);});return src;}
+function whoChecks(sel,name){const s=new Set(sel||[]),ppl=whoPeople(sel);
+  return ppl.length?`<div class="checks" data-whobox>${ppl.map(([id,n])=>`<label><input type="checkbox" name="${name||'whoc'}" value="${esc(id)}" ${s.has(id)?'checked':''}>${esc(n)}</label>`).join('')}</div>`:'<span class="code">Add people in Team first.</span>';}
+const whoPicked=(box,name)=>[...(box||document).querySelectorAll(`input[name="${name||'whoc'}"]:checked`)].map(x=>x.value);
+/* pick people for one activity, or for many selected activities at once */
+function whoPickOpen(ids){ids=ids.filter(id=>TS().some(t=>t.id===id));if(!ids.length)return;const one=ids.length===1,t=one?TS().find(x=>x.id===ids[0]):null;
+  document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="whoPickForm" data-ids="${esc(ids.join(','))}">
+   <div class="pane-h"><h2>${one?'Assign activity':`Assign ${ids.length} activities`}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+   <div class="pane-b" style="display:grid;gap:10px"><p class="code">${one?esc(t.title||''):`${ids.length} selected activities`} — tick everyone who should work on ${one?'it':'them'}. Each person sees it in their own work list.</p>
+    ${whoChecks(one?whoAll(t):[],'whoc')}
+    ${one?'':`<label class="code" style="display:flex;gap:6px;align-items:center"><input type="radio" name="whomode" value="add" checked style="width:auto">Add these people (keep the people already assigned)</label><label class="code" style="display:flex;gap:6px;align-items:center"><input type="radio" name="whomode" value="set" style="width:auto">Replace — only these people (none ticked = unassign)</label>`}
+   </div>
+   <div class="pane-f"><button class="btn pri">${ico('check')}<span>Save</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;}
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='whoPickForm')return;e.preventDefault();
+  const ids=String(f.dataset.ids||'').split(',').filter(Boolean),pick=whoPicked(f,'whoc'),mode=ids.length===1?'set':((f.querySelector('input[name="whomode"]:checked')||{}).value||'add');
+  if(mode==='add'&&!pick.length){toast('Tick at least one person, or choose Replace to unassign.');return;}
+  const out=ids.map(id=>TS().find(x=>x.id===id)).filter(Boolean).map(x=>[TC(),x.id,{...recOf(x),...whoSet(mode==='add'?[...whoAll(x),...pick]:pick)}]);
+  const nmL=pick.map(u=>pnm(u)).join(', ');
+  if(await write(()=>dbBatch(out),pick.length?`${out.length>1?out.length+' activities':'Activity'} ${mode==='add'&&out.length>1?'also ':''}assigned to ${nmL}`:`${out.length>1?out.length+' activities':'Activity'} unassigned`)){S.stSel=new Set();document.getElementById('layer').innerHTML='';render();}},true);
 function vSchedule(){const DS=S.view==='designsched',VK=DS?'designsched':'schedule';
   const wbsKey=w=>String(w||'').split(/[.\-]/).map(x=>String(x).padStart(5,'0')).join('.');
   let ts=TS().filter(t=>inProj(t)&&(t.start||t.due)).map(t=>({...t,s:t.start||t.due,e:t.due||t.start})).sort((a,b)=>(a.wbs&&b.wbs&&a.project===b.project)?wbsKey(a.wbs).localeCompare(wbsKey(b.wbs)):a.s.localeCompare(b.s));
-  const allTs=ts;if(DS&&S.dsSec&&S.dsSec!=='all')ts=ts.filter(t=>secOf(t)===S.dsSec);if(S.schWho&&S.schWho!=='all')ts=ts.filter(t=>S.schWho==='none'?!t.who:t.who===S.schWho);
+  const allTs=ts;if(DS&&S.dsSec&&S.dsSec!=='all')ts=ts.filter(t=>secOf(t)===S.dsSec);if(S.schWho&&S.schWho!=='all')ts=ts.filter(t=>S.schWho==='none'?!whoAll(t).length:isWho(t,S.schWho));
   const secBar=(DS||true)&&allTs.length?schFilterBar(allTs,DS):'';
   const ed=CANW&&canEditView(S.view==='designsched'?'designsched':'tasks');const other=DS?(canView('schedule')?`<button class="btn" data-go="schedule">${ico('gantt-chart')}Construction schedule</button>`:''):(canView('designsched')?`<button class="btn" data-go="designsched">${ico('pen-tool')}Design schedule</button>`:'');
   const btn=`${other}`+(CANW?`${DS?(ed?`<button class="btn" id="dsGen">${ico('sparkles')}Generate design schedule</button>`:''):isAdmin()?`<button class="btn" id="schedGen">${ico('gantt-chart')}Generate work schedule</button>`:''}${ed&&TS().some(t=>inProj(t)&&(t.start||t.due))?`<button class="btn ${S.schedTable?'pri':''}" id="schedTbl">${ico('pencil')}${S.schedTable?'Show timeline':'Edit as table'}</button><button class="btn" id="schedShift">${ico('arrow-left-right')}Shift schedule</button>`:''}${canView('documents')?`<button class="btn" data-go="drawlib">${ico('library')}Drawings library</button>`:''}${TS().some(t=>inProj(t))?`<button class="btn" id="schedXls">${ico('file-down')}Download Excel</button>`:''}<button class="btn" data-import="1">${ico('file-up')}Upload Excel</button><button class="btn pri" data-add="${TC()}">${ico('plus')}Add activity</button>`:'');
@@ -946,7 +971,7 @@ function vSchedule(){const DS=S.view==='designsched',VK=DS?'designsched':'schedu
     if(grp&&S.dsFold.has(sc))return head;
     const done=t.status==='Completed'?100:+t.progress||0;const late=t.status!=='Completed'&&t.e<today();
     const w=Math.max(.8,(day(t.e)-day(t.s)+1)/span*100);
-    return head+`<div class="g-row"><div class="g-lab"><b>${t.wbs?`<span class="code">${esc(t.wbs)}</span> `:''}${esc(t.title)}${(t.gates||[]).length?(gateMissing(t).length?` <span title="Needs approved: ${esc(gateMissing(t).join(', '))}">🔒</span>`:' <span title="Checklists approved">✅</span>'):''}</b><span>${(()=>{const w=[S.proj==='all'?pname(t.project):'',t.who?'👤 '+pnm(t.who):''].filter(x=>x&&x!=='—').join(' · ');return w?esc(w)+' · ':'';})()}<span class="g-dt">${fd(t.s)} → ${fd(t.e)}</span> <span class="g-acts"><button type="button" class="linkish g-cm" data-tcm="${esc(t.id)}" title="Comments">💬${(t.comments||[]).length?' '+(t.comments||[]).length:''}</button>${ed?`<button type="button" class="linkish g-cm" data-sedit="${esc(t.id)}" title="Edit activity" aria-label="Edit ${esc(t.title)}">✎ Edit</button>`:''}</span></span></div>
+    return head+`<div class="g-row"><div class="g-lab"><b>${t.wbs?`<span class="code">${esc(t.wbs)}</span> `:''}${esc(t.title)}${(t.gates||[]).length?(gateMissing(t).length?` <span title="Needs approved: ${esc(gateMissing(t).join(', '))}">🔒</span>`:' <span title="Checklists approved">✅</span>'):''}</b><span>${(()=>{const w=[S.proj==='all'?pname(t.project):'',whoAll(t).length?'👤 '+whoNm(t):''].filter(x=>x&&x!=='—').join(' · ');return w?esc(w)+' · ':'';})()}<span class="g-dt">${fd(t.s)} → ${fd(t.e)}</span> <span class="g-acts"><button type="button" class="linkish g-cm" data-tcm="${esc(t.id)}" title="Comments">💬${(t.comments||[]).length?' '+(t.comments||[]).length:''}</button>${ed?`<button type="button" class="linkish g-cm" data-sedit="${esc(t.id)}" title="Edit activity" aria-label="Edit ${esc(t.title)}">✎ Edit</button>`:''}</span></span></div>
       <div class="g-track"${ed?` data-sedit="${esc(t.id)}" style="cursor:pointer" title="Tap to edit"`:''}>${SE.bands}${SE.hl}<div class="g-bar ${late?'late':SE.wet(t)?'pl-wet':''}" style="left:${pos(day(t.s))};width:${w.toFixed(2)}%" title="${esc(t.title)} · ${done}%"><i style="width:${done}%"></i></div></div></div>`;}).join('');
   const late=ts.filter(t=>t.status!=='Completed'&&t.e<today()).length;
   const planned=ts.filter(t=>t.e<=today()).length,doneN=ts.filter(t=>t.status==='Completed').length;
@@ -1338,8 +1363,8 @@ function computeAlerts(){
   try{if(isAdmin()&&S.cloud){if(!SHR.data)setTimeout(()=>shrLoad(),0);((SHR.data||{}).invites||[]).forEach(x=>A_.push({sev:'med',txt:`${x.from} wants to share project ${x.name} with you — accept on Projects`,view:'projects',pid:'',d:'',who:''}));}}catch(_){}
   // a task made from Calendar work alerts only while that work is still on the calendar; tasks of a project with no date never alert
   const calLive=x=>{if(!projLive(x.project))return false;if(!x.calId)return true;return (D.cal||[]).some(c=>c.id===x.calId);};
-  D.tasks.filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&(bossA||x.who===ME.id)).forEach(x=>add('high',`Task late: ${x.title} (due ${fd(x.due)})${x.who&&bossA?' — '+pnm(x.who):''}`,canView('tasks')?'tasks':'myday',x.project,x.due,x.who));
-  (D.dtasks||[]).filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&x.who===ME.id).forEach(x=>add('high',`Design task late: ${x.title} (due ${fd(x.due)})`,canView('designsched')?'designsched':'myday',x.project,x.due,x.who));
+  D.tasks.filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&(bossA||isWho(x,ME.id))).forEach(x=>add('high',`Task late: ${x.title} (due ${fd(x.due)})${x.who&&bossA?' — '+pnm(x.who):''}`,canView('tasks')?'tasks':'myday',x.project,x.due,x.who));
+  (D.dtasks||[]).filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&isWho(x,ME.id)).forEach(x=>add('high',`Design task late: ${x.title} (due ${fd(x.due)})`,canView('designsched')?'designsched':'myday',x.project,x.due,x.who));
   D.tasks.filter(x=>x.status!=='Completed'&&n(x.progress)>=100&&gateMissing(x).length).forEach(x=>add('med',`${x.title}: waiting for approved ${gateMissing(x).join(', ')}`,'forms',x.project));
   D.issues.filter(x=>x.status!=='Resolved'&&(x.severity==='High'||(x.due&&x.due<t))).forEach(x=>add('high',`${x.kind||'Issue'}: ${x.title}${x.due&&x.due<t?' — overdue':''}`,'issues',x.project,x.due,x.who));
   D.leads.filter(l=>l.follow&&l.follow<=t&&!['Won','Lost'].includes(l.stage)).forEach(l=>add('med',`Follow up lead: ${l.name} (${l.phone})`,'leads','',l.follow,l.who));
@@ -3446,7 +3471,7 @@ async function schedApply(t,patch,mode){if(patch&&patch.status)patch.status=trGa
 }
 /* → planning: schedEdit */
 document.addEventListener('submit',async e=>{if(e.target.id!=='seForm')return;e.preventDefault();const f=e.target,t=TS().find(x=>x.id===f.dataset.task);if(!t)return;
-  const g=k=>f.elements[k].value;const patch={title:g('title').replace(/\s*\n+\s*/g,' ').trim(),start:g('start'),due:g('due'),progress:g('progress')===''?'':Math.max(0,Math.min(100,n(g('progress')))),status:g('status'),who:g('who'),resource:g('resource'),notes:g('notes')};
+  const g=k=>f.elements[k].value;const patch={title:g('title').replace(/\s*\n+\s*/g,' ').trim(),start:g('start'),due:g('due'),progress:g('progress')===''?'':Math.max(0,Math.min(100,n(g('progress')))),status:g('status'),...whoSet(whoPicked(f,'whoc')),resource:g('resource'),notes:g('notes')};
   if(!patch.title){toast('Enter the activity name');return;}if(patch.status==='Completed')patch.progress=100;if(patch.start&&patch.due&&patch.due<patch.start){toast('Finish is before start.');return;}
   if(await schedApply(t,patch,g('mode'))){document.getElementById('layer').innerHTML='';render();}},true);
 /* table editing */
@@ -3459,7 +3484,7 @@ function schPeople(){return D.team.filter(t=>t.account&&t.role!=='Client'&&t.sta
 function schFilterBar(all,DS){const secs=[...new Set([...dsSecs(),...all.map(secOf)])].filter(x=>all.some(t=>secOf(t)===x)||dsSecs().includes(x));
   const cnt=x=>all.filter(t=>secOf(t)===x).length,ppl=schPeople();
   return `<div class="box sch-f">${DS?`<label class="code">Section<select id="dsSec"><option value="all">All sections (${all.length})</option>${secs.map(x=>`<option value="${esc(x)}" ${S.dsSec===x?'selected':''}>${esc(x)} (${cnt(x)})</option>`).join('')}</select></label>`:''}
-    <label class="code">Assigned to<select id="schWho"><option value="all">Everyone</option><option value="none" ${S.schWho==='none'?'selected':''}>Not assigned yet</option>${ppl.map(p=>`<option value="${esc(p.account)}" ${S.schWho===p.account?'selected':''}>${esc(p.name)} (${all.filter(t=>t.who===p.account).length})</option>`).join('')}</select></label>
+    <label class="code">Assigned to<select id="schWho"><option value="all">Everyone</option><option value="none" ${S.schWho==='none'?'selected':''}>Not assigned yet</option>${ppl.map(p=>`<option value="${esc(p.account)}" ${S.schWho===p.account?'selected':''}>${esc(p.name)} (${all.filter(t=>isWho(t,p.account)).length})</option>`).join('')}</select></label>
     ${DS&&!S.schedTable?`<button type="button" class="btn sm ghost" id="dsFoldAll">${S.dsFold&&S.dsFold.size?'Open all sections':'Close all sections'}</button>`:''}
     ${DS&&isAdmin()?`<button type="button" class="btn sm" id="dsSecEdit">${ico('pencil')}<span>Edit sections</span></button>`:''}</div>`;}
 /* → planning: dsSecForm */
@@ -3473,36 +3498,42 @@ function schedTable(ts,DS){
   <div class="srow st-bar">${S.proj!=='all'?`<button type="button" class="btn sm" id="stAdd">${ico('plus')}<span>Add row</span></button>`:''}
     <button type="button" class="btn sm" id="stRenum" title="Number the activities 1, 2, 3… in the order shown">${ico('list-ordered')}<span>Renumber</span></button>
     ${dups.size?`<button type="button" class="btn sm warn" id="stDups">${ico('copy')}<span>Remove ${dups.size} duplicate${dups.size>1?'s':''}</span></button>`:''}
-    <select id="stWhoSel" ${sel.size?'':'disabled'} aria-label="Assign selected to"><option value="">Assign selected to…</option>${PPL.map(p=>`<option value="${esc(p.account)}">${esc(p.name)}</option>`).join('')}<option value="-">Nobody (unassign)</option></select>
+    <button type="button" class="btn sm" id="stWhoBtn" ${sel.size?'':'disabled'}>${ico('users')}<span>Assign selected to people…</span></button>
     ${DS?`<select id="stSecSel" ${sel.size?'':'disabled'} aria-label="Move selected to section"><option value="">Move selected to section…</option>${dsSecs().map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:''}
     <button type="button" class="btn sm ${sel.size?'warn':''}" id="stDelSel" ${sel.size?'':'disabled'}>${ico('trash-2')}<span>${sel.size&&S.stSure&&Date.now()-S.stSure<8000?'Tap again to delete '+sel.size:'Delete selected'+(sel.size?' ('+sel.size+')':'')}</span></button>
     <button type="button" class="btn sm" id="schedXls">${ico('file-down')}<span>Download Excel</span></button><button type="button" class="btn sm" data-import="1">${ico('file-up')}<span>Upload Excel</span></button></div>
-  <div class="tbl-wrap"><table class="pl-tbl st-tbl"><thead><tr><th><input type="checkbox" id="stAll" aria-label="Select all" ${sel.size&&sel.size===ts.length?'checked':''}></th><th>No.</th><th>Activity</th>${DS?'<th>Section</th>':''}<th>Assigned to</th><th>Start</th><th>Finish</th><th class="num">Days</th><th class="num">Progress</th><th>Status</th><th>After</th><th></th></tr></thead><tbody>
+  <div class="tbl-wrap st-wrap" id="stWrap"><table class="pl-tbl st-tbl"><thead><tr><th><input type="checkbox" id="stAll" aria-label="Select all" ${sel.size&&sel.size===ts.length?'checked':''}></th><th>No.</th><th>Activity</th>${DS?'<th>Section</th>':''}<th>Assigned to</th><th>Start</th><th>Finish</th><th class="num">Days</th><th class="num">Progress</th><th>Status</th><th>After</th><th></th></tr></thead><tbody>
   ${ts.map(t=>`<tr class="${dups.has(t.id)?'st-dup':''}"><td><input type="checkbox" data-stsel="${t.id}" ${sel.has(t.id)?'checked':''} aria-label="Select ${esc(t.title||'')}"></td>
     <td><input data-st="${t.id}:wbs" value="${esc(t.wbs||'')}" style="width:62px" aria-label="Number"></td>
     <td><textarea data-st="${t.id}:title" class="one-line" rows="1" style="width:100%" aria-label="Activity">${esc(t.title||'')}</textarea>${S.proj==='all'?`<div class="code">${esc(pname(t.project))}</div>`:''}${dups.has(t.id)?'<span class="pill p-red">Duplicate</span>':''}</td>
     ${DS?`<td><select data-st="${t.id}:disc" aria-label="Section">${[...new Set([...dsSecs(),secOf(t)])].map(x=>`<option ${secOf(t)===x?'selected':''}>${esc(x)}</option>`).join('')}</select></td>`:''}
-    <td><select data-st="${t.id}:who" aria-label="Assigned to" style="max-width:150px"><option value="">—</option>${PPL.map(p=>`<option value="${esc(p.account)}" ${t.who===p.account?'selected':''}>${esc(p.name)}</option>`).join('')}</select></td>
+    <td><button type="button" class="btn sm ghost" data-stwho="${t.id}" aria-label="Assigned to — change" title="Tap to assign one or more people" style="max-width:180px;white-space:normal;text-align:left;justify-content:flex-start">${whoAll(t).length?esc(whoNm(t)):'— assign'}</button></td>
     <td><input type="date" data-st="${t.id}:start" value="${esc(t.start||'')}" aria-label="Start"></td><td><input type="date" data-st="${t.id}:due" value="${esc(t.due||'')}" aria-label="Finish"></td>
     <td class="num"><input data-st="${t.id}:days" value="${t.start&&t.due?dDiff(t.due,t.start)+1:''}" inputmode="numeric" style="width:54px;text-align:right" aria-label="Days"></td>
     <td class="num"><input data-st="${t.id}:progress" value="${esc(t.status==='Completed'?100:(t.progress??''))}" inputmode="numeric" style="width:58px;text-align:right" aria-label="Progress"></td>
     <td><select data-st="${t.id}:status" aria-label="Status">${SO.map(o=>`<option ${t.status===o?'selected':''}>${o}</option>`).join('')}</select></td>
     <td><input data-st="${t.id}:pred" value="${esc(t.pred||'')}" style="width:80px" placeholder="e.g. 2.1" aria-label="After (numbers)"></td>
-    <td class="acts"><button type="button" class="btn sm ghost" data-sedit="${t.id}" aria-label="More">${ico('pencil')}</button><button type="button" class="btn sm ghost" data-tcm="${t.id}" aria-label="Details, history and comments">💬${((t.comments||[]).length+(t.log||[]).length)||''}</button>${t.status==='For review'||t.status==='Changes requested'?`<span class="pill ${trPill(t.status)}">${t.status==='For review'?'Review':'Corrections'}</span>`:''}</td></tr>`).join('')}
-  </tbody></table></div><div class="code" style="padding:10px 16px">Changes save as soon as you leave a box. Changing <b>Days</b> moves the finish date. Edit many rows at once in Excel: <b>Download Excel</b> → change → <b>Upload Excel</b>.</div></div>`;
+    <td class="acts"><button type="button" class="btn sm ghost" data-sedit="${t.id}" aria-label="More">${ico('pencil')}</button><button type="button" class="btn sm ghost" data-stdup="${t.id}" aria-label="Duplicate this row" title="Duplicate this row">${ico('copy')}</button><button type="button" class="btn sm ghost" data-tcm="${t.id}" aria-label="Details, history and comments">💬${((t.comments||[]).length+(t.log||[]).length)||''}</button>${t.status==='For review'||t.status==='Changes requested'?`<span class="pill ${trPill(t.status)}">${t.status==='For review'?'Review':'Corrections'}</span>`:''}</td></tr>`).join('')}
+  </tbody></table></div><div class="srow st-foot">${S.proj!=='all'?`<button type="button" class="btn sm pri" id="stAdd2">${ico('plus')}<span>Add row</span></button>`:'<span class="code">Pick a project at the top to add rows.</span>'}<span class="code">${ts.length} activit${ts.length===1?'y':'ies'}</span></div><div class="code" style="padding:10px 16px">Changes save as soon as you leave a box. Changing <b>Days</b> moves the finish date. Edit many rows at once in Excel: <b>Download Excel</b> → change → <b>Upload Excel</b>.</div></div>`;
 }
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='st-sort'){S.stSort=t.value;render();return;}
   if(t.id==='stAll'){S.stSel=new Set(t.checked?[...document.querySelectorAll('[data-stsel]')].map(x=>x.dataset.stsel):[]);render();return;}
   if(t.dataset&&t.dataset.stsel){if(!S.stSel)S.stSel=new Set();t.checked?S.stSel.add(t.dataset.stsel):S.stSel.delete(t.dataset.stsel);
-    ['stWhoSel','stSecSel'].forEach(k=>{const x=document.getElementById(k);if(x)x.disabled=!S.stSel.size;});
+    ['stWhoBtn','stSecSel'].forEach(k=>{const x=document.getElementById(k);if(x)x.disabled=!S.stSel.size;});
     const b=document.getElementById('stDelSel');if(b){b.disabled=!S.stSel.size;b.classList.toggle('warn',!!S.stSel.size);b.querySelector('span').textContent=`Delete selected${S.stSel.size?' ('+S.stSel.size+')':''}`;}}});
-document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#stAdd,#stRenum,#stDups,#stDelSel');if(!b)return;
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#stAdd,#stAdd2,#stRenum,#stDups,#stDelSel,#stWhoBtn,[data-stwho],[data-stdup]');if(!b)return;
+  if(b.id==='stWhoBtn'){whoPickOpen([...(S.stSel||[])]);return;}
+  if(b.dataset.stwho){whoPickOpen([b.dataset.stwho]);return;}
   const nid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
   const ts=TS().filter(t=>inProj(t)&&(t.start||t.due));
-  if(b.id==='stAdd'){const last=ts.reduce((m,t)=>(t.due||'')>m?t.due:m,'');const st=last?addD(last,1):today();
+  if(b.id==='stAdd'||b.id==='stAdd2'){const last=ts.reduce((m,t)=>(t.due||'')>m?t.due:m,'');const st=last?addD(last,1):today();
     const nums=ts.map(t=>parseInt(String(t.wbs||'').split('.')[0])).filter(x=>!isNaN(x)),w=nums.length?String(Math.max(...nums)+1):'1';
     if(await write(()=>db.collection(TC()).add({project:S.proj,wbs:w,title:'New activity',start:st,due:addD(st,4),progress:0,status:'Not started',by:ME.id,at:Date.now()}),'Row added at the end — type its name'))
       {render();setTimeout(()=>{const x=[...document.querySelectorAll('[data-st$=":title"]')].find(i=>i.value==='New activity');if(x){x.scrollIntoView({block:'center'});x.focus();x.select();}},120);}return;}
+  if(b.dataset.stdup){const t=TS().find(x=>x.id===b.dataset.stdup);if(!t)return;const {id:_i,comments:_c,log:_l,at:_a,by:_b,calId:_k,doneFile:_d,...rest}=t;
+    const w0=String(t.wbs||'').trim(),used=new Set(TS().filter(x=>x.project===t.project).map(x=>String(x.wbs||'')));let w='';if(w0){let i=1;while(used.has(w0+'.'+i))i++;w=w0+'.'+i;}
+    const copy={...rest,wbs:w,title:(t.title||'Activity')+' (copy)',progress:0,status:'Not started',by:ME.id,at:Date.now()};
+    if(await write(()=>db.collection(TC()).add(copy),'Row copied below — change what you need')){render();setTimeout(()=>{const x=[...document.querySelectorAll('[data-st$=":title"]')].find(i=>i.value===copy.title);if(x){x.scrollIntoView({block:'center'});x.focus();x.select();}},120);}return;}
   if(b.id==='stRenum'){const rows=[...document.querySelectorAll('[data-st$=":wbs"]')].map(x=>x.dataset.st.split(':')[0]);const by={};
     const list=rows.map((id,i)=>{const t=TS().find(x=>x.id===id);by[t.wbs||'']=String(i+1);return [t,String(i+1)];});
     const out=list.map(([t,w])=>[TC(),t.id,{...recOf(t),wbs:w,pred:String(t.pred||'').split(/\s*,\s*/).filter(Boolean).map(p=>by[p]||p).join(', ')}]);
@@ -3524,7 +3555,7 @@ document.addEventListener('change',async e=>{const t0=e.target;if(t0.id==='st-mo
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.id==='dsSec'){S.dsSec=t.value;render();return;}
   if(t.id==='schWho'){S.schWho=t.value;render();return;}
-  if((t.id==='stWhoSel'||t.id==='stSecSel')&&t.value){const ids=[...(S.stSel||[])];if(!ids.length)return;const who=t.id==='stWhoSel';const v=t.value==='-'?'':t.value;
+  if(t.id==='stSecSel'&&t.value){const ids=[...(S.stSel||[])];if(!ids.length)return;const who=t.id==='stWhoSel';const v=t.value==='-'?'':t.value;
     const out=ids.map(id=>TS().find(x=>x.id===id)).filter(Boolean).map(x=>[TC(),x.id,{...recOf(x),[who?'who':'disc']:v}]);
     if(await write(()=>dbBatch(out),who?`${out.length} activit${out.length>1?'ies':'y'} ${v?'assigned to '+pnm(v):'unassigned'}`:`${out.length} moved to ${v}`)){S.stSel=new Set();render();}}});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-dsfold],#dsFoldAll,#dsSecEdit,#dsSecAdd,[data-dssecdel]');if(!b)return;
@@ -4977,9 +5008,9 @@ function vMyDay(){
   const routine=R.length?`<div class="box"><div class="box-h">${ico('clipboard-check')}<h2>Daily routine</h2><span class="pill ${done.size>=R.length?'p-green':'p-grey'}">${R.filter(x=>done.has(x)).length}/${R.length}</span></div>
     ${R.map(x=>`<label class="md-chk"><input type="checkbox" data-mdrt="${esc(x)}" ${done.has(x)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div>`:'';
   /* today's work: tasks assigned to me + my own tasks */
-  const mine=[...(D.tasks||[]).filter(x=>x.who===ME.id).map(x=>({...x,src:'tasks'})),...(D.dtasks||[]).filter(x=>x.who===ME.id).map(x=>({...x,src:'dtasks'})),...(D.ptask||[]).filter(x=>x.user===ME.id).map(x=>({...x,src:'ptask'})),...calMine(d0),...calMissed()].filter(x=>!x.calId)
+  const mine=[...(D.tasks||[]).filter(x=>isWho(x,ME.id)).map(x=>({...x,src:'tasks'})),...(D.dtasks||[]).filter(x=>isWho(x,ME.id)).map(x=>({...x,src:'dtasks'})),...(D.ptask||[]).filter(x=>x.user===ME.id).map(x=>({...x,src:'ptask'})),...calMine(d0),...calMissed()].filter(x=>!x.calId)
     .filter(x=>x.status!=='Completed'&&x.status!=='Resolved'&&x.status!=='For review'&&!x.done);
-  const inRev=[...(D.tasks||[]).filter(x=>x.who===ME.id&&x.status==='For review').map(x=>({...x,src:'tasks'})),...(D.dtasks||[]).filter(x=>x.who===ME.id&&x.status==='For review').map(x=>({...x,src:'dtasks'}))];
+  const inRev=[...(D.tasks||[]).filter(x=>isWho(x,ME.id)&&x.status==='For review').map(x=>({...x,src:'tasks'})),...(D.dtasks||[]).filter(x=>isWho(x,ME.id)&&x.status==='For review').map(x=>({...x,src:'dtasks'}))];
   const dueOf=x=>x.due||x.start||'';const ov=mine.filter(x=>dueOf(x)&&dueOf(x)<d0),td=mine.filter(x=>!dueOf(x)||(x.start||d0)<=d0&&dueOf(x)>=d0),up=mine.filter(x=>!ov.includes(x)&&!td.includes(x));
   const doneToday=[...(D.ptask||[]).filter(x=>x.user===ME.id&&x.done&&String(x.doneAt||'').startsWith(d0)),...calMine(d0).filter(x=>x.done)];
   const trow=x=>`<div class="md-task ${dueOf(x)&&dueOf(x)<d0?'ov':''}">${x.src==='ptask'?`<input type="checkbox" data-mdpt="${esc(x.id)}" aria-label="Done">`:x.src==='cal'?`<input type="checkbox" data-mdcal="${esc(x.id)}" aria-label="Done">`:`<span class="pill p-grey">${x.src==='dtasks'?'Design':'Site'}</span>`}<div style="flex:1;min-width:0"><b>${x.first?'⭐ ':''}${esc(x.title)}</b>${trBadge(x)}${(x.chk||[]).length?`<div class="qt-chk">${x.chk.map((c,i)=>`<label><input type="checkbox" data-qtchk="${x.src}|${esc(x.id)}|${i}" ${c.done?'checked':''}> ${esc(c.t)}</label>`).join('')}<span class="code">${x.chk.filter(c=>c.done).length}/${x.chk.length}</span></div>`:''}${(x.files||[]).length&&x.src!=='cal'?`<div class="dl-files">${x.files.map(f=>`<span class="dl-f"><a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico(fileIco(f))}${esc(f.name)}</a></span>`).join('')}</div>`:''}<div class="code">${x.src==='tasks'||x.src==='dtasks'?(x.src==='dtasks'&&x.disc?esc(secOf(x))+' · ':'')+(x.by&&x.by!==ME.id?'Assigned by '+esc(pnm(x.by))+' · ':''):''}${x.src==='cal'?(calPn(x)?esc(calPn(x))+' · ':'')+esc(x.kind||'')+' · ':x.project?esc(pname(x.project))+' · ':''}${dueOf(x)?(dueOf(x)<d0?'Overdue · ':'Due ')+fd(dueOf(x)):'No date'}${x.src!=='ptask'&&x.progress?' · '+x.progress+'%':''}</div></div>
@@ -5396,9 +5427,9 @@ window.bmIncoming=function(list){
   const out=[];
   list.forEach(([c,id,d,old])=>{if(!d||mine(c+'|'+id))return;
     if(c==='chats'){if(old||d.by===me||(typeof myChatId==='function'&&d.from===myChatId()))return;out.push(['chat',d]);return;}
-    if(TR_COLS.includes(c)&&old&&d.by===me&&d.who!==me&&old.status!==d.status&&d.status==='For review'){out.push(['task',`Ready for your review: ${d.title}`,`${pnm(d.who)} finished it${d.doneFile?' · '+d.doneFile:''}`,'myday']);return;}
-    if(TR_COLS.includes(c)){if(d.who!==me)return;const lab=c==='dtasks'?'Design task':c==='issues'?'Issue':'Site task',pn=d.project?pname(d.project):'';
-      if(!old||old.who!==me){out.push(['task',`New ${lab.toLowerCase()} for you`,`${d.title}${pn?' · '+pn:''}${d.due?' · due '+fd(d.due):''}`,c==='dtasks'?'designsched':'schedule']);return;}
+    if(TR_COLS.includes(c)&&old&&d.by===me&&!isWho(d,me)&&old.status!==d.status&&d.status==='For review'){out.push(['task',`Ready for your review: ${d.title}`,`${whoNm(d)||pnm(d.who)} finished it${d.doneFile?' · '+d.doneFile:''}`,'myday']);return;}
+    if(TR_COLS.includes(c)){if(!isWho(d,me))return;const lab=c==='dtasks'?'Design task':c==='issues'?'Issue':'Site task',pn=d.project?pname(d.project):'';
+      if(!old||!isWho(old,me)){out.push(['task',`New ${lab.toLowerCase()} for you`,`${d.title}${pn?' · '+pn:''}${d.due?' · due '+fd(d.due):''}`,c==='dtasks'?'designsched':'schedule']);return;}
       const ch=[];if(old.status!==d.status)ch.push(d.status==='Changes requested'?'corrections: '+String((trLast(d,'back')||{}).t||'').slice(0,90):d.status);if(old.due!==d.due&&d.due)ch.push('due '+fd(d.due));if(!!old.first!==!!d.first&&d.first)ch.push('⭐ do first');
       if((d.comments||[]).length>(old.comments||[]).length){const k=d.comments[d.comments.length-1]||{};if(k.by!==me)ch.push('comment: '+String(k.t||k.text||'').slice(0,80));}
       if(ch.length)out.push(['task',`${lab} updated: ${d.title}`,ch.join(' · '),c==='dtasks'?'designsched':'schedule']);return;}
@@ -5450,12 +5481,12 @@ function actLog(c,id,prev,next){
     if(c==='stdlib'){const ch=!prev||JSON.stringify(prev.files)!==JSON.stringify(next.files);if(!ch)return;const fo=(stdFolders().find(f=>f.id===next.folder)||{}).name||'';
       return add(prev?'updated':'uploaded',`Common library${fo?' › '+fo:''}: ${next.title}${prev?' — new version':' added'}`,[],'' ,'stdlib');}
     if(TR_COLS.includes(c)&&prev){const ps=prev.status,ns=next.status,L=next.log||[],last=L.length>(prev.log||[]).length?L[L.length-1]:null,tt=next.title||'';
-      if(ns!==ps&&ns==='For review'&&next.by&&next.by!==ME.id)return add('review',`${pnm(next.who)} finished “${tt}” — please check${next.doneFile?' ('+next.doneFile+')':''}`,[next.by],next.project);
-      if(ns==='Changes requested'&&(ns!==ps||(last&&last.k==='back'))&&next.who&&next.who!==ME.id)return add('returned',`Corrections for you: “${tt}”${last&&last.t?' — '+String(last.t).slice(0,160):''}`,[next.who],next.project);
-      if(ns!==ps&&ns===TR_DONE(c)&&ps==='For review'&&next.who&&next.who!==ME.id)return add('approved',`Approved: “${tt}”`,[next.who],next.project);
-      if(last&&last.k==='note'){const to=[next.who,next.by].filter((u,i,a)=>u&&u!==ME.id&&a.indexOf(u)===i);if(to.length)return add('comment',`${tt}: “${String(last.t||'file added').slice(0,160)}”`,to,next.project);}}
-    if(c==='tasks'||c==='dtasks'){const w=next.who||'',pw=prev?prev.who||'':'';if(!w||w===pw||next.calId)return;
-      return add('assigned',`${c==='dtasks'?'Design task':'Task'} given to ${pnm(w)}: ${next.title||''}${next.due?' (due '+fd(next.due)+')':''}`,[w],next.project);}
+      if(ns!==ps&&ns==='For review'&&next.by&&next.by!==ME.id)return add('review',`${whoNm(next)||pnm(next.who)} finished “${tt}” — please check${next.doneFile?' ('+next.doneFile+')':''}`,[next.by],next.project);
+      if(ns==='Changes requested'&&(ns!==ps||(last&&last.k==='back'))&&whoAll(next).some(u=>u!==ME.id))return add('returned',`Corrections for you: “${tt}”${last&&last.t?' — '+String(last.t).slice(0,160):''}`,whoAll(next).filter(u=>u!==ME.id),next.project);
+      if(ns!==ps&&ns===TR_DONE(c)&&ps==='For review'&&whoAll(next).some(u=>u!==ME.id))return add('approved',`Approved: “${tt}”`,whoAll(next).filter(u=>u!==ME.id),next.project);
+      if(last&&last.k==='note'){const to=[...whoAll(next),next.by].filter((u,i,a)=>u&&u!==ME.id&&a.indexOf(u)===i);if(to.length)return add('comment',`${tt}: “${String(last.t||'file added').slice(0,160)}”`,to,next.project);}}
+    if(c==='tasks'||c==='dtasks'){const nw=whoAll(next).filter(u=>!isWho(prev,u));if(!nw.length||next.calId)return;
+      return add('assigned',`${c==='dtasks'?'Design task':'Task'} given to ${nw.map(u=>pnm(u)).join(', ')}: ${next.title||''}${next.due?' (due '+fd(next.due)+')':''}`,nw,next.project);}
     if(c==='cal'){const nw=(next.who||[]).filter(u=>!(prev&&prev.who||[]).includes(u));if(!nw.length)return;
       return add('scheduled',`Work scheduled for ${nw.map(u=>pnm(u)).join(', ')}: ${next.title||''} (${fd(next.start)}${next.time?' '+next.time:''})`,nw,next.project);}
   }catch(_){}}
@@ -5777,7 +5808,7 @@ async function trPatch(c,id,patch,msg){NTF.mine[c+'|'+id]=Date.now();const ok=aw
 /* ---------- the task page (history + actions) ---------- */
 const TRK={done:'finished it',back:'sent it back',ok:'approved it',note:'commented',reopen:'reopened it'};
 function trOpen(c,id,mode){const t=trRec(c,id);if(!t){toast('This task is no longer there');return;}
-  const st=t.status||'Not started',done=trIsDone(c,t),rv=trCanReview(t),wk=t.who===ME.id,L=[...(t.log||[]),...(t.comments||[]).map(x=>({k:'note',byName:x.by,at:x.at,t:x.t}))].sort((a,b)=>(a.at||0)-(b.at||0));
+  const st=t.status||'Not started',done=trIsDone(c,t),rv=trCanReview(t),wk=isWho(t,ME.id),L=[...(t.log||[]),...(t.comments||[]).map(x=>({k:'note',byName:x.by,at:x.at,t:x.t}))].sort((a,b)=>(a.at||0)-(b.at||0));
   const doc=trDoc(t),canW=trCanWrite(c,t),hideF=trRel()&&t.who!==ME.id&&t.by!==ME.id;
   const ent=x=>`<div class="ap-note ${x.k==='back'?'back':''}"><div><b>${esc(x.byName||pnm(x.by))}</b> <span class="code">${esc(x.ph?'added '+((x.files||[]).length>1?'photos':'a photo'):TRK[x.k]||'')} · ${esc(trWhen(x.at))}${x.k==='back'&&x.who?' → '+esc(pnm(x.who)):''}${x.due?' · due '+esc(fd(x.due)):''}</span>${x.t?`<div>${esc(x.t)}</div>`:''}${x.key?`<div class="code">${ico('file')} ${esc(x.key)}${x.rev?' '+esc(x.rev):''}</div>`:''}${hideF?'':x.ph?trThumbs(x.files):trFiles(x.files)}${x.loc?`<a class="code" href="https://maps.google.com/?q=${+x.loc.lat},${+x.loc.lng}" target="_blank" rel="noopener">${ico('map-pin')} on map</a>`:''}</div></div>`;
   const ppl=schPeople();
@@ -5976,7 +6007,7 @@ async function exportCsv(k){
   else if(k==='wages'){headers=['Worker','Trade','Daily wage','Days','OT hours','Earned','Advances','To pay'];rows=wagesRows().map(r=>[r.name,r.trade,r.wage,r.days,r.ot,Math.round(r.gross),r.advance,Math.round(r.net)]);}
   else if(k==='balances'){const b=balanceRows();headers=['Type','Name','Billed','Paid / received','Balance'];rows=[...b.cli,...b.vend].map(r=>[r.kind,r.name,Math.round(r.billed),Math.round(r.paid),Math.round(r.bal)]);}
   else{const m=MOD[k];const fs=m.fields.filter(f=>f.t!=='photos');headers=[...fs.map(f=>f.l),'Added by'];
-    rows=D[k].filter(r=>(m.noProject?true:inProj(r))&&(k!=='documents'||relOK(r))).map(r=>[...fs.map(f=>{const v=r[f.k];return f.t==='project'?pname(v):f.t==='member'?pnm(v):f.t==='vendor'?vname(v):f.t==='labour'?lname(v):f.t==='client'?cname(v):f.t==='equipment'?ename(v):f.t==='files'?(v||[]).map(x=>x.name).join('; '):f.t==='workrows'?(f.plan?dprPlan(r).map(x=>`${x.trade}: ${x.work.trim()}`).join(' | '):dprWork({...r,work:''}).replace(/\n/g,' | ')):f.t==='crew'?crewTxt(v):f.t==='matrows'?dprMats({mats:v}).map(x=>`${x.item} ${x.qty!==''&&x.qty!=null?x.qty:''} ${x.unit||''} (${x.kind||'Received'})`.replace(/\s+/g,' ')).join('; '):f.t==='projects'?((v||[]).includes('all')?'All projects':(v||[]).map(pname).join('; ')):v??'';}),nm(r.by)]);}
+    rows=D[k].filter(r=>(m.noProject?true:inProj(r))&&(k!=='documents'||relOK(r))).map(r=>[...fs.map(f=>{const v=r[f.k];return f.t==='project'?pname(v):f.t==='member'?(f.multi?whoNm(r):pnm(v)):f.t==='vendor'?vname(v):f.t==='labour'?lname(v):f.t==='client'?cname(v):f.t==='equipment'?ename(v):f.t==='files'?(v||[]).map(x=>x.name).join('; '):f.t==='workrows'?(f.plan?dprPlan(r).map(x=>`${x.trade}: ${x.work.trim()}`).join(' | '):dprWork({...r,work:''}).replace(/\n/g,' | ')):f.t==='crew'?crewTxt(v):f.t==='matrows'?dprMats({mats:v}).map(x=>`${x.item} ${x.qty!==''&&x.qty!=null?x.qty:''} ${x.unit||''} (${x.kind||'Received'})`.replace(/\s+/g,' ')).join('; '):f.t==='projects'?((v||[]).includes('all')?'All projects':(v||[]).map(pname).join('; ')):v??'';}),nm(r.by)]);}
   const csv='﻿'+[headers,...rows].map(r=>r.map(v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(',')).join('\r\n');
   const pn=S.proj==='all'?'all-projects':(proj(S.proj)?.prefix||proj(S.proj)?.name||'project').replace(/[^\w-]+/g,'-');
   await saveFile(`BuildMitr-${k}-${pn}-${today()}.csv`,new Blob([csv],{type:'text/csv'}));
@@ -6492,6 +6523,7 @@ document.addEventListener('submit',async e=>{
     if(f.t==='files'){body[f.k]=DRAFT.files[f.k]||[];continue;}
     if(f.t==='location'){body[f.k]=DRAFT.loc||null;continue;}
     if(f.t==='tplmulti'){const box=document.getElementById('f-'+f.k);body[f.k]=box?[...box.querySelectorAll('input:checked')].map(x=>x.value):[];continue;}
+    if(f.t==='member'&&f.multi){const box=document.getElementById('f-'+f.k);if(box){Object.assign(body,whoSet(whoPicked(box,'whof')));}continue;}
     if(f.t==='projects'){const box=document.getElementById('f-'+f.k);body[f.k]=box?[...box.querySelectorAll('input:checked')].map(x=>x.value):[];continue;}
     let v=(document.getElementById('f-'+f.k)||{}).value;v=typeof v==='string'?v.trim():v;
     if((f.t==='number'||f.t==='money')&&v!=='')v=+v;
