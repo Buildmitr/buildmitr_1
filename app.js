@@ -1,10 +1,10 @@
-/* bm-build:ae1918adb3f5 */
+/* bm-build:aa19f3d27cbf */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='ae1918adb3f5';
+const BM_BUILD='aa19f3d27cbf';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"planning":["setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","schedShiftDialog","dsOpen","dsDraw"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -3469,6 +3469,13 @@ Object.assign(ICONS,{'list-ordered':ICONS['list-ordered']||'<path d="M10 12h11"/
 /* edit the whole schedule as a table: number, name, dates, days, progress, status, links; add, delete, duplicates */
 const schDupKey=t=>[t.project,String(t.title||'').trim().toLowerCase(),t.start||'',t.due||''].join('|');
 function schDups(ts){const seen={},d=[];ts.forEach(t=>{const k=schDupKey(t);if(seen[k])d.push(t);else seen[k]=t;});return d;}
+/* activity names in the table grow to show the whole text; Enter finishes the name */
+function stFit(x){if(!x)return;x.style.height='auto';x.style.height=x.scrollHeight+2+'px';}
+function stFitAll(){document.querySelectorAll('textarea.st-title').forEach(stFit);}
+new MutationObserver(()=>{if(document.querySelector('textarea.st-title:not([data-fit])')){document.querySelectorAll('textarea.st-title:not([data-fit])').forEach(x=>{x.dataset.fit=1;stFit(x);});}}).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener('resize',()=>stFitAll());
+document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('st-title'))stFit(e.target);});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('st-title')){e.preventDefault();e.target.blur();}});
 /* section drop-down (design schedule) + "assigned to" filter */
 function schPeople(){return D.team.filter(t=>t.account&&t.role!=='Client'&&t.status!=='Removed');}
 function schFilterBar(all,DS){const secs=[...new Set([...dsSecs(),...all.map(secOf)])].filter(x=>all.some(t=>secOf(t)===x)||dsSecs().includes(x));
@@ -3492,10 +3499,10 @@ function schedTable(ts,DS){
     ${DS?`<select id="stSecSel" ${sel.size?'':'disabled'} aria-label="Move selected to section"><option value="">Move selected to section…</option>${dsSecs().map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:''}
     <button type="button" class="btn sm ${sel.size?'warn':''}" id="stDelSel" ${sel.size?'':'disabled'}>${ico('trash-2')}<span>${sel.size&&S.stSure&&Date.now()-S.stSure<8000?'Tap again to delete '+sel.size:'Delete selected'+(sel.size?' ('+sel.size+')':'')}</span></button>
     <button type="button" class="btn sm" id="schedXls">${ico('file-down')}<span>Download Excel</span></button><button type="button" class="btn sm" data-import="1">${ico('file-up')}<span>Upload Excel</span></button></div>
-  <div class="tbl-wrap"><table class="pl-tbl st-tbl"><thead><tr><th><input type="checkbox" id="stAll" aria-label="Select all" ${sel.size&&sel.size===ts.length?'checked':''}></th><th>No.</th><th>Activity</th>${DS?'<th>Section</th>':''}<th>Assigned to</th><th>Start</th><th>Finish</th><th class="num">Days</th><th class="num">Progress</th><th>Status</th><th>After</th><th></th></tr></thead><tbody>
+  <div class="tbl-wrap st-wrap" id="stWrap"><table class="pl-tbl st-tbl"><thead><tr><th><input type="checkbox" id="stAll" aria-label="Select all" ${sel.size&&sel.size===ts.length?'checked':''}></th><th>No.</th><th>Activity</th>${DS?'<th>Section</th>':''}<th>Assigned to</th><th>Start</th><th>Finish</th><th class="num">Days</th><th class="num">Progress</th><th>Status</th><th>After</th><th></th></tr></thead><tbody>
   ${ts.map(t=>`<tr class="${dups.has(t.id)?'st-dup':''}"><td><input type="checkbox" data-stsel="${t.id}" ${sel.has(t.id)?'checked':''} aria-label="Select ${esc(t.title||'')}"></td>
     <td><input data-st="${t.id}:wbs" value="${esc(t.wbs||'')}" style="width:62px" aria-label="Number"></td>
-    <td><input data-st="${t.id}:title" value="${esc(t.title||'')}" style="min-width:220px;width:100%" aria-label="Activity">${S.proj==='all'?`<div class="code">${esc(pname(t.project))}</div>`:''}${dups.has(t.id)?'<span class="pill p-red">Duplicate</span>':''}</td>
+    <td><textarea data-st="${t.id}:title" rows="1" class="st-title" aria-label="Activity">${esc(t.title||'')}</textarea>${S.proj==='all'?`<div class="code">${esc(pname(t.project))}</div>`:''}${dups.has(t.id)?'<span class="pill p-red">Duplicate</span>':''}</td>
     ${DS?`<td><select data-st="${t.id}:disc" aria-label="Section">${[...new Set([...dsSecs(),secOf(t)])].map(x=>`<option ${secOf(t)===x?'selected':''}>${esc(x)}</option>`).join('')}</select></td>`:''}
     <td><button type="button" class="btn sm ghost" data-stwho="${t.id}" aria-label="Assigned to — change" title="Tap to assign one or more people" style="max-width:180px;white-space:normal;text-align:left;justify-content:flex-start">${whoAll(t).length?esc(whoNm(t)):'— assign'}</button></td>
     <td><input type="date" data-st="${t.id}:start" value="${esc(t.start||'')}" aria-label="Start"></td><td><input type="date" data-st="${t.id}:due" value="${esc(t.due||'')}" aria-label="Finish"></td>
@@ -3503,23 +3510,27 @@ function schedTable(ts,DS){
     <td class="num"><input data-st="${t.id}:progress" value="${esc(t.status==='Completed'?100:(t.progress??''))}" inputmode="numeric" style="width:58px;text-align:right" aria-label="Progress"></td>
     <td><select data-st="${t.id}:status" aria-label="Status">${SO.map(o=>`<option ${t.status===o?'selected':''}>${o}</option>`).join('')}</select></td>
     <td><input data-st="${t.id}:pred" value="${esc(t.pred||'')}" style="width:80px" placeholder="e.g. 2.1" aria-label="After (numbers)"></td>
-    <td class="acts"><button type="button" class="btn sm ghost" data-sedit="${t.id}" aria-label="More">${ico('pencil')}</button><button type="button" class="btn sm ghost" data-tcm="${t.id}" aria-label="Details, history and comments">💬${((t.comments||[]).length+(t.log||[]).length)||''}</button>${t.status==='For review'||t.status==='Changes requested'?`<span class="pill ${trPill(t.status)}">${t.status==='For review'?'Review':'Corrections'}</span>`:''}</td></tr>`).join('')}
-  </tbody></table></div><div class="code" style="padding:10px 16px">Changes save as soon as you leave a box. Changing <b>Days</b> moves the finish date. Edit many rows at once in Excel: <b>Download Excel</b> → change → <b>Upload Excel</b>.</div></div>`;
+    <td class="acts"><button type="button" class="btn sm ghost" data-sedit="${t.id}" aria-label="More">${ico('pencil')}</button><button type="button" class="btn sm ghost" data-stdup="${t.id}" aria-label="Duplicate this row" title="Duplicate this row">${ico('copy')}</button><button type="button" class="btn sm ghost" data-tcm="${t.id}" aria-label="Details, history and comments">💬${((t.comments||[]).length+(t.log||[]).length)||''}</button>${t.status==='For review'||t.status==='Changes requested'?`<span class="pill ${trPill(t.status)}">${t.status==='For review'?'Review':'Corrections'}</span>`:''}</td></tr>`).join('')}
+  </tbody></table></div><div class="srow st-foot">${S.proj!=='all'?`<button type="button" class="btn sm pri" id="stAdd2">${ico('plus')}<span>Add row</span></button>`:'<span class="code">Pick a project at the top to add rows.</span>'}<span class="code">${ts.length} activit${ts.length===1?'y':'ies'}</span></div><div class="code" style="padding:10px 16px">Changes save as soon as you leave a box. Changing <b>Days</b> moves the finish date. Edit many rows at once in Excel: <b>Download Excel</b> → change → <b>Upload Excel</b>.</div></div>`;
 }
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='st-sort'){S.stSort=t.value;render();return;}
   if(t.id==='stAll'){S.stSel=new Set(t.checked?[...document.querySelectorAll('[data-stsel]')].map(x=>x.dataset.stsel):[]);render();return;}
   if(t.dataset&&t.dataset.stsel){if(!S.stSel)S.stSel=new Set();t.checked?S.stSel.add(t.dataset.stsel):S.stSel.delete(t.dataset.stsel);
     ['stWhoBtn','stSecSel'].forEach(k=>{const x=document.getElementById(k);if(x)x.disabled=!S.stSel.size;});
     const b=document.getElementById('stDelSel');if(b){b.disabled=!S.stSel.size;b.classList.toggle('warn',!!S.stSel.size);b.querySelector('span').textContent=`Delete selected${S.stSel.size?' ('+S.stSel.size+')':''}`;}}});
-document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#stAdd,#stRenum,#stDups,#stDelSel,#stWhoBtn,[data-stwho]');if(!b)return;
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#stAdd,#stAdd2,#stRenum,#stDups,#stDelSel,#stWhoBtn,[data-stwho],[data-stdup]');if(!b)return;
   if(b.id==='stWhoBtn'){whoPickOpen([...(S.stSel||[])]);return;}
   if(b.dataset.stwho){whoPickOpen([b.dataset.stwho]);return;}
   const nid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
   const ts=TS().filter(t=>inProj(t)&&(t.start||t.due));
-  if(b.id==='stAdd'){const last=ts.reduce((m,t)=>(t.due||'')>m?t.due:m,'');const st=last?addD(last,1):today();
+  if(b.id==='stAdd'||b.id==='stAdd2'){const last=ts.reduce((m,t)=>(t.due||'')>m?t.due:m,'');const st=last?addD(last,1):today();
     const nums=ts.map(t=>parseInt(String(t.wbs||'').split('.')[0])).filter(x=>!isNaN(x)),w=nums.length?String(Math.max(...nums)+1):'1';
     if(await write(()=>db.collection(TC()).add({project:S.proj,wbs:w,title:'New activity',start:st,due:addD(st,4),progress:0,status:'Not started',by:ME.id,at:Date.now()}),'Row added at the end — type its name'))
-      {render();setTimeout(()=>{const x=[...document.querySelectorAll('[data-st$=":title"]')].find(i=>i.value==='New activity');if(x){x.scrollIntoView({block:'center'});x.focus();x.select();}},120);}return;}
+      {render();setTimeout(()=>{const x=[...document.querySelectorAll('[data-st$=":title"]')].find(i=>i.value==='New activity');if(x){x.scrollIntoView({block:'center'});x.focus();x.select();stFit(x);}},120);}return;}
+  if(b.dataset.stdup){const t=TS().find(x=>x.id===b.dataset.stdup);if(!t)return;const {id:_i,comments:_c,log:_l,at:_a,by:_b,calId:_k,doneFile:_d,...rest}=t;
+    const w0=String(t.wbs||'').trim(),used=new Set(TS().filter(x=>x.project===t.project).map(x=>String(x.wbs||'')));let w='';if(w0){let i=1;while(used.has(w0+'.'+i))i++;w=w0+'.'+i;}
+    const copy={...rest,wbs:w,title:(t.title||'Activity')+' (copy)',progress:0,status:'Not started',by:ME.id,at:Date.now()};
+    if(await write(()=>db.collection(TC()).add(copy),'Row copied below — change what you need')){render();setTimeout(()=>{const x=[...document.querySelectorAll('[data-st$=":title"]')].find(i=>i.value===copy.title);if(x){x.scrollIntoView({block:'center'});x.focus();x.select();}},120);}return;}
   if(b.id==='stRenum'){const rows=[...document.querySelectorAll('[data-st$=":wbs"]')].map(x=>x.dataset.st.split(':')[0]);const by={};
     const list=rows.map((id,i)=>{const t=TS().find(x=>x.id===id);by[t.wbs||'']=String(i+1);return [t,String(i+1)];});
     const out=list.map(([t,w])=>[TC(),t.id,{...recOf(t),wbs:w,pred:String(t.pred||'').split(/\s*,\s*/).filter(Boolean).map(p=>by[p]||p).join(', ')}]);
@@ -3530,7 +3541,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     S.stSure=0;if(await write(async()=>{for(const id of ids)await db.doc(TC()+'/'+id).delete();},`${ids.length} activit${ids.length>1?'ies':'y'} deleted`)){S.stSel=new Set();render();}return;}});
 document.addEventListener('change',async e=>{const t0=e.target;if(t0.id==='st-mode'){S.stMode=t0.value;return;}
   const k=t0.dataset&&t0.dataset.st;if(!k)return;const [id,fld]=k.split(':');const t=TS().find(x=>x.id===id);if(!t)return;
-  let v=t0.value;if(fld==='progress')v=v===''?'':Math.max(0,Math.min(100,n(v)));if(fld==='title'&&!v.trim()){t0.value=t.title;return;}
+  let v=t0.value;if(fld==='progress')v=v===''?'':Math.max(0,Math.min(100,n(v)));if(fld==='title'){v=v.replace(/\s*\n\s*/g,' ');if(!v.trim()){t0.value=t.title;return;}}
   if(fld==='days'){const d=Math.round(n(v));if(!t.start||!(d>=1)){toast(t.start?'Days must be 1 or more':'Set the start date first');t0.value=t.start&&t.due?dDiff(t.due,t.start)+1:'';return;}await schedApply(t,{due:addD(t.start,d-1)},S.stMode||'linked');return;}
   if(fld==='disc'||fld==='who'){await write(()=>db.doc(TC()+'/'+id).update({[fld]:v}),fld==='who'?(v?'Assigned to '+pnm(v):'Unassigned'):'Moved to '+v);if(fld==='disc')render();return;}
   if(fld==='wbs'||fld==='pred'){v=v.trim();await write(()=>db.doc(TC()+'/'+id).update({[fld]:v}),'Saved');return;}
