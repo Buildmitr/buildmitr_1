@@ -1,10 +1,10 @@
-/* bm-build:804c7be883fc */
+/* bm-build:394dbc0c051c */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='804c7be883fc';
+const BM_BUILD='394dbc0c051c';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -993,6 +993,16 @@ const whoAll=t=>t?[...new Set([t.who,...(Array.isArray(t.who2)?t.who2:[])].filte
 const isWho=(t,u)=>!!u&&whoAll(t).includes(u);
 const whoNm=t=>whoAll(t).map(u=>pnm(u)).filter(x=>x&&x!=='—').join(', ');
 const whoSet=ids=>{const a=[...new Set((ids||[]).filter(Boolean))];return {who:a[0]||'',who2:a.slice(1)};};
+/* ---- shared projects: the other company's people (name and role only) and which company does each activity ---- */
+const SHP={d:null,at:0,busy:false};
+async function shpLoad(force){if(!S.cloud||!S.ready||SHP.busy)return;if(!force&&SHP.at&&Date.now()-SHP.at<300000)return;SHP.busy=true;
+  try{const d=await gasApi('sharePeople');const ch=JSON.stringify(d)!==JSON.stringify(SHP.d);SHP.d=d;SHP.at=Date.now();
+    if(ch&&(d.list||[]).length&&['schedule','designsched','tasks','project','myday','dashboard'].includes(S.view)&&!document.querySelector('#layer .drawer'))render();}catch(_){SHP.at=Date.now();}SHP.busy=false;}
+const shpOf=pid=>pid&&SHP.d?(SHP.d.list||[]).filter(x=>x.project===pid):[];
+const shpPerson=uid=>{if(!uid||!SHP.d)return null;for(const x of SHP.d.list||[]){const p=(x.people||[]).find(y=>y.id===uid);if(p)return {...p,orgName:x.orgName,org:x.org};}return null;};
+const shpCompanies=pid=>{const xs=shpOf(pid);if(!xs.length)return [];const seen=new Set();return [[SHP.d.me,SHP.d.meName||orgName()],...xs.map(x=>[x.org,x.orgName])].filter(([o])=>!seen.has(o)&&seen.add(o));};
+const orgNm=o=>{if(!o)return '';if(SHP.d&&o===SHP.d.me)return SHP.d.meName||orgName();const x=((SHP.d&&SHP.d.list)||[]).find(y=>y.org===o);return x?x.orgName:'Other company';};
+const coPill=t=>t&&t.forOrg?`<span class="pill p-blue co-pill" title="Company doing this">${ico('building-2')}${esc(orgNm(t.forOrg))}</span>`:'';
 function whoPeople(extra){const L=(typeof schPeople==='function'?schPeople():[]).map(p=>[p.account,p.name]);const src=L.length?L:D.members.map(m=>[m.id,nm(m.id)]);
   (extra||[]).forEach(u=>{if(u&&!src.some(p=>p[0]===u))src.push([u,pnm(u)]);});return src;}
 function whoChecks(sel,name){const s=new Set(sel||[]),ppl=whoPeople(sel);
@@ -1006,10 +1016,10 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='whoPick
   const out=ids.map(id=>TS().find(x=>x.id===id)).filter(Boolean).map(x=>[TC(),x.id,{...recOf(x),...whoSet(mode==='add'?[...whoAll(x),...pick]:pick)}]);
   const nmL=pick.map(u=>pnm(u)).join(', ');
   if(await write(()=>dbBatch(out),pick.length?`${out.length>1?out.length+' activities':'Activity'} ${mode==='add'&&out.length>1?'also ':''}assigned to ${nmL}`:`${out.length>1?out.length+' activities':'Activity'} unassigned`)){S.stSel=new Set();document.getElementById('layer').innerHTML='';render();}},true);
-function vSchedule(){const DS=S.view==='designsched',VK=DS?'designsched':'schedule';
+function vSchedule(){const DS=S.view==='designsched',VK=DS?'designsched':'schedule';try{shpLoad();}catch(_){}
   const wbsKey=w=>String(w||'').split(/[.\-]/).map(x=>String(x).padStart(5,'0')).join('.');
   let ts=TS().filter(t=>inProj(t)&&(t.start||t.due)).map(t=>({...t,s:t.start||t.due,e:t.due||t.start})).sort((a,b)=>(a.wbs&&b.wbs&&a.project===b.project)?wbsKey(a.wbs).localeCompare(wbsKey(b.wbs)):a.s.localeCompare(b.s));
-  const allTs=ts;if(DS&&S.dsSec&&S.dsSec!=='all')ts=ts.filter(t=>secOf(t)===S.dsSec);if(S.schWho&&S.schWho!=='all')ts=ts.filter(t=>S.schWho==='none'?!whoAll(t).length:isWho(t,S.schWho));
+  const allTs=ts;if(DS&&S.dsSec&&S.dsSec!=='all')ts=ts.filter(t=>secOf(t)===S.dsSec);if(S.schWho&&S.schWho!=='all')ts=ts.filter(t=>S.schWho==='none'?!whoAll(t).length:isWho(t,S.schWho));if(S.schCo&&S.schCo!=='all')ts=ts.filter(t=>S.schCo==='none'?!t.forOrg:t.forOrg===S.schCo);
   const secBar=(DS||true)&&allTs.length?schFilterBar(allTs,DS):'';
   const ed=CANW&&canEditView(S.view==='designsched'?'designsched':'tasks');const other=DS?(canView('schedule')?`<button class="btn" data-go="schedule">${ico('gantt-chart')}Construction schedule</button>`:''):(canView('designsched')?`<button class="btn" data-go="designsched">${ico('pen-tool')}Design schedule</button>`:'');
   const btn=`${other}`+(CANW?`${DS?(ed?`<button class="btn" id="dsGen">${ico('sparkles')}Generate design schedule</button>`:''):isAdmin()?`<button class="btn" id="schedGen">${ico('gantt-chart')}Generate work schedule</button>`:''}${ed&&TS().some(t=>inProj(t)&&(t.start||t.due))?`<button class="btn ${S.schedTable?'pri':''}" id="schedTbl">${ico('pencil')}${S.schedTable?'Show timeline':'Edit as table'}</button><button class="btn" id="schedShift">${ico('arrow-left-right')}Shift schedule</button>`:''}${canView('documents')?`<button class="btn" data-go="drawlib">${ico('library')}Drawings library</button>`:''}${TS().some(t=>inProj(t))?`<button class="btn" id="schedXls">${ico('file-down')}Download Excel</button>`:''}<button class="btn" data-import="1">${ico('file-up')}Upload Excel</button><button class="btn pri" data-add="${TC()}">${ico('plus')}Add activity</button>`:'');
@@ -1034,7 +1044,7 @@ function vSchedule(){const DS=S.view==='designsched',VK=DS?'designsched':'schedu
     if(grp&&S.dsFold.has(sc))return head;
     const done=t.status==='Completed'?100:+t.progress||0;const late=t.status!=='Completed'&&t.e<today();
     const w=Math.max(.8,(day(t.e)-day(t.s)+1)/span*100);
-    return head+`<div class="g-row"><div class="g-lab"><b>${t.wbs?`<span class="code">${esc(t.wbs)}</span> `:''}${esc(t.title)}${(t.gates||[]).length?(gateMissing(t).length?` <span title="Needs approved: ${esc(gateMissing(t).join(', '))}">🔒</span>`:' <span title="Checklists approved">✅</span>'):''}</b><span>${(()=>{const w=[S.proj==='all'?pname(t.project):'',whoAll(t).length?'👤 '+whoNm(t):''].filter(x=>x&&x!=='—').join(' · ');return w?esc(w)+' · ':'';})()}<span class="g-dt">${fd(t.s)} → ${fd(t.e)}</span> <span class="g-acts"><button type="button" class="linkish g-cm" data-tcm="${esc(t.id)}" title="Comments">💬${(t.comments||[]).length?' '+(t.comments||[]).length:''}</button>${ed?`<button type="button" class="linkish g-cm" data-sedit="${esc(t.id)}" title="Edit activity" aria-label="Edit ${esc(t.title)}">✎ Edit</button>`:''}</span></span></div>
+    return head+`<div class="g-row"><div class="g-lab"><b>${t.wbs?`<span class="code">${esc(t.wbs)}</span> `:''}${esc(t.title)}${(t.gates||[]).length?(gateMissing(t).length?` <span title="Needs approved: ${esc(gateMissing(t).join(', '))}">🔒</span>`:' <span title="Checklists approved">✅</span>'):''}</b><span>${(()=>{const w=[S.proj==='all'?pname(t.project):'',whoAll(t).length?'👤 '+whoNm(t):'',t.forOrg&&shpOf(t.project).length?'🏢 '+orgNm(t.forOrg):''].filter(x=>x&&x!=='—').join(' · ');return w?esc(w)+' · ':'';})()}<span class="g-dt">${fd(t.s)} → ${fd(t.e)}</span> <span class="g-acts"><button type="button" class="linkish g-cm" data-tcm="${esc(t.id)}" title="Comments">💬${(t.comments||[]).length?' '+(t.comments||[]).length:''}</button>${ed?`<button type="button" class="linkish g-cm" data-sedit="${esc(t.id)}" title="Edit activity" aria-label="Edit ${esc(t.title)}">✎ Edit</button>`:''}</span></span></div>
       <div class="g-track"${ed?` data-sedit="${esc(t.id)}" style="cursor:pointer" title="Tap to edit"`:''}>${SE.bands}${SE.hl}<div class="g-bar ${late?'late':SE.wet(t)?'pl-wet':''}"${ed?` data-gbar="${esc(t.id)}"`:''} style="left:${pos(day(t.s))};width:${w.toFixed(2)}%" title="${esc(t.title)} · ${done}%${ed?' · drag to move, drag an end to stretch':''}"><i style="width:${done}%"></i></div></div></div>`;}).join('');
   const late=ts.filter(t=>t.status!=='Completed'&&t.e<today()).length;
   const planned=ts.filter(t=>t.e<=today()).length,doneN=ts.filter(t=>t.status==='Completed').length;
@@ -1423,6 +1433,8 @@ const projLive=pid=>{if(!pid)return true;const p=proj(pid);return !p||!!p.start;
 function computeAlerts(){
   const t=today(),A_=[];const add=(sev,txt,view,pid,d,who)=>{if(canView(view)&&(!pid||projOK(pid)))A_.push({sev,txt,view,pid,d:d||'',who:who||''});};
   const bossA=isAdmin()||curRole()==='Project manager';
+  try{if(S.cloud&&curRole()!=='Client'){shpLoad();if(SHP.d&&(SHP.d.list||[]).length&&bossA){const me=SHP.d.me;[['tasks','schedule'],['dtasks','designsched']].forEach(([c,v])=>(D[c]||[]).filter(x=>x.forOrg===me&&!whoAll(x).length&&x.status!=='Completed').forEach(x=>{const sh=shpOf(x.project)[0];if(!sh||sh.owner===me)return;   // only tasks the other company gave to us
+      add('med',`Assign someone: “${x.title}” — ${orgNm(sh.owner)} gave it to your company`,canView(v)?v:'myday',x.project,x.start||'');}));}}}catch(_){}
   try{if(isAdmin()&&S.cloud){if(!SHR.data)setTimeout(()=>shrLoad(),0);((SHR.data||{}).invites||[]).forEach(x=>A_.push({sev:'med',txt:`${x.from} wants to share project ${x.name} with you — accept on Projects`,view:'projects',pid:'',d:'',who:''}));}}catch(_){}
   // a task made from Calendar work alerts only while that work is still on the calendar; tasks of a project with no date never alert
   const calLive=x=>{if(!projLive(x.project))return false;if(!x.calId)return true;return (D.cal||[]).some(c=>c.id===x.calId);};
@@ -2360,7 +2372,7 @@ async function cloudEnter(user,orgId,mems,pre0){
   if(!m&&mems.length>1){LG.orgs=mems;lgSet('pick');return;}
   m=m||mems[0];try{localStorage.setItem('bm-org',m.org_id);}catch(_){}
   if(pre&&m.org_id!==orgId)pre=null;
-  m.organizations={name:m.org_name};CLOUD.org=m.org_id;CLOUD.mem=m;CLOUD.mems=mems;
+  m.organizations={name:m.org_name};CLOUD.org=m.org_id;try{SHP.d=null;SHP.at=0;}catch(_){}CLOUD.mem=m;CLOUD.mems=mems;
   ME={id:user.id,name:m.name||user.email.split('@')[0],email:user.email,isOwner:m.role==='Admin',canEdit:m.role==='Admin'||m.role==='Project manager',avatarUrl:''};
   if(fromCache)gasApi('me').then(j=>{   // membership may have changed since the last visit
     if(!j.mems.some(x=>x.org_id===CLOUD.org)){bmClearCache();toast('Your access has changed. Opening again…');setTimeout(()=>location.reload(),1500);return;}
@@ -3535,7 +3547,7 @@ async function schedApply(t,patch,mode){if(patch&&patch.status)patch.status=trGa
 }
 /* → planning: schedEdit */
 document.addEventListener('submit',async e=>{if(e.target.id!=='seForm')return;e.preventDefault();const f=e.target,t=TS().find(x=>x.id===f.dataset.task);if(!t)return;
-  const g=k=>f.elements[k].value;const patch={title:g('title').replace(/\s*\n+\s*/g,' ').trim(),start:g('start'),due:g('due'),progress:g('progress')===''?'':Math.max(0,Math.min(100,n(g('progress')))),status:g('status'),...whoSet(whoPicked(f,'whoc')),resource:g('resource'),notes:g('notes')};
+  const g=k=>f.elements[k].value;const patch={title:g('title').replace(/\s*\n+\s*/g,' ').trim(),start:g('start'),due:g('due'),progress:g('progress')===''?'':Math.max(0,Math.min(100,n(g('progress')))),status:g('status'),...whoSet(whoPicked(f,'whoc')),...(f.elements.forOrg?{forOrg:f.elements.forOrg.value}:{}),resource:g('resource'),notes:g('notes')};
   if(!patch.title){toast('Enter the activity name');return;}if(patch.status==='Completed')patch.progress=100;if(patch.start&&patch.due&&patch.due<patch.start){toast('Finish is before start.');return;}
   if(await schedApply(t,patch,g('mode'))){document.getElementById('layer').innerHTML='';render();}},true);
 /* table editing */
@@ -3544,13 +3556,14 @@ Object.assign(ICONS,{'list-ordered':ICONS['list-ordered']||'<path d="M10 12h11"/
 const schDupKey=t=>[t.project,String(t.title||'').trim().toLowerCase(),t.start||'',t.due||''].join('|');
 function schDups(ts){const seen={},d=[];ts.forEach(t=>{const k=schDupKey(t);if(seen[k])d.push(t);else seen[k]=t;});return d;}
 /* section drop-down (design schedule) + "assigned to" filter */
-function schPeople(){return D.team.filter(t=>t.account&&t.role!=='Client'&&t.status!=='Removed');}
+function schPeople(o){const own=D.team.filter(t=>t.account&&t.role!=='Client'&&t.status!=='Removed');const out=own.slice();   // + the other company's people, only where tasks are given out in a shared project
+  if(S._whoPid||(o&&o.partner))shpOf(S._whoPid||S.proj).forEach(x=>(x.people||[]).forEach(p=>{if(!out.some(q=>q.account===p.id))out.push({account:p.id,name:p.name+' · '+x.orgName,role:p.role,partner:x.org});}));return out;}
 function schFilterBar(all,DS){const secs=[...new Set([...dsSecs(),...all.map(secOf)])].filter(x=>all.some(t=>secOf(t)===x)||dsSecs().includes(x));
-  const cnt=x=>all.filter(t=>secOf(t)===x).length,ppl=schPeople();
+  const cnt=x=>all.filter(t=>secOf(t)===x).length,ppl=schPeople({partner:true});
   return `<div class="box sch-f">${DS?`<label class="code">Section<select id="dsSec"><option value="all">All sections (${all.length})</option>${secs.map(x=>`<option value="${esc(x)}" ${S.dsSec===x?'selected':''}>${esc(x)} (${cnt(x)})</option>`).join('')}</select></label>`:''}
     <label class="code">Assigned to<select id="schWho"><option value="all">Everyone</option><option value="none" ${S.schWho==='none'?'selected':''}>Not assigned yet</option>${ppl.map(p=>`<option value="${esc(p.account)}" ${S.schWho===p.account?'selected':''}>${esc(p.name)} (${all.filter(t=>isWho(t,p.account)).length})</option>`).join('')}</select></label>
     ${DS&&!S.schedTable?`<button type="button" class="btn sm ghost" id="dsFoldAll">${S.dsFold&&S.dsFold.size?'Open all sections':'Close all sections'}</button>`:''}
-    ${DS&&isAdmin()?`<button type="button" class="btn sm" id="dsSecEdit">${ico('pencil')}<span>Edit sections</span></button>`:''}</div>`;}
+    ${(()=>{const co=shpCompanies(S.proj);return co.length?`<label class="code">Company<select id="schCo"><option value="all">Both companies</option>${co.map(([o,n])=>`<option value="${esc(o)}" ${S.schCo===o?'selected':''}>${esc(n)} (${all.filter(t=>t.forOrg===o).length})</option>`).join('')}<option value="none" ${S.schCo==='none'?'selected':''}>Company not set</option></select></label>`:'';})()}${DS&&isAdmin()?`<button type="button" class="btn sm" id="dsSecEdit">${ico('pencil')}<span>Edit sections</span></button>`:''}</div>`;}
 /* → planning: dsSecForm */
 function schedTable(ts,DS){
   if(!S.stSel)S.stSel=new Set();const sel=S.stSel;[...sel].forEach(id=>{if(!ts.some(t=>t.id===id))sel.delete(id);});
@@ -3565,6 +3578,7 @@ function schedTable(ts,DS){
     ${S.proj!=='all'?`<span class="st-grp"><button type="button" class="btn sm" id="stUp" ${sel.size?'':'disabled'} title="Move ticked rows up" aria-label="Move ticked rows up">${ico('arrow-up')}</button><button type="button" class="btn sm" id="stDown" ${sel.size?'':'disabled'} title="Move ticked rows down" aria-label="Move ticked rows down">${ico('arrow-down')}</button></span>
     <button type="button" class="btn sm" id="stCopy" ${sel.size?'':'disabled'}>${ico('copy')}<span>Copy</span></button>${S.stClip&&S.stClip.col===TC()?`<button type="button" class="btn sm" id="stPaste">${ico('clipboard-paste')}<span>Paste ${S.stClip.ids.length} below</span></button>`:''}
     <button type="button" class="btn sm ${S.stMergeSure&&Date.now()-S.stMergeSure<8000?'warn':''}" id="stMerge" ${sel.size>1?'':'disabled'} title="Join the ticked rows into one activity">${ico('merge')}<span>${S.stMergeSure&&Date.now()-S.stMergeSure<8000&&sel.size>1?'Tap again to merge '+sel.size+' rows':'Merge'}</span></button>`:''}
+    ${(()=>{const co=shpCompanies(S.proj);return co.length?`<select id="stCoSel" ${sel.size?'':'disabled'} aria-label="Give ticked rows to a company"><option value="">Give ticked to company…</option>${co.map(([o,n])=>`<option value="${esc(o)}">${esc(n)}</option>`).join('')}<option value="-">No company</option></select>`:'';})()}
     <button type="button" class="btn sm" id="stWhoBtn" ${sel.size?'':'disabled'}>${ico('users')}<span>Assign selected to people…</span></button>
     ${DS?`<select id="stSecSel" ${sel.size?'':'disabled'} aria-label="Move selected to section"><option value="">Move selected to section…</option>${dsSecs().map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:''}
     <button type="button" class="btn sm ${sel.size?'warn':''}" id="stDelSel" ${sel.size?'':'disabled'}>${ico('trash-2')}<span>${sel.size&&S.stSure&&Date.now()-S.stSure<8000?'Tap again to delete '+sel.size:'Delete selected'+(sel.size?' ('+sel.size+')':'')}</span></button>
@@ -3574,7 +3588,7 @@ function schedTable(ts,DS){
     <td><input data-st="${t.id}:wbs" value="${esc(t.wbs||'')}" aria-label="Number"></td>
     <td><textarea data-st="${t.id}:title" class="one-line" rows="1" style="width:100%" aria-label="Activity">${esc(t.title||'')}</textarea>${S.proj==='all'?`<div class="code">${esc(pname(t.project))}</div>`:''}${dups.has(t.id)?'<span class="pill p-red">Duplicate</span>':''}</td>
     ${DS?`<td><select data-st="${t.id}:disc" aria-label="Section">${[...new Set([...dsSecs(),secOf(t)])].map(x=>`<option ${secOf(t)===x?'selected':''}>${esc(x)}</option>`).join('')}</select></td>`:''}
-    <td><button type="button" class="btn sm ghost" data-stwho="${t.id}" aria-label="Assigned to — change" title="Tap to assign one or more people" style="max-width:180px;white-space:normal;text-align:left;justify-content:flex-start">${whoAll(t).length?esc(whoNm(t)):'— assign'}</button></td>
+    <td><button type="button" class="btn sm ghost" data-stwho="${t.id}" aria-label="Assigned to — change" title="Tap to assign one or more people" style="max-width:180px;white-space:normal;text-align:left;justify-content:flex-start">${whoAll(t).length?esc(whoNm(t)):'— assign'}</button>${shpOf(t.project).length&&t.forOrg?`<div>${coPill(t)}</div>`:''}</td>
     <td><input type="date" data-st="${t.id}:start" value="${esc(t.start||'')}" aria-label="Start"></td><td><input type="date" data-st="${t.id}:due" value="${esc(t.due||'')}" aria-label="Finish"></td>
     <td class="num"><input data-st="${t.id}:days" value="${t.start&&t.due?dDiff(t.due,t.start)+1:''}" inputmode="numeric" style="text-align:right" aria-label="Days"></td>
     <td class="num"><input data-st="${t.id}:progress" value="${esc(t.status==='Completed'?100:(t.progress??''))}" inputmode="numeric" style="text-align:right" aria-label="Progress"></td>
@@ -3715,7 +3729,7 @@ addEventListener('resize',()=>requestAnimationFrame(stFreeze));
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='st-sort'){S.stSort=t.value;render();return;}
   if(t.id==='stAll'){S.stSel=new Set(t.checked?[...document.querySelectorAll('[data-stsel]')].map(x=>x.dataset.stsel):[]);render();return;}
   if(t.dataset&&t.dataset.stsel){if(!S.stSel)S.stSel=new Set();t.checked?S.stSel.add(t.dataset.stsel):S.stSel.delete(t.dataset.stsel);
-    ['stWhoBtn','stSecSel','stUp','stDown','stCopy'].forEach(k=>{const x=document.getElementById(k);if(x)x.disabled=!S.stSel.size;});{const mg=document.getElementById('stMerge');if(mg)mg.disabled=S.stSel.size<2;}
+    ['stWhoBtn','stSecSel','stCoSel','stUp','stDown','stCopy'].forEach(k=>{const x=document.getElementById(k);if(x)x.disabled=!S.stSel.size;});{const mg=document.getElementById('stMerge');if(mg)mg.disabled=S.stSel.size<2;}
     const b=document.getElementById('stDelSel');if(b){b.disabled=!S.stSel.size;b.classList.toggle('warn',!!S.stSel.size);b.querySelector('span').textContent=`Delete selected${S.stSel.size?' ('+S.stSel.size+')':''}`;}}});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#stAdd,#stAdd2,#stRenum,#stDups,#stDelSel,#stWhoBtn,[data-stwho],[data-stdup],[data-stins]');if(!b)return;
   if(b.id==='stWhoBtn'){whoPickOpen([...(S.stSel||[])]);return;}
@@ -3755,6 +3769,10 @@ document.addEventListener('change',async e=>{const t0=e.target;if(t0.id==='st-mo
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.id==='dsSec'){S.dsSec=t.value;render();return;}
   if(t.id==='schWho'){S.schWho=t.value;render();return;}
+  if(t.id==='schCo'){S.schCo=t.value;render();return;}
+  if(t.id==='stCoSel'&&t.value){const ids=[...(S.stSel||[])];if(!ids.length)return;const v=t.value==='-'?'':t.value;
+    const out=ids.map(id=>TS().find(x=>x.id===id)).filter(Boolean).map(x=>[TC(),x.id,{...recOf(x),forOrg:v}]);
+    if(await write(()=>dbBatch(out),`${out.length} activit${out.length>1?'ies':'y'} ${v?'given to '+orgNm(v):'— company cleared'}`)){S.stSel=new Set();render();}return;}
   if(t.id==='stSecSel'&&t.value){const ids=[...(S.stSel||[])];if(!ids.length)return;const who=t.id==='stWhoSel';const v=t.value==='-'?'':t.value;
     const out=ids.map(id=>TS().find(x=>x.id===id)).filter(Boolean).map(x=>[TC(),x.id,{...recOf(x),[who?'who':'disc']:v}]);
     if(await write(()=>dbBatch(out),who?`${out.length} activit${out.length>1?'ies':'y'} ${v?'assigned to '+pnm(v):'unassigned'}`:`${out.length} moved to ${v}`)){S.stSel=new Set();render();}}});
@@ -5167,7 +5185,7 @@ const ROUTINE_DEF={'Site engineer':['Safety check — helmets, scaffolding, edge
 const routineFor=role=>{const r=(D.routine||[]).find(x=>x.id===ROLE_KEY(role));return r&&Array.isArray(r.items)?r.items:(ROUTINE_DEF[role]||[]);};
 const meRole=()=>{const t=myTeamRec();return t?t.role:curRole();};
 const tmOf=uid=>D.team.find(t=>t.account===uid);
-const pnm=uid=>!uid?'—':((tmOf(uid)||{}).name||nm(uid));
+const pnm=uid=>{if(!uid)return '—';const t=tmOf(uid);if(t&&t.name)return t.name;const p=shpPerson(uid);return p?p.name+' ('+p.orgName+')':nm(uid);};
 const staffList=()=>D.team.filter(t=>t.role!=='Client'&&t.role!=='Admin'&&t.status!=='Removed'&&t.account);
 const tmOfDay=ms=>new Date(ms).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'});
 const minOfDay=ms=>{const d=new Date(ms);return d.getHours()*60+d.getMinutes();};
