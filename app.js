@@ -1,12 +1,12 @@
-/* bm-build:7513e672915b */
+/* bm-build:1ad3bec2bdeb */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='7513e672915b';
+const BM_BUILD='1ad3bec2bdeb';
 const PK=(()=>{
-  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","orgOpen","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -302,7 +302,7 @@ const D={};COLS.forEach(c=>D[c]=[]);
 let P={};
 const S={view:'dashboard',proj:'all',q:'',fstat:'',fwho:'',lsort:(()=>{try{return localStorage.getItem('bm-lsort')||'';}catch(_){return '';}})(),confirm:null,ready:false,stale:false};
 try{const p=localStorage.getItem('bm-proj');if(p)S.proj=p;}catch(e){}
-const nm=id=>!id?'—':DEMO_NAMES[id]?DEMO_NAMES[id]:id===ME.id?(ME.name||'You'):((P[id]&&P[id].name)||'Someone');
+const nm=id=>{if(!id)return '—';if(DEMO_NAMES[id])return DEMO_NAMES[id];if(id===ME.id)return ME.name||'You';const t=(D.team||[]).find(x=>x.account===id);if(t&&t.name)return t.name;if(!P[id]&&!nm.ld){nm.ld=1;try{pplLoad();}catch(_){}}return (P[id]&&P[id].name)||'Someone';};
 const proj=id=>D.projects.find(p=>p.id===id);
 const pname=id=>{const p=proj(id);return p?`${p.prefix?p.prefix+' · ':''}${p.name}`:'—';};
 const vname=id=>(D.vendors.find(v=>v.id===id)||{}).name||'—';
@@ -1033,7 +1033,7 @@ function vSettings(){
   ${actBoss()?ctBox()+trSetBox():''}
   ${bmUpdBox()}
   <div class="box"><div class="box-h">${ico('bell')}<h2>Notifications</h2></div>${ntSettings()}<div class="srow"><span class="code">Shows a Windows / phone notification when someone messages you, gives you a task or drawing, changes it, or schedules work for you — while BuildMitr is open or running in the background (the Windows app keeps running in the tray).</span></div></div>
-  ${isAdmin()&&S.cloud&&!S.demo?waBox():''}
+  ${isAdmin()&&S.cloud&&!S.demo?dwgMailBox()+waBox():''}
   ${feedBox()}
   ${admin?`<div class="box"><div class="box-h"><h2>Company</h2></div><form id="orgForm" style="padding:16px;display:grid;gap:12px;max-width:520px">
     <label class="code">Company name<input id="o-name" value="${esc(org.name||'')}" ${admin?'':'disabled'} placeholder="e.g. BuildMitr"></label>
@@ -2499,8 +2499,14 @@ async function gasApi(action,args){
     if(e.code==='auth'&&S.ready){toast('Your login has expired. Please sign in again.');setTimeout(cloudSignOut,1500);}
     if(e.code==='no_access'&&S.ready){toast(e.message);setTimeout(cloudSignOut,2500);}
     throw e;}
+  if(action==='load'||action==='since'||action==='people'){if(j.people)pplSet(j.people);if(j.ph)PPLH=j.ph;}
   return j;
 }
+/* names of everyone who signed in to this company (from the server), for "added by" / "uploaded by" */
+let PPLH='';
+function pplSet(o){let ch=false;Object.keys(o||{}).forEach(k=>{const n=String(o[k]||'');if(n&&(!P[k]||P[k].name!==n)){P[k]={name:n};ch=true;}});
+  if(ch){try{localStorage.setItem('bm-c-ppl-'+(CLOUD.org||''),JSON.stringify(P));}catch(_){}[300,2500].forEach(ms=>setTimeout(()=>{try{if(S.ready)refresh();}catch(_){}},ms));}}   // show the names at once
+function pplLoad(){try{const o=JSON.parse(localStorage.getItem('bm-c-ppl-'+(CLOUD.org||''))||'{}');Object.keys(o).forEach(k=>{if(o[k]&&o[k].name&&!P[k])P[k]={name:String(o[k].name)};});}catch(_){}}
 function vLogin(){
   const step=S.authStep;const cfg=window.BM_CONFIG||{};const brand=esc(cfg.companyName||'BuildMitr');
   const langs=`<div class="lg-lang">${LANGS.map(([k,l])=>`<button type="button" class="fchip ${LANG===k?'on':''}" data-setlang="${k}">${l}</button>`).join('')}</div>`;
@@ -2765,7 +2771,7 @@ function gasDb(org,pre){
   try{window.addEventListener('online',()=>flush());window.addEventListener('beforeunload',ev=>{if(out.length){ev.preventDefault();ev.returnValue='';}});}catch(_){}
   let shsig=null;   // which projects other companies share with us: when it changes, everything is loaded again
   const poll=async()=>{if(polling||!ready)return;polling=true;
-    try{const j=await gasApi('since',{ts:cursor});
+    try{const j=await gasApi('since',{ts:cursor,ph:PPLH});
       if(j.shsig!==undefined&&shsig!==null&&j.shsig!==shsig){const k=await gasApi('load');fill(k.rows);shsig=k.shsig!==undefined?k.shsig:null;cursor=(k.now||Date.now())-3000;saveCache();COLS.forEach(emit);polling=false;return;}
       if(j.shsig!==undefined)shsig=j.shsig;
       const pi=pendingIds();try{if(window.bmIncoming&&(j.rows||[]).length)window.bmIncoming(j.rows.filter(([c,id])=>!pi.has(c+'|'+id)).map(([c,id,s])=>{const o=(store[c]||[]).find(x=>x.id===id);return [c,id,parse(s),o?o.data:null];}));}catch(_){}
@@ -2775,7 +2781,8 @@ function gasDb(org,pre){
   const tick=()=>{const hidden=document.visibilityState==='hidden';setTimeout(async()=>{await poll();tick();},hidden?30000:(S.view==='messages'?4000:8000));};
   try{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll();});}catch(_){}
   const cached=pre?null:bmGet(CK);
-  if(pre){fill(pre.rows);if(pre.shsig!==undefined)shsig=pre.shsig;cursor=(pre.now||Date.now())-3000;ready=true;saveCache();setTimeout(tick,0);}
+  setTimeout(()=>{try{pplLoad();if(Object.keys(P).length<2)gasApi('people',{}).catch(()=>{});}catch(_){}},1500);   // names of the company's people (for "added by")
+  if(pre){fill(pre.rows);if(pre.people)try{pplSet(pre.people);}catch(_){}if(pre.shsig!==undefined)shsig=pre.shsig;cursor=(pre.now||Date.now())-3000;ready=true;saveCache();setTimeout(tick,0);}
   if(out.length)setTimeout(flush,800);       // came with the sign-in request
   else if(cached&&cached.rows){fill(cached.rows);cursor=cached.cursor||0;ready=true;}                         // last visit's copy: shown at once
   (async()=>{if(pre)return;
@@ -3168,7 +3175,7 @@ let ORGS=[],ORGS_AT=0;
 /* → admin: orgsDraw */
 /* → admin: orgCreate */
 /* → admin: orgSave */
-/* → admin: orgOpen */
+function orgOpen(id){try{localStorage.setItem('bm-org',id);}catch(_){}location.reload();}
 
 /* sign-up form: list of organisations a new person can ask to join */
 async function lgLoadOrgs(){
@@ -4236,6 +4243,34 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;
   if(e.target.closest('[data-dprclear]')){S.dprT='';S.q='';S.dprN=0;render();return;}
   if(e.target.closest('[data-dprmore]')){S.dprN=(S.dprN||15)+15;render();}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fvdl]');if(!b||!OPENF.blob)return;saveFile(OPENF.fname,OPENF.blob);});
+/* a link from an email / WhatsApp (…?o=<company>#r=documents:<id>) opens that entry after sign-in (also when the
+   Windows app is handed a new link while open: the hash changes) */
+function bmDeepRec(){const m=/#r=([a-z]{2,20}):([\w-]{2,200})/.exec(location.hash||'');if(!m)return;const col=m[1],id=decodeURIComponent(m[2]);let n=0,w=0;
+  try{const o=new URLSearchParams(location.search).get('o');if(o&&/^[\w-]{3,40}$/.test(o)&&!S.ready)localStorage.setItem('bm-org',o);}catch(_){}   // open the company the link is about
+  try{bmHandoff();}catch(_){}
+  clearInterval(bmDeepRec.t);bmDeepRec.t=setInterval(()=>{if(!(S.ready&&ME&&ME.id)){if(++w>2400)clearInterval(bmDeepRec.t);return;}   // waits while signing in (up to 20 min)
+    try{const o=new URLSearchParams(location.search).get('o');if(o&&CLOUD.org&&o!==CLOUD.org&&(CLOUD.mems||[]).some(x=>(x.org_id||x.id||x.org)===o)&&!sessionStorage.getItem('bm-sw-'+o)){sessionStorage.setItem('bm-sw-'+o,'1');clearInterval(bmDeepRec.t);orgOpen(o);return;}}catch(_){}   // the link is about another of my companies
+    const r=(D[col]||[]).find(x=>x.id===id);if(!r&&++n<40)return;clearInterval(bmDeepRec.t);
+    try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])o=[\w-]+&?/,'$1').replace(/[?&]$/,''));}catch(_){}
+    const hb=document.getElementById('bmHand');if(hb)hb.remove();
+    if(!r){toast('That entry is not available to you (or was removed).');return;}
+    if(MOD[col]){S.view=col;if(r.project)S.proj=r.project;render();}
+    setTimeout(()=>{try{openForm(col,id);}catch(_){}},150);},500);}
+/* on a Windows PC in a browser: offer to open the link in the BuildMitr Windows app. Once someone used the button on
+   this PC, later links go to the app by themselves (the browser asks "Open BuildMitr?" and can remember it). */
+function bmHandoff(){
+  const inst=window.matchMedia('(display-mode: standalone)').matches||/src=(android|win)/.test(location.search)||!!window.bmDesk;
+  if(inst||!/Windows/.test(navigator.userAgent)||/Mobile|Android/.test(navigator.userAgent))return;
+  const url='buildmitr://open/'+encodeURIComponent(location.search+location.hash);let has=false;try{has=localStorage.getItem('bm-hasdesk')==='1';}catch(_){}
+  if(has){try{if(sessionStorage.getItem('bm-handoff')===location.hash)return;sessionStorage.setItem('bm-handoff',location.hash);}catch(_){}setTimeout(()=>{location.href=url;},200);return;}
+  const show=()=>{if(document.getElementById('bmHand')||!document.body)return;const d=document.createElement('div');d.id='bmHand';d.className='note';
+    d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card,#fff);box-shadow:0 4px 18px rgba(0,0,0,.18);padding:10px 14px;border-radius:10px;max-width:calc(100vw - 32px)';
+    d.innerHTML='<span>Have the BuildMitr Windows app?</span><a class="btn sm pri" id="bmHandGo">Open in the app</a><button type="button" class="btn sm ghost" id="bmHandNo">Stay here</button>';
+    document.body.appendChild(d);document.getElementById('bmHandGo').href=url;
+    document.getElementById('bmHandGo').addEventListener('click',()=>{try{localStorage.setItem('bm-hasdesk','1');}catch(_){}setTimeout(()=>d.remove(),300);});
+    document.getElementById('bmHandNo').addEventListener('click',()=>d.remove());};
+  if(document.body)show();else document.addEventListener('DOMContentLoaded',show);}
+bmDeepRec();window.addEventListener('hashchange',bmDeepRec);
 /* a member link (…#f=<id>) opens that file after sign-in */
 (function bmDeepFile(){const m=/#f=([\w-]{2,200})/.exec(location.hash||'');if(!m)return;let n=0;const t=setInterval(()=>{if(++n>240){clearInterval(t);return;}
   if(S.ready&&CLOUD.blob&&ME&&ME.id){clearInterval(t);try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}openFile(m[1],false,'');}},500);})();
@@ -4864,7 +4899,7 @@ function vWorkTime(){Object.keys(WT_PC).forEach(k=>delete WT_PC[k]);
     ${WT.range==='custom'?`<label class="code">From <input type="date" id="wtFrom" value="${esc(a)}"></label><label class="code">To <input type="date" id="wtTo" value="${esc(b)}"></label>`:''}
     <span class="code" style="margin-left:auto">${esc(fd(a))}${a!==b?' – '+esc(fd(b)):''}</span>${rs.length?`<button type="button" class="btn sm" id="wtCsv">${ico('file-down')}<span>Excel / CSV</span></button>`:''}</div></div>`;
   const setup=adm?wtSetupBox():(wtOn()?`<div class="note">${ico('timer')}<span>${esc(orgName())} records work time on office PCs through the BuildMitr Windows app: which program is open (AutoCAD, SketchUp…), the drawing file name, and idle time. No screenshots or typing. You see your own time here.</span></div>`:'');
-  if(WT.person)return header('Work time — '+wtWho(WT.person),`<button class="btn" data-wtp="">${ico('arrow-left')}<span>All staff</span></button>`)+top+wtPerson(WT.person,rs.filter(r=>r.user===WT.person));
+  if(WT.person)return header('Work time — '+esc(wtWho(WT.person)),`<button class="btn" data-wtp="">${ico('arrow-left')}<span>All staff</span></button>`)+top+wtPerson(WT.person,rs.filter(r=>r.user===WT.person));
   if(!adm)return header('My work time')+setup+top+(rs.length?wtPerson(ME.id,rs):`<div class="box hero-empty">${ico('timer')}<h2>No work time yet</h2><p>${wtOn()?'Open the BuildMitr Windows app on your office PC and sign in — your time is added every few minutes.':'Your admin has not switched on work time recording.'}</p></div>`);
   const by={};rs.forEach(r=>(by[r.user]=by[r.user]||[]).push(r));
   const ppl=Object.keys(by).map(u=>({u,name:wtWho(u),o:wtSum(by[u])})).sort((x,y)=>y.o.cad-x.o.cad);
@@ -5535,6 +5570,12 @@ function actWeekBox(){
 const WAC={cfg:null,last:null,busy:0,err:''};
 const WA_KINDS=[['attlog','Late check-ins'],['eod','End-of-day reports'],['leave','Leave requests'],['documents','Drawings — uploads, approvals, release'],['tasks','Construction schedule — status, progress, comments'],['dtasks','Design schedule — status, progress, comments'],['issues','Issues & snags'],['dpr','Daily reports'],['changes','Change orders'],['requests','Material requests'],['received','Material received'],['po','Purchase orders'],['payments','Payments'],['invoices','Invoices'],['noticesign','Notices accepted / declined'],['workupd','Work updates'],['projects','New projects'],['leads','New leads'],['forms','Checklists']];
 async function waLoad(){if(WAC.busy)return;WAC.busy=1;try{const j=await gasApi('waGet',{});WAC.cfg=j.cfg;WAC.last=j.last;WAC.err='';}catch(e){WAC.err=/Unknown request/i.test(e.message||'')?'Needs the server update — deploy the new server version.':(e.message||'Could not load');}WAC.busy=0;if(S.view==='settings')render();}
+/* email to the admins when someone uploads drawings (on unless switched off) */
+function dwgMailBox(){const on=orgMain().dwgMail!==false;
+  return `<div class="box"><div class="box-h">${ico('mail')}<h2>Drawing upload emails</h2><span class="pill ${on?'p-green':'p-grey'}">${on?'On':'Off'}</span></div>
+  <div style="padding:12px 16px"><label class="pl-chk"><input type="checkbox" id="dwgMail" ${on?'checked':''}> Email the admins when someone uploads a drawing or a new revision</label>
+  <div class="code" style="margin-top:6px">One email per upload (several drawings saved together come in one email), with an Open button that opens BuildMitr — the app if it is installed on that phone or PC. Not sent to the person who uploaded. For WhatsApp too, switch on WhatsApp updates below with "Drawings".</div></div></div>`;}
+document.addEventListener('change',async e=>{if(!e.target||e.target.id!=='dwgMail')return;const v=e.target.checked;if(await write(()=>db.doc('org/main').update({dwgMail:v}),v?'Drawing upload emails on':'Drawing upload emails off'))render();});
 function waBox(){
   if(!WAC.cfg&&!WAC.err){waLoad();return `<div class="box"><div class="box-h">${ico('message-circle')}<h2>WhatsApp updates</h2></div><div class="empty">Loading…</div></div>`;}
   if(!WAC.cfg)return `<div class="box"><div class="box-h">${ico('message-circle')}<h2>WhatsApp updates</h2></div><div class="note warn">${ico('alert-triangle')}<span>${esc(WAC.err)}</span></div></div>`;
@@ -5841,7 +5882,7 @@ function calItems(from,to){
   const inP=r=>inProj(r)||(r.who||[]).includes(ME.id);
   (D.cal||[]).filter(c=>inP(c)&&(calWhoOK(c.who)||(!calAll()&&c.by===ME.id))).forEach(c=>days.forEach(d=>{if(calOn(c,d))out.push({src:'cal',id:c.id,c,date:d,title:c.title,project:c.project,who:c.who||[],kind:c.kind,time:c.time});}));
   if(CAL.sched)[['tasks','Site'],['dtasks','Design']].forEach(([col,lab])=>{if(!canView(col==='tasks'?'schedule':'designsched')&&!canView(col))return;
-    (D[col]||[]).filter(t=>!calShown(t)&&inProj(t)&&t.status!=='Completed'&&(t.start||t.due)&&calWhoOK(whoAll(t))).forEach(t=>{const a=t.start||t.due,b=t.due&&t.due>=a?t.due:a;
+    (D[col]||[]).filter(t=>!calShown(t)&&(inProj(t)||S.proj==='all'&&isWho(t,ME.id))&&t.status!=='Completed'&&(t.start||t.due)&&calWhoOK(whoAll(t))).forEach(t=>{const a=t.start||t.due,b=t.due&&t.due>=a?t.due:a;
       days.forEach(d=>{if(d>=a&&d<=b)out.push({src:col,id:t.id,date:d,title:t.title,project:t.project,who:whoAll(t),kind:lab+' schedule',first:d===a||d===from,last:d===b});});});});
   return out;}
 function calLeaves(d){return (D.leave||[]).filter(l=>l.status==='Approved'&&l.from<=d&&(l.to||l.from)>=d);}
@@ -5919,7 +5960,7 @@ function calList(){
 function calCoWho(c){if(!c||!c.forOrg)return '';const t=[...(D.tasks||[]),...(D.dtasks||[])].find(y=>y.calId===c.id&&y.coTask);const p=t&&whoNm(t);return ' · 🏢 '+esc(orgNm(c.forOrg))+(p?' → '+esc(p):c.forOrg===(CLOUD&&CLOUD.org)?' — pick a person':'');}
 /* the Tasks page also lists the design / content schedule work given to people, so all assigned work is in one place */
 function dtIntoTasks(h){if(!canView('designsched')||!(D.dtasks||[]).length)return h;const one=S.proj&&S.proj!=='all',fw=S.fwho;
-  const xs=D.dtasks.filter(t=>inProj(t)&&t.status!=='Completed'&&!t.mergedInto&&(whoAll(t).length||t.forOrg)&&(!fw||fw==='_none'?fw!=='_none':isWho(t,fw))).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  const xs=D.dtasks.filter(t=>(inProj(t)||S.proj==='all'&&isWho(t,ME.id))&&t.status!=='Completed'&&!t.mergedInto&&(whoAll(t).length||t.forOrg)&&(!fw||fw==='_none'?fw!=='_none':isWho(t,fw))).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
   if(!xs.length)return h;const d0=today(),L=label('designsched'),more=xs.length>40;
   const box=`<div class="box"><div class="box-h">${foldBtn('dtintasks')}${ico('pen-tool')}<h2>${esc(L)} — work given to people</h2><span class="code">${xs.length} open</span>${canView('designsched')?`<button type="button" class="btn sm" data-go="designsched">${esc(L)}</button>`:''}</div>
   ${folded('dtintasks')?'':`<div class="tbl-wrap"><table><thead><tr>${one?'':'<th>Project</th>'}<th>Activity</th><th>Assigned to</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>${xs.slice(0,40).map(t=>`<tr>${one?'':`<td>${esc(pname(t.project))}</td>`}<td><b style="white-space:pre-line">${esc(t.title||'')}</b>${t.disc?`<div class="code">${esc(t.disc)}</div>`:''}</td><td>${whoNm(t)?esc(whoNm(t)):''}${!whoNm(t)&&t.forOrg?coPill(t):''}</td><td class="${t.due&&t.due<d0?'late-t':''}">${t.due?fd(t.due):'—'}</td><td><span class="pill ${trPill(t.status||'Not started')}">${esc(t.status||'Not started')}</span></td><td class="acts"><button type="button" class="btn sm ghost" data-dtopen="${esc(t.id)}">${ico('pencil')}<span>Open</span></button></td></tr>`).join('')}</tbody></table></div>${more?`<div class="code" style="padding:8px">Showing 40 — open ${esc(L)} for all.</div>`:''}`}</div>`;
