@@ -20,7 +20,13 @@ const linkOf = argv => {
   } catch (_) { return ''; }
 };
 let linkUsed = false;
-app.on('second-instance', (_e, argv) => { const l = linkOf(argv); showWin(); if (l && win) win.loadURL(l); });
+app.on('second-instance', (_e, argv) => {
+  const l = linkOf(argv); showWin(); if (!l || !win) return;
+  // already open on BuildMitr: just go to that page (an open form is kept); otherwise load it
+  const cur = win.webContents.getURL();
+  if (inApp(cur)) win.webContents.executeJavaScript('location.hash=' + JSON.stringify(new URL(l).hash)).catch(() => win.loadURL(l));
+  else win.loadURL(l);
+});
 try { if (process.defaultApp) { if (process.argv.length >= 2) app.setAsDefaultProtocolClient('buildmitr', process.execPath, [path.resolve(process.argv[1])]); } else app.setAsDefaultProtocolClient('buildmitr'); } catch (_) {}
 app.setAppUserModelId('com.buildmitr.app');
 
