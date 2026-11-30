@@ -1,4 +1,4 @@
-/* bm-build:7513e672915b */
+/* bm-build:38288b8a8709 */
 /* BuildMitr page code: planning */
 function whoPickOpen(ids){ids=ids.filter(id=>TS().some(t=>t.id===id));if(!ids.length)return;const one=ids.length===1,t=one?TS().find(x=>x.id===ids[0]):null;{const ps=new Set(ids.map(id=>(TS().find(x=>x.id===id)||{}).project));S._whoPid=ps.size===1?[...ps][0]:null;}setTimeout(()=>{S._whoPid=null;},0);   // other company's people only when all ticked rows are in one shared project
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="whoPickForm" data-ids="${esc(ids.join(','))}">
@@ -342,24 +342,6 @@ async function taskCommentAdd(f){
   const ok=await write(()=>db.doc(TC()+'/'+id).update({comments:cs}),'Comment added');if(ok){t.comments=cs;taskComments(id);}
 }
 function plRe(sel,pos){render();const x=document.querySelector(sel);if(x){x.focus();try{x.setSelectionRange(pos,pos);}catch(_){}}}
-function schedEdit(id){
-  const t=TS().find(x=>x.id===id);if(!t)return;const hasLinks=schedFollowers(t,'linked').length;S._whoPid=t.project;setTimeout(()=>{S._whoPid=null;},0);const COS=shpCompanies(t.project);
-  document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="seForm" data-task="${esc(id)}">
-   <div class="pane-h"><h2>Edit activity</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
-   <div class="pane-b">
-    <label>Activity<textarea name="title" class="one-line" rows="1" required>${esc(t.title||'')}</textarea></label>
-    <div class="grid2" style="gap:10px"><label>Start<input type="date" name="start" value="${esc(t.start||'')}"></label><label>Finish<input type="date" name="due" value="${esc(t.due||'')}"></label></div>
-    <div class="grid2" style="gap:10px"><label>Progress %<input name="progress" inputmode="numeric" value="${esc(t.progress??'')}"></label>
-      <label>Status<select name="status">${MOD.tasks.fields.find(f=>f.k==='status').o.map(o=>`<option ${t.status===o?'selected':''}>${o}</option>`).join('')}</select></label></div>
-    ${COS.length?`<label>Company doing this<select name="forOrg"><option value="">— not set</option>${COS.map(([o,n])=>`<option value="${esc(o)}" ${t.forOrg===o?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}
-    <div><div class="code" style="margin-bottom:4px">Assigned to — tick one or more people${COS.length?' (your people — for the other company choose it above; their admin picks their person)':''}</div>${whoChecks(whoAll(t),'whoc')}</div>
-    <label>Resource / gang<input name="resource" value="${esc(t.resource||'')}"></label>
-    <label>If the finish date changes<select name="mode"><option value="linked" ${hasLinks?'selected':''}>Move the linked activities that follow (${hasLinks})</option><option value="later" ${hasLinks?'':'selected'}>Move all later activities of this project</option><option value="none">Move only this activity</option></select></label>
-    <label>Notes<textarea name="notes" rows="3">${esc(t.notes||'')}</textarea></label>
-    <div class="code">WBS ${esc(t.wbs||'—')}${t.pred?` · after ${esc(t.pred)}`:''}</div>
-   </div>
-   <div class="pane-f"><button type="button" class="btn ghost warn" data-sedel="${esc(id)}">${S.confirm==='se'+id?'Tap again to delete':ico('trash-2')}</button><button type="button" class="btn" data-edit="tasks:${esc(id)}">All fields</button><button class="btn pri">${ico('check')}<span>Save</span></button></div></form></div>`;
-}
 function dsSecForm(){const l=dsSecs();
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="dsSecForm"><div class="pane-h"><h2>Design schedule sections</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
   <div class="pane-b" style="display:grid;gap:8px"><p class="code">Rename, add or remove sections (e.g. Architecture, Structure, 3D views, Interiors, Landscape). Renaming moves its activities to the new name in every project.</p>

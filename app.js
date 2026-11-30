@@ -1,12 +1,12 @@
-/* bm-build:1ad3bec2bdeb */
+/* bm-build:38288b8a8709 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='1ad3bec2bdeb';
+const BM_BUILD='38288b8a8709';
 const PK=(()=>{
-  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","schedEdit","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["wtCsv","ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -297,7 +297,7 @@ const icon=k=>MOD[k]?MOD[k].icon:(NAV.flatMap(g=>g.items).find(i=>i[0]===k)||[])
 
 /* ================= State ================= */
 let db=null,U=null,A=null,ME={id:null,name:'',isOwner:false,canEdit:false},CANW=true,CANW0=true;
-const COLS=['projects','members','org','joinreq','templates','forms','formAccess','audit','roleaccess','chats','chatseen','chatgroups','chatprefs','worklog',...Object.keys(MOD)];
+const COLS=['projects','members','org','joinreq','templates','forms','formAccess','audit','roleaccess','chats','chatseen','chatgroups','chatprefs','worklog','timelog',...Object.keys(MOD)];
 const D={};COLS.forEach(c=>D[c]=[]);
 let P={};
 const S={view:'dashboard',proj:'all',q:'',fstat:'',fwho:'',lsort:(()=>{try{return localStorage.getItem('bm-lsort')||'';}catch(_){return '';}})(),confirm:null,ready:false,stale:false};
@@ -517,7 +517,7 @@ function side(){
 }
 function header(title,actions=''){
   const opts=PJ().sort((a,b)=>(b.created||0)-(a.created||0)).map(p=>`<option value="${p.id}" ${S.proj===p.id?'selected':''}>${esc(pname(p.id))}</option>`).join('');
-  return `${S.web&&!S.cloud?`<div class="note" style="background:var(--amber);color:var(--amber-ink)">${ico('globe')}<span style="flex:1"><b>Web demo.</b> Sample data is loaded and everything you add is saved only in this browser. Photo and file uploads work in the team version.</span>${cloudCfg()?`<button class="btn sm pri" id="lgExitDemo">Sign in</button>`:''}<button class="btn sm" data-reset="1">Reset demo</button></div>`:''}${S.demo?`<div class="note" style="background:var(--amber);color:var(--amber-ink)">${ico('flask-conical')}<span style="flex:1"><b>Demo mode.</b> Sample projects to show how BuildMitr works. Nothing here is saved.</span><button class="btn sm" data-demo="off">Exit demo</button></div>`:''}${S.viewAs?previewBar():''}<div class="bar">${backBtn()}<h1>${title}</h1>${S.ready&&canView('alerts')?(()=>{const c=bellCount(S.proj);return `<button class="btn bell" data-go="alerts" aria-label="Alerts">${ico('bell')}${c?`<span class="bell-n">${c}</span>`:''}</button>`;})():''}
+  return `${S.web&&!S.cloud?`<div class="note" style="background:var(--amber);color:var(--amber-ink)">${ico('globe')}<span style="flex:1"><b>Web demo.</b> Sample data is loaded and everything you add is saved only in this browser. Photo and file uploads work in the team version.</span>${cloudCfg()?`<button class="btn sm pri" id="lgExitDemo">Sign in</button>`:''}<button class="btn sm" data-reset="1">Reset demo</button></div>`:''}${S.demo?`<div class="note" style="background:var(--amber);color:var(--amber-ink)">${ico('flask-conical')}<span style="flex:1"><b>Demo mode.</b> Sample projects to show how BuildMitr works. Nothing here is saved.</span><button class="btn sm" data-demo="off">Exit demo</button></div>`:''}${S.viewAs?previewBar():''}<div class="bar">${backBtn()}<h1>${title}</h1>${S.ready?`<button class="btn qs-btn" data-qs aria-label="Search (Ctrl+K)" title="Search everything (Ctrl+K)">${ico('search')}</button>`:''}${S.ready&&canView('alerts')?(()=>{const c=bellCount(S.proj);return `<button class="btn bell" data-go="alerts" aria-label="Alerts">${ico('bell')}${c?`<span class="bell-n">${c}</span>`:''}</button>`;})():''}
     <label class="psw">${ico('building-2')}<select id="projSel" aria-label="Project"><option value="all">All projects</option>${opts}</select></label>${actions}</div>`;
 }
 const isAdmin=()=>ME.isOwner||ME.canEdit;
@@ -706,7 +706,7 @@ function vInventory(){
 /* dashboard tile: tap to open; zero tiles are hidden on phones */
 const dTile=(v,lbl,go,shown)=>{if(tileOff(lbl))return '';const can=go&&canView(go);return `<${can?'button type="button"':'div'} class="tile ${+v?'':'z'}" ${can?`data-go="${go}"`:''}><b>${shown!==undefined?shown:v}</b><span>${lbl}</span></${can?'button':'div'}>`;};
 function vDashboard(){
-  if(!PJ().length)return header(label('dashboard'))+`<div class="box hero-empty">${ico('hard-hat')}<h2>Welcome to BuildMitr</h2><p>Create a project first. Then your team can log daily reports, tasks, issues, material and labour from site — on phone or computer.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${CANW?`<button class="btn pri" data-add="projects">${ico('plus')}Create first project</button>`:''}<button class="btn" data-demo="on">${ico('flask-conical')}See a demo with sample data</button></div></div>`;
+  if(!PJ().length)return header(label('dashboard'))+(typeof gsBox==='function'?gsBox():'')+`<div class="box hero-empty">${ico('hard-hat')}<h2>Welcome to BuildMitr</h2><p>Create a project first. Then your team can log daily reports, tasks, issues, material and labour from site — on phone or computer.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${CANW?`<button class="btn pri" data-add="projects">${ico('plus')}Create first project</button>`:''}<button class="btn" data-demo="on">${ico('flask-conical')}See a demo with sample data</button></div></div>`;
   const t=today(),f=a=>a.filter(inProj);
   const tasks=f(D.tasks),issues=f(D.issues),pay=f(D.payments);
   const openT=tasks.filter(x=>x.status!=='Completed'),late=openT.filter(x=>x.due&&x.due<t);
@@ -742,7 +742,7 @@ function vDashboard(){
       ${openT.length?`<div class="tbl-wrap"><table><tbody>${openT.sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,8).map(x=>`<tr><td><b>${esc(x.title)}</b><div class="code">${esc(whoTxt(x)||'—')}</div></td><td>${cell(MOD.tasks.fields[5],x)}</td><td style="${x.due&&x.due<t?'color:var(--red-ink)':''}">${fd(x.due)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No open tasks.</div>`}</div>`,
     req:()=>`<div class="box"><div class="box-h">${ico('arrow-left-right')}<h2>Pending material requests</h2></div>
       ${pend.length?`<div class="tbl-wrap"><table><tbody>${pend.slice(0,8).map(r=>`<tr><td><b>${esc(r.material)}</b><div class="code">${esc(pname(r.project))}</div></td><td class="num">${num(r.qty)} ${esc(r.unit||'')}</td><td>${fd(r.needBy)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No pending requests.</div>`}</div>`};const ks=homeOrder('list',Object.keys(L));return ks.length?`<div class="grid2">${ks.map(k=>L[k]()).join('')}</div>`:'';}};
-  return header(label('dashboard'),isAdmin()?`<button type="button" class="btn pri" data-shareupd>${ico('message-circle')}<span>Today's update</span></button>`:'')+`${S.stale?`<div class="note">${ico('wifi-off')}<span>Can't reach the server right now — figures may be out of date.</span></div>`:''}`+homeOrder('sec',Object.keys(SEC)).map(k=>SEC[k]()).join('');
+  return header(label('dashboard'),isAdmin()?`<button type="button" class="btn pri" data-shareupd>${ico('message-circle')}<span>Today's update</span></button>`:'')+(typeof gsBox==='function'?gsBox():'')+`${S.stale?`<div class="note">${ico('wifi-off')}<span>Can't reach the server right now — figures may be out of date.</span></div>`:''}`+homeOrder('sec',Object.keys(SEC)).map(k=>SEC[k]()).join('');
 }
 
 /* ================= Customize app (admin: menus, home screen — the same for everyone in the company) ================= */
@@ -1033,6 +1033,7 @@ function vSettings(){
   ${actBoss()?ctBox()+trSetBox():''}
   ${bmUpdBox()}
   <div class="box"><div class="box-h">${ico('bell')}<h2>Notifications</h2></div>${ntSettings()}<div class="srow"><span class="code">Shows a Windows / phone notification when someone messages you, gives you a task or drawing, changes it, or schedules work for you — while BuildMitr is open or running in the background (the Windows app keeps running in the tray).</span></div></div>
+  ${isAdmin()&&orgMain().gsDone?`<div class="box"><div class="srow">${ico('list-checks')}<span style="flex:1">Getting-started steps are hidden.</span><button type="button" class="btn sm" data-gsshow>Show them on the dashboard</button></div></div>`:''}
   ${isAdmin()&&S.cloud&&!S.demo?dwgMailBox()+waBox():''}
   ${feedBox()}
   ${admin?`<div class="box"><div class="box-h"><h2>Company</h2></div><form id="orgForm" style="padding:16px;display:grid;gap:12px;max-width:520px">
@@ -1121,10 +1122,10 @@ function openForm(k,id,preset){
   const isP=k==='projects';
   let m=isP?{label:mktOnly()?'Client project':'Project',fields:[
     {k:'prefix',l:'Project code / prefix',t:'text'},{k:'name',l:'Project name',t:'text',req:1},{k:'ptype',l:'Type of project',t:'select',o:['Residential house','Villa','Apartment','Commercial / office','Industrial / factory','Warehouse','Restaurant / café','Hotel','Hospital / clinic','School / college','Retail / showroom']},{k:'description',l:'Description',t:'textarea'},
-    {k:'start',l:'Start date',t:'date'},{k:'end',l:'End date',t:'date'},{k:'client',l:'Client',t:'client'},{k:'value',l:mktOnly()?'Monthly fee / retainer (₹, before GST)':'Contract value (₹, before GST)',t:'money'},{k:'area',l:'Built-up area (sq.ft)',t:'number'},{k:'nfloors',l:'Number of floors above ground (incl. ground floor)',t:'number',max:40},{k:'base',l:'Below / stilt',t:'select',o:['None','Cellar','Stilt floor','Cellar + Stilt floor']},{k:'loc',l:'Site location (pin on map)',t:'location'},{k:'address',l:'Site address (fills in from the pin, you can edit)',t:'textarea'},...(id||!isAdmin()?[]:[{k:'tpl',l:'Start from a template (adds schedule with checklists, payment stages and budget)',t:'select',o:['None',...Object.keys(PTPL)]}])]}:modOf(k);
+    {k:'start',l:'Start date',t:'date'},{k:'end',l:'End date',t:'date'},{k:'client',l:'Client',t:'client'},{k:'value',l:mktOnly()?'Monthly fee / retainer (₹, before GST)':'Contract value (₹, before GST)',t:'money'},{k:'area',l:'Built-up area (sq.ft)',t:'number'},{k:'nfloors',l:'Number of floors above ground (incl. ground floor)',t:'number',max:40},{k:'base',l:'Below / stilt',t:'select',o:['None','Cellar','Stilt floor','Cellar + Stilt floor']},{k:'loc',l:'Site location (pin on map)',t:'location'},{k:'address',l:'Site address (fills in from the pin, you can edit)',t:'textarea'},...(id||!isAdmin()?[]:[{k:'tpl',l:'Start from a template (adds a ready schedule and payment stages)',t:'select',get o(){return ['None',...tplNames()];}}])]}:modOf(k);
   if(k==='team'){m={...m,fields:m.fields.slice()};const cr=crolesAll();const f0=m.fields.find(f=>f.k==='crole');if(!cr.length&&!(id&&(D.team.find(x=>x.id===id)||{}).crole))m.fields=m.fields.filter(f=>f.k!=='crole');else if(f0)f0.o=['',...cr.map(c=>c.n),...(id&&(D.team.find(x=>x.id===id)||{}).crole&&!cr.some(c=>c.n===(D.team.find(x=>x.id===id)||{}).crole)?[(D.team.find(x=>x.id===id)||{}).crole]:[])];}
   if(k==='documents'&&id){const cur=(D.documents.find(x=>x.id===id)||{}).capp;if(cur&&!['','Waiting'].includes(cur)){m={...m,fields:m.fields.map(f=>f.k==='capp'?{...f,o:['',cur,'Waiting'],l:'Client approval — the client answered “'+cur+'”. Choose “Waiting” to ask again (e.g. for a new revision)'}:f)};}}
-  if(isP&&mktOnly())m.fields=m.fields.filter(f=>!['area','nfloors','base','tpl','loc'].includes(f.k)).map(f=>f.k==='ptype'?{...f,l:'Type of work',o:MKT_PTYPES}:f.k==='address'?{...f,l:'Client address'}:f.k==='name'?{...f,l:'Client / brand name'}:f).concat(MKT_PFIELDS);
+  if(isP&&mktOnly())m.fields=m.fields.filter(f=>!['area','nfloors','base','loc'].includes(f.k)).map(f=>f.k==='ptype'?{...f,l:'Type of work',o:MKT_PTYPES}:f.k==='address'?{...f,l:'Client address'}:f.k==='name'?{...f,l:'Client / brand name'}:f).concat(MKT_PFIELDS);
   const r=id?D[k].find(x=>x.id===id):null;
   DRAFT.k=k;DRAFT.id=id||null;DRAFT.fields=m.fields;DRAFT.photos={};DRAFT.files={};DRAFT.fresh=new Set();DRAFT.removed=[];
   if(k==='invoices'&&!r){preset={...(preset||{})};preset.no=preset.no||nextInvNo(preset.kind||'Tax invoice');preset.sac=preset.sac||orgVal('sac')||'995411';}
@@ -3882,7 +3883,24 @@ async function schedApply(t,patch,mode){if(patch&&patch.status)patch.status=trGa
   const ok=await write(()=>dbBatch(list),list.length>1?`Saved · ${list.length-1} following ${list.length-1===1?'activity':'activities'} moved ${delta>0?'+':''}${delta} days`:'Saved');
   return ok;
 }
-/* → planning: schedEdit */
+function schedEdit(id){
+  const t=TS().find(x=>x.id===id);if(!t)return;const hasLinks=schedFollowers(t,'linked').length;S._whoPid=t.project;setTimeout(()=>{S._whoPid=null;},0);const COS=shpCompanies(t.project);
+  document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="seForm" data-task="${esc(id)}">
+   <div class="pane-h"><h2>Edit activity</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+   <div class="pane-b">
+    <label>Activity<textarea name="title" class="one-line" rows="1" required>${esc(t.title||'')}</textarea></label>
+    <div class="grid2" style="gap:10px"><label>Start<input type="date" name="start" value="${esc(t.start||'')}"></label><label>Finish<input type="date" name="due" value="${esc(t.due||'')}"></label></div>
+    <div class="grid2" style="gap:10px"><label>Progress %<input name="progress" inputmode="numeric" value="${esc(t.progress??'')}"></label>
+      <label>Status<select name="status">${MOD.tasks.fields.find(f=>f.k==='status').o.map(o=>`<option ${t.status===o?'selected':''}>${o}</option>`).join('')}</select></label></div>
+    ${COS.length?`<label>Company doing this<select name="forOrg"><option value="">— not set</option>${COS.map(([o,n])=>`<option value="${esc(o)}" ${t.forOrg===o?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}
+    <div><div class="code" style="margin-bottom:4px">Assigned to — tick one or more people${COS.length?' (your people — for the other company choose it above; their admin picks their person)':''}</div>${whoChecks(whoAll(t),'whoc')}</div>
+    <label>Resource / gang<input name="resource" value="${esc(t.resource||'')}"></label>
+    <label>If the finish date changes<select name="mode"><option value="linked" ${hasLinks?'selected':''}>Move the linked activities that follow (${hasLinks})</option><option value="later" ${hasLinks?'':'selected'}>Move all later activities of this project</option><option value="none">Move only this activity</option></select></label>
+    <label>Notes<textarea name="notes" rows="3">${esc(t.notes||'')}</textarea></label>
+    <div class="code">WBS ${esc(t.wbs||'—')}${t.pred?` · after ${esc(t.pred)}`:''}</div>
+   </div>
+   <div class="pane-f"><button type="button" class="btn ghost warn" data-sedel="${esc(id)}">${S.confirm==='se'+id?'Tap again to delete':ico('trash-2')}</button><button type="button" class="btn" data-edit="tasks:${esc(id)}">All fields</button><button class="btn pri">${ico('check')}<span>Save</span></button></div></form></div>`;
+}
 document.addEventListener('submit',async e=>{if(e.target.id!=='seForm')return;e.preventDefault();const f=e.target,t=TS().find(x=>x.id===f.dataset.task);if(!t)return;
   const g=k=>f.elements[k].value;const patch={title:stTitle(g('title')),start:g('start'),due:g('due'),progress:g('progress')===''?'':Math.max(0,Math.min(100,n(g('progress')))),status:g('status'),...whoSet(whoPicked(f,'whoc')),...(f.elements.forOrg?{forOrg:f.elements.forOrg.value}:{}),resource:g('resource'),notes:g('notes')};
   if(!patch.title){toast('Enter the activity name');return;}if(patch.status==='Completed')patch.progress=100;if(patch.start&&patch.due&&patch.due<patch.start){toast('Finish is before start.');return;}
@@ -4813,6 +4831,69 @@ document.addEventListener('submit',e=>{const f=e.target;
  * file names are kept — no screenshots, no typing. The admin switches it on for the company; staff see their own time. */
 Object.assign(ICONS,{'timer':'<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>'});
 {const g=NAV[0].items;const i=g.findIndex(x=>x[0]==='team');if(!g.some(x=>x[0]==='worktime'))g.splice(i+1,0,['worktime','timer','Staff work time','పని సమయం']);}
+/* ================= Time per client / project =================
+   Everyone (not clients) logs hours against a client or project — with a start/stop timer or by typing the hours.
+   Each person sees their own; the admin and project manager (and a reporting manager for their team) see the
+   report: hours per client, per person, and — when the project has a fee — what each hour earned. */
+const TL={m:'',busy:0,edit:null};
+const tlMine=()=>(D.timelog||[]).filter(r=>r.user===ME.id);
+const tlAll=()=>actBoss()?(D.timelog||[]):(D.timelog||[]);   // the server already sends only what this person may see
+const tlLbl=()=>mktOnly()?'client':'project';
+const tlDay=ms=>{const t=new Date(ms);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');};   // the local date (not rounded)
+const hrs=m=>{m=Math.round(+m||0);const h=Math.floor(m/60),mm=m%60;return h?`${h} h${mm?' '+mm+' min':''}`:`${mm} min`;};
+function tlTimer(){try{return JSON.parse(localStorage.getItem('bm-c-tltimer-'+ME.id)||'null');}catch(_){return null;}}
+function tlTimerSet(v){try{v?localStorage.setItem('bm-c-tltimer-'+ME.id,JSON.stringify(v)):localStorage.removeItem('bm-c-tltimer-'+ME.id);}catch(_){}}
+async function tlSave(rec,id){const me=myTeamRec()||{};id=id||(ME.id+'_'+rcId());
+  const d={...rec,user:ME.id,mins:Math.max(1,Math.min(24*60,Math.round(+rec.mins||0))),at:Date.now()};
+  if(!d.project){toast('Choose the '+tlLbl()+'.');return false;}if(!d.date)d.date=today();
+  return write(()=>db.doc('timelog/'+id).set(d),'Time saved');}
+function vTimeLog(){const P0=PJ().filter(p=>!projArch(p.id)),ym=TL.m||today().slice(0,7),[y,m]=ym.split('-').map(Number);
+  const tm=tlTimer(),boss=actBoss(),mine=tlMine().filter(r=>String(r.date||'').slice(0,7)===ym).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
+  const opts=sel=>`<option value="">Choose the ${tlLbl()}…</option>`+P0.map(p=>`<option value="${esc(p.id)}" ${sel===p.id?'selected':''}>${esc(pname(p.id))}</option>`).join('');
+  const nav=`<div class="srow"><button type="button" class="btn sm ghost" data-tlm="-1" aria-label="Previous month">‹</button><b>${esc(new Date(y,m-1,1).toLocaleDateString(LOC(),{month:'long',year:'numeric'}))}</b><button type="button" class="btn sm ghost" data-tlm="1" aria-label="Next month">›</button></div>`;
+  const timer=`<div class="box"><div class="box-h">${ico('timer')}<h2>${tm?'Timer running':'Log time'}</h2>${tm?`<span class="pill p-green">${esc(pname(tm.project))} · since ${tlDay(tm.t)!==today()?esc(fd(tlDay(tm.t)))+' ':''}${esc(new Date(tm.t).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'}))}</span>`:''}</div>
+    <div class="srow" style="flex-wrap:wrap;gap:8px;padding:10px 16px">${tm?`<span style="flex:1">${esc(tm.note||'')}</span><button type="button" class="btn pri" data-tlstop>${ico('square')}<span>Stop & save</span></button><button type="button" class="btn ghost" data-tlcancel>Cancel</button>`
+      :`<select id="tlP" style="min-width:200px">${opts(TL.lastP||'')}</select><input id="tlN" placeholder="What are you working on? (optional)" style="flex:1;min-width:160px"><button type="button" class="btn pri" data-tlstart>${ico('play')}<span>Start timer</span></button>
+      <span class="code">or</span><input id="tlH" type="number" min="0" step="0.25" placeholder="Hours" style="width:90px" aria-label="Hours"><input id="tlD" type="date" value="${today()}" aria-label="Date"><button type="button" class="btn" data-tladd>${ico('plus')}<span>Add</span></button>`}</div></div>`;
+  const mineT=mine.reduce((s,r)=>s+(+r.mins||0),0);
+  const myList=`<div class="box"><div class="box-h">${ico('list')}<h2>My time</h2><span class="code">${hrs(mineT)}</span></div>${mine.length?`<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>${tlLbl()==='client'?'Client':'Project'}</th><th>Work</th><th class="num">Time</th><th></th></tr></thead><tbody>
+    ${mine.slice(0,200).map(r=>`<tr><td>${fd(r.date)}</td><td>${esc(pname(r.project))}</td><td>${esc(r.note||'')}</td><td class="num">${hrs(r.mins)}</td><td class="acts"><button type="button" class="btn sm ghost" data-tledit="${esc(r.id)}">${ico('pencil')}<span>Change</span></button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No time logged this month yet.</div>`}</div>`;
+  let rep='';
+  const all=tlAll().filter(r=>String(r.date||'').slice(0,7)===ym);
+  if(boss||all.some(r=>r.user!==ME.id)){const by={};all.forEach(r=>{const x=by[r.project]||(by[r.project]={m:0,ppl:{}});x.m+=+r.mins||0;x.ppl[r.user]=(x.ppl[r.user]||0)+(+r.mins||0);});
+    const L=Object.entries(by).sort((a,b)=>b[1].m-a[1].m),tot=L.reduce((s,[,x])=>s+x.m,0),mx=L.length?L[0][1].m:1;
+    const fee=pid=>{const p=proj(pid)||{};return n(p.value)||0;};const money=!moneyHidden();
+    rep=`<div class="box"><div class="box-h">${ico('bar-chart-3')}<h2>Time per ${tlLbl()}</h2><span class="code">${hrs(tot)} · ${L.length} ${tlLbl()}${L.length===1?'':'s'}</span>${L.length?`<button type="button" class="btn sm" data-tlcsv>${ico('file-down')}<span>Excel / CSV</span></button>`:''}</div>
+    ${L.length?`<div class="tbl-wrap"><table class="wt-t"><thead><tr><th>${tlLbl()==='client'?'Client':'Project'}</th><th style="min-width:160px">Hours</th><th>Who</th>${money?`<th class="num">${mktOnly()?'Monthly fee':'Fee / value'}</th><th class="num">Per hour</th>`:''}</tr></thead><tbody>
+    ${L.map(([pid,x])=>{const f=fee(pid);return `<tr><td><b>${esc(pname(pid))}</b></td><td><div class="wt-bar"><i style="flex:${x.m};background:var(--accent)"></i><i style="flex:${Math.max(mx-x.m,0)};background:transparent"></i></div><span class="code">${hrs(x.m)}${tot?' · '+Math.round(x.m/tot*100)+'%':''}</span></td>
+      <td class="code">${Object.entries(x.ppl).sort((a,b)=>b[1]-a[1]).map(([u,v])=>esc(pnm(u))+' '+hrs(v)).join(' · ')}</td>${money?`<td class="num">${f?inr(f):'—'}</td><td class="num">${f&&x.m?inr(Math.round(f/(x.m/60))):'—'}</td>`:''}</tr>`;}).join('')}</tbody></table></div>
+    ${money?`<div class="srow"><span class="code">Per hour = the ${mktOnly()?'monthly fee':'project value'} ÷ hours logged this month — a quick check of which ${tlLbl()}s take more time than they pay for.</span></div>`:''}`:`<div class="empty">No time logged this month.</div>`}</div>`;}
+  return header(mktOnly()?'Time per client':'Time per project')+nav+timer+rep+myList;}
+function tlCsv(){const ym=TL.m||today().slice(0,7),cell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+  const rows=tlAll().filter(r=>String(r.date||'').slice(0,7)===ym).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const csv=['Date,'+(tlLbl()==='client'?'Client':'Project')+',Person,Work,Hours',...rows.map(r=>[r.date,pname(r.project),pnm(r.user),r.note||'',(Math.round((+r.mins||0)/60*100)/100)].map(cell).join(','))].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=`Time ${ym}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function tlEditForm(r){const L=document.getElementById('layer');const pl=PJ().some(p=>p.id===r.project)?PJ():[...(r.project?[{id:r.project}]:[]),...PJ()];
+  L.innerHTML=`<div class="drawer"><form class="pane" id="tlForm"><div class="pane-h"><h2>${r.id?'Change time':'Save the timer'}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+    <label>${tlLbl()==='client'?'Client':'Project'}<select name="project" required>${pl.map(p=>`<option value="${esc(p.id)}" ${p.id===r.project?'selected':''}>${esc(pname(p.id))}</option>`).join('')}</select></label>
+    <label>Date<input type="date" name="date" value="${esc(r.date||today())}" required></label><label>Hours<input type="number" name="h" min="0.02" max="24" step="0.01" value="${Math.round((+r.mins||0)/60*100)/100}" required></label>
+    <label>Work<input name="note" value="${esc(r.note||'')}"></label>${r.id?'':'<div class="note">The timer ran very long — please check the hours.</div>'}<div class="pane-f"><button class="btn pri">Save</button></div></form></div>`;TL.edit=r.id||'';TL.newT=!r.id;}
+document.addEventListener('submit',async e=>{if(!e.target||e.target.id!=='tlForm')return;e.preventDefault();if(TL.busy)return;const f=new FormData(e.target),r=TL.newT?null:(D.timelog||[]).find(x=>x.id===TL.edit);if(!TL.newT&&!r)return;
+  TL.busy=1;try{if(await tlSave({project:f.get('project'),date:f.get('date'),mins:Math.round((+f.get('h')||0)*60),note:String(f.get('note')||'').slice(0,300)},r?r.id:null)){if(TL.newT)tlTimerSet(null);TL.newT=false;closeLayer();render();}}finally{TL.busy=0;}});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-tlm],[data-tlstart],[data-tlstop],[data-tlcancel],[data-tladd],[data-tledit],[data-tlcsv]');if(!b)return;
+  if(b.dataset.tlm){const [y,m]=(TL.m||today().slice(0,7)).split('-').map(Number);const d=new Date(y,m-1+(+b.dataset.tlm),1);TL.m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');render();return;}
+  if(b.dataset.tlcsv!==undefined){tlCsv();return;}
+  if(b.dataset.tledit){const r=(D.timelog||[]).find(x=>x.id===b.dataset.tledit);if(r)tlEditForm(r);return;}
+  if(b.dataset.tlstart!==undefined){const p=(document.getElementById('tlP')||{}).value;if(!p){toast('Choose the '+tlLbl()+' first.');return;}TL.lastP=p;tlTimerSet({project:p,note:((document.getElementById('tlN')||{}).value||'').slice(0,300),t:Date.now()});render();return;}
+  if(b.dataset.tlcancel!==undefined){tlTimerSet(null);render();return;}
+  if(TL.busy)return;
+  if(b.dataset.tlstop!==undefined){const tm=tlTimer();if(!tm)return;const mins=Math.round((Date.now()-tm.t)/60000);if(mins<1){tlTimerSet(null);toast('Less than a minute — not saved.');render();return;}
+    if(mins>12*60){tlEditForm({id:'',project:tm.project,date:tlDay(tm.t),mins:Math.min(mins,8*60),note:tm.note||''});return;}   // left running: check the hours
+    TL.busy=1;b.disabled=true;try{if(await tlSave({project:tm.project,date:tlDay(tm.t),mins,note:tm.note||''}))tlTimerSet(null);}finally{TL.busy=0;}render();return;}
+  if(b.dataset.tladd!==undefined){const p=(document.getElementById('tlP')||{}).value,h=+((document.getElementById('tlH')||{}).value||0);if(!p){toast('Choose the '+tlLbl()+' first.');return;}if(!(h>0)||h>24){toast('Type the hours (for example 1.5).');return;}
+    TL.lastP=p;TL.busy=1;b.disabled=true;try{if(await tlSave({project:p,date:(document.getElementById('tlD')||{}).value||today(),mins:Math.round(h*60),note:((document.getElementById('tlN')||{}).value||'').slice(0,300)}))render();}finally{TL.busy=0;b.disabled=false;}return;}});
+{const g=NAV[0].items;const i=g.findIndex(x=>x[0]==='worktime');if(!g.some(x=>x[0]==='timelog'))g.splice(i>=0?i+1:g.length,0,['timelog','timer','Time per client','క్లయింట్ వారీ సమయం']);}
+Object.keys(ROLE_VIEWS).forEach(r=>{const a=ROLE_VIEWS[r];if(Array.isArray(a)&&r!=='none'&&r!=='Client'&&!a.includes('timelog'))a.push('timelog');});
 const DESK=window.bmDesk||null;
 const WT={range:'week',from:'',to:'',person:'',last:'',seen:null};
 const WT_CAD=['AutoCAD','SketchUp','Revit','ETABS','SAFE','SAP2000','STAAD','Tekla','3ds Max','ArchiCAD','Rhino','Navisworks','Photoshop','Rendering'],WT_OFFICE=['Excel','Word','PowerPoint','MS Project','PDF reader','Google Sheets','Google Docs','Google Slides','BuildMitr'],WT_PERSONAL=['YouTube','WhatsApp'];
@@ -4936,7 +5017,10 @@ function wtSetupBox(){const on=wtOn();if(S.cloud&&WT.srv===null)wtSrv();
       <a class="btn" href="${typeof WIN_URL!=='undefined'?WIN_URL:'#'}" target="_blank" rel="noopener">${ico('download')}<span>Windows app for office PCs</span></a>
       <button type="button" class="btn ghost" id="wtShare">${ico('share-2')}<span>Send install steps to staff</span></button></div>
     <ol class="code" style="margin:10px 0 0 18px"><li>Install BuildMitr-Setup.exe on each office PC.</li><li>Each person opens BuildMitr once and signs in with their login code.</li><li>From then on it starts with Windows and records in the background (closing the window keeps it in the tray).</li></ol></div></div>`;}
-/* → office: wtCsv */
+function wtCsv(){const rs=wtRecs().slice().sort((a,b)=>(a.date+wtWho(a.user)).localeCompare(b.date+wtWho(b.user)));
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const L=[['Date','Staff','Program','File','Project','Active (min)','Idle (min)','First','Last','PC'].map(q).join(',')].concat(rs.map(r=>[r.date,wtWho(r.user),r.app,r.file,wtProj(r.file),Math.round(n(r.act)/60),Math.round(n(r.idle)/60),r.first?new Date(r.first).toLocaleTimeString('en-IN'):'',r.last?new Date(r.last).toLocaleTimeString('en-IN'):'',r.pc].map(q).join(',')));
+  const [a,b]=wtRange();saveFile(`Work time ${a}${a!==b?' to '+b:''}.csv`,new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}));}
 document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-wtr]'))){WT.range=b.dataset.wtr;render();return;}
   if((b=e.target.closest('[data-wtp]'))){WT.person=b.dataset.wtp;render();scrollTo(0,0);return;}
@@ -5956,6 +6040,97 @@ function calList(){
   const ds=Object.keys(by).sort();
   return `<div class="srow"><label class="code" style="display:flex;gap:6px;align-items:center">Sort each day<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div><div class="cal-list">${ds.length?ds.map(d=>`<div class="md-g">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}))}</div>${calSortRows(by[d],x=>{const mine=x.src==='cal'&&x.who.includes(ME.id),c=x.c;return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${calDone(x.id,d)?'checked':''} aria-label="Done">`:'<span class="cal-bar-c"></span>'}<div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}${x.src!=='cal'?' <span class="pill p-grey">starts</span>':''}</b><div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')).join(', '):''}</div></div>
       <div class="cal-act">${mine&&!calDone(x.id,d)&&x.project?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${x.src==='cal'&&calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}">Skip day</button>`:''}`:''}<button type="button" class="btn sm ghost" data-calday="${d}" data-calmode2="month">Day</button></div></div>`;})}`).join(''):`<div class="empty">Nothing in the next 60 days.</div>`}</div>`;}
+/* ================= Ready-made project templates for each kind of company =================
+   A new project can start from a template: a construction schedule (construction companies), a design schedule
+   (architecture / structural design) or a monthly content plan (digital marketing), with payment stages. */
+const rcId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
+const DTPL={
+  'Residential design (architecture)':{types:['arch','pm'],rows:[
+    ['Project management','Client brief, site visit & survey',5],['Architecture','Concept design & zoning options',10],['3D views','Concept 3D views',7],
+    ['Architecture','Client presentation & changes',5],['Architecture','Floor plans (all floors) — final',10],['Architecture','Elevations & sections',7],
+    ['Project management','Municipal approval drawings & submission',10],['Architecture','Working drawings — plans, sections, elevations',15],
+    ['Structure','Structural drawings (from the structural consultant)',15],['MEP','Electrical & plumbing layouts',10],['Interiors','Interior layouts & 3D',15],
+    ['Architecture','Door & window schedule, details',5],['Project management','Issue for construction',2]],
+    pay:[['Advance / agreement',20],['Concept design approved',20,3],['Final plans & approval drawings',20,6],['Working drawings issued',30,7],['Completion',10,12]]},
+  'Structural design (G+N)':{types:['struct'],rows:[
+    ['Project management','Architectural drawings received & checked',2],['Analysis & design','Column positions & grid layout',3],['Analysis & design','ETABS model — loads & checks',5],
+    ['Analysis & design','Analysis & design',3],['Foundation','Footing design & footing layout',3],['Columns','Column layout & column details',3],
+    ['Beams & slabs','Plinth beam layout & details',3],['Beams & slabs','Roof beam layouts & beam details (each floor)',7],['Beams & slabs','Slab reinforcement details',4],
+    ['Staircase & others','Staircase details',2],['Staircase & others','Sump / overhead tank details',2],['Project management','Issue structural drawings',1],['Site checks','Site checks — footing, columns, slab',30]],
+    pay:[['Advance',30],['Foundation drawings issued',30,4],['All structural drawings issued',30,11],['Site checks complete',10,12]]},
+  'Monthly social media plan':{types:['mkt'],rows:[
+    ['Strategy & planning','Monthly strategy call & content plan',2,0],['Client review','Content calendar approved by the client',2,2],['Script & copy','Scripts & captions',4,3],
+    ['Shoot','Shoot day(s)',3,5],['Design','Posts & creatives',8,4],['Editing','Reels / video editing',7,7],['Client review','Client review & changes',3,10],
+    ['Posting & ads','Posting & ad campaigns (all month)',26,4],['Reports','Monthly performance report',2,28]],pay:[]}};   // the 4th number: day the activity starts (they run side by side in a month)
+/* which templates this company sees (all of them until a company type is chosen) */
+function tplNames(){const ts=orgTypes();const con=!ts.length||ts.includes('construct')||ts.includes('pm');
+  return [...(con?Object.keys(PTPL):[]),...Object.keys(DTPL).filter(k=>!ts.length||DTPL[k].types.some(t=>ts.includes(t)))];}
+async function seedDesign(pid,name,start,value){const T=DTPL[name];if(!T)return;
+  const secs=dsSecs(),L=[],d0=new Date((start||today())+'T00:00');let d=new Date(d0);let i=0;
+  T.rows.forEach(([sec,title,days,off])=>{if(off!==undefined){d=new Date(d0);d.setDate(d.getDate()+off);}const s=isoDate(d);const e=new Date(d);e.setDate(e.getDate()+Math.max(1,days)-1);i++;
+    L.push(['dtasks',rcId(),{project:pid,wbs:String(i),title,disc:secs.includes(sec)?sec:(secs[0]||sec),start:s,due:isoDate(e),progress:0,status:'Not started',pred:i>1&&off===undefined?String(i-1):'',source:'Template: '+name,by:ME.id,at:Date.now()}]);
+    d=new Date(e);d.setDate(d.getDate()+1);});
+  const acts=L.slice();if(T.pay.length&&!typeHid('milestones'))T.pay.forEach(([stage,pct,at])=>{const a=at!==undefined?acts[Math.min(at,acts.length-1)]:null;L.push(['milestones',rcId(),{project:pid,stage,pct,task:a?a[1]:'',due:a?a[2].due:(start||today()),by:ME.id,at:Date.now()}]);});
+  if(!await write(()=>dbBatch(L),null))return;
+  audit('created','projects',pid,`Template "${name}": ${T.rows.length} activities${T.pay.length?', payment stages':''}`);
+  toast(`Template added: ${T.rows.length} activities in the ${label('designsched')}${T.pay.length&&!typeHid('milestones')?' and payment stages':''}`);}
+
+/* ================= First-day checklist (admins, until done or hidden) ================= */
+function gsSteps(){const ts=orgTypes(),has=t=>ts.includes(t),staff=(D.team||[]).filter(t=>t.role!=='Admin'&&t.status!=='Removed').length,mkt=has('mkt'),des=has('arch')||has('struct'),con=!ts.length||has('construct')||has('pm');
+  const st=[['types','Choose what your company does',ts.length>0,'settings','The menus, roles and words fit your work (Settings → Company type).'],
+    ['team','Add your team',staff>0,'team','Invite people by email — each person signs in with a code.'],
+    ['proj',mkt&&!con&&!des?'Add your first client':'Add your first project',PJ().length>0,'projects','Pick a ready-made template to get a full schedule in one go.']];
+  if(des)st.push(['ds','Plan the design schedule',(D.dtasks||[]).length>0,'designsched','Activities, who does them and by when.'],['dwg','Upload a drawing',(D.documents||[]).length>0,'documents','Drawings go to the admin for approval, then to site and client.']);
+  if(con)st.push(['cs','Plan the construction schedule',(D.tasks||[]).length>0,'schedule','Or start a project from a template.'],['dpr','Send the first daily site report',(D.dpr||[]).length>0,'dpr','Photos, work done, labour and material for the day.']);
+  if(mkt)st.push(['posts','Plan this month’s posts',(D.posts||[]).length>0,'posts','Clients approve posts before they go out.']);
+  st.push(['roles','Check who sees what (roles & money)',(D.roleaccess||[]).length>0||!!(orgMain().croles||[]).length,'roleaccess','Your own roles, and who sees amounts.']);
+  return st.filter(x=>canView(x[3]));}
+function gsBox(){if(!isAdmin()||S.demo||orgMain().gsDone)return '';const st=gsSteps(),done=st.filter(x=>x[2]).length;if(!st.length||done===st.length)return '';
+  return `<div class="box"><div class="box-h">${ico('list-checks')}<h2>Getting started</h2><span class="code">${done} of ${st.length} done</span><button type="button" class="btn sm ghost" data-gshide>Hide</button></div>
+    <div style="padding:6px 16px 12px">${st.map(([k,t,ok,v,h])=>`<div class="srow" style="padding:6px 0;gap:10px;align-items:flex-start"><span class="pill ${ok?'p-green':'p-grey'}">${ok?'✓':'•'}</span><span style="flex:1"><b style="${ok?'text-decoration:line-through;opacity:.7':''}">${esc(t)}</b><br><span class="code">${esc(h)}</span></span>${ok?'':`<button type="button" class="btn sm" data-go="${esc(v)}">Open</button>`}</div>`).join('')}</div></div>`;}
+document.addEventListener('click',async e=>{if(e.target.closest&&e.target.closest('[data-gsshow]')){if(await write(()=>db.doc('org/main').update({gsDone:false}),'Getting-started steps are back on the dashboard'))render();return;}const b=e.target.closest&&e.target.closest('[data-gshide]');if(!b)return;if(await write(()=>db.doc('org/main').update({gsDone:true}),'Hidden — find the steps again in Settings'))render();});
+/* ================= Quick search (Ctrl+K, ⌘K or "/") =================
+   One box that finds pages and entries everywhere the person is allowed to look: projects / clients, tasks, design
+   and content activities, drawings, issues, leads, posts, team, vendors, invoices… Arrow keys + Enter, or tap. */
+const QS={on:false,q:'',i:0,res:[]};
+const QS_SKIP=new Set(['org','members','joinreq','formAccess','audit','roleaccess','chats','chatseen','chatgroups','chatprefs','worklog','templates','caldone','rtick','nprefs','attlog','noticesign']);
+const qsVieW=k=>k==='tasks'?(canView('schedule')||canView('tasks')):k==='dtasks'?(canView('designsched')||canView('dtasks')):canView(k);
+const qsTitle=(k,r)=>String(r.title||r.name||r.stage||r.item||r.work||r.material||r.no||r.desc||r.subject||r.caption||(r.date?fd(r.date):'')||'').replace(/\s+/g,' ').slice(0,140);
+function qsFind(q){q=String(q||'').trim().toLowerCase();const out=[];const words=q.split(/\s+/).filter(Boolean);
+  const hit=s=>{s=String(s||'').toLowerCase();return words.every(w=>s.includes(w));};
+  const score=(t,extra)=>{const tl=t.toLowerCase();if(!q)return 1;if(tl===q)return 100;if(tl.startsWith(q))return 80;if(words.every(w=>tl.includes(w)))return 60;return extra?20:0;};
+  try{navEff().flatMap(g=>g.items).forEach(i=>{const k=i[0];if(!canView(k)||navHidden(k))return;const t=label(k);const sc=score(t,false);if(sc)out.push({t:'page',k,title:t,sub:'Page',ico:icon(k)||'arrow-right',sc:sc+5});});}catch(_){}
+  if(words.length)Object.keys(D).forEach(k=>{if(QS_SKIP.has(k)||!(MOD[k]||k==='projects')||!qsVieW(k)||(typeof typeHid==='function'&&typeHid(k)&&k!=='tasks'&&k!=='dtasks'))return;
+    (D[k]||[]).forEach(r=>{if(!r||r.mergedInto)return;if(k==='projects'&&!projOK(r.id))return;if(r.project&&r.project!=='_co'&&!projOK(r.project)&&!isWho(r,ME.id))return;const t=qsTitle(k,r);if(!t)return;
+      const sc=score(t,hit(Object.values(r).filter(v=>typeof v==='string'&&v.length<400).join(' ')));if(!sc)return;
+      out.push({t:'rec',k,id:r.id,title:(k==='projects'&&r.prefix?r.prefix+' · ':'')+t,sub:(k==='projects'?(mktOnly()?'Client':'Project'):(MOD[k].label||k))+(r.project&&k!=='projects'?' · '+pname(r.project):'')+(r.status?' · '+r.status:''),ico:icon(k)||(k==='projects'?'folder':'file'),sc:sc+(r.status==='Completed'?-5:0)+(k==='projects'?6:0)});});});
+  return out.sort((a,b)=>b.sc-a.sc||a.title.localeCompare(b.title)).slice(0,40);}
+function qsDraw(){const box=document.getElementById('qsList');if(!box)return;QS.res=qsFind(QS.q);QS.i=Math.min(QS.i,Math.max(0,QS.res.length-1));
+  box.innerHTML=QS.res.length?QS.res.map((x,i)=>`<li role="option" id="qs${i}" aria-selected="${i===QS.i}" class="${i===QS.i?'on':''}" data-qsi="${i}">${ico(x.ico)}<span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span></li>`).join('')
+    :`<li class="qs-none">${QS.q?'Nothing found for “'+esc(QS.q)+'”':'Type to search projects, tasks, drawings, people…'}</li>`;
+  const on=document.getElementById('qs'+QS.i);if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'});}
+function qsOpen(){if(!S.ready||QS.on)return;if(document.querySelector('.drawer')||(S.view==='form'&&typeof FORM!=='undefined'&&FORM&&FORM.dirty)){toast('Save or close the open form first (search: Ctrl+K).');return;}QS.on=true;QS.q='';QS.i=0;const d=document.createElement('div');d.className='qs-back';d.id='qsBack';
+  d.innerHTML=`<div class="qs" role="dialog" aria-label="Search"><div class="qs-in">${ico('search')}<input id="qsIn" placeholder="Search everything — projects, tasks, drawings, people…" autocomplete="off" aria-controls="qsList"><kbd>Esc</kbd></div><ul id="qsList" role="listbox"></ul><div class="qs-f code">↑ ↓ to move · Enter to open · Ctrl+K anytime</div></div>`;
+  document.body.appendChild(d);qsDraw();setTimeout(()=>{const i=document.getElementById('qsIn');if(i)i.focus();},0);}
+function qsClose(){QS.on=false;const d=document.getElementById('qsBack');if(d)d.remove();}
+function qsGo(x){if(!x)return;qsClose();S.q='';S.fstat='';S.fwho='';
+  if(x.t==='page'){S.view=x.k;render();window.scrollTo(0,0);return;}
+  const r=(D[x.k]||[]).find(y=>y.id===x.id);if(!r)return;
+  if(x.k==='tasks'||x.k==='dtasks'){const sv=x.k==='tasks'?'schedule':'designsched';S.view=canView(sv)&&!navHidden(sv)?sv:x.k;if(r.project)S.proj=r.project;S.schedTable=true;render();setTimeout(()=>{try{schedEdit(x.id);}catch(_){openForm(x.k,x.id);}},80);return;}
+  if(x.k==='posts'&&typeof postOpen==='function'){S.view='posts';render();setTimeout(()=>{try{postOpen(x.id);}catch(_){}},80);return;}
+  if(x.k==='projects'){S.proj=x.id;S.view=canView('dashboard')?'dashboard':homeView();render();return;}
+  if(MOD[x.k]&&canView(x.k)){S.view=x.k;if(r.project&&x.k!=='projects')S.proj=r.project;render();}
+  setTimeout(()=>{try{openForm(x.k,x.id);}catch(_){}},80);}
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&(e.key==='k'||e.key==='K')){if(!S.ready)return;e.preventDefault();QS.on?qsClose():qsOpen();return;}
+  if(e.key==='/'&&!QS.on&&S.ready&&!e.ctrlKey&&!e.metaKey){const t=e.target;if(!(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))&&!document.querySelector('.drawer')){e.preventDefault();qsOpen();return;}}
+  if(!QS.on)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();qsClose();return;}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();QS.i=Math.max(0,Math.min(QS.res.length-1,QS.i+(e.key==='ArrowDown'?1:-1)));qsDraw();return;}
+  if(e.key==='Enter'&&e.target&&e.target.id==='qsIn'){e.preventDefault();qsGo(QS.res[QS.i]);}},true);
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='qsIn'){QS.q=e.target.value;QS.i=0;qsDraw();}});
+document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('[data-qs]')){e.preventDefault();qsOpen();return;}
+  if(!QS.on)return;const li=e.target.closest('[data-qsi]');if(li){qsGo(QS.res[+li.dataset.qsi]);return;}if(e.target.id==='qsBack')qsClose();});
 /* calendar work given to a company: that company, and the person its admin picked */
 function calCoWho(c){if(!c||!c.forOrg)return '';const t=[...(D.tasks||[]),...(D.dtasks||[])].find(y=>y.calId===c.id&&y.coTask);const p=t&&whoNm(t);return ' · 🏢 '+esc(orgNm(c.forOrg))+(p?' → '+esc(p):c.forOrg===(CLOUD&&CLOUD.org)?' — pick a person':'');}
 /* the Tasks page also lists the design / content schedule work given to people, so all assigned work is in one place */
@@ -7025,7 +7200,7 @@ function render(){
   const v=S.view;
   CANW=CANW0&&(!S.ready||['sitehome','desk','client','dashboard','project','noaccess'].includes(v)||canEditView(v));   // decided for THIS page before it is drawn
   const html=!S.ready?`<div class="box hero-empty"><h2>${S.stale?"Can't reach the server yet. Check your connection.":'Loading…'}</h2></div>`:
-    v==='agents'?(typeof vAgents==='function'?vAgents():`<div class="box hero-empty"><h2>Loading…</h2></div>`):v==='stdlib'?vStdLib():v==='posts'?vPosts():v==='agency'?vAgency():v==='customize'?vCustomize():v==='calendar'?vCalendar():v==='myday'?vMyDay():v==='attend'?vAttend():v==='dashboard'?vDashboard():v==='orgs'?(header(label('orgs'))+(isSuperAdmin()?orgsBox():`<div class="box hero-empty">${ico('shield')}<h2>Only the BuildMitr admin can open this page</h2></div>`)):v==='projects'?vProjects():v==='inventory'?vInventory():v==='reports'?vReports():v==='settings'?vSettings():v==='wages'?vWages():v==='balances'?vBalances():v==='budgetva'?vBudgetVA():v==='schedule'||v==='designsched'?vSchedule():v==='planner'?vPlanner():v==='drawlib'?vDrawLib():v==='docmaker'?vDocMaker():v==='worktime'?vWorkTime():v==='notices'?vNotices():v==='install'?vInstall():v==='cctv'?vCctv():v==='project'?vProject():v==='alerts'?vAlerts():v==='meetings'?vMeetings():v==='sitepay'?vSitePay():v==='attbulk'?vAttBulk():v==='client'?vClient():v==='noaccess'?vNoAccess():v==='audit'?vAudit():v==='forms'?vForms():v==='form'?vForm():v==='messages'?vMessages():v==='roleaccess'?vRoleAccess():v==='adminpanel'?vAdminPanel():v==='sitehome'?vSiteHome():v==='desk'?vDesk():v==='cphotos'?vCPhotos():v==='cpay'?vCPay():v==='cdocs'?vCDocs():v==='pipeline'?vPipeline():v==='followups'?vFollowups():v==='estimator'?vEstimator():v==='content'?vContent():v==='mktdash'?vMktDash():v==='leadimp'?vLeadImp():MOD[v]?(v==='tasks'?calIntoTasks(dtIntoTasks(vModule(v))):vModule(v)):vDashboard();
+    v==='agents'?(typeof vAgents==='function'?vAgents():`<div class="box hero-empty"><h2>Loading…</h2></div>`):v==='stdlib'?vStdLib():v==='posts'?vPosts():v==='agency'?vAgency():v==='customize'?vCustomize():v==='calendar'?vCalendar():v==='myday'?vMyDay():v==='attend'?vAttend():v==='dashboard'?vDashboard():v==='orgs'?(header(label('orgs'))+(isSuperAdmin()?orgsBox():`<div class="box hero-empty">${ico('shield')}<h2>Only the BuildMitr admin can open this page</h2></div>`)):v==='projects'?vProjects():v==='inventory'?vInventory():v==='reports'?vReports():v==='settings'?vSettings():v==='wages'?vWages():v==='balances'?vBalances():v==='budgetva'?vBudgetVA():v==='schedule'||v==='designsched'?vSchedule():v==='planner'?vPlanner():v==='drawlib'?vDrawLib():v==='docmaker'?vDocMaker():v==='worktime'?vWorkTime():v==='timelog'?vTimeLog():v==='notices'?vNotices():v==='install'?vInstall():v==='cctv'?vCctv():v==='project'?vProject():v==='alerts'?vAlerts():v==='meetings'?vMeetings():v==='sitepay'?vSitePay():v==='attbulk'?vAttBulk():v==='client'?vClient():v==='noaccess'?vNoAccess():v==='audit'?vAudit():v==='forms'?vForms():v==='form'?vForm():v==='messages'?vMessages():v==='roleaccess'?vRoleAccess():v==='adminpanel'?vAdminPanel():v==='sitehome'?vSiteHome():v==='desk'?vDesk():v==='cphotos'?vCPhotos():v==='cpay'?vCPay():v==='cdocs'?vCDocs():v==='pipeline'?vPipeline():v==='followups'?vFollowups():v==='estimator'?vEstimator():v==='content'?vContent():v==='mktdash'?vMktDash():v==='leadimp'?vLeadImp():MOD[v]?(v==='tasks'?calIntoTasks(dtIntoTasks(vModule(v))):vModule(v)):vDashboard();
   try{document.body.setAttribute('data-ui',S.ready?uiOf():'owner');document.body.setAttribute('data-view',S.view);}catch(_){}
   viewSet(html+(S.ready&&HOME_VIEWS.includes(v)?signOutBar():'')+tabBar());draw();
   if(v==='adminpanel'&&S.cloud&&isAdmin())aiAdminLoad();
@@ -7297,7 +7472,7 @@ document.addEventListener('submit',async e=>{
   const ok=id?await write(()=>db.doc(k+'/'+id).update(body),'Saved')
     :await write(async()=>{const r=await db.collection(k).add({...body,by:ME.id,at:Date.now(),...(k==='projects'?{created:Date.now()}:{})});newId=r.id;if(DRAFT.ms){await db.doc('milestones/'+DRAFT.ms).update({inv:r.id});}if(k==='projects'&&DRAFT.lead){await db.doc('leads/'+DRAFT.lead).update({stage:'Won',project:r.id});}if(k==='projects'){S.proj=r.id;try{localStorage.setItem('bm-proj',r.id)}catch(_){}S.view='dashboard';}},k==='projects'?'Project created':'Saved');
   if(ok){const rm=(DRAFT.removed||[]).slice();DRAFT.removed=[];if(rm.length)trashFiles(rm);audit(id?'edited':'created',k,id||newId,recLabel(k,body));closeLayer();render();
-    if(tplPick&&tplPick!=='None'&&newId&&isAdmin())await seedProject(newId,tplPick,body.start,body.value);}
+    if(tplPick&&tplPick!=='None'&&newId&&isAdmin())await (DTPL[tplPick]?seedDesign(newId,tplPick,body.start,body.value):seedProject(newId,tplPick,body.start,body.value));}
 });
 
 /* ================= Start ================= */

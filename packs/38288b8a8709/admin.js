@@ -1,4 +1,4 @@
-/* bm-build:7513e672915b */
+/* bm-build:38288b8a8709 */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -137,7 +137,6 @@ async function orgSave(f){
   const btn=f.querySelector('button');btn.disabled=true;
   if(await orgsLoad(q))toast('Saved');btn.disabled=false;
 }
-function orgOpen(id){try{localStorage.setItem('bm-org',id);}catch(_){}location.reload();}
 function vInstall(){
   const card=(key,icon,title,body)=>`<div class="box inst ${PLAT===key?'inst-me':''}"><div class="box-h">${ico(icon)}<h2>${title}</h2>${PLAT===key?'<span class="pill p-green">This device</span>':''}</div><div class="inst-b">${body}</div></div>`;
   const prompt=INSTALL_EVT?`<button class="btn pri" id="instNow">${ico('download')}<span>Install BuildMitr now</span></button>`:'';

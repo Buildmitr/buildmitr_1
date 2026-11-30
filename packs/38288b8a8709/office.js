@@ -1,9 +1,5 @@
-/* bm-build:7513e672915b */
+/* bm-build:38288b8a8709 */
 /* BuildMitr page code: office */
-function wtCsv(){const rs=wtRecs().slice().sort((a,b)=>(a.date+wtWho(a.user)).localeCompare(b.date+wtWho(b.user)));
-  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-  const L=[['Date','Staff','Program','File','Project','Active (min)','Idle (min)','First','Last','PC'].map(q).join(',')].concat(rs.map(r=>[r.date,wtWho(r.user),r.app,r.file,wtProj(r.file),Math.round(n(r.act)/60),Math.round(n(r.idle)/60),r.first?new Date(r.first).toLocaleTimeString('en-IN'):'',r.last?new Date(r.last).toLocaleTimeString('en-IN'):'',r.pc].map(q).join(',')));
-  const [a,b]=wtRange();saveFile(`Work time ${a}${a!==b?' to '+b:''}.csv`,new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}));}
 async function ntHash(n){const t=`${n.title||''}\n${n.body||''}\n${(n.file&&n.file.id)||''}\n${n.ver||1}`;
   try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(_){return wtHash(t);}}
 function ntPeople(n){return (D.team||[]).filter(t=>t.account&&(!n||t.account!==n.by)&&!['Client','Sub-contractor'].includes(t.role)&&(!n||!n.to||n.to==='all'||(Array.isArray(n.to)&&n.to.includes(t.role))));}
