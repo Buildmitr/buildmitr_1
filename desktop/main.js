@@ -8,7 +8,20 @@ const HIDDEN = process.argv.includes('--hidden');   // started with Windows: sta
 let win = null, tray = null, tracker = null, quitting = false, who = { user: '', org: '' };
 
 if (!app.requestSingleInstanceLock()) { app.quit(); }
-app.on('second-instance', () => showWin());
+// links from BuildMitr emails / WhatsApp (buildmitr://open/…) open the right page in this app
+const linkOf = argv => {
+  const a = (argv || []).find(x => /^buildmitr:\/\/open\//i.test(String(x)));
+  if (!a) return '';
+  try {
+    const rest = decodeURIComponent(String(a).replace(/^buildmitr:\/\/open\//i, '').replace(/\/$/, ''));
+    if (!/^[?#]/.test(rest)) return '';
+    const u = new URL(APP_URL + rest); u.searchParams.set('src', 'win');
+    return inApp(u.href) ? u.href : '';
+  } catch (_) { return ''; }
+};
+let linkUsed = false;
+app.on('second-instance', (_e, argv) => { const l = linkOf(argv); showWin(); if (l && win) win.loadURL(l); });
+try { if (process.defaultApp) { if (process.argv.length >= 2) app.setAsDefaultProtocolClient('buildmitr', process.execPath, [path.resolve(process.argv[1])]); } else app.setAsDefaultProtocolClient('buildmitr'); } catch (_) {}
 app.setAppUserModelId('com.buildmitr.app');
 
 const inApp = u => { try { const x = new URL(u); return x.origin === ORIGIN && x.pathname.startsWith('/buildmitr_1'); } catch (_) { return false; } };
@@ -32,7 +45,7 @@ function createWindow(show) {
   // while work time is recorded, closing the window keeps BuildMitr running in the tray
   win.on('close', e => { if (!quitting && tracker && tracker.on) { e.preventDefault(); win.hide(); } });
   win.on('closed', () => { win = null; });
-  win.loadURL(APP_URL + '?src=win');
+  win.loadURL((!linkUsed && linkOf(process.argv)) || APP_URL + '?src=win'); linkUsed = true;
 }
 
 function trayMenu() {
