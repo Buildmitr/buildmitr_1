@@ -1,4 +1,4 @@
-/* bm-build:d6f26d2acaf7 */
+/* bm-build:03ac5df6eeaa */
 /* BuildMitr page code: chat */
 function tickState(m,key){
   const mem=threadMembers(m.project,m.grp).filter(x=>x.id!==m.from);
@@ -91,6 +91,15 @@ function vMessages(){
     <div class="legend">${CAT_ORDER.map(c=>`<span class="rbadge ${RC_CLS[c]}">${CAT_NAME[c]}</span>`).join(' ')}</div></div>`;
   return header(label('messages'))+`<div class="box chat3 lvl-${level} ${open?'open':''}"><div class="cp cp1">${pane1}</div><div class="cp cp2">${pane2}</div><div class="cp cp3 chat-conv">${pane3}</div></div>`;
 }
+async function thSend(){const p=D.chats.find(x=>x.id===S.chatTh);if(!p)return;const t=myThreads().find(x=>x.key===thKey(p.project,p.grp));if(!t||!canSendIn(t.g)){toast('You can only read this group.');return;}
+  if(S.viewAs){toast('Preview only — messages are not sent while previewing.');return;}
+  const ta=document.getElementById('thText');const text=((ta&&ta.value)||'').trim();if(!text)return;const me=myChatId();
+  const tell=[p.from,...D.chats.filter(x=>x.th===p.id).map(x=>x.from)].filter((u,i,a)=>u&&u!==me&&a.indexOf(u)===i&&threadMembers(t.pid,t.g).some(x=>x.id===u));   // the person who wrote it and everyone who replied are told
+  const btn=document.querySelector('[data-thsend]');if(btn)btn.disabled=true;
+  const body={project:p.project,grp:p.grp,text,th:p.id,mentions:tell,photos:[],from:me,by:ME.id,at:Date.now()};
+  const ok=await write(()=>db.collection('chats').add(body));
+  if(ok){if(ta)ta.value='';for(let i=0;i<12&&!D.chats.some(x=>x.th===p.id&&x.at===body.at&&x.from===me);i++)await new Promise(r=>setTimeout(r,150));   // the saved reply reaches the list a moment later
+    try{await db.doc('chatseen/'+safeId(t.key+'__'+me)).set({thread:t.key,who:me,last:body.at});}catch(_){}openThread(p.id);render();}else if(btn)btn.disabled=false;}
 async function chatMarkSeen(){
   if(S.view!=='messages'||!S.chatThread||S.viewAs)return;
   const t=myThreads().find(x=>x.key===S.chatThread);if(!t||!t.msgs.length)return;
@@ -142,7 +151,7 @@ function openRoleGroup(){
 }
 function quoteHtml(id){const q=D.chats.find(x=>x.id===id);if(!q)return '';return `<button class="bub-q" data-jump="${q.id}"><b class="${RC_CLS[CAT_OF[chatRole(q.from)]]||''}">${esc(chatName(q.from))}</b><span>${q.deleted?'🚫 This message was deleted':esc((q.text||'📷 Photo').slice(0,120))}</span></button>`;}
 function renderMsgs(open){
-  const me=myChatId();const msgs=open.msgs;
+  const me=myChatId();const thN={};open.msgs.forEach(m=>{if(m.th&&!m.deleted){(thN[m.th]=thN[m.th]||[]).push(m);}});const ids=new Set(open.msgs.map(x=>x.id)),msgs=open.msgs.filter(m=>!m.th||!ids.has(m.th));   // replies in a thread stay under their message (a reply whose message is gone still shows)
   if(!msgs.length)return `<div class="empty">Start the conversation. Tap a name below to mention someone.</div>`;
   return msgs.map((m,i)=>{const mine=m.from===me;const ts=tickState(m,open.key);const prev=msgs[i-1];const day=isoDate(new Date(m.at));const pday=prev?isoDate(new Date(prev.at)):'';const same=prev&&prev.from===m.from&&day===pday&&m.at-prev.at<6e5;
     const rc={};Object.values(m.react||{}).forEach(e=>rc[e]=(rc[e]||0)+1);const myR=(m.react||{})[me];
@@ -158,6 +167,7 @@ function renderMsgs(open){
       ${(m.photos||[]).length?`<div class="bub-ph">${m.photos.map(id=>`<a href="/_blob/${esc(id)}" target="_blank" rel="noopener"><img src="/_blob/${esc(id)}" alt="Photo" loading="lazy"></a>`).join('')}</div>`:''}`}
       <div class="bub-ft">${m.pinned&&!m.deleted?'<span title="Pinned">📌</span>':''}${isStar(m.id)?'<span title="Starred">⭐</span>':''}${m.edited&&!m.deleted?'<span>Edited</span>':''}<span>${esc(new Date(m.at).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'}))}</span>${mine&&!m.deleted?`<button class="tick ${ts.cls}" data-seen="${m.id}" title="${esc(ts.title)}" aria-label="${esc(ts.title)}">${ts.txt}</button>`:''}</div>
       ${Object.keys(rc).length&&!m.deleted?`<div class="reacts">${Object.entries(rc).filter(([e])=>EMO.includes(e)).map(([e,c])=>`<button class="rchip ${myR===e?'on':''}" data-react="${esc(m.id)}|${esc(e)}" title="${esc(Object.entries(m.react).filter(([,v])=>v===e).map(([u])=>chatName(u)).join(', '))}">${e}${c>1?` ${c}`:''}</button>`).join('')}</div>`:''}
+      ${thN[m.id]?(()=>{const R=thN[m.id],last=R[R.length-1],seen=lastSeen(open.key,me),nw=R.filter(x=>x.from!==me&&x.at>seen).length;return `<button type="button" class="th-open ${nw?'new':''}" data-thopen="${esc(m.id)}">${ico('message-circle')}<span><b>${R.length} repl${R.length===1?'y':'ies'}</b>${nw?` · ${nw} new`:''} · ${esc(firstName(chatName(last.from)))} ${esc(tms(last.at))}</span></button>`;})():''}
       ${S.chatSeen===m.id?`<div class="bub-seen">${ts.mem.map(x=>{const l=lastSeen(open.key,x.id);return `<div><span>${esc(x.name)} ${roleBadge(x.id)}</span><span>${l>=m.at?'Seen '+esc(tm(l)):'Not seen yet'}</span></div>`;}).join('')}</div>`:''}
     </div></div>`;}).join('');
 }
@@ -166,7 +176,7 @@ function pinBar(open){const p=open.msgs.filter(m=>m.pinned&&!m.deleted).sort((a,
 function openMsgMenu(id){
   const m=D.chats.find(x=>x.id===id);if(!m||m.deleted)return;const me=myChatId();const mine=m.from===me;const myR=(m.react||{})[me];
   const t=myThreads().find(x=>x.key===S.chatThread);const can=t?canSendIn(t.g):false;
-  const acts=[can&&['reply','corner-up-left','Reply'],['forward','arrow-up-right','Forward'],m.text&&['copy','files','Copy'],['info','info','Info'],['star','star',isStar(id)?'Unstar':'Star'],can&&['pin','pin',m.pinned?'Unpin':'Pin'],
+  const acts=[can&&['reply','corner-up-left','Reply'],can&&!m.th&&['thread','message-circle','Reply in thread'],['forward','arrow-up-right','Forward'],m.text&&['copy','files','Copy'],['info','info','Info'],['star','star',isStar(id)?'Unstar':'Star'],can&&['pin','pin',m.pinned?'Unpin':'Pin'],
     mine&&m.text&&Date.now()-m.at<15*6e4&&['edit','pencil','Edit'],['delfme','trash-2','Delete for me'],(mine||chatRole(me)==='Admin')&&['delall','trash-2','Delete for everyone']].filter(Boolean);
   document.getElementById('layer').innerHTML=`<div class="drawer mmenu"><div class="mm-box" role="dialog" aria-label="Message options">
     ${can?`<div class="mm-react">${EMO.map(e=>`<button class="${myR===e?'on':''}" data-react="${id}|${e}" aria-label="React ${e}">${e}</button>`).join('')}</div>`:''}
@@ -190,6 +200,7 @@ async function doForward(){
 async function msgAction(k,id){
   const m=D.chats.find(x=>x.id===id);if(!m)return;const me=myChatId();closeLayer();
   if(k==='reply'){S.chatReply=id;S.chatEdit=null;S.chatFocus=true;render();return;}
+  if(k==='thread'){openThread(m.th||id);return;}
   if(k==='forward'){openForward(id);return;}
   if(k==='copy'){try{await navigator.clipboard.writeText(m.text||'');toast('Message copied');}catch(_){toast('Copy is blocked here — select the text instead.');}render();return;}
   if(k==='info'){S.chatSeen=id;render();setTimeout(()=>{const x=document.getElementById('m-'+id);x&&x.scrollIntoView&&x.scrollIntoView({block:'center'});},30);return;}

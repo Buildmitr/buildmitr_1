@@ -1,12 +1,12 @@
-/* bm-build:aa4f393bd6e0 */
+/* bm-build:03ac5df6eeaa */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='aa4f393bd6e0';
+const BM_BUILD='03ac5df6eeaa';
 const PK=(()=>{
-  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkSave","mkSave2","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkSave","mkSave2","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -749,6 +749,15 @@ function vDashboard(){
 /* ================= Customize app (admin: menus, home screen — the same for everyone in the company) ================= */
 /* the company's own layout is kept in org/main → ui; nothing is deleted: a hidden menu or card is only hidden */
 const UIC=()=>{try{return ((typeof D!=='undefined'&&D.org&&D.org.find(o=>o.id==='main'))||{}).ui||{};}catch(_){return {};}};
+/* ---- your own fields on lists & forms (Customize → Fields & columns) and your own lead stages ---- */
+const CF_COLS=[['leads','Leads'],['projects','Projects'],['clients','Clients'],['vendors','Vendors'],['tasks','Tasks'],['dtasks','Design activities'],['issues','Issues & snags'],['dpr','Daily reports'],['visits','Site visits'],['po','Purchase orders'],['received','Material received'],['requests','Material requests'],['payments','Payments'],['invoices','Invoices & quotes'],['documents','Drawings & documents'],['labour','Labour'],['equipment','Equipment'],['team','Team']];
+const CF_TYPES=[['text','Short text'],['textarea','Long text'],['number','Number'],['date','Date'],['select','Pick from a list'],['url','Link (https://…)']];
+const cfDefs=(k,u)=>{const L=(((u||UIC()).cf||{})[k]);return (Array.isArray(L)?L:[]).filter(f=>f&&typeof f==='object'&&f.id&&String(f.l||'').trim());};
+const cfOf=k=>cfDefs(k).filter(f=>!f.off).map(f=>({k:'cf_'+f.id,l:String(f.l).slice(0,60),t:CF_TYPES.some(x=>x[0]===f.t)?f.t:'text',...(f.t==='select'?{o:(Array.isArray(f.o)?f.o:[]).map(String).filter(Boolean).slice(0,60)}:{}),...(f.t==='number'?{neg:1}:{}),...(f.list?{list:1}:{}),cf:1}));
+const LEAD_OPEN0=['New','Contacted','Site visit','Quotation sent','Negotiation'];
+const leadOpen=()=>{const a=UIC().leadStages;if(a!==undefined&&!Array.isArray(a))return LEAD_OPEN0;const L=Array.isArray(a)?a.map(x=>String(x||'').trim()).filter(x=>x&&!['Won','Lost'].includes(x)):[];return L.length?L:LEAD_OPEN0;};
+const LST=()=>[...leadOpen(),'Won','Lost'];
+const lstOf=l=>{const st=(l&&l.stage)||'';return LST().includes(st)?st:LST()[0];};   // a stage that was removed shows in the first column (the lead keeps it until moved)
 /* ---- Company type: what the company does sets the menus, words, roles, schedule stages and calendar work it starts with.
    Chosen by the company's admin (Customize app → Company type) or by the BuildMitr admin (Organisations). A company may have several types.
    It only sets starting choices: anything the admin shows / hides / renames in Customize app wins, and no data is ever removed. */
@@ -756,7 +765,8 @@ const ORG_TYPES=[['arch','Architectural design','Design studio: drawings, design
   ['struct','Structural design','Structural consultancy: analysis, structural drawings, site checks'],
   ['construct','Construction','Building on site: schedule, material, labour, equipment, daily reports'],
   ['pm','Project management','Running projects for clients: schedule, budget, payments, quality'],
-  ['mkt','Digital marketing','Agency work: content schedule (script, shoot, edit, posting), campaigns, client approvals']];
+  ['mkt','Digital marketing','Agency work: content schedule (script, shoot, edit, posting), campaigns, client approvals'],
+  ['interior','Interior design','Interiors: concept, 3D views, working drawings, materials, BOQ, site execution with vendors & carpenters, handover']];
 const SITE_ONLY=['cctv','cameras','inventory','po','received','requests','issue','returned','consumed','attbulk','labour','attendance','wages','advances','vlabour','workupd','equipment','equiplog','dpr','boq','schedule','planner','budget','budgetva','estimator','packages'];
 const TYPE_PRE={
   arch:{hide:SITE_ONLY,ds:'def',cal:['Design work','Site visit','Meeting','Client presentation','Approval / submission','Office work','Other'],
@@ -765,6 +775,12 @@ const TYPE_PRE={
     cal:['Design work','Site visit','Inspection / checking','Meeting','Approval / submission','Office work','Other'],
     roleHide:['Storekeeper','Supervisor','Sub-contractor'],home:{sec:['site'],list:['dpr','req'],tile:['Workers on site today','Material requests pending','Equipment hours today']}},
   construct:{hide:[]},pm:{hide:[]},
+  interior:{hide:['equipment','equiplog','survey'],
+    ds:['Project management','Concept & mood boards','Space planning','3D views','Working drawings','Materials & finishes','BOQ & estimate','Execution & handover'],
+    cal:['Design work','Client meeting','Site visit','Measurement','Material selection / shop visit','Vendor / carpenter meeting','Site work','Material delivery','Client payment','Handover','Other'],
+    roleHide:['Structural engineer'],
+    roleLbl:{'Architect':'Interior designer','Senior architect':'Senior interior designer','Draftsman':'Draughtsman / 3D visualiser','Supervisor':'Site supervisor','Sub-contractor':'Vendor / carpenter'},
+    home:{sec:[],list:[],tile:['Equipment hours today']}},
   mkt:{hide:[...SITE_ONLY,'survey','changes','drawlib','milestones','sitehome','cphotos','stdlib','forms','visits','sitepay','content','cflags','cctv'],
     lbl:{designsched:'Content schedule',projects:'Client projects',desk:'Creative desk',tasks:'Tasks',issues:'Client feedback',documents:'Files & briefs',cdocs:'Files & briefs',client:'My home',pipeline:'New clients pipeline',leads:'Enquiries (new clients)',mktdash:'Our own marketing'},
     glbl:{'Planning':'Content planning','Progress & quality':'Work & feedback','Library':'Clients & files'},
@@ -793,7 +809,9 @@ const MKT_NAV=['agency','posts'];   // marketing-agency screens: shown only to c
 const typeHid=k=>(TP().hide.has(k)||(MKT_NAV.includes(k)&&!TP().types.includes('mkt')))&&!((UIC().nav||{}).show||[]).includes(k);
 const isMkt=()=>TP().types.includes('mkt'),mktOnly=()=>TP().types.length===1&&TP().types[0]==='mkt';
 const fOn=f=>!(f.mk&&!isMkt())&&!(f.nomk&&mktOnly());   // fields only for agencies (mk) / not for agencies (nomk)
-const modOf=k=>{const m=MOD[k];if(!m||!(m.fields.some(f=>f.mk||f.nomk)||(m.extra||[]).some(f=>f.mk||f.nomk)))return m;return {...m,fields:m.fields.filter(fOn),extra:(m.extra||[]).filter(fOn)};};
+const modOf0=k=>{const m=MOD[k];if(!m||!(m.fields.some(f=>f.mk||f.nomk)||(m.extra||[]).some(f=>f.mk||f.nomk)))return m;return {...m,fields:m.fields.filter(fOn),extra:(m.extra||[]).filter(fOn)};};
+const modOf=k=>{const m=modOf0(k);const cf=m?cfOf(k):[];return cf.length?{...m,fields:[...m.fields,...cf]}:m;};
+{const f=MOD.leads&&MOD.leads.fields.find(x=>x.k==='stage');if(f){delete f.o;Object.defineProperty(f,'o',{get:LST,enumerable:true,configurable:true});}}   // the company's own lead stages
 const roleLbl=r=>TP().roleLbl[r]||r;
 const NAV_KEEP=new Set(['settings']);   // always in the menu, so the admin can always get back to Customize
 const navHidden=k=>!NAV_KEEP.has(k)&&(((UIC().nav||{}).hide||[]).includes(k)||typeHid(k));
@@ -813,17 +831,63 @@ const tileOff=l=>{const H=UIC().home||{},sh=H.tileShow||[],h=[...(H.tileHide||[]
 let CUS=null,CUSB='';   // CUSB: the saved layout the copy was made from
 const cusNavGroups=()=>navEff(CUS);
 const cusDirty=()=>{const d=JSON.stringify(CUS)!==CUSB;const b=document.getElementById('cusSave');if(b)b.disabled=!d;const st=document.querySelector('.cus-bar .code');if(st)st.textContent=d?'Unsaved changes':'Everyone in your company sees this layout.';};
+const CFE={col:'leads'};
+function cfEditHtml(){const cols=CF_COLS.filter(([k])=>(k==='projects'||MOD[k])&&!typeHid(k));if(!cols.some(c=>c[0]===CFE.col))CFE.col=(cols[0]||['leads'])[0];
+  const L=(CUS.cf||{})[CFE.col]||[];const base=(CFE.col==='projects'?colFields0('projects'):(MOD[CFE.col]||{fields:[]}).fields.filter(fOn)).map(f=>f.l);
+  return `<div class="box"><div class="box-h">${ico('list')}<h2>Your own fields</h2></div><div style="padding:0 16px 16px;display:grid;gap:10px">
+    <label class="code">List / form<select data-cfcol>${cols.map(([k,l])=>`<option value="${k}" ${k===CFE.col?'selected':''}>${esc(label(k)||l)}</option>`).join('')}</select></label>
+    <p class="code" style="margin:0">Add the details your company records that BuildMitr does not ask for (e.g. "Plot facing", "Referred by", "GST no."). They appear in the form, can be a column in the list, and go into exports. Built-in fields: ${esc(base.slice(0,14).join(', '))}${base.length>14?'…':''}.</p>
+    ${L.length?L.map((f,i)=>`<div class="cus-row cf-row ${f.off?'off':''}" data-cfi="${i}"><span class="cus-mv"><button type="button" class="btn sm ghost" data-cfmv="${i}|-1" ${i?'':'disabled'} aria-label="Move up">${ico('arrow-up')}</button><button type="button" class="btn sm ghost" data-cfmv="${i}|1" ${i<L.length-1?'':'disabled'} aria-label="Move down">${ico('arrow-down')}</button></span>
+      <input data-cfl="${i}" value="${esc(f.l||'')}" placeholder="Field name" aria-label="Field name" maxlength="60">
+      <select data-cft="${i}" aria-label="Kind of field">${CF_TYPES.map(([k,l])=>`<option value="${k}" ${(f.t||'text')===k?'selected':''}>${l}</option>`).join('')}</select>
+      ${f.t==='select'?`<input data-cfo="${i}" value="${esc((f.o||[]).join(', '))}" placeholder="Choices, separated by commas" aria-label="Choices" style="flex-basis:100%">`:''}
+      <label class="cus-sw"><input type="checkbox" data-cflist="${i}" ${f.list?'checked':''}> Column in list</label>
+      <label class="cus-sw"><input type="checkbox" data-cfon="${i}" ${f.off?'':'checked'}> Show</label></div>`).join(''):'<div class="code">No fields of your own here yet.</div>'}
+    <button type="button" class="btn" style="width:max-content" data-cfadd>${ico('plus')}<span>Add a field</span></button>
+    <div class="note">${ico('info')}<span>Switching a field off only hides it — what was typed into it is kept and comes back when you show it again.</span></div></div></div>`;}
+function lsEditHtml(){const L=CUS.leadStages&&CUS.leadStages.length?CUS.leadStages:LEAD_OPEN0.slice();
+  const cnt=st=>(D.leads||[]).filter(l=>(l.stage||'')===st||(!l.stage&&st===L[0])).length;
+  return `<div class="box"><div class="box-h">${ico('kanban')}<h2>Lead stages</h2><span class="code">Left to right on the pipeline board</span></div><div style="padding:0 16px 16px;display:grid;gap:8px">
+    ${L.map((st,i)=>`<div class="cus-row"><span class="cus-mv"><button type="button" class="btn sm ghost" data-lsmv="${i}|-1" ${i?'':'disabled'} aria-label="Move left">${ico('arrow-up')}</button><button type="button" class="btn sm ghost" data-lsmv="${i}|1" ${i<L.length-1?'':'disabled'} aria-label="Move right">${ico('arrow-down')}</button></span>
+      <input data-lsl="${i}" value="${esc(st)}" aria-label="Stage name" maxlength="30"><span class="code">${cnt(st)} lead${cnt(st)===1?'':'s'}</span>
+      ${L.length>1?`<button type="button" class="btn sm ghost" data-lsrm="${i}" aria-label="Remove stage ${esc(st)}">${ico('x')}</button>`:''}</div>`).join('')}
+    <div class="cus-row off"><span style="flex:1"><b>Won</b> · <b>Lost</b></span><span class="code">Always the last two — reports count them</span></div>
+    <button type="button" class="btn" style="width:max-content" data-lsadd>${ico('plus')}<span>Add a stage</span></button>
+    <div class="note">${ico('info')}<span>Renaming a stage moves its leads with it when you save. Leads in a stage you remove show in the first column until you move them.</span></div></div></div>`;}
+const cfNew=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),l:'',t:'text'});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cfadd],[data-cfmv],[data-lsadd],[data-lsmv],[data-lsrm]');if(!b||S.view!=='customize'||!CUS)return;const ds=b.dataset;
+  if(ds.cfadd!==undefined){CUS.cf=CUS.cf||{};(CUS.cf[CFE.col]=CUS.cf[CFE.col]||[]).push(cfNew());render();setTimeout(()=>{const x=document.querySelectorAll('[data-cfl]');if(x.length)x[x.length-1].focus();},0);return;}
+  if(ds.cfmv){const [i,d]=ds.cfmv.split('|').map(Number);const L=CUS.cf[CFE.col];const j=i+d;if(!L||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];render();return;}
+  if(!(CUS.leadStages&&CUS.leadStages.length))CUS.leadStages=LEAD_OPEN0.slice();const L=CUS.leadStages;
+  if(ds.lsadd!==undefined){let n='New stage',k=2;while(L.includes(n))n='New stage '+(k++);L.push(n);render();return;}
+  if(ds.lsmv){const [i,d]=ds.lsmv.split('|').map(Number);const j=i+d;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];render();return;}
+  if(ds.lsrm){const i=+ds.lsrm;if(L.length<2)return;L.splice(i,1);render();return;}
+});
+document.addEventListener('change',e=>{const t=e.target;if(S.view!=='customize'||!CUS||!t.dataset)return;const ds=t.dataset;
+  if(ds.cfcol!==undefined){CFE.col=t.value;render();return;}
+  const L=(CUS.cf||{})[CFE.col]||[];
+  if(ds.cfl!==undefined){const f=L[+ds.cfl];if(f){f.l=cusTxt(t.value).trim().slice(0,60);cusDirty();}return;}
+  if(ds.cft!==undefined){const f=L[+ds.cft];if(f){f.t=t.value;if(f.t!=='select')delete f.o;render();}return;}
+  if(ds.cfo!==undefined){const f=L[+ds.cfo];if(f){f.o=[...new Set(cusTxt(t.value).split(',').map(x=>x.trim().slice(0,40)).filter(Boolean))].slice(0,40);cusDirty();}return;}
+  if(ds.cflist!==undefined){const f=L[+ds.cflist];if(f){if(t.checked)f.list=1;else delete f.list;cusDirty();}return;}
+  if(ds.cfon!==undefined){const f=L[+ds.cfon];if(f){if(t.checked)delete f.off;else f.off=1;render();}return;}
+  if(ds.lsl!==undefined){if(!(CUS.leadStages&&CUS.leadStages.length))CUS.leadStages=LEAD_OPEN0.slice();const i=+ds.lsl,old=CUS.leadStages[i];let v=cusTxt(t.value).trim().slice(0,30);
+    if(!v||['Won','Lost'].includes(v)||CUS.leadStages.some((x,j)=>j!==i&&x===v)){toast(!v?'A stage needs a name':'That name is already used');t.value=old;return;}
+    CUS.leadStages[i]=v;CUS._ren=CUS._ren||{};const orig=Object.keys(CUS._ren).find(k=>CUS._ren[k]===old)||old;CUS._ren[orig]=v;cusDirty();return;}
+});
 function vCustomize(){
   if(!isAdmin())return header('Customize app')+`<div class="box hero-empty"><h2>Only the admin can change this</h2></div>`;
   {const cur=JSON.stringify(UIC());if(!CUS||JSON.stringify(CUS)===CUSB){CUS=JSON.parse(cur);CUS.nav=CUS.nav||{};CUS.home=CUS.home||{};CUSB=JSON.stringify(CUS);}}   // no unsaved edits: always start from the latest saved layout
   const tab=S.cusTab||'menu';const u=CUS;
   const dirty=JSON.stringify(CUS)!==CUSB;
-  const tabs=[['type','Company type'],['menu','Menu'],['home','Home screen']].map(([k,l])=>`<button class="fchip ${tab===k?'on':''}" data-custab="${k}">${l}</button>`).join('');
+  const tabs=[['type','Company type'],['menu','Menu'],['home','Home screen'],['fields','Fields & columns'],...(typeHid('leads')?[]:[['leadst','Lead stages']])].map(([k,l])=>`<button class="fchip ${tab===k?'on':''}" data-custab="${k}">${l}</button>`).join('');
   if(tab==='type')return header('Customize app')+`<div class="box cus-bar"><div class="fchips">${tabs}</div></div>`+cusTypeHtml();
   const bar=`<div class="box cus-bar"><div class="fchips">${tabs}</div><span class="code" style="flex:1">${dirty?'Unsaved changes':'Everyone in your company sees this layout.'}</span>
-    <button class="btn" data-cusreset="${tab}">${ico('rotate-ccw')}Back to default</button><button class="btn pri" id="cusSave" ${dirty?'':'disabled'}>${ico('save')}Save</button></div>`;
+    ${['fields','leadst'].includes(tab)?'':`<button class="btn" data-cusreset="${tab}">${ico('rotate-ccw')}Back to default</button>`}<button class="btn pri" id="cusSave" ${dirty?'':'disabled'}>${ico('save')}Save</button></div>`;
   let body='';
-  if(tab==='menu'){
+  if(tab==='fields')body=cfEditHtml();
+  else if(tab==='leadst')body=lsEditHtml();
+  else if(tab==='menu'){
     const gs=cusNavGroups(),hide=u.nav.hide||[],lbl=u.lbl||{},glbl=u.glbl||{};
     const gOpts=NAV.filter(g=>g.g).map(g=>g.g);
     body=gs.map(g=>{if(!g.items.length&&!g.g)return '';
@@ -1009,7 +1073,12 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(ds.cusmv){const [g,k,d]=ds.cusmv.split('|');const gs=cusNavGroups();const grp=gs.find(x=>(x.g||'_')===g);if(!grp)return;CUS.nav.order=CUS.nav.order||{};CUS.nav.order[g]=cusMove(grp.items.map(i=>i[0]),k,+d);render();return;}
   if(ds.cushmv){const [grp,k,d]=ds.cushmv.split('|');const list=grp==='sec'?HOME_SECS:HOME_LISTS;const o=CUS.home[grp+'Order']||[];const cur=list.map(x=>x[0]).sort((a,b)=>{const ia=o.indexOf(a),ib=o.indexOf(b);return (ia<0?900+list.findIndex(x=>x[0]===a):ia)-(ib<0?900+list.findIndex(x=>x[0]===b):ib);});CUS.home[grp+'Order']=cusMove(cur,k,+d);render();return;}
   if(ds.cusreset){if(ds.cusreset==='menu'){CUS.nav={};CUS.lbl={};CUS.glbl={};}else CUS.home={};render();return;}
-  if(b.id==='cusSave'){const ui=JSON.parse(JSON.stringify(CUS));write(()=>db.doc('org/main').update({ui}),'Saved — everyone in your company now sees this layout').then(ok=>{if(ok){{const m=D.org.find(o=>o.id==='main');if(m)m.ui=ui;}audit('edited','org','main','Customized the app layout');CUS=null;render();}});return;}
+  if(b.id==='cusSave'){const ui=JSON.parse(JSON.stringify(CUS));const ren=ui._ren||{};delete ui._ren;
+    if(ui.cf)Object.keys(ui.cf).forEach(k=>{ui.cf[k]=(ui.cf[k]||[]).filter(f=>f&&String(f.l||'').trim());if(!ui.cf[k].length)delete ui.cf[k];});
+    if(ui.leadStages&&JSON.stringify(ui.leadStages)===JSON.stringify(LEAD_OPEN0))delete ui.leadStages;
+    const mv=Object.entries(ren).filter(([a,b])=>a!==b);if(mv.length){const ls=(D.leads||[]).filter(l=>mv.some(([a])=>(l.stage||'')===a));
+      if(ls.length)write(()=>Promise.all(ls.map(l=>db.doc('leads/'+l.id).update({stage:(mv.find(([a])=>a===l.stage)||[])[1]}))),`${ls.length} lead${ls.length>1?'s':''} moved to the renamed stage`);}
+    write(()=>db.doc('org/main').update({ui}),'Saved — everyone in your company now sees this layout').then(ok=>{if(ok){{const m=D.org.find(o=>o.id==='main');if(m)m.ui=ui;}audit('edited','org','main','Customized the app layout');CUS=null;render();}});return;}
 });
 document.addEventListener('change',e=>{const t=e.target;if(S.view!=='customize'||!CUS||!t.dataset)return;const ds=t.dataset;
   const set=(obj,key,val)=>{if(val)obj[key]=val;else delete obj[key];};
@@ -1089,7 +1158,7 @@ function fieldInput(f,v){
     case 'number':case 'money':return `<input id="${id}" type="number" step="any" ${f.neg?'':'min="0"'} ${f.max?`max="${f.max}"`:''} inputmode="decimal" value="${esc(v??'')}" ${req}>`;
     case 'date':return `<input id="${id}" type="date" value="${esc(v||(f.def==='today'?today():''))}" ${req}>`;
     case 'select':if(f.k==='role'&&f.o.includes('Project manager')){const rh=TP().roleHide;return sel(f.o.filter(o=>o===v||!rh.includes(o)).map(o=>[o,roleLbl(o)]),v??'');}
-      return sel(f.o.map(o=>[o,o]),v??(f.o[0]&&f.k==='status'?f.o[0]:''));
+      return sel([...f.o,...((f.cf||f.k==='stage')&&v&&!f.o.includes(v)?[v]:[])].map(o=>[o,o]),v??(f.o[0]&&f.k==='status'?f.o[0]:''));   // a choice the company has since removed stays on the entry until changed
     case 'project':return sel(PJ().map(p=>[p.id,pname(p.id)]),v??(S.proj!=='all'&&f.k==='project'?S.proj:''));
     case 'member':if(f.multi){const pid=(DRAFT.vals&&DRAFT.vals.project)||(S.proj!=='all'?S.proj:'');return `<div id="${id}">${whoBoxHtml(pid,whoAll(DRAFT.vals||{who:v}),DRAFT.vals&&DRAFT.vals.forOrg)}</div>`;}return sel(D.members.map(m=>[m.id,nm(m.id)]),v);
     case 'vendor':return sel(D.vendors.map(x=>[x.id,x.name]),v);
@@ -1123,7 +1192,7 @@ function openForm(k,id,preset){
   const isP=k==='projects';
   let m=isP?{label:mktOnly()?'Client project':'Project',fields:[
     {k:'prefix',l:'Project code / prefix',t:'text'},{k:'name',l:'Project name',t:'text',req:1},{k:'ptype',l:'Type of project',t:'select',o:['Residential house','Villa','Apartment','Commercial / office','Industrial / factory','Warehouse','Restaurant / café','Hotel','Hospital / clinic','School / college','Retail / showroom']},{k:'description',l:'Description',t:'textarea'},
-    {k:'start',l:'Start date',t:'date'},{k:'end',l:'End date',t:'date'},{k:'client',l:'Client',t:'client'},{k:'value',l:mktOnly()?'Monthly fee / retainer (₹, before GST)':'Contract value (₹, before GST)',t:'money'},{k:'area',l:'Built-up area (sq.ft)',t:'number'},{k:'nfloors',l:'Number of floors above ground (incl. ground floor)',t:'number',max:40},{k:'base',l:'Below / stilt',t:'select',o:['None','Cellar','Stilt floor','Cellar + Stilt floor']},{k:'loc',l:'Site location (pin on map)',t:'location'},{k:'address',l:'Site address (fills in from the pin, you can edit)',t:'textarea'},...(id||!isAdmin()?[]:[{k:'tpl',l:'Start from a template (adds a ready schedule and payment stages)',t:'select',get o(){return ['None',...tplNames()];}}])]}:modOf(k);
+    {k:'start',l:'Start date',t:'date'},{k:'end',l:'End date',t:'date'},{k:'client',l:'Client',t:'client'},{k:'value',l:mktOnly()?'Monthly fee / retainer (₹, before GST)':'Contract value (₹, before GST)',t:'money'},{k:'area',l:'Built-up area (sq.ft)',t:'number'},{k:'nfloors',l:'Number of floors above ground (incl. ground floor)',t:'number',max:40},{k:'base',l:'Below / stilt',t:'select',o:['None','Cellar','Stilt floor','Cellar + Stilt floor']},{k:'loc',l:'Site location (pin on map)',t:'location'},{k:'address',l:'Site address (fills in from the pin, you can edit)',t:'textarea'},...(id||!isAdmin()?[]:[{k:'tpl',l:'Start from a template (adds a ready schedule and payment stages)',t:'select',get o(){return ['None',...tplNames()];}}]),...cfOf('projects')]}:modOf(k);
   if(k==='team'){m={...m,fields:m.fields.slice()};const cr=crolesAll();const f0=m.fields.find(f=>f.k==='crole');if(!cr.length&&!(id&&(D.team.find(x=>x.id===id)||{}).crole))m.fields=m.fields.filter(f=>f.k!=='crole');else if(f0)f0.o=['',...cr.map(c=>c.n),...(id&&(D.team.find(x=>x.id===id)||{}).crole&&!cr.some(c=>c.n===(D.team.find(x=>x.id===id)||{}).crole)?[(D.team.find(x=>x.id===id)||{}).crole]:[])];}
   if(k==='documents'&&id){const cur=(D.documents.find(x=>x.id===id)||{}).capp;if(cur&&!['','Waiting'].includes(cur)){m={...m,fields:m.fields.map(f=>f.k==='capp'?{...f,o:['',cur,'Waiting'],l:'Client approval — the client answered “'+cur+'”. Choose “Waiting” to ask again (e.g. for a new revision)'}:f)};}}
   if(isP&&mktOnly())m.fields=m.fields.filter(f=>!['area','nfloors','base','loc'].includes(f.k)).map(f=>f.k==='ptype'?{...f,l:'Type of work',o:MKT_PTYPES}:f.k==='address'?{...f,l:'Client address'}:f.k==='name'?{...f,l:'Client / brand name'}:f).concat(MKT_PFIELDS);
@@ -1854,7 +1923,6 @@ const trG=s=>{const c=UIC().glbl;return c&&c[s]?cusTxt(c[s]):(TP().glbl[s]||trG0
 /* → admin: restoreJson */
 
 /* ================= Marketing ================= */
-const STAGES_L=['New','Contacted','Site visit','Quotation sent','Negotiation','Won','Lost'];
 const SEQ=[1,3,7,15];
 const DEFAULT_TPL={
   'First reply':'Namaste {name} 🙏\nThank you for contacting {company}. We design and build houses end-to-end — planning, structure, construction and handover.\nWhen is a good time to call you to understand your plot and requirement?\n— {me}, {company} ({myphone})',
@@ -1886,8 +1954,8 @@ async function moveLead(id,stage,reason){
   const l=D.leads.find(x=>x.id===id);if(!l||l.stage===stage)return;
   if(stage==='Lost'&&!reason){openLostReason(id);return;}
   const upd={stage};if(stage==='Lost')upd.lostReason=reason;if(stage==='Won')upd.wonAt=Date.now();
-  if(!l.contacted&&stage!=='New')upd.contacted=Date.now();
-  if(stage==='Contacted'&&!l.seqStart){upd.seqStart=today();upd.follow=addDays(today(),1);}
+  if(!l.contacted&&stage!==LST()[0])upd.contacted=Date.now();
+  if(stage===(leadOpen()[1]||leadOpen()[0])&&!l.seqStart){upd.seqStart=today();upd.follow=addDays(today(),1);}
   const ok=await write(()=>db.doc('leads/'+id).update(upd),`${l.name} → ${stage}`);
   if(ok)audit('edited','leads',id,`${l.name}: ${l.stage||'New'} → ${stage}${reason?' ('+reason+')':''}`);
   if(ok&&stage==='Won'&&canView('projects')&&CANW)toast(`${l.name} won! Use "Make project" in Leads to create the project.`);
@@ -1904,7 +1972,7 @@ const addDays=(d,k)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+k);retu
 function followQueue(){
   const t=today();const out=[];
   D.leads.filter(l=>!['Won','Lost'].includes(l.stage||'New')).forEach(l=>{
-    if((l.stage||'New')==='New'){out.push({l,kind:'First reply',due:isoDate(new Date(l.at||Date.now())),why:'New enquiry — reply first'});return;}
+    if(lstOf(l)===LST()[0]){out.push({l,kind:'First reply',due:isoDate(new Date(l.at||Date.now())),why:'New enquiry — reply first'});return;}
     const sent=l.seq||[];
     if(l.seqStart){const nx=SEQ.find(d=>!sent.includes(d));if(nx){const due=addDays(l.seqStart,nx);if(due<=t)out.push({l,kind:`Follow-up day ${nx}`,step:nx,due,why:`Day ${nx} follow-up`});}}
     if(l.stage==='Quotation sent'&&l.follow&&l.follow<=t)out.push({l,kind:'Quotation follow-up',due:l.follow,why:'Quotation follow-up'});
@@ -2235,7 +2303,7 @@ async function raSet(role,changes){
   if(ok)audit('edited','roleaccess',ROLE_KEY(role),`${role}: ${Object.entries(changes).map(([k,v])=>`${k[0]==='$'?({$money:'Money',$own:'Only own work'}[k]||k):label(k)} → ${k[0]==='$'?(v===null?'standard':v?'on':'off'):{h:'hidden',v:'view only',e:'add & edit'}[v]}`).join(', ').slice(0,300)}`);
 }
 const CROLE_SUGG=()=>{const t=TP().types;return [...(t.includes('mkt')?[['Account manager','Project manager'],['Graphic designer','Architect'],['Video editor','Architect'],['Content writer','Architect'],['Social media manager','Marketing']]:[]),
-  ...(t.includes('arch')?[['Interior designer','Architect'],['3D visualiser','Architect']]:[]),...(t.includes('struct')?[['Structural designer','Structural engineer'],['Structural draftsman','Structural engineer']]:[]),
+  ...(t.includes('arch')?[['Interior designer','Architect'],['3D visualiser','Architect']]:[]),...(t.includes('interior')?[['Interior designer','Architect'],['3D visualiser','Draftsman'],['Site supervisor','Supervisor'],['Carpenter / vendor','Sub-contractor'],['Purchase & materials','Storekeeper']]:[]),...(t.includes('struct')?[['Structural designer','Structural engineer'],['Structural draftsman','Structural engineer']]:[]),
   ...(t.includes('construct')||t.includes('pm')?[['Site supervisor','Supervisor'],['Quantity surveyor','Accountant'],['Safety officer','Site engineer']]:[])].map(([n,base])=>({n,base}));};
 /* Team form: choosing a company role sets its base role */
 document.addEventListener('change',e=>{const t=e.target;if(t.id!=='f-crole'||!t.value)return;const b=croleBase(t.value),r=document.getElementById('f-role');if(b&&r&&r.value!==b){r.value=b;r.dispatchEvent(new Event('change',{bubbles:true}));toast('Role set to '+roleLbl(b)+' — '+t.value+' starts with its access.');}});
@@ -2349,6 +2417,20 @@ let PINS=[];try{PINS=JSON.parse(localStorage.getItem('bm-chatpin')||'[]');}catch
 /* → chat: chatProjects */
 /* → chat: vMessages */
 
+/* ---- threads: replies to one message, kept under it ---- */
+function openThread(pid0){const p=D.chats.find(x=>x.id===pid0);if(!p)return;S.chatTh=p.id;const t=myThreads().find(x=>x.key===thKey(p.project,p.grp));if(!t){toast('This chat is not open to you.');return;}
+  const me=myChatId(),R=D.chats.filter(x=>x.th===p.id&&x.project===p.project&&x.grp===p.grp&&visMsg(t.key,x)).sort((a,b)=>a.at-b.at),can=canSendIn(t.g);
+  const bub=m=>`<div class="th-m ${m.from===me?'me':''}"><div class="bub-who">${esc(chatName(m.from))} ${roleBadge(m.from)} <span class="code">${esc(tm(m.at))}</span>${m.deleted?'':`<button type="button" class="btn sm ghost th-more" data-mmenu="${esc(m.id)}" aria-label="Message options">${ico('chevron-down')}</button>`}</div>${m.deleted?`<div class="bub-tx dl">🚫 This message was deleted</div>`:`${m.text?`<div class="bub-tx">${esc(m.text)}</div>`:''}${(m.photos||[]).length?`<div class="bub-ph">${m.photos.map(id=>`<a href="/_blob/${esc(id)}" target="_blank" rel="noopener"><img src="/_blob/${esc(id)}" alt="Photo" loading="lazy"></a>`).join('')}</div>`:''}`}</div>`;
+  document.getElementById('layer').innerHTML=`<div class="drawer"><div class="pane th-pane" role="dialog" aria-label="Thread" data-n="${D.chats.filter(x=>x.th===p.id).length}"><div class="pane-h"><h2>Thread</h2><span class="code" style="flex:1">${esc(grpLabel(t.g))} · ${esc(pnameX(t.pid))}</span><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+    <div class="pane-b th-body" id="thBody">${bub(p)}<div class="th-sep">${R.length} repl${R.length===1?'y':'ies'}</div>${R.map(bub).join('')||'<div class="code">No replies yet — the person who wrote it is told when you reply.</div>'}</div>
+    ${can?`<div class="pane-f th-comp"><textarea id="thText" rows="2" placeholder="Reply in thread…" aria-label="Reply in thread"></textarea><button type="button" class="btn pri" data-thsend>${ico('send')}<span>Reply</span></button></div>`:`<div class="pane-f"><span class="code">You can read this group only.</span></div>`}</div></div>`;
+  setTimeout(()=>{const b=document.getElementById('thBody');if(b)b.scrollTop=b.scrollHeight;const x=document.getElementById('thText');if(x&&!('ontouchstart' in window))x.focus();},0);}
+function thRefresh(){if(!S.chatTh)return;const pn=document.querySelector('.th-pane');if(!pn){S.chatTh=null;return;}const ta=document.getElementById('thText');if(ta&&ta.value.trim())return;   // new replies appear while the thread is open (not while typing)
+  const n=D.chats.filter(x=>x.th===S.chatTh).length;if(pn.dataset.n!==String(n))openThread(S.chatTh);}
+/* → chat: thSend */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-thopen],[data-thsend]');if(!b)return;
+  if(b.dataset.thopen){e.preventDefault();openThread(b.dataset.thopen);return;}if(b.dataset.thsend!==undefined)thSend();});
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='thText'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();thSend();}});
 /* → chat: chatMarkSeen */
 /* → chat: chatSend */
 /* → chat: openChatGroup */
@@ -2428,7 +2510,7 @@ Object.assign(I18N,{   // menu & page names that had no Telugu / Hindi (company-
 "Content planning":["కంటెంట్ ప్లానింగ్","कंटेंट प्लानिंग"],"Clients & files":["క్లయింట్లు & ఫైళ్లు","ग्राहक और फ़ाइलें"],
 "Client projects":["క్లయింట్ ప్రాజెక్టులు","ग्राहक प्रोजेक्ट"],"Time per client":["ఒక్కో క్లయింట్‌కు సమయం","हर ग्राहक पर समय"],
 "Client feedback":["క్లయింట్ అభిప్రాయం","ग्राहक की राय"],"Creative desk":["క్రియేటివ్ డెస్క్","क्रिएटिव डेस्क"],
-"New clients pipeline":["కొత్త క్లయింట్ల పైప్‌లైన్","नए ग्राहकों की पाइपलाइन"],"Work & feedback":["పని & అభిప్రాయం","काम और राय"]});
+"New clients pipeline":["కొత్త క్లయింట్ల పైప్‌లైన్","नए ग्राहकों की पाइपलाइन"],"Interior design":["ఇంటీరియర్ డిజైన్","इंटीरियर डिज़ाइन"],"Interior designer":["ఇంటీరియర్ డిజైనర్","इंटीरियर डिज़ाइनर"],"Senior interior designer":["సీనియర్ ఇంటీరియర్ డిజైనర్","सीनियर इंटीरियर डिज़ाइनर"],"Vendor / carpenter":["వెండర్ / కార్పెంటర్","विक्रेता / बढ़ई"],"Site supervisor":["సైట్ సూపర్‌వైజర్","साइट सुपरवाइज़र"],"Concept & mood boards":["కాన్సెప్ట్ & మూడ్ బోర్డులు","कॉन्सेप्ट और मूड बोर्ड"],"Space planning":["స్పేస్ ప్లానింగ్","स्पेस प्लानिंग"],"Working drawings":["వర్కింగ్ డ్రాయింగ్‌లు","वर्किंग ड्रॉइंग"],"Materials & finishes":["మెటీరియల్స్ & ఫినిష్‌లు","मटीरियल और फ़िनिश"],"BOQ & estimate":["BOQ & అంచనా","BOQ और अनुमान"],"Execution & handover":["అమలు & అప్పగింత","काम और हैंडओवर"],"Work & feedback":["పని & అభిప్రాయం","काम और राय"]});
 const I18N_LO={};Object.keys(I18N).forEach(k=>{const l=k.toLowerCase();if(!(l in I18N_LO))I18N_LO[l]=k;});
 buildKeep();
 function phr(s){const li=LANG==='te'?0:1;if(KEEP.has(s))return s;let e=I18N[s];if(!e){const k=I18N_LO[s.toLowerCase()];if(k&&s.length>1)e=I18N[k];}return e?e[li]:null;}
@@ -2711,7 +2793,7 @@ async function cloudEnter(user,orgId,mems,pre0){
   if(fromCache)gasApi('me').then(j=>{   // membership may have changed since the last visit
     if(!j.mems.some(x=>x.org_id===CLOUD.org)){bmClearCache();toast('Your access has changed. Opening again…');setTimeout(()=>location.reload(),1500);return;}
     bmSet('bm-c-me',{user:j.user,mems:j.mems,owner:!!j.owner,hasPw:j.hasPw!==false});CLOUD.mems=j.mems;LG.owner=!!j.owner;LG.hasPw=j.hasPw!==false;
-    const nm=j.mems.find(x=>x.org_id===CLOUD.org);if(nm&&nm.role!==CLOUD.mem.role){bmClearCache();location.reload();}
+    const nm=j.mems.find(x=>x.org_id===CLOUD.org);if(nm&&nm.role!==CLOUD.mem.role){bmClearCache();idbClear('bm-c-').finally(()=>location.reload());}
   }).catch(()=>{});
   db=gasDb(CLOUD.org,pre);A=gasAssets(CLOUD.org);CANW=CANW0=true;
   const loaded=new Set();
@@ -2729,12 +2811,12 @@ async function cloudAfterLoad(){
     await db.doc('members/'+me.id).set({joined:Date.now(),email:me.email});}catch(_){}
 }
 function cloudForget(){CLOUD.token='';bmClearCache();try{caches.delete('bm-files');}catch(_){}try{localStorage.removeItem('bm-token');localStorage.removeItem('bm-org');}catch(_){}}
-async function cloudSignOut(){cloudForget();location.reload();}
+async function cloudSignOut(){cloudForget();try{await idbClear('bm-c-');}catch(_){}location.reload();}
 /* ---- data layer: same interface the app already uses (collection / doc / onSnapshot) ---- */
 function gasDb(org,pre){
   const store={},ls={};COLS.forEach(c=>store[c]=[]);let ready=false,cursor=0,polling=false,pend=0;
   const CK='bm-c-data:'+org;let saveT=0;
-  const saveCache=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{const rows=[];Object.keys(store).forEach(c=>(store[c]||[]).forEach(r=>rows.push([c,r.id,JSON.stringify(r.data)])));bmSet(CK,{cursor,rows,at:Date.now()});},1500);};
+  const saveCache=()=>{clearTimeout(saveT);if(window.__bmNoCache)return;saveT=setTimeout(()=>{if(window.__bmNoCache)return;const rows=[];Object.keys(store).forEach(c=>(store[c]||[]).forEach(r=>rows.push([c,r.id,JSON.stringify(r.data)])));const v={cursor,rows,at:Date.now()};idbSet(CK,v);let sz=0;for(const r of rows){sz+=r[2].length;if(sz>1.5e6)break;}if(sz>1.5e6||!bmSet(CK,v)){try{localStorage.removeItem(CK);}catch(_){}}},1500);};   // the full copy always goes to IndexedDB; localStorage only while it is small
   const fill=rows=>{Object.keys(store).forEach(c=>store[c]=[]);(rows||[]).forEach(([c,id,s])=>{(store[c]=store[c]||[]).push({id,data:parse(s)});});out.forEach(o=>applyOp(o));};
   const snap=c=>({docs:(store[c]||[]).map(r=>({id:r.id,exists:true,data:()=>r.data})),metadata:{fromCache:false,hasPendingWrites:pend>0}});
   const timers={};const emit=c=>{clearTimeout(timers[c]);timers[c]=setTimeout(()=>(ls[c]||[]).forEach(f=>f(snap(c))),20);};
@@ -2797,11 +2879,12 @@ function gasDb(org,pre){
     polling=false;};
   const tick=()=>{const hidden=document.visibilityState==='hidden';setTimeout(async()=>{await poll();tick();},hidden?30000:(S.view==='messages'?4000:8000));};
   try{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll();});}catch(_){}
-  const cached=pre?null:bmGet(CK);
+  let cached=pre?null:bmGet(CK);
   setTimeout(()=>{try{pplLoad();if(Object.keys(P).length<2)gasApi('people',{}).catch(()=>{});}catch(_){}},1500);   // names of the company's people (for "added by")
   if(pre){fill(pre.rows);if(pre.people)try{pplSet(pre.people);}catch(_){}if(pre.shsig!==undefined)shsig=pre.shsig;cursor=(pre.now||Date.now())-3000;ready=true;saveCache();setTimeout(tick,0);}
   if(out.length)setTimeout(flush,800);       // came with the sign-in request
   else if(cached&&cached.rows){fill(cached.rows);cursor=cached.cursor||0;ready=true;}                         // last visit's copy: shown at once
+  else if(!pre&&!out.length)idbGet(CK).then(c=>{if(c&&c.rows&&!ready){cached=c;fill(c.rows);cursor=c.cursor||0;ready=true;COLS.forEach(k=>(ls[k]||[]).forEach(f=>f(snap(k))));}}).catch(()=>{});   // a big copy kept in IndexedDB: shown as soon as it is read (unless the server answered first)
   (async()=>{if(pre)return;
     for(let k=0;k<3;k++){try{const j=await gasApi('load');
         fill(j.rows);if(j.shsig!==undefined)shsig=j.shsig;cursor=(j.now||Date.now())-3000;ready=true;saveCache();break;}
@@ -3002,7 +3085,8 @@ const schWbsKey=w=>String(w||'~').split(/[.\-]/).map(x=>String(x).padStart(5,'0'
 /* ================= AI assistant ================= */
 const AI={sample:null,turns:[],busy:false,ctl:null};
 const AI_COLS=['projects','team','clients','vendors','leads',...Object.keys(MOD).filter(k=>!['team','clients','vendors','leads','posts'].includes(k))];
-function colFields(c){return c==='projects'?[{k:'prefix',l:'Project code',t:'text'},{k:'name',l:'Project name',t:'text',req:1},{k:'description',l:'Description',t:'textarea'},{k:'start',l:'Start date',t:'date'},{k:'end',l:'End date',t:'date'},{k:'client',l:'Client',t:'client'},{k:'address',l:'Site address',t:'textarea'}]:(MOD[c]||{}).fields||[];}
+function colFields(c){return [...colFields0(c),...cfOf(c)];}
+function colFields0(c){return c==='projects'?[{k:'prefix',l:'Project code',t:'text'},{k:'name',l:'Project name',t:'text',req:1},{k:'description',l:'Description',t:'textarea'},{k:'start',l:'Start date',t:'date'},{k:'end',l:'End date',t:'date'},{k:'client',l:'Client',t:'client'},{k:'address',l:'Site address',t:'textarea'}]:(MOD[c]||{}).fields||[];}
 function readable(c,r){const o={id:r.id};colFields(c).forEach(f=>{const v=r[f.k];if(v===undefined||v===''||v===null)return;
   o[f.k]=f.t==='project'?pname(v):f.t==='client'?cname(v):f.t==='vendor'?vname(v):f.t==='labour'?lname(v):f.t==='equipment'?ename(v):f.t==='member'?pnm(v):f.t==='projects'?((v||[]).includes('all')?'All projects':(v||[]).map(pname)):f.t==='photos'?`${v.length} photo(s)`:f.t==='files'?v.map(x=>x.name):f.t==='location'?(v?`${v.lat},${v.lng}`:''):(typeof v==='string'&&v.length>200?v.slice(0,200)+'…':v);});
   if(c==='projects'&&r.loc)o.map=gmaps(r.loc);if(MOD[c]&&MOD[c].extra)MOD[c].extra.forEach(x=>o[x.l]=String(x.f(r)).replace(/<[^>]+>/g,''));return o;}
@@ -3145,8 +3229,15 @@ Object.assign(ICONS,{
 
 /* ---- small storage helpers for the start-up cache (data of the last visit, kept only on this device) ---- */
 function bmGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(_){return null;}}
+/* big saved copies (a company's data) go to IndexedDB: phone storage of 5 MB (localStorage) fills up for companies with many projects,
+   and without the saved copy every opening waits for the server. Small copies stay in localStorage too (read at once). */
+const IDB={db:null};
+function idbOpen(){if(IDB.db)return IDB.db;IDB.db=new Promise((ok,no)=>{try{const r=indexedDB.open('bm-cache',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('kv');}catch(_){}};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}});IDB.db.catch(()=>{IDB.db=null;});return IDB.db;}
+async function idbGet(k){try{const d=await idbOpen();return await new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result===undefined?null:q.result);q.onerror=()=>ok(null);});}catch(_){return null;}}
+async function idbSet(k,v){try{const d=await idbOpen();await new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok(true);t.onerror=()=>ok(false);t.onabort=()=>ok(false);});return true;}catch(_){return false;}}
+async function idbClear(prefix){try{const d=await idbOpen();await new Promise(ok=>{const t=d.transaction('kv','readwrite'),st=t.objectStore('kv'),q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;if(!prefix||String(c.key).indexOf(prefix)===0)c.delete();c.continue();};t.oncomplete=()=>ok();t.onerror=()=>ok();t.onabort=()=>ok();});}catch(_){}}
 function bmSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(_){try{localStorage.removeItem(k);}catch(__){}return false;}}
-function bmClearCache(){try{Object.keys(localStorage).filter(k=>k.indexOf('bm-c-')===0).forEach(k=>localStorage.removeItem(k));}catch(_){}}
+function bmClearCache(){try{window.__bmNoCache=1;}catch(_){}try{Object.keys(localStorage).filter(k=>k.indexOf('bm-c-')===0).forEach(k=>localStorage.removeItem(k));}catch(_){}try{idbClear('bm-c-');}catch(_){}}
 const isSuperAdmin=()=>!!(CLOUD.mem&&CLOUD.mem.super);
 
 /* ---- share sheet: one place for WhatsApp, Telegram, email, SMS, phone share, copy, PDF and text file ---- */
@@ -4505,7 +4596,8 @@ document.addEventListener('change',e=>{if(!e.target.matches||!e.target.matches('
 const dlStd=()=>{const o=orgMain().drawStd;return o&&typeof o==='object'?{...DL_STD,...o}:DL_STD;};
 /* the editable list: folders (tabs) → sub-folders (drop-down) → drawings; "pf" = one per floor.
    Saved for the company (org/drawlib) or for one project (project.drawLib); the standard list is the fallback. */
-function dlDefault(){const std=dlStd();return DL_DISC.map(k=>{const per=DL_PERFLOOR[k]||[],it=n=>({n,pf:per.includes(n)});
+function dlDefault(){const std=dlStd(),io=TP().types.length===1&&TP().types[0]==='interior',order=io?[...DL_DISC].sort((a,b)=>({Interiors:2,'3D views':1}[b]||0)-({Interiors:2,'3D views':1}[a]||0)):DL_DISC;   // an interiors firm sees Interiors and 3D views first
+  return order.map(k=>{const per=DL_PERFLOOR[k]||[],it=n=>({n,pf:per.includes(n)});
   const G=DL_GROUPS[k];return {k,l:k,groups:G?Object.entries(G).map(([g,a])=>({g,items:a.map(it)})):[{g:'',items:(std[k]||[]).map(it)}]};});}
 const dlValid=L=>Array.isArray(L)&&L.length&&L.every(t=>t&&t.k&&Array.isArray(t.groups));
 function dlLib(pid){const p=pid&&proj(pid);if(p&&dlValid(p.drawLib))return p.drawLib;const o=(D.org.find(x=>x.id==='drawlib')||{}).tabs;return dlValid(o)?o:dlDefault();}
@@ -5564,7 +5656,7 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
 let BM_UPD=false;
 function bmSwReg(){try{if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
   let had=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').then(reg=>{const chk=()=>{try{reg.update();}catch(_){}};setInterval(chk,30*60e3);
+  navigator.serviceWorker.register('sw.js').then(reg=>{const chk=()=>{try{const u=reg.update();if(u&&u.catch)u.catch(()=>{});}catch(_){}};setInterval(chk,30*60e3);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){chk();if(BM_UPD)bmUpdNow(true);}});}).catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return;}if(BM_UPD)return;BM_UPD=true;bmUpdNow(document.visibilityState!=='visible');});}catch(_){}}
 function bmBusy(){const a=document.activeElement;return !!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)||!!document.querySelector('#layer .drawer,#layer .modal,#layer [role=dialog]');}
@@ -6266,7 +6358,14 @@ const DTPL={
   'Monthly social media plan':{types:['mkt'],rows:[
     ['Strategy & planning','Monthly strategy call & content plan',2,0],['Client review','Content calendar approved by the client',2,2],['Script & copy','Scripts & captions',4,3],
     ['Shoot','Shoot day(s)',3,5],['Design','Posts & creatives',8,4],['Editing','Reels / video editing',7,7],['Client review','Client review & changes',3,10],
-    ['Posting & ads','Posting & ad campaigns (all month)',26,4],['Reports','Monthly performance report',2,28]],pay:[]}};   // the 4th number: day the activity starts (they run side by side in a month)
+    ['Posting & ads','Posting & ad campaigns (all month)',26,4],['Reports','Monthly performance report',2,28]],pay:[]},
+  'Home interiors (2–3 BHK)':{types:['interior'],rows:[
+    ['Project management','Client brief, site measurement & photos',3],['Concept & mood boards','Mood boards, style & colour options',5],['Space planning','Furniture layout & space planning',5],
+    ['3D views','3D views — living, dining, kitchen, bedrooms',12],['Project management','Client presentation & changes',4],['Materials & finishes','Material & finish selection (laminates, stone, fabrics, lights)',5],
+    ['Working drawings','Working drawings — carpentry, false ceiling, electrical, tiling',10],['BOQ & estimate','BOQ, estimate & client sign-off',4],
+    ['Execution & handover','Civil changes, electrical & plumbing points',10],['Execution & handover','False ceiling & painting',12],['Execution & handover','Modular kitchen & wardrobes (factory + install)',25],
+    ['Execution & handover','Loose furniture, curtains, lights & décor',7],['Execution & handover','Snag list, cleaning & handover',4]],
+    pay:[['Booking advance',10],['Design sign-off (3D + BOQ)',40,7],['Material order & site start',30,8],['Woodwork installed',15,10],['Handover',5,12]]}};   // the 4th number: day the activity starts (they run side by side in a month)
 /* which templates this company sees (all of them until a company type is chosen) */
 function tplNames(){const ts=orgTypes();const con=!ts.length||ts.includes('construct')||ts.includes('pm');
   return [...(con?Object.keys(PTPL):[]),...Object.keys(DTPL).filter(k=>!ts.length||DTPL[k].types.some(t=>ts.includes(t)))];}
@@ -6281,7 +6380,7 @@ async function seedDesign(pid,name,start,value){const T=DTPL[name];if(!T)return;
   toast(`Template added: ${T.rows.length} activities in the ${label('designsched')}${T.pay.length&&!typeHid('milestones')?' and payment stages':''}`);}
 
 /* ================= First-day checklist (admins, until done or hidden) ================= */
-function gsSteps(){const ts=orgTypes(),has=t=>ts.includes(t),staff=(D.team||[]).filter(t=>t.role!=='Admin'&&t.status!=='Removed').length,mkt=has('mkt'),des=has('arch')||has('struct'),con=!ts.length||has('construct')||has('pm');
+function gsSteps(){const ts=orgTypes(),has=t=>ts.includes(t),staff=(D.team||[]).filter(t=>t.role!=='Admin'&&t.status!=='Removed').length,mkt=has('mkt'),des=has('arch')||has('struct')||has('interior'),con=!ts.length||has('construct')||has('pm')||has('interior');
   const st=[['types','Choose what your company does',ts.length>0,'settings','The menus, roles and words fit your work (Settings → Company type).'],
     ['team','Add your team',staff>0,'team','Invite people by email — each person signs in with a code.'],
     ['proj',mkt&&!con&&!des?'Add your first client':'Add your first project',PJ().length>0,'projects','Pick a ready-made template to get a full schedule in one go.']];
@@ -7417,6 +7516,7 @@ function stMorphTbl(ow,nw){const ot=ow.querySelector('.st-tbl'),nt=nw.querySelec
   while(cur){const nx=cur.nextElementSibling;cur.remove();cur=nx;}}
 function render(){
   document.documentElement.lang=LANG;
+  if(S.chatTh)try{thRefresh();}catch(_){}
   if(S.cloud&&S.authStep){if(!LG.warm&&CLOUD.url){LG.warm=1;try{fetch(CLOUD.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'{"action":"ping"}'}).catch(()=>{});}catch(_){}}   // wakes the server while the person types
     try{document.body.setAttribute('data-view','login');}catch(_){}document.getElementById('side').innerHTML='';document.getElementById('view').innerHTML=vLogin();draw();return;}
   if(!db){document.getElementById('side').innerHTML=`<div class="brand">BuildMitr</div>`;
@@ -7485,7 +7585,7 @@ document.addEventListener('click',e=>{
   if(el.id==='lgDemo'){try{sessionStorage.setItem('bm-forcedemo','1');}catch(_){}location.reload();return;}
   if(el.id==='lgExitDemo'){try{sessionStorage.removeItem('bm-forcedemo');localStorage.removeItem('bm-forcedemo');}catch(_){}location.reload();return;}
   if(d.lgorg){cloudEnter(CLOUD.user,d.lgorg);return;}
-  if(el.id==='orgPick'){try{localStorage.removeItem('bm-org');}catch(_){}bmClearCache();location.reload();return;}
+  if(el.id==='orgPick'){try{localStorage.removeItem('bm-org');}catch(_){}bmClearCache();idbClear('bm-c-').finally(()=>location.reload());return;}
   if(d.jrok){joinReqAct(d.jrok,true);return;}
   if(el.id==='lgSignup'){LG.reset=false;const i=document.getElementById('lgEmail');if(i)LG.email=i.value.trim();lgSet('signup');return;}
   if(el.id==='lgUseCode'){LG.mode='code';const i=document.getElementById('lgEmail');if(i)LG.email=i.value.trim();lgSet('email');return;}
@@ -7583,7 +7683,7 @@ document.addEventListener('click',e=>{
   if(el.id==='impPasteGo'){parsePaste(document.getElementById('imp-paste').value);return;}
   if(el.id==='impTpl'){saveFile('BuildMitr-schedule-template.csv',new Blob(['\ufeffWBS,Task Name,Start,Finish,Duration,% Complete,Resource,Predecessors\r\n1,Site clearing & marking,01-12-2026,03-12-2026,3,0,Site team,\r\n2,Footing excavation,04-12-2026,09-12-2026,6,0,JCB + gang,1\r\n3,PCC & footings,10-12-2026,20-12-2026,11,0,Mason gang,2\r\n'],{type:'text/csv'}));return;}
   if(d.convert){convertLead(d.convert);return;}
-  if(d.lmove){const[id,dir]=d.lmove.split(':');const l=D.leads.find(x=>x.id===id);if(!l)return;const i=STAGES_L.indexOf(l.stage||'New')+(+dir);if(i>=0&&i<STAGES_L.length)moveLead(id,STAGES_L[i]);return;}
+  if(d.lmove){const[id,dir]=d.lmove.split(':');const l=D.leads.find(x=>x.id===id);if(!l)return;const i=LST().indexOf(lstOf(l))+(+dir);if(i>=0&&i<LST().length)moveLead(id,LST()[i]);return;}
   if(d.fudone){const[id,kind,step]=d.fudone.split('|');followDone(id,kind,step);return;}
   if(d.wtpl){openForm('wtpl',null,{kind:d.wtpl,name:d.wtpl,text:DEFAULT_TPL[d.wtpl]||''});return;}
   if(d.cflag){const f=D.cflags.find(c=>c.id===d.cflag);write(()=>db.doc('cflags/'+d.cflag).set({ok:!(f&&f.ok),by:ME.id,at:Date.now()}),f&&f.ok?'Marked internal only':'Marked OK for public use');return;}

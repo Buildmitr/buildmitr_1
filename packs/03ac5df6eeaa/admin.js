@@ -1,4 +1,4 @@
-/* bm-build:d6f26d2acaf7 */
+/* bm-build:03ac5df6eeaa */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -180,7 +180,7 @@ async function dlDelete(id){const d=D.documents.find(x=>x.id===id);if(!d)return;
     prev?`${d.rev||'Revision'} deleted — ${prev.rev||'the previous revision'} is current again`:'Drawing deleted');
   if(ok){audit('deleted','documents',id,`${d.dkey||d.title} ${d.rev||''}`);trashFiles(files);render();}}
 async function dlMarkDel(id,at){const d=D.documents.find(x=>x.id===id);if(!d)return;const x=(d.rv||[]).find(v=>String(v.at)===String(at));if(!x)return;
-  const ok=await write(()=>db.doc('documents/'+id).update({rv:(d.rv||[]).filter(v=>v!==x)}),x.k==='mark'?'Mark-up removed':'Comment removed');if(ok){if(x.img)trashFiles([x.img.id]);render();}}
+  const ok=await write(()=>db.doc('documents/'+id).update({rv:(d.rv||[]).filter(v=>v!==x),rvDel:[String(x.at)]}),x.k==='mark'?'Mark-up removed':'Comment removed');if(ok){if(x.img)trashFiles([x.img.id]);render();}}
 async function feedLoad(reset){if(FEED.busy)return;FEED.busy=1;try{const j=await gasApi('feedGet',{reset:!!reset});FEED.tok=j.token||'';FEED.err='';if(reset)toast('New links made — the old ones no longer work.');}catch(e){FEED.err=/Unknown request/i.test(e.message||'')?'Needs the server update — deploy the new server version.':(e.message||'Could not make the links');}FEED.busy=0;render();}
 function upiDialog(id){
   const r=D.invoices.find(x=>x.id===id);if(!r)return;const u=upiLink(r),org=D.org.find(o=>o.id==='main')||{};
