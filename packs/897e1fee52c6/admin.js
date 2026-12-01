@@ -1,4 +1,4 @@
-/* bm-build:38288b8a8709 */
+/* bm-build:897e1fee52c6 */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -170,7 +170,9 @@ function orgLinkShare(id,name){
   OLT={text,link,name};
   loadJs('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',()=>window.qrcode).then(()=>{const b=document.getElementById('olQR');if(!b)return;const q=window.qrcode(0,'M');q.addData(link);q.make();b.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true});}).catch(()=>{});
 }
-function dlDelBtn(c){return c&&canDelFiles()?`<button type="button" class="btn sm ghost warn" data-dldel="${esc(c.id)}" title="Delete this revision" aria-label="Delete this revision">${ico('trash-2')}</button>`:'';}
+function dlCanDel(c){if(!c||!CANW||S.viewAs)return false;const up=c.upby||(c.upco?'':c.by);if(up&&up===ME.id)return true;if(!canDelFiles())return false;
+  const p=proj(c.project);if(!p||!p.shared)return true;return !!c.upco&&typeof CLOUD!=='undefined'&&c.upco===CLOUD.org;}
+function dlDelBtn(c){return dlCanDel(c)?`<button type="button" class="btn sm ghost warn" data-dldel="${esc(c.id)}" title="Delete this revision" aria-label="Delete this revision">${ico('trash-2')}</button>`:'';}
 async function dlDelete(id){const d=D.documents.find(x=>x.id===id);if(!d)return;
   const prev=D.documents.filter(x=>x.id!==id&&x.project===d.project&&(x.dkey||x.title)===(d.dkey||d.title)&&(x.disc||'')===(d.disc||'')).sort((a,b)=>(b.at||0)-(a.at||0))[0];
   const files=recFileIds(d);const ok=await write(async()=>{await db.doc('documents/'+id).delete();

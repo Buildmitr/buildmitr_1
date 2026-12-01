@@ -1,4 +1,4 @@
-/* bm-build:38288b8a8709 */
+/* bm-build:897e1fee52c6 */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fd(new Date(d.rel.at).toISOString().slice(0,10)))}">${ico('eye')} Visible to site & client</span>`
@@ -71,8 +71,11 @@ function vDrawLib(){
   if(!grps.includes(DL.grp))DL.grp='';
   const allItems=dlItems(pid,DL.disc),items=DL.grp?allItems.filter(x=>x.grp===DL.grp):allItems,n=items.filter(x=>x.has).length,canUp=CANW&&canEditView('documents');
   const grpSel=G?`<div class="srow" style="padding-top:0"><label class="code" for="dlGrp">${DL.disc==='3D views'?'Show 3D views of':DL.disc==='Interiors'?'Show interior drawings for':'Sub-folder'}</label><select id="dlGrp" data-dlgrp style="max-width:320px">${['',...grps].map(g=>{const it=g?allItems.filter(x=>x.grp===g):allItems;return `<option value="${esc(g)}" ${DL.grp===g?'selected':''}>${g?esc(g):'All'} (${it.filter(x=>x.has).length}/${it.length})</option>`;}).join('')}</select></div>`:'';
+  let flN=0,subN=0;
   const rows=items.map((x,i)=>{const c=x.cur,f=(c&&c.files)||[],st=!x.has?'Pending':apStatus(c);
-    return `${G&&!DL.grp&&(i===0||items[i-1].grp!==x.grp)?`<div class="dl-grp">${esc(x.grp)}</div>`:''}<div class="dl-row ${x.has?'':'dl-miss'}"><div class="dl-main"><div class="dl-t"><span class="dl-chk">${x.has?'✓':''}</span><b>${esc(x.k)}</b>${c&&c.rev?` <span class="code">${esc(c.rev)}</span>`:''} <span class="pill ${apPill(st)}">${esc(st)}</span>${x.has?' '+relBadge(c):''}${x.all.length>1?` <span class="code">${x.all.length} revisions</span>`:''}</div>
+    const newG=G&&!DL.grp&&(i===0||items[i-1].grp!==x.grp),newF=x.fl&&(newG||i===0||items[i-1].fl!==x.fl);
+    if(newG||(x.fl&&i&&!items[i-1].fl))flN=0;if(newF){flN++;subN=0;}if(x.fl)subN++;
+    return `${newG?`<div class="dl-grp">${esc(x.grp)}</div>`:''}${newF?`<div class="dl-fl">${flN}. ${esc(x.fl)}</div>`:''}<div class="dl-row ${x.has?'':'dl-miss'}${x.fl?' dl-sub':''}"><div class="dl-main"><div class="dl-t"><span class="dl-chk">${x.has?'✓':''}</span><b>${x.fl?`<span class="code">${flN}.${subN}</span> ${esc(x.sub)}`:esc(x.k)}</b>${c&&c.rev?` <span class="code">${esc(c.rev)}</span>`:''} <span class="pill ${apPill(st)}">${esc(st)}</span>${x.has?' '+relBadge(c):''}${x.all.length>1?` <span class="code">${x.all.length} revisions</span>`:''}</div>
       ${f.length||c&&c.link?`<div class="dl-files">${f.map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)}">${ico(fileIco(ff))}${esc(ff.name)}</a><button type="button" class="btn sm ghost" data-fshare="${esc(ff.id)}|${esc(ff.name)}|${esc(ff.type||'')}|${esc(x.k)}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button></span>`).join('')}${c&&c.link?`<a class="btn sm ghost" href="${esc(c.link)}" target="_blank" rel="noopener">${ico('external-link')}Link</a>`:''}</div>`:''}
       ${c&&c.fu?`<div class="code">Uploaded ${fd(new Date(c.at).toISOString().slice(0,10))} by ${esc(nm(c.by))}</div>`:''}
       ${x.has?apChips(c):''}${x.has?apLog(c):''}${x.all.length?trLibLine(pid,x):''}</div>
@@ -148,73 +151,79 @@ function apLog(d){const L=((d&&d.rv)||[]).slice().sort((a,b)=>(b.at||0)-(a.at||0
     <div><b>${esc(nm(x.by))}</b> <span class="code">${esc(x.k==='back'?'sent it back':x.k==='mark'?'marked it up':x.k==='go'?AP_STEPS[(x.st||1)-1].n.toLowerCase():'commented')} · ${esc(fd(new Date(x.at).toISOString().slice(0,10)))}</span>${x.t?`<div>${esc(x.t)}</div>`:''}${trFiles(x.files)}
     ${canDelFiles()?`<button type="button" class="btn sm ghost warn" data-rvdel="${esc(d.id)}|${esc(x.at)}">${ico('trash-2')}<span>Remove</span></button>`:''}${x.img?`<button type="button" class="btn sm ghost" data-fshare="${esc(x.img.id)}|${esc(x.img.name)}|image/jpeg|${esc(x.img.name)}">${ico('share-2')}<span>Share</span></button>`:''}</div></div>`;
   return `<details class="ap-log" ${L[0].k==='back'&&d.status==='Sent back'?'open':''}><summary>${ico('message-square')} ${L.length} comment${L.length>1?'s':''} & markup${L[0].t?` — <i>${esc(String(L[0].t).slice(0,60))}</i>`:''}</summary>${L.map(one).join('')}</details>`;}
-function apDialog(id,kind,st){const d=D.documents.find(x=>x.id===id);if(!d)return;const t=`${d.dkey||d.title}${d.rev?' '+d.rev:''}`;
+function apDialog(id,kind,st,o){const d=D.documents.find(x=>x.id===id);if(!d)return;const t=`${d.dkey||d.title}${d.rev?' '+d.rev:''}`;if(kind==='back')sbaState('ap_'+id,!(o&&o.keep));
   const head=kind==='back'?'Send back for changes':AP_STEPS[st-1].act;
   document.getElementById('layer').innerHTML=`<div class="drawer qa-drawer"><div class="pane" style="height:auto;max-height:100%"><div class="pane-h"><h2>${esc(head)}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
    <form id="apForm" class="pane-b" data-id="${esc(id)}" data-kind="${kind}" data-st="${st||0}"><div class="code" style="margin-bottom:8px">${esc(t)} · ${esc(pname(d.project))}</div>
     ${apChips(d)}
     <label style="display:block;margin-top:12px">${kind==='back'?'What needs to change (required)':'Comment (optional)'}<textarea name="t" rows="3" ${kind==='back'?'required':''} placeholder="${kind==='back'?'e.g. Staircase width 1.2 m, update the door schedule':'e.g. Checked dimensions and grid lines'}"></textarea></label>
-    ${kind==='back'?`<label style="display:block;margin-top:8px">Corrected / marked-up files (optional — DWG, PDF, photos…)<input type="file" name="files" multiple></label>${(()=>{const tk=trTasksOf(d.project,d.dkey||d.title,[d.id])[0];return tk?`<div class="code" style="margin-top:6px">The task “${esc(tk[1].title)}” goes back to ${esc(pnm(tk[1].who))} with this note.</div>`:'';})()}`:''}
+    ${kind==='back'?`${sbaBox('ap_'+id,d,'ap|'+id,true)}${(()=>{const tk=trTasksOf(d.project,d.dkey||d.title,[d.id])[0];return tk?`<div class="code" style="margin-top:6px">The task “${esc(tk[1].title)}” goes back to ${esc(pnm(tk[1].who))} with this note.</div>`:'';})()}`:''}
     ${kind!=='back'&&st===3&&relCan()&&isDrawing(d)?`<label class="pl-chk" style="margin-top:8px"><input type="checkbox" name="rel" checked> Also release to site engineers & clients</label>`:''}
     <label class="pl-chk" style="margin-top:8px"><input type="checkbox" name="wa" checked> Tell the team on WhatsApp</label>
     <div class="srow" style="padding:12px 0 0;border:0"><button class="btn ${kind==='back'?'warn':'pri'}">${ico(kind==='back'?'corner-up-left':'check')}<span>${esc(head)}</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div></div>`;
-  setTimeout(()=>{const ta=document.querySelector('#apForm textarea');if(ta)ta.focus();},50);}
-async function apSave(id,kind,st,txt,wa,rel,fs){const d=D.documents.find(x=>x.id===id);if(!d)return;const now=Date.now(),t=`${d.dkey||d.title}${d.rev?' '+d.rev:''}`;
-  const a={...(d.appr||{})},rv=[...(d.rv||[])];let status,up=[];
-  if(kind==='back'){up=await trUpload(fs);if(up===null)return;status='Sent back';rv.push({k:'back',by:ME.id,at:now,t:txt,st:apStage(d),...(up.length?{files:up}:{})});Object.keys(a).forEach(k=>delete a[k]);}
-  else{a['s'+st]={by:ME.id,at:now};for(let i=1;i<st;i++)if(!a['s'+i])a['s'+i]={by:ME.id,at:now};status=AP_STATUS[st];rv.push({k:'go',by:ME.id,at:now,t:txt,st});}
-  const relX=kind==='back'?{rel:null}:(st===3&&rel&&relCan()?{rel:{by:ME.id,at:now}}:{});
-  const ok=await write(()=>db.doc('documents/'+id).update({appr:a,status,rv,...relX}),kind==='back'?`${t}: sent back`:`${t}: ${AP_STEPS[st-1].n.toLowerCase()}`);
-  if(!ok)return;
-  if(kind!=='back'&&st===3){const tk=trTasksOf(d.project,d.dkey||d.title,[d.id]).find(([c,x])=>x.status==='For review');   // approving the drawing approves the task that made it
-    if(tk&&trCanWrite(tk[0],tk[1]))await trPatch(tk[0],tk[1].id,{status:TR_DONE(tk[0]),progress:100,log:[...(tk[1].log||[]),{k:'ok',by:ME.id,at:now,t:'Approved in the Drawings library',key:d.dkey||d.title,rev:d.rev||''}]});}
-  if(kind==='back'){const tk=trTasksOf(d.project,d.dkey||d.title,[d.id])[0];   // the task that made this drawing goes back to its person
-    if(tk&&trCanWrite(tk[0],tk[1]))await trPatch(tk[0],tk[1].id,{status:'Changes requested',progress:Math.min(+tk[1].progress||0,90),log:[...(tk[1].log||[]),{k:'back',by:ME.id,at:now,t:txt,files:up,who:tk[1].who,key:d.dkey||d.title,rev:d.rev||''}]});}
-  closeLayer();render();
-  if(wa){const next=kind==='back'?'Please update and upload a new revision.':st===1?`Please check it (${apWho(2).filter(r=>r!=='Admin').join(' / ')}).`:st===2?'Ready for final approval by the senior architect.':'Approved — good for construction.';
-    const msg=[`*${t}* — ${pname(d.project)}`,kind==='back'?`↩️ Sent back by ${ME.name||'me'}`:`✅ ${AP_STEPS[st-1].n} by ${ME.name||'me'} (stage ${st} of 3)`,txt?`“${txt}”`:'',next,'',...(d.files||[]).map(f=>`${f.name}: ${fileLink(f)}`),'',`— ${orgName()} (BuildMitr)`].filter((x,i,arr)=>x!==''||arr[i-1]!=='').join('\n');
-    const w=window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');if(w)try{w.opener=null;}catch(_){}}}
-async function mkOpen(id,fileId){const d=D.documents.find(x=>x.id===id);const f=fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
+  if(kind==='back')sbaRestore('ap_'+id);setTimeout(()=>{const ta=document.querySelector('#apForm textarea');if(ta)ta.focus();},50);}
+function sbaAdd(k,fl){const st=sbaState(k);let n=0;
+  for(const f of fl){if(f.size>10*1048576){toast(`${f.name} is over 10 MB — not added. Zip it, or put it on Google Drive and paste the link in the note.`);continue;}
+    if(st.files.some(x=>x.name===f.name&&x.size===f.size))continue;st.files.push(f);n++;}
+  const L=document.getElementById('sbaL_'+k);if(L)L.innerHTML=sbaList(k);if(n)toast(`${n} file${n>1?'s':''} added — ${st.files.length} attached`);}
+function sbaKeep(k){const st=sbaState(k),b=document.getElementById('sba_'+k),f=b&&b.closest('form');if(!f)return;const E=f.elements;
+  st.form={t:E.t?E.t.value:'',who:E.who?E.who.value:undefined,due:E.due?E.due.value:undefined,doc:E.doc?E.doc.checked:undefined,wa:E.wa?E.wa.checked:undefined};}
+function sbaReopen(ret){const [w,a,b]=String(ret||'').split('|');if(w==='ap')apDialog(a,'back',0,{keep:true});else if(w==='tr')trOpen(a,b,'back',{keep:true});else if(w==='sd')trSendForm(a,{keep:true});}
+async function mkOpen(id,fileId,ret){const d=D.documents.find(x=>x.id===id);const f=fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
   if(!d||!f){toast('Upload a PDF or image print of this drawing to mark it up — DWG files cannot be drawn on in a phone or browser.');return;}
-  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null});
+  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false});
+  const back=!ret&&mkCanBack(d);
   document.getElementById('layer').innerHTML=`<div class="mk" role="dialog" aria-label="Mark up drawing">
-   <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="Close">${ico('x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>
+   <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="${ret?'Back to the form':'Close'}">${ico(ret?'chevron-left':'x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>
     <span class="mk-pg" hidden><button type="button" class="btn sm ghost" data-mkpg="-1" aria-label="Previous page">${ico('chevron-left')}</button><span id="mkPg">1/1</span><button type="button" class="btn sm ghost" data-mkpg="1" aria-label="Next page">${ico('chevron-right')}</button></span>
     <button type="button" class="btn sm ghost" data-mkz="-1" aria-label="Zoom out">${ico('zoom-out')}</button><button type="button" class="btn sm ghost" data-mkz="1" aria-label="Zoom in">${ico('zoom-in')}</button></div>
-   <div class="mk-stage" id="mkStage"><div class="mk-load">Opening ${esc(f.name)}…</div><canvas id="mkCv" hidden></canvas><input id="mkTxt" class="mk-txt" hidden placeholder="Type, then Enter"></div>
-   <div class="mk-tools">${[['pen','pen-tool','Pen'],['hl','highlighter','Highlight'],['arrow','move-up-right','Arrow'],['box','square','Box'],['ring','circle','Circle'],['text','type','Text'],['hand','hand','Move']].map(([k,i,l])=>`<button type="button" class="btn sm mk-tool ${MK.tool===k?'pri':''}" data-mktool="${k}" aria-label="${l}" title="${l}">${ico(i)}</button>`).join('')}
-    <span class="mk-sep"></span>${MK_COLORS.map(c=>`<button type="button" class="mk-col ${MK.color===c?'on':''}" data-mkcol="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}
-    <span class="mk-sep"></span>${[1,2,4].map(s=>`<button type="button" class="btn sm mk-sz ${MK.size===s?'pri':''}" data-mksz="${s}" aria-label="Line ${s}"><i style="height:${s+1}px"></i></button>`).join('')}
-    <span class="mk-sep"></span><button type="button" class="btn sm" data-mkundo aria-label="Undo">${ico('undo-2')}</button><button type="button" class="btn sm ghost" data-mkclear>Clear</button></div>
-   <form class="mk-foot" id="mkForm"><input name="t" placeholder="Add a comment (optional)" aria-label="Comment"><button class="btn pri" name="go" value="save">${ico('save')}<span>Save</span></button><button class="btn" name="go" value="share">${ico('share-2')}<span>Save & share</span></button></form></div>`;
+   <div class="mk-stage" id="mkStage"><div class="mk-load">Opening ${esc(f.name)}…</div><canvas id="mkCv" hidden></canvas></div>
+   <div class="mk-wr" id="mkWr" hidden><textarea id="mkWrT" rows="3" maxlength="600" placeholder="Write here — Enter starts a new line" aria-label="Text on the drawing"></textarea>
+    <div class="mk-wr-o"><span class="code">Size</span>${Object.keys(MK_FS).map(s=>`<button type="button" class="btn sm mk-fs" data-mkfs="${s}">${s}</button>`).join('')}
+     <label class="mk-bgchk"><input type="checkbox" id="mkWrBg"> Box behind</label><span style="flex:1"></span>
+     <button type="button" class="btn sm ghost" data-mkwr="x">Cancel</button><button type="button" class="btn sm pri" data-mkwr="ok">${ico('check')}<span>Place</span></button></div></div>
+   <div class="mk-tools mk-row1">${MK_TOOLS.map(([k,i,l])=>`<button type="button" class="btn sm mk-tool" data-mktool="${k}" aria-label="${esc(l)}" title="${esc(l)}">${ico(i)}</button>`).join('')}</div>
+   <div class="mk-tools mk-row2">${MK_COLORS.map(c=>`<button type="button" class="mk-col" data-mkcol="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}
+    <span class="mk-sep"></span>${[1,2,3,5].map(s=>`<button type="button" class="btn sm mk-sz" data-mksz="${s}" aria-label="Line ${s}"><i style="height:${s+1}px"></i></button>`).join('')}
+    <span class="mk-sep"></span><button type="button" class="btn sm" data-mkundo aria-label="Undo" title="Undo (Ctrl+Z)">${ico('undo-2')}</button><button type="button" class="btn sm" data-mkredo aria-label="Redo" title="Redo (Ctrl+Y)">${ico('redo-2')}</button>
+    <button type="button" class="btn sm" data-mkedit aria-label="Edit text" title="Edit the selected text" hidden>${ico('type')}</button><button type="button" class="btn sm warn" data-mkdel aria-label="Delete the selected mark" title="Delete the selected mark" hidden>${ico('trash-2')}</button>
+    <button type="button" class="btn sm ghost" data-mkclear>Clear</button></div>
+   <form class="mk-foot" id="mkForm"><textarea name="t" rows="1" maxlength="1500" placeholder="${back?'Comment / what needs to change (optional)':'Comment (optional)'}" aria-label="Comment"></textarea>
+    ${ret?`<button class="btn pri" name="go" value="att">${ico('paperclip')}<span>Attach & go back</span></button>`
+      :`<button class="btn ${back?'':'pri'}" name="go" value="save">${ico('save')}<span>Save</span></button><button class="btn" name="go" value="share">${ico('share-2')}<span>Share</span></button>${back?`<button class="btn warn" name="go" value="back">${ico('corner-up-left')}<span>Save & send back</span></button>`:''}`}</form></div>`;
+  mkTools();
   try{const r=await bmBlob(f.id);const blob=await r.blob();
     if(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name)){await loadPdfJs();MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;MK.pages=MK.pdf.numPages;await mkPage(1);}
     else{MK.img=await mkImage(blob);mkReady();}}
   catch(e){const s=document.querySelector('#mkStage .mk-load');if(s)s.textContent='Could not open the drawing: '+(e.message||e);}}
 function mkImage(blob){return new Promise((ok,no)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,3000/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c);};im.onerror=()=>no(new Error('not a picture'));im.src=u;});}
-async function mkPage(n){if(!MK.pdf)return;if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast('Marks on this page are not saved — Save first, or tap again to leave them');return;}MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];
+async function mkPage(n){if(!MK.pdf)return;if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast('Marks on this page are not saved — Save first, or tap again to leave them');return;}mkWrClose();MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;
   const pg=await MK.pdf.getPage(MK.page),v0=pg.getViewport({scale:1}),k=Math.min(4,2600/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
   const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
   await pg.render({canvasContext:x,viewport:v}).promise;MK.img=c;mkReady();}
 function mkReady(){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;MK.okLeave=false;cv.width=MK.img.width;cv.height=MK.img.height;cv.hidden=false;
   const l=document.querySelector('#mkStage .mk-load');if(l)l.remove();const pg=document.querySelector('.mk-pg');if(pg){pg.hidden=MK.pages<2;document.getElementById('mkPg').textContent=MK.page+'/'+MK.pages;}
   mkFit();mkDraw();}
-function mkFit(){const cv=document.getElementById('mkCv'),st=document.getElementById('mkStage');if(!cv||!st)return;const k=Math.min((st.clientWidth-8)/cv.width,(st.clientHeight-8)/cv.height);
-  cv.style.width=Math.round(cv.width*k*MK.zoom)+'px';cv.style.height=Math.round(cv.height*k*MK.zoom)+'px';cv.style.touchAction=MK.tool==='hand'?'auto':'none';st.classList.toggle('zoomed',MK.zoom>1);}
-function mkTextAt(p,e){const t=document.getElementById('mkTxt'),st=document.getElementById('mkStage'),r=st.getBoundingClientRect();
-  t.hidden=false;t.value='';t.style.left=(e.clientX-r.left+st.scrollLeft)+'px';t.style.top=(e.clientY-r.top+st.scrollTop)+'px';t.style.color=MK.color;MK.txtAt=p;t.focus();setTimeout(()=>{if(document.activeElement!==t)t.focus();},50);}
-function mkTextDone(){const t=document.getElementById('mkTxt');if(!t||t.hidden)return;const v=t.value.trim();t.hidden=true;if(v&&MK.txtAt){MK.shapes.push({t:'text',c:MK.color,w:MK.size,a:MK.txtAt,s:v});mkDraw();}MK.txtAt=null;}
-function mkTools(){document.querySelectorAll('[data-mktool]').forEach(b=>b.classList.toggle('pri',b.dataset.mktool===MK.tool));document.querySelectorAll('[data-mkcol]').forEach(b=>b.classList.toggle('on',b.dataset.mkcol===MK.color));
-  document.querySelectorAll('[data-mksz]').forEach(b=>b.classList.toggle('pri',+b.dataset.mksz===MK.size));mkFit();}
-async function mkSave(share,txt){const d=MK.doc,cv=document.getElementById('mkCv');if(!d||!cv||!MK.img)return;if(!MK.shapes.length&&!txt){toast('Draw something on the drawing first');return;}
-  if(!A){toast('Saving needs Contributor access.');return;}mkTextDone();
+function mkMove(s,dx,dy){const m=q=>[q[0]+dx,q[1]+dy];if(s.p)s.p=s.p.map(m);if(s.a)s.a=m(s.a);if(s.b)s.b=m(s.b);}
+function mkDel(){if(MK.sel<0||!MK.shapes[MK.sel])return;mkPush();MK.shapes.splice(MK.sel,1);MK.sel=-1;mkTools();mkDraw();}
+async function mkSave(go,txt){const d=MK.doc,cv=document.getElementById('mkCv');if(!d||!cv||!MK.img)return;if(MK.wr)mkWrOk();if(!MK.shapes.length&&!txt){toast('Draw or write something on the drawing first');return;}
+  if(!A){toast('Saving needs Contributor access.');return;}
+  const sel=MK.sel;MK.sel=-1;mkDraw();
   const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));const n=((d.rv||[]).filter(x=>x.k==='mark').length)+1;
   const name=`${(d.dkey||d.title||'Drawing').replace(/[\\\/:*?"<>|]/g,'-')}${d.rev?' '+d.rev:''} markup ${n}${MK.pages>1?' p'+MK.page:''}.jpg`;
   const btns=document.querySelectorAll('#mkForm button');btns.forEach(b=>b.disabled=true);toast('Saving the marked-up drawing…');
   try{const r=await A.upload(new File([blob],name,{type:'image/jpeg'}),{type:'image/jpeg'});const img={id:r.id,name,type:'image/jpeg'};
-    const ok=await write(()=>db.doc('documents/'+d.id).update({rv:[...(d.rv||[]),{k:'mark',by:ME.id,at:Date.now(),t:txt,img,st:apStage(d)}]}),'Marked-up drawing saved');
-    if(!ok){btns.forEach(b=>b.disabled=false);return;}MK.shapes=[];closeLayer();render();if(share)shareFiles([img],name.replace(/\.jpg$/,''));}
+    const rv=[...(d.rv||[]),{k:'mark',by:ME.id,at:Date.now(),t:txt,img,st:apStage(d)}];
+    const ok=await write(()=>db.doc('documents/'+d.id).update({rv}),go==='att'?'Marked-up drawing attached':go==='back'?null:'Marked-up drawing saved');
+    if(!ok){btns.forEach(b=>b.disabled=false);MK.sel=sel;mkDraw();return;}
+    const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec)rec.rv=rv;d.rv=rv;   // seen at once (the send-back form lists it)
+    const ret=MK.ret;MK.shapes=[];MK.ret=null;
+    if(go==='att'&&ret){const st=sbaState(ret.k);st.marks[img.id]=true;if(txt){st.form=st.form||{};if(!String(st.form.t||'').trim())st.form.t=txt;}sbaReopen(ret.ret);return;}
+    if(go==='back'){const k='ap_'+d.id;const st=sbaState(k,true);st.marks[img.id]=true;st.form={t:txt};apDialog(d.id,'back',0,{keep:true});return;}
+    closeLayer();render();if(go==='share')shareFiles([img],name.replace(/\.jpg$/,''));}
   catch(e){btns.forEach(b=>b.disabled=false);toast('Could not save: '+(e.message||e));}}
+function mkClose(){if(MK.shapes.length&&!MK.okClose){MK.okClose=true;toast(`Marks not saved — tap ${MK.ret?'←':'✕'} again to ${MK.ret?'go back':'close'} without saving`);setTimeout(()=>MK.okClose=false,4000);return;}
+  MK.okClose=false;MK.shapes=[];const ret=MK.ret;MK.ret=null;if(ret)sbaReopen(ret.ret);else closeLayer();}
 function finForm(src,id,date){
   const t=src==='cal'?(D.cal||[]).find(x=>x.id===id):(D[src]||[]).find(x=>x.id===id);if(!t)return;
   const pid=t.project||(S.proj!=='all'?S.proj:'');const tabs=pid?dlLib(pid):[];const dd=t.doneDisc||t.disc;const disc0=dd&&tabs.some(x=>x.k===dd)?dd:(src==='tasks'?'Structure':'Architecture');const dk=t.doneFile||t.dkey||'';const back=t.status==='Changes requested'?trLast(t,'back'):null;

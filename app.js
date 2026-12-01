@@ -1,12 +1,12 @@
-/* bm-build:41a438c47e0c */
+/* bm-build:897e1fee52c6 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='41a438c47e0c';
+const BM_BUILD='897e1fee52c6';
 const PK=(()=>{
-  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","apSave","mkOpen","mkImage","mkPage","mkReady","mkFit","mkTextAt","mkTextDone","mkTools","mkSave","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkSave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -667,7 +667,7 @@ function dprCards(rows,m){
       </div></article>`;}).join('')}
     ${rows.length>lim?`<div style="text-align:center;padding:8px"><button type="button" class="btn" data-dprmore>${ico('chevron-down')}<span>Show ${Math.min(15,rows.length-lim)} more (${rows.length-lim} older)</span></button></div>`:''}</div>`;
 }
-function rowActs(k,r,m){return `${TR_COLS.includes(k)?`${A&&trCanWrite(k,r)?trCamBtn(k,r.id):''}<button class="btn sm ghost" data-tropen="${k}|${esc(r.id)}" aria-label="Details and history">${ico('message-square')}${(r.log||[]).length?' '+(r.log||[]).length:''}</button>${r.status==='For review'&&trCanReview(r)&&trCanWrite(k,r)?`<button class="btn sm pri" data-trok="${k}|${esc(r.id)}">${ico('check')}Approve</button><button class="btn sm warn" data-trback="${k}|${esc(r.id)}">${ico('corner-up-left')}Send back</button>`:''}`:''}${(m.actions||[]).includes('raise')&&msStatus(r)==='Due'&&!r.inv&&canView('invoices')&&CANW?`<button class="btn sm pri" data-raise="${r.id}">${ico('receipt')}Raise invoice</button>`:''}${(m.actions||[]).includes('call')&&r.phone?`<a class="btn sm ghost" href="https://wa.me/${esc(waNum(r.phone))}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp chat">${ico('phone')}</a>`:''}${k==='team'?teamAuthBtns(r):''}${k==='team'&&canView('roleaccess')&&r.role!=='Admin'?`<button class="btn sm" data-raperson="${r.id}">${ico('shield')}Access${personOv(r.id)?' ·':''}</button>`:''}${(m.actions||[]).includes('invite')&&r.phone?`<a class="btn sm" href="${esc(inviteLink(r))}" target="_blank" rel="noopener noreferrer">${ico('send')}Invite</a>`:''}${(m.actions||[]).includes('convert')&&CANW&&r.stage!=='Won'?`<button class="btn sm" data-convert="${r.id}">${ico('arrow-right-circle')}Make project</button>`:''}${(m.actions||[]).includes('convert')&&r.project&&proj(r.project)?`<button class="btn sm ghost" data-proj="${r.project}">${ico('building-2')}Open project</button>`:''}${(m.actions||[]).includes('download')?`<button class="btn sm ghost" data-doc="${k}:${r.id}" aria-label="Download">${ico('file-down')}</button>`:''}${k==='invoices'&&upiLink(r)?`<button class="btn sm ghost" data-upi="${esc(r.id)}" aria-label="Pay by UPI" title="Pay by UPI (QR)">${ico('qr-code')}</button>`:''}${(m.actions||[]).includes('whatsapp')?`<button type="button" class="btn sm ghost" data-shrec="${esc(k)}:${esc(r.id)}" aria-label="Share or save">${ico('share-2')}</button>`:''}${m.wa?(()=>{const u=m.wa(r);return u?`<a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="Send on WhatsApp">${ico('message-circle')}</a>`:'';})():''}${CANW&&(!['team','cameras'].includes(k)||isAdmin())?`<button class="btn sm ghost" data-edit="${k}:${r.id}" aria-label="Edit">${ico('pencil')}</button>`:''}${canDel(r)&&(!['team','cameras'].includes(k)||isAdmin())?`<button class="btn sm ghost warn" data-del="${k}:${r.id}" aria-label="Delete">${S.confirm===r.id?'Tap again':ico('trash-2')}</button>`:''}`;}
+function rowActs(k,r,m){return `${TR_COLS.includes(k)?`${trTickable(k,r)&&r.status!=='Changes requested'?`<label class="btn sm ghost tr-tickl" title="Done — finished for everyone on it">${trTickBox(k,r)}<span>Done</span></label>`:''}${A&&trCanWrite(k,r)?trCamBtn(k,r.id):''}<button class="btn sm ghost" data-tropen="${k}|${esc(r.id)}" aria-label="Details and history">${ico('message-square')}${(r.log||[]).length?' '+(r.log||[]).length:''}</button>${r.status==='For review'&&trCanReview(r)&&trCanWrite(k,r)?`<button class="btn sm pri" data-trok="${k}|${esc(r.id)}">${ico('check')}Approve</button><button class="btn sm warn" data-trback="${k}|${esc(r.id)}">${ico('corner-up-left')}Send back</button>`:''}`:''}${(m.actions||[]).includes('raise')&&msStatus(r)==='Due'&&!r.inv&&canView('invoices')&&CANW?`<button class="btn sm pri" data-raise="${r.id}">${ico('receipt')}Raise invoice</button>`:''}${(m.actions||[]).includes('call')&&r.phone?`<a class="btn sm ghost" href="https://wa.me/${esc(waNum(r.phone))}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp chat">${ico('phone')}</a>`:''}${k==='team'?teamAuthBtns(r):''}${k==='team'&&canView('roleaccess')&&r.role!=='Admin'?`<button class="btn sm" data-raperson="${r.id}">${ico('shield')}Access${personOv(r.id)?' ·':''}</button>`:''}${(m.actions||[]).includes('invite')&&r.phone?`<a class="btn sm" href="${esc(inviteLink(r))}" target="_blank" rel="noopener noreferrer">${ico('send')}Invite</a>`:''}${(m.actions||[]).includes('convert')&&CANW&&r.stage!=='Won'?`<button class="btn sm" data-convert="${r.id}">${ico('arrow-right-circle')}Make project</button>`:''}${(m.actions||[]).includes('convert')&&r.project&&proj(r.project)?`<button class="btn sm ghost" data-proj="${r.project}">${ico('building-2')}Open project</button>`:''}${(m.actions||[]).includes('download')?`<button class="btn sm ghost" data-doc="${k}:${r.id}" aria-label="Download">${ico('file-down')}</button>`:''}${k==='invoices'&&upiLink(r)?`<button class="btn sm ghost" data-upi="${esc(r.id)}" aria-label="Pay by UPI" title="Pay by UPI (QR)">${ico('qr-code')}</button>`:''}${(m.actions||[]).includes('whatsapp')?`<button type="button" class="btn sm ghost" data-shrec="${esc(k)}:${esc(r.id)}" aria-label="Share or save">${ico('share-2')}</button>`:''}${m.wa?(()=>{const u=m.wa(r);return u?`<a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="Send on WhatsApp">${ico('message-circle')}</a>`:'';})():''}${CANW&&(!['team','cameras'].includes(k)||isAdmin())?`<button class="btn sm ghost" data-edit="${k}:${r.id}" aria-label="Edit">${ico('pencil')}</button>`:''}${canDel(r)&&(!['team','cameras'].includes(k)||isAdmin())?`<button class="btn sm ghost warn" data-del="${k}:${r.id}" aria-label="Delete">${S.confirm===r.id?'Tap again':ico('trash-2')}</button>`:''}`;}
 
 function teamIntro(){
   const linked=new Set(D.team.map(t=>t.account).filter(Boolean));
@@ -4775,64 +4775,216 @@ const apPill=st=>st==='Approved'?'p-green':st==='Pending'?'p-grey':st==='Sent ba
 
 /* the dialog for a stage / send back: who, comment, and a WhatsApp nudge to the next person */
 /* → drawings: apDialog */
-/* → drawings: apSave */
+async function apSave(id,kind,st,txt,wa,rel){const d=D.documents.find(x=>x.id===id);if(!d)return;const now=Date.now(),t=`${d.dkey||d.title}${d.rev?' '+d.rev:''}`;
+  const a={...(d.appr||{})},rv=[...(d.rv||[])];let status,up=[];
+  if(kind==='back'){up=await sbaUpload('ap_'+id,d);if(up===null)return;status='Sent back';rv.push({k:'back',by:ME.id,at:now,t:txt,st:apStage(d),...(up.length?{files:up}:{})});Object.keys(a).forEach(k=>delete a[k]);}
+  else{a['s'+st]={by:ME.id,at:now};for(let i=1;i<st;i++)if(!a['s'+i])a['s'+i]={by:ME.id,at:now};status=AP_STATUS[st];rv.push({k:'go',by:ME.id,at:now,t:txt,st});}
+  const relX=kind==='back'?{rel:null}:(st===3&&rel&&relCan()?{rel:{by:ME.id,at:now}}:{});
+  const ok=await write(()=>db.doc('documents/'+id).update({appr:a,status,rv,...relX}),kind==='back'?`${t}: sent back`:`${t}: ${AP_STEPS[st-1].n.toLowerCase()}`);
+  if(!ok)return;
+  if(kind!=='back'&&st===3){const tk=trTasksOf(d.project,d.dkey||d.title,[d.id]).find(([c,x])=>x.status==='For review');   // approving the drawing approves the task that made it
+    if(tk&&trCanWrite(tk[0],tk[1]))await trPatch(tk[0],tk[1].id,{status:TR_DONE(tk[0]),progress:100,log:[...(tk[1].log||[]),{k:'ok',by:ME.id,at:now,t:'Approved in the Drawings library',key:d.dkey||d.title,rev:d.rev||''}]});}
+  if(kind==='back'){const tk=trTasksOf(d.project,d.dkey||d.title,[d.id])[0];   // the task that made this drawing goes back to its person
+    if(tk&&trCanWrite(tk[0],tk[1]))await trPatch(tk[0],tk[1].id,{status:'Changes requested',progress:Math.min(+tk[1].progress||0,90),log:[...(tk[1].log||[]),{k:'back',by:ME.id,at:now,t:txt,files:up,who:tk[1].who,key:d.dkey||d.title,rev:d.rev||''}]});}
+  closeLayer();render();
+  if(wa){const next=kind==='back'?'Please update and upload a new revision.':st===1?`Please check it (${apWho(2).filter(r=>r!=='Admin').join(' / ')}).`:st===2?'Ready for final approval by the senior architect.':'Approved — good for construction.';
+    const msg=[`*${t}* — ${pname(d.project)}`,kind==='back'?`↩️ Sent back by ${ME.name||'me'}`:`✅ ${AP_STEPS[st-1].n} by ${ME.name||'me'} (stage ${st} of 3)`,txt?`“${txt}”`:'',next,'',...(d.files||[]).map(f=>`${f.name}: ${fileLink(f)}`),'',`— ${orgName()} (BuildMitr)`].filter((x,i,arr)=>x!==''||arr[i-1]!=='').join('\n');
+    const w=window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');if(w)try{w.opener=null;}catch(_){}}
+  if(kind==='back')delete SBA['ap_'+id];return true;}
+
+/* ---------- attachments for send-back / send-to forms ----------
+   Files are kept in a list (adding more never replaces what was chosen; each can be removed), a photo can be taken,
+   and the marked-up copies of the drawing made since it was last sent back are offered with a tick (mine ticked). */
+Object.assign(ICONS,{'redo-2':'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/>',cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  'mouse-pointer-2':'<path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/>',
+  minus:'<path d="M5 12h14"/>','circle-help':'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>'});
+const SBA={};
+function sbaState(k,fresh){if(fresh||!SBA[k])SBA[k]={files:[],marks:{},form:null};return SBA[k];}
+function sbaMarks(d){if(!d)return [];const rv=d.rv||[];let lb=0;const sent=new Set();rv.forEach(x=>{if(x.k==='back'){if((x.at||0)>lb)lb=x.at;(x.files||[]).forEach(f=>sent.add(f.id));}});
+  try{trTasksOf(d.project,d.dkey||d.title,[d.id]).forEach(([,t])=>(t.log||[]).forEach(e=>(e.files||[]).forEach(f=>sent.add(f.id))));}catch(_){}   // already sent with a task's corrections
+  return rv.filter(x=>x.k==='mark'&&x.img&&x.img.id&&(x.at||0)>lb&&!sent.has(x.img.id)).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,8);}
+const sbaOn=(st,x)=>st.marks[x.img.id]!==undefined?!!st.marks[x.img.id]:x.by===ME.id;
+function sbaList(k){const st=sbaState(k);return st.files.map((f,i)=>`<span class="sba-f">${ico(fileIco({type:f.type||fileType(f.name)||''}))}<span class="sba-n">${esc(f.name)}</span><small>${f.size>=1048576?(f.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1024))+' KB'}</small><button type="button" class="btn sm ghost" data-sbarm="${esc(k)}|${i}" aria-label="Remove ${esc(f.name)}">${ico('x')}</button></span>`).join('');}
+function sbaBox(k,d,ret,canMk){const st=sbaState(k),ms=sbaMarks(d);
+  return `<div class="sba-box" id="sba_${esc(k)}" data-sbaret="${esc(ret)}"><div class="sba-h"><b>Attachments</b> <span class="code">optional — marked-up drawing, DWG, PDF, photos…</span></div>
+   ${ms.length?`<div class="sba-mks">${ms.map(x=>`<label class="sba-mk"><input type="checkbox" data-sbamark="${esc(k)}|${esc(x.img.id)}" ${sbaOn(st,x)?'checked':''}><img src="/_blob/${esc(x.img.id)}" alt="Marked-up drawing" loading="lazy"><span><b>${esc(x.img.name)}</b><small>${esc(nm(x.by))} · ${esc(trWhen(x.at))}${x.t?' · '+esc(String(x.t).slice(0,60)):''}</small></span></label>`).join('')}</div>`:''}
+   <div class="sba-list" id="sbaL_${esc(k)}">${sbaList(k)}</div>
+   <div class="sba-btns"><label class="btn sm">${ico('paperclip')}<span>Add files</span><input type="file" name="files" multiple hidden data-sbaadd="${esc(k)}"></label>
+    <label class="btn sm">${ico('camera')}<span>Take photo</span><input type="file" accept="image/*" capture="environment" hidden data-sbaadd="${esc(k)}"></label>
+    ${canMk&&d&&dlMarkable(d)?`<button type="button" class="btn sm" data-sbamk="${esc(k)}|${esc(d.id)}">${ico('pen-tool')}<span>Mark up the drawing</span></button>`:''}</div></div>`;}
+/* → drawings: sbaAdd */
+/* the files and ticked markups, uploaded: [{id,name,type}…] — null if an upload failed (nothing is sent then) */
+async function sbaUpload(k,d){const st=sbaState(k);const up=await trUpload(st.files);if(up===null)return null;
+  return [...sbaMarks(d).filter(x=>sbaOn(st,x)).map(x=>({id:x.img.id,name:x.img.name,type:x.img.type||'image/jpeg'})),...up];}
+/* → drawings: sbaKeep */
+function sbaRestore(k){const st=SBA[k],b=document.getElementById('sba_'+k),f=b&&b.closest('form');if(!st||!st.form||!f)return;const E=f.elements,o=st.form;
+  if(E.t&&o.t!=null)E.t.value=o.t;if(E.who&&o.who!==undefined)E.who.value=o.who;if(E.due&&o.due!==undefined)E.due.value=o.due;if(E.doc&&o.doc!==undefined)E.doc.checked=o.doc;if(E.wa&&o.wa!==undefined)E.wa.checked=o.wa;}
+/* go back to the form a markup was started from */
+/* → drawings: sbaReopen */
+document.addEventListener('change',e=>{const i=e.target;if(!i||!i.dataset)return;
+  if(i.dataset.sbaadd!==undefined){const fl=[...(i.files||[])];i.value='';if(fl.length)sbaAdd(i.dataset.sbaadd,fl);return;}
+  if(i.dataset.sbamark){const [k,id]=i.dataset.sbamark.split('|');sbaState(k).marks[id]=i.checked;}},true);
+document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
+  if((b=e.target.closest('[data-sbarm]'))){const p=b.dataset.sbarm.lastIndexOf('|'),k=b.dataset.sbarm.slice(0,p),i=+b.dataset.sbarm.slice(p+1);sbaState(k).files.splice(i,1);const L=document.getElementById('sbaL_'+k);if(L)L.innerHTML=sbaList(k);return;}
+  if((b=e.target.closest('[data-sbamk]'))){const p=b.dataset.sbamk.lastIndexOf('|'),k=b.dataset.sbamk.slice(0,p),id=b.dataset.sbamk.slice(p+1);const box=document.getElementById('sba_'+k);
+    sbaKeep(k);mkOpen(id,null,{k,ret:box?box.dataset.sbaret:''});return;}},true);
 
 /* ---------- pen markup ---------- */
 const dlMarkFile=d=>((d&&d.files)||[]).find(f=>/pdf|^image\/(jpe?g|png|webp)/.test(f.type||fileType(f.name)))||null;
 const dlMarkable=d=>!!dlMarkFile(d);
-const MK={doc:null,file:null,img:null,shapes:[],tool:'pen',color:'#e11d48',size:2,zoom:1,page:1,pages:1,pdf:null,draw:null};
-const MK_COLORS=['#e11d48','#2563eb','#16a34a','#f59e0b','#111827','#ffffff'];
+const MK={doc:null,file:null,img:null,shapes:[],tool:'pen',color:'#e11d48',size:2,fs:'M',bg:false,zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:null,wr:null,drag:null,erasing:false};
+const MK_COLORS=['#e11d48','#f97316','#facc15','#16a34a','#2563eb','#7c3aed','#111827','#ffffff'];
+const MK_FS={S:14,M:20,L:30,XL:44};
+const MK_TOOLS=[['sel','mouse-pointer-2','Select — tap a mark to move it, change its colour or delete it; tap text again to edit'],['pen','pen-tool','Pen'],['hl','highlighter','Highlighter'],['line','minus','Straight line'],['arrow','move-up-right','Arrow'],
+  ['box','square','Box'],['ring','circle','Circle'],['cloud','cloud','Revision cloud'],['text','type','Text — tap where to write'],['callout','message-square-text','Note with arrow — drag from the spot to where the note goes'],
+  ['tick','check','Tick ✓'],['cross','x','Cross ✗'],['ask','circle-help','Question ?'],['erase','eraser','Eraser — tap or drag over marks to remove them'],['hand','hand','Move around the drawing']];
+const mkCanBack=d=>!!d&&d.status!=='Superseded'&&apStage(d)>=1&&apCan(Math.min(apStage(d)+1,3));
 async function loadPdfJs(){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',()=>window.pdfjsLib);
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
 /* → drawings: mkOpen */
 /* → drawings: mkImage */
 /* → drawings: mkPage */
 /* → drawings: mkReady */
-/* → drawings: mkFit */
+function mkFit(){const cv=document.getElementById('mkCv'),st=document.getElementById('mkStage');if(!cv||!st)return;const k=Math.min((st.clientWidth-8)/cv.width,(st.clientHeight-8)/cv.height);
+  cv.style.width=Math.round(cv.width*k*MK.zoom)+'px';cv.style.height=Math.round(cv.height*k*MK.zoom)+'px';cv.style.touchAction=MK.tool==='hand'?'auto':'none';
+  cv.style.cursor=MK.tool==='hand'?'grab':MK.tool==='sel'?'default':MK.tool==='text'?'text':MK.tool==='erase'?'cell':'crosshair';st.classList.toggle('zoomed',MK.zoom>1);}
 const mkU=()=>Math.max(MK.img?MK.img.width:1000,MK.img?MK.img.height:1000)/700;   // 1 "screen pixel" in drawing pixels
-function mkShape(x,s){const u=mkU();x.save();x.strokeStyle=s.c;x.fillStyle=s.c;x.lineWidth=(s.t==='hl'?7:1.6)*s.w*u;x.lineCap='round';x.lineJoin='round';x.globalAlpha=s.t==='hl'?.35:1;
+/* text layout: lines, font size, width/height (legacy text kept its size from the line width) */
+function mkTxtLay(x,s){const u=mkU(),fs=(s.fs&&MK_FS[s.fs]?MK_FS[s.fs]:12+5*(s.w||2))*u;x.font=`600 ${fs}px system-ui,-apple-system,sans-serif`;const L=String(s.s||'').split('\n');
+  return {fs,L,w:Math.max(fs*.5,...L.map(l=>x.measureText(l).width)),h:L.length*fs*1.2,pad:fs*.35};}
+const mkTxtAt=s=>s.t==='callout'?s.b:s.a;
+function mkShape(x,s){const u=mkU();x.save();x.strokeStyle=s.c;x.fillStyle=s.c;x.lineWidth=(s.t==='hl'?7:1.6)*(s.w||2)*u;x.lineCap='round';x.lineJoin='round';x.globalAlpha=s.t==='hl'?.35:1;
+  const head=(x1,y1,x2,y2)=>{const an=Math.atan2(y2-y1,x2-x1),h=(10+4*(s.w||2))*u;x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-h*Math.cos(an-.45),y2-h*Math.sin(an-.45));x.lineTo(x2-h*Math.cos(an+.45),y2-h*Math.sin(an+.45));x.closePath();x.fill();};
   if(s.t==='pen'||s.t==='hl'){x.beginPath();s.p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));if(s.p.length===1)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke();}
   else if(s.t==='box'){x.strokeRect(s.a[0],s.a[1],s.b[0]-s.a[0],s.b[1]-s.a[1]);}
   else if(s.t==='ring'){x.beginPath();x.ellipse((s.a[0]+s.b[0])/2,(s.a[1]+s.b[1])/2,Math.abs(s.b[0]-s.a[0])/2||1,Math.abs(s.b[1]-s.a[1])/2||1,0,0,Math.PI*2);x.stroke();}
-  else if(s.t==='arrow'){const [x1,y1]=s.a,[x2,y2]=s.b,an=Math.atan2(y2-y1,x2-x1),h=(10+4*s.w)*u;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();
-    x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-h*Math.cos(an-.45),y2-h*Math.sin(an-.45));x.lineTo(x2-h*Math.cos(an+.45),y2-h*Math.sin(an+.45));x.closePath();x.fill();}
-  else if(s.t==='text'){const fs=(12+5*s.w)*u;x.font=`600 ${fs}px system-ui,sans-serif`;x.textBaseline='top';x.lineWidth=fs/6;x.strokeStyle=s.c==='#ffffff'?'#111827':'#ffffff';
-    String(s.s).split('\n').forEach((ln,i)=>{x.strokeText(ln,s.a[0],s.a[1]+i*fs*1.2);x.fillText(ln,s.a[0],s.a[1]+i*fs*1.2);});}
+  else if(s.t==='line'){x.beginPath();x.moveTo(s.a[0],s.a[1]);x.lineTo(s.b[0],s.b[1]);x.stroke();}
+  else if(s.t==='arrow'){x.beginPath();x.moveTo(s.a[0],s.a[1]);x.lineTo(s.b[0],s.b[1]);x.stroke();head(s.a[0],s.a[1],s.b[0],s.b[1]);}
+  else if(s.t==='cloud'){const x0=Math.min(s.a[0],s.b[0]),y0=Math.min(s.a[1],s.b[1]),x1=Math.max(s.a[0],s.b[0]),y1=Math.max(s.a[1],s.b[1]),r0=(7+2*(s.w||2))*u;
+    const P=[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]];x.beginPath();
+    for(let e=0;e<4;e++){const [ax,ay]=P[e],[bx,by]=P[e+1],len=Math.hypot(bx-ax,by-ay);if(len<1)continue;const n=Math.max(1,Math.round(len/(2*r0))),st=len/n,an=Math.atan2(by-ay,bx-ax);
+      for(let k=0;k<n;k++){const cx=ax+(k+.5)*st*Math.cos(an),cy=ay+(k+.5)*st*Math.sin(an);x.arc(cx,cy,st/2,an+Math.PI,an,false);}}
+    x.stroke();}
+  else if(s.t==='tick'||s.t==='cross'||s.t==='ask'){const z=(16+7*(s.w||2))*u,[px,py]=s.a;x.lineWidth=Math.max(3*u,z/7);x.beginPath();
+    if(s.t==='tick'){x.moveTo(px-z*.5,py);x.lineTo(px-z*.12,py+z*.4);x.lineTo(px+z*.55,py-z*.45);x.stroke();}
+    else if(s.t==='cross'){x.moveTo(px-z*.42,py-z*.42);x.lineTo(px+z*.42,py+z*.42);x.moveTo(px+z*.42,py-z*.42);x.lineTo(px-z*.42,py+z*.42);x.stroke();}
+    else{x.lineWidth=Math.max(2*u,z/10);x.arc(px,py,z*.55,0,Math.PI*2);x.stroke();x.font=`700 ${z*.75}px system-ui,-apple-system,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('?',px,py+z*.04);}}
+  else if(s.t==='text'||s.t==='callout'){const m=mkTxtLay(x,s),[tx,ty]=mkTxtAt(s),boxed=s.bg||s.t==='callout';
+    if(s.t==='callout'){const cx=Math.max(tx-m.pad,Math.min(s.a[0],tx+m.w+m.pad)),cy=Math.max(ty-m.pad,Math.min(s.a[1],ty+m.h+m.pad));   // the arrow starts at the note's nearest edge
+      x.lineWidth=1.6*2*u;x.beginPath();x.moveTo(cx,cy);x.lineTo(s.a[0],s.a[1]);x.stroke();if(Math.hypot(s.a[0]-cx,s.a[1]-cy)>4*u)head(cx,cy,s.a[0],s.a[1]);}
+    if(boxed){x.fillStyle=s.c==='#ffffff'?'#111827':'#ffffff';x.globalAlpha=.94;x.fillRect(tx-m.pad,ty-m.pad,m.w+2*m.pad,m.h+m.pad*1.4);x.globalAlpha=1;x.lineWidth=Math.max(1.5*u,m.fs/14);x.strokeStyle=s.c;x.strokeRect(tx-m.pad,ty-m.pad,m.w+2*m.pad,m.h+m.pad*1.4);x.fillStyle=s.c;}
+    x.font=`600 ${m.fs}px system-ui,-apple-system,sans-serif`;x.textBaseline='top';x.lineWidth=m.fs/6;x.strokeStyle=s.c==='#ffffff'?'#111827':'#ffffff';
+    m.L.forEach((ln,i)=>{if(!boxed)x.strokeText(ln,tx,ty+i*m.fs*1.2);x.fillText(ln,tx,ty+i*m.fs*1.2);});}
   x.restore();}
-function mkDraw(){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const x=cv.getContext('2d');x.drawImage(MK.img,0,0);MK.shapes.forEach(s=>mkShape(x,s));if(MK.draw)mkShape(x,MK.draw);}
+/* the area a mark covers [x0,y0,x1,y1] (drawing pixels) */
+function mkBox(s){const cv=document.getElementById('mkCv');
+  if(s.t==='pen'||s.t==='hl'){const xs=s.p.map(p=>p[0]),ys=s.p.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];}
+  if(s.t==='tick'||s.t==='cross'||s.t==='ask'){const z=(16+7*(s.w||2))*mkU()*.6;return [s.a[0]-z,s.a[1]-z,s.a[0]+z,s.a[1]+z];}
+  if(s.t==='text'||s.t==='callout'){const m=mkTxtLay(cv.getContext('2d'),s),[tx,ty]=mkTxtAt(s),r=[tx-m.pad,ty-m.pad,tx+m.w+m.pad,ty+m.h+m.pad];
+    return s.t==='callout'?[Math.min(r[0],s.a[0]),Math.min(r[1],s.a[1]),Math.max(r[2],s.a[0]),Math.max(r[3],s.a[1])]:r;}
+  return [Math.min(s.a[0],s.b[0]),Math.min(s.a[1],s.b[1]),Math.max(s.a[0],s.b[0]),Math.max(s.a[1],s.b[1])];}
+const mkSeg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);};
+/* the top mark under a point (lines by their stroke, boxes by their outline, text / stamps by their area) */
+function mkHit(p){const tol=12*mkU()/Math.max(1,MK.zoom*.75);
+  for(let i=MK.shapes.length-1;i>=0;i--){const s=MK.shapes[i];
+    if(s.t==='pen'||s.t==='hl'){const w=s.t==='hl'?tol*2:tol;for(let j=0;j<s.p.length;j++)if(mkSeg(p,s.p[j],s.p[Math.max(0,j-1)])<w)return i;continue;}
+    if(s.t==='line'||s.t==='arrow'){if(mkSeg(p,s.a,s.b)<tol)return i;continue;}
+    if(s.t==='callout'&&mkSeg(p,s.a,s.b)<tol)return i;
+    const [x0,y0,x1,y1]=s.t==='callout'?(()=>{const m=mkTxtLay(document.getElementById('mkCv').getContext('2d'),s);return [s.b[0]-m.pad,s.b[1]-m.pad,s.b[0]+m.w+m.pad,s.b[1]+m.h+m.pad];})():mkBox(s);
+    const inside=p[0]>=x0-tol&&p[0]<=x1+tol&&p[1]>=y0-tol&&p[1]<=y1+tol;if(!inside)continue;
+    if(s.t==='box'||s.t==='ring'||s.t==='cloud'){if(Math.min(Math.abs(p[0]-x0),Math.abs(p[0]-x1),Math.abs(p[1]-y0),Math.abs(p[1]-y1))<tol*1.5)return i;continue;}
+    return i;}
+  return -1;}
+/* → drawings: mkMove */
+function mkDraw(){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const x=cv.getContext('2d');x.drawImage(MK.img,0,0);MK.shapes.forEach(s=>mkShape(x,s));if(MK.draw)mkShape(x,MK.draw);
+  const s=MK.shapes[MK.sel];if(s){const [x0,y0,x1,y1]=mkBox(s),u=mkU(),g=6*u;x.save();x.setLineDash([6*u,4*u]);x.lineWidth=1.5*u;x.strokeStyle='#2563eb';x.strokeRect(x0-g,y0-g,x1-x0+2*g,y1-y0+2*g);x.restore();}}
+function mkPush(){MK.hist.push(JSON.stringify(MK.shapes));if(MK.hist.length>150)MK.hist.shift();MK.redo=[];}
+function mkUndo(){mkWrClose();if(!MK.hist.length)return;MK.redo.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.hist.pop());MK.sel=-1;mkTools();mkDraw();}
+function mkRedo(){mkWrClose();if(!MK.redo.length)return;MK.hist.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.redo.pop());MK.sel=-1;mkTools();mkDraw();}
+/* → drawings: mkDel */
 function mkPt(e){const cv=document.getElementById('mkCv'),r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+/* the writing box: new text, a note with an arrow, or editing a text already on the drawing */
+function mkWrOpen(o){MK.wr=o;const s=o.i!=null?MK.shapes[o.i]:null;if(s){MK.fs=s.fs||MK.fs;MK.bg=!!s.bg;}
+  const w=document.getElementById('mkWr'),t=document.getElementById('mkWrT');if(!w||!t)return;w.hidden=false;t.value=s?s.s:'';t.style.color=s?s.c:MK.color;
+  document.getElementById('mkWrBg').checked=s?!!s.bg:(o.callout?true:MK.bg);mkTools();mkFit();t.focus();setTimeout(()=>{if(document.activeElement!==t)t.focus();},60);}
+function mkWrClose(){const w=document.getElementById('mkWr');if(w)w.hidden=true;MK.wr=null;mkFit();}
+function mkWrOk(){const o=MK.wr,t=document.getElementById('mkWrT');if(!o||!t)return;const v=t.value.replace(/\s+$/,''),bg=document.getElementById('mkWrBg').checked;
+  if(o.i!=null){const s=MK.shapes[o.i];if(s){mkPush();if(!v.trim()){MK.shapes.splice(o.i,1);MK.sel=-1;}else Object.assign(s,{s:v,fs:MK.fs,bg,c:o.c||s.c});}}
+  else if(v.trim()){mkPush();MK.shapes.push(o.callout?{t:'callout',c:MK.color,w:MK.size,a:o.a,b:o.b,s:v,fs:MK.fs,bg:true}:{t:'text',c:MK.color,w:MK.size,a:o.a,s:v,fs:MK.fs,bg});}
+  {const t2=o.i!=null?MK.shapes[o.i]:MK.shapes[MK.shapes.length-1];if(mkIsTxt(t2))mkKeepIn(t2);}
+  mkWrClose();mkTools();mkDraw();}
+/* text that would run off the drawing is moved back inside */
+function mkKeepIn(s){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const m=mkTxtLay(cv.getContext('2d'),s),o=mkTxtAt(s);
+  o[0]=Math.max(m.pad,Math.min(o[0],MK.img.width-m.pad-m.w));o[1]=Math.max(m.pad,Math.min(o[1],MK.img.height-m.pad-m.h));}
+const mkIsTxt=s=>s&&(s.t==='text'||s.t==='callout');
 document.addEventListener('pointerdown',e=>{if(e.target.id!=='mkCv'||MK.tool==='hand')return;e.preventDefault();const p=mkPt(e);
-  if(MK.tool==='text'){mkTextAt(p,e);return;}
-  try{e.target.setPointerCapture(e.pointerId);}catch(_){}MK.draw=MK.tool==='pen'||MK.tool==='hl'?{t:MK.tool,c:MK.color,w:MK.size,p:[p]}:{t:MK.tool,c:MK.color,w:MK.size,a:p,b:p};mkDraw();});
-document.addEventListener('pointermove',e=>{if(!MK.draw||e.target.id!=='mkCv')return;e.preventDefault();const p=mkPt(e);if(MK.draw.p)MK.draw.p.push(p);else MK.draw.b=p;mkDraw();});
-const mkEnd=()=>{if(!MK.draw)return;const s=MK.draw;MK.draw=null;if(s.p||Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])>3)MK.shapes.push(s);mkDraw();};
+  if(MK.wr){mkWrOk();if(MK.tool==='text')return;}
+  const T=MK.tool;
+  if(T==='text'){mkWrOpen({a:p});return;}
+  if(T==='tick'||T==='cross'||T==='ask'){mkPush();MK.shapes.push({t:T,c:MK.color,w:MK.size,a:p});mkDraw();return;}
+  if(T==='erase'){MK.erasing=true;MK.ersnap=JSON.stringify(MK.shapes);MK.erased=0;const i=mkHit(p);if(i>=0){MK.shapes.splice(i,1);MK.erased++;MK.sel=-1;mkDraw();}try{e.target.setPointerCapture(e.pointerId);}catch(_){}return;}
+  if(T==='sel'){const i=mkHit(p);if(i<0){MK.sel=-1;mkTools();mkDraw();return;}
+    if(i===MK.sel&&mkIsTxt(MK.shapes[i])&&Date.now()-(MK.selAt||0)>250){MK.drag={i,last:p,snap:JSON.stringify(MK.shapes),moved:false,edit:true};}
+    else{MK.sel=i;MK.selAt=Date.now();MK.drag={i,last:p,snap:JSON.stringify(MK.shapes),moved:false};mkTools();mkDraw();}
+    try{e.target.setPointerCapture(e.pointerId);}catch(_){}return;}
+  try{e.target.setPointerCapture(e.pointerId);}catch(_){}MK.draw=T==='pen'||T==='hl'?{t:T,c:MK.color,w:MK.size,p:[p]}:{t:T,c:MK.color,w:MK.size,a:p,b:p};mkDraw();});
+document.addEventListener('pointermove',e=>{if(e.target.id!=='mkCv')return;
+  if(MK.erasing){e.preventDefault();const i=mkHit(mkPt(e));if(i>=0){MK.shapes.splice(i,1);MK.erased++;mkDraw();}return;}
+  if(MK.drag){e.preventDefault();const p=mkPt(e),d=MK.drag,s=MK.shapes[d.i];if(!s)return;const dx=p[0]-d.last[0],dy=p[1]-d.last[1];if(!d.moved&&Math.hypot(dx,dy)<3*mkU())return;d.moved=true;d.last=p;mkMove(s,dx,dy);mkDraw();return;}
+  if(!MK.draw)return;e.preventDefault();const p=mkPt(e);if(MK.draw.p)MK.draw.p.push(p);else MK.draw.b=p;mkDraw();});
+const mkEnd=()=>{
+  if(MK.erasing){MK.erasing=false;if(MK.erased){MK.hist.push(MK.ersnap);MK.redo=[];}mkTools();return;}
+  if(MK.drag){const d=MK.drag;MK.drag=null;if(d.moved){MK.hist.push(d.snap);MK.redo=[];}else if(d.edit)mkWrOpen({i:d.i});mkDraw();return;}
+  if(!MK.draw)return;const s=MK.draw;MK.draw=null;const big=s.p||Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])>3;
+  if(s.t==='callout'){if(Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])<12*mkU())s.b=[s.a[0]+40*mkU(),s.a[1]-30*mkU()];mkDraw();mkWrOpen({callout:true,a:s.a,b:s.b});return;}
+  if(big){mkPush();MK.shapes.push(s);}mkDraw();};
 document.addEventListener('pointerup',mkEnd);document.addEventListener('pointercancel',mkEnd);
-/* → drawings: mkTextAt */
-/* → drawings: mkTextDone */
-document.addEventListener('keydown',e=>{if(e.target.id==='mkTxt'){if(e.key==='Enter'){e.preventDefault();mkTextDone();}if(e.key==='Escape'){e.target.hidden=true;}return;}
-  if(document.querySelector('.mk')&&(e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();MK.shapes.pop();mkDraw();}});
-document.addEventListener('focusout',e=>{if(e.target.id==='mkTxt')setTimeout(mkTextDone,0);});
+document.addEventListener('keydown',e=>{if(!document.querySelector('.mk'))return;
+  if(e.target.id==='mkWrT'){if(e.key==='Escape'){e.preventDefault();mkWrClose();}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();mkWrOk();}return;}
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?mkRedo():mkUndo();}
+  else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();mkRedo();}
+  else if((e.key==='Delete'||e.key==='Backspace')&&MK.sel>=0){e.preventDefault();mkDel();}
+  else if(e.key==='Escape'&&MK.sel>=0){MK.sel=-1;mkTools();mkDraw();}});
 window.addEventListener('resize',()=>{if(document.getElementById('mkCv'))mkFit();});
-/* → drawings: mkTools */
+function mkTools(){const s=MK.shapes[MK.sel];
+  document.querySelectorAll('[data-mktool]').forEach(b=>b.classList.toggle('pri',b.dataset.mktool===MK.tool));
+  const c=s?s.c:MK.color,w=s&&s.w?s.w:MK.size;document.querySelectorAll('[data-mkcol]').forEach(b=>b.classList.toggle('on',b.dataset.mkcol===c));
+  document.querySelectorAll('[data-mksz]').forEach(b=>b.classList.toggle('pri',+b.dataset.mksz===w));
+  document.querySelectorAll('[data-mkfs]').forEach(b=>b.classList.toggle('pri',b.dataset.mkfs===MK.fs));
+  const del=document.querySelector('[data-mkdel]'),ed=document.querySelector('[data-mkedit]');if(del)del.hidden=!s;if(ed)ed.hidden=!mkIsTxt(s);
+  const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;mkFit();}
 /* → drawings: mkSave */
+/* → drawings: mkClose */
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
+  if((b=e.target.closest('#mkForm button[name=go]')))MK.go=b.value;
   if((b=e.target.closest('[data-apgo]'))){const [id,st]=b.dataset.apgo.split('|');apDialog(id,'go',+st);return;}
   if((b=e.target.closest('[data-apback]'))){apDialog(b.dataset.apback,'back');return;}
   if((b=e.target.closest('[data-mkup]'))){mkOpen(b.dataset.mkup);return;}
-  if((b=e.target.closest('[data-mkx]'))){if(MK.shapes.length&&!MK.okClose){MK.okClose=true;toast('Marks not saved — tap ✕ again to close without saving');setTimeout(()=>MK.okClose=false,4000);return;}MK.okClose=false;MK.shapes=[];closeLayer();return;}
-  if((b=e.target.closest('[data-mktool]'))){mkTextDone();MK.tool=b.dataset.mktool;mkTools();return;}
-  if((b=e.target.closest('[data-mkcol]'))){MK.color=b.dataset.mkcol;mkTools();return;}
-  if((b=e.target.closest('[data-mksz]'))){MK.size=+b.dataset.mksz;mkTools();return;}
-  if((b=e.target.closest('[data-mkundo]'))){MK.shapes.pop();mkDraw();return;}
-  if((b=e.target.closest('[data-mkclear]'))){MK.shapes=[];mkDraw();return;}
-  if((b=e.target.closest('[data-mkz]'))){MK.zoom=Math.max(1,Math.min(6,MK.zoom*(+b.dataset.mkz>0?1.5:1/1.5)));if(MK.zoom>1&&MK.tool!=='hand')toast('Use ✋ Move to scroll around');mkFit();return;}
+  if((b=e.target.closest('[data-mkx]'))){mkClose();return;}
+  if((b=e.target.closest('[data-mktool]'))){if(MK.wr)mkWrOk();MK.tool=b.dataset.mktool;if(MK.tool!=='sel'){MK.sel=-1;mkDraw();}mkTools();return;}
+  if((b=e.target.closest('[data-mkcol]'))){MK.color=b.dataset.mkcol;const s=MK.shapes[MK.sel];if(s&&s.c!==MK.color){mkPush();s.c=MK.color;mkDraw();}
+    const t=document.getElementById('mkWrT');if(t&&MK.wr){t.style.color=MK.color;MK.wr.c=MK.color;}mkTools();return;}
+  if((b=e.target.closest('[data-mksz]'))){MK.size=+b.dataset.mksz;const s=MK.shapes[MK.sel];if(s&&!mkIsTxt(s)&&s.w!==MK.size){mkPush();s.w=MK.size;mkDraw();}mkTools();return;}
+  if((b=e.target.closest('[data-mkfs]'))){MK.fs=b.dataset.mkfs;mkTools();const t=document.getElementById('mkWrT');if(t)t.focus();return;}
+  if((b=e.target.closest('[data-mkwr]'))){b.dataset.mkwr==='ok'?mkWrOk():mkWrClose();return;}
+  if((b=e.target.closest('[data-mkundo]'))){mkUndo();return;}
+  if((b=e.target.closest('[data-mkredo]'))){mkRedo();return;}
+  if((b=e.target.closest('[data-mkdel]'))){mkDel();return;}
+  if((b=e.target.closest('[data-mkedit]'))){if(mkIsTxt(MK.shapes[MK.sel]))mkWrOpen({i:MK.sel});return;}
+  if((b=e.target.closest('[data-mkclear]'))){if(!MK.shapes.length)return;mkPush();MK.shapes=[];MK.sel=-1;mkWrClose();mkTools();mkDraw();toast('Cleared — Undo brings the marks back');return;}
+  if((b=e.target.closest('[data-mkz]'))){MK.zoom=Math.max(1,Math.min(6,MK.zoom*(+b.dataset.mkz>0?1.5:1/1.5)));if(MK.zoom>1&&MK.tool!=='hand')toast('Use ✋ to move around the drawing');mkFit();return;}
   if((b=e.target.closest('[data-mkpg]'))){mkPage(MK.page+ +b.dataset.mkpg);return;}
 },true);
+document.addEventListener('input',e=>{if(e.target&&e.target.closest&&e.target.closest('#mkForm')&&e.target.tagName==='TEXTAREA'){const t=e.target;t.style.height='auto';t.style.height=Math.min(120,t.scrollHeight+2)+'px';}});
 document.addEventListener('submit',e=>{const f=e.target;
-  if(f.id==='apForm'){e.preventDefault();const t=(f.elements.t.value||'').trim();if(f.dataset.kind==='back'&&!t){toast('Write what needs to change');return;}apSave(f.dataset.id,f.dataset.kind,+f.dataset.st,t,f.elements.wa.checked,!!(f.elements.rel&&f.elements.rel.checked),f.elements.files?f.elements.files.files:null);return;}
-  if(f.id==='mkForm'){e.preventDefault();mkSave((e.submitter&&e.submitter.value)==='share',(f.elements.t.value||'').trim());}},true);
+  if(f.id==='apForm'){e.preventDefault();const t=(f.elements.t.value||'').trim();if(f.dataset.kind==='back'&&!t){toast('Write what needs to change');return;}
+    const btn=f.querySelector('.btn.warn,.btn.pri');if(btn)btn.disabled=true;
+    apSave(f.dataset.id,f.dataset.kind,+f.dataset.st,t,f.elements.wa.checked,!!(f.elements.rel&&f.elements.rel.checked)).then(ok=>{if(!ok&&btn&&btn.isConnected)btn.disabled=false;},()=>{if(btn&&btn.isConnected)btn.disabled=false;});return;}
+  if(f.id==='mkForm'){e.preventDefault();mkSave((e.submitter&&e.submitter.value)||MK.go||'save',(f.elements.t.value||'').trim());}},true);
 
 /* ================= Staff work time (AutoCAD, SketchUp, Revit…) =================
  * The BuildMitr Windows app records, on office PCs, which program is in front and whether the PC is in use
@@ -5784,14 +5936,18 @@ function vMyDay(){
     .filter(x=>x.status!=='Completed'&&x.status!=='Resolved'&&x.status!=='For review'&&!x.done);
   const inRev=[...(D.tasks||[]).filter(x=>isWho(x,ME.id)&&x.status==='For review').map(x=>({...x,src:'tasks'})),...(D.dtasks||[]).filter(x=>isWho(x,ME.id)&&x.status==='For review').map(x=>({...x,src:'dtasks'}))];
   const dueOf=x=>x.due||x.start||'';const ov=mine.filter(x=>dueOf(x)&&dueOf(x)<d0),td=mine.filter(x=>!dueOf(x)||(x.start||d0)<=d0&&dueOf(x)>=d0),up=mine.filter(x=>!ov.includes(x)&&!td.includes(x));
-  const doneToday=[...(D.ptask||[]).filter(x=>x.user===ME.id&&x.done&&String(x.doneAt||'').startsWith(d0)),...calMine(d0).filter(x=>x.done)];
-  const trow=x=>`<div class="md-task ${dueOf(x)&&dueOf(x)<d0?'ov':''}">${x.src==='ptask'?`<input type="checkbox" data-mdpt="${esc(x.id)}" aria-label="Done">`:x.src==='cal'?`<input type="checkbox" data-mdcal="${esc(x.id)}" aria-label="Done">`:`<span class="pill p-grey">${x.src==='dtasks'?'Design':'Site'}</span>`}<div style="flex:1;min-width:0"><b>${x.first?'⭐ ':''}${esc(x.title)}</b>${trBadge(x)}${(x.chk||[]).length?`<div class="qt-chk">${x.chk.map((c,i)=>`<label><input type="checkbox" data-qtchk="${x.src}|${esc(x.id)}|${i}" ${c.done?'checked':''}> ${esc(c.t)}</label>`).join('')}<span class="code">${x.chk.filter(c=>c.done).length}/${x.chk.length}</span></div>`:''}${(x.files||[]).length&&x.src!=='cal'?`<div class="dl-files">${x.files.map(f=>`<span class="dl-f"><a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico(fileIco(f))}${esc(f.name)}</a></span>`).join('')}</div>`:''}<div class="code">${x.src==='tasks'||x.src==='dtasks'?(x.src==='dtasks'&&x.disc?esc(secOf(x))+' · ':'')+(x.by&&x.by!==ME.id?'Assigned by '+esc(pnm(x.by))+' · ':''):''}${x.src==='cal'?(calPn(x)?esc(calPn(x))+' · ':'')+esc(x.kind||'')+' · ':x.project?esc(pname(x.project))+' · ':''}${dueOf(x)?(dueOf(x)<d0?'Overdue · ':'Due ')+fd(dueOf(x)):'No date'}${x.src!=='ptask'&&x.progress?' · '+x.progress+'%':''}</div></div>
+  const dToday=x=>{const v=x.doneAt;if(!v)return false;return typeof v==='number'?isoD(new Date(v))===d0:String(v).startsWith(d0);};
+  const doneSch=[...(D.tasks||[]).filter(x=>isWho(x,ME.id)&&trIsDone('tasks',x)&&dToday(x)).map(x=>({...x,src:'tasks'})),...(D.dtasks||[]).filter(x=>isWho(x,ME.id)&&trIsDone('dtasks',x)&&dToday(x)).map(x=>({...x,src:'dtasks'}))].filter(x=>!calShown(x));
+  const doneToday=[...(D.ptask||[]).filter(x=>x.user===ME.id&&x.done&&String(x.doneAt||'').startsWith(d0)),...calMine(d0).filter(x=>x.done),...doneSch];
+  const doneRows=[...calMine(d0).filter(x=>x.done).map(x=>`<div class="md-task md-done"><input type="checkbox" data-mdcal="${esc(x.id)}" checked aria-label="Done — untick to open it again"><div style="flex:1;min-width:0"><b>${esc(x.title)}</b><div class="code">${x.project?esc(pname(x.project)):''}</div></div></div>`),
+    ...doneSch.map(x=>`<div class="md-task md-done">${trTickBox(x.src,x)}<div style="flex:1;min-width:0"><b>${esc(x.title)}</b><div class="code">${x.src==='dtasks'?'Design':'Site'}${x.project?' · '+esc(pname(x.project)):''}${x.status==='For review'?' · with '+esc(pnm(x.by))+' for review':''}</div></div></div>`)];
+  const trow=x=>`<div class="md-task ${dueOf(x)&&dueOf(x)<d0?'ov':''}">${x.src==='ptask'?`<input type="checkbox" data-mdpt="${esc(x.id)}" aria-label="Done">`:x.src==='cal'?`<input type="checkbox" data-mdcal="${esc(x.id)}" aria-label="Done">`:`${trTickBox(x.src,x)}<span class="pill p-grey">${x.src==='dtasks'?'Design':'Site'}</span>`}<div style="flex:1;min-width:0"><b>${x.first?'⭐ ':''}${esc(x.title)}</b>${trBadge(x)}${(x.chk||[]).length?`<div class="qt-chk">${x.chk.map((c,i)=>`<label><input type="checkbox" data-qtchk="${x.src}|${esc(x.id)}|${i}" ${c.done?'checked':''}> ${esc(c.t)}</label>`).join('')}<span class="code">${x.chk.filter(c=>c.done).length}/${x.chk.length}</span></div>`:''}${(x.files||[]).length&&x.src!=='cal'?`<div class="dl-files">${x.files.map(f=>`<span class="dl-f"><a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico(fileIco(f))}${esc(f.name)}</a></span>`).join('')}</div>`:''}<div class="code">${x.src==='tasks'||x.src==='dtasks'?(x.src==='dtasks'&&x.disc?esc(secOf(x))+' · ':'')+(x.by&&x.by!==ME.id?'Assigned by '+esc(pnm(x.by))+' · ':''):''}${x.src==='cal'?(calPn(x)?esc(calPn(x))+' · ':'')+esc(x.kind||'')+' · ':x.project?esc(pname(x.project))+' · ':''}${dueOf(x)?(dueOf(x)<d0?'Overdue · ':'Due ')+fd(dueOf(x)):'No date'}${x.src!=='ptask'&&x.progress?' · '+x.progress+'%':''}</div></div>
     ${x.src!=='ptask'&&(x.project||x.src!=='cal')?`<button type="button" class="btn sm" data-fin="${x.src==='cal'?'cal|'+esc(x.cid)+'|'+esc(x.date):x.src+'|'+esc(x.id)+'|'}" title="Upload the finished file into the Drawings library and mark this done">${ico('upload')}<span>${x.status==='Changes requested'?'Upload corrected file':'Upload & finish'}</span></button>`:''}${x.src==='tasks'||x.src==='dtasks'?`${A&&trCanWrite(x.src,x)?trCamBtn(x.src,x.id):''}<button type="button" class="btn sm ghost" data-tropen="${x.src}|${esc(x.id)}" title="Details, history and comments">${ico('message-square')}<span>Details</span></button>`:''}
     ${x.src==='cal'?`<button type="button" class="btn sm" data-go="calendar" data-calday="${esc(x.date)}">${x.time?esc(x.time):'Calendar'}</button>`:x.src==='ptask'?`<button type="button" class="btn sm ghost" data-mdptdel="${esc(x.id)}" aria-label="Remove">${ico('x')}</button>`:`<button type="button" class="btn sm" data-go="${x.src==='dtasks'?'designsched':'schedule'}" ${x.project?`data-pid="${esc(x.project)}"`:''} data-mopen>Open</button>`}</div>`;
   const srt=xs=>[...xs].sort((a,b)=>(b.status==='Changes requested'?1:0)-(a.status==='Changes requested'?1:0)||(b.first?1:0)-(a.first?1:0)||String(dueOf(a)||'9999').localeCompare(String(dueOf(b)||'9999')));
   const grp=(n,xs)=>xs.length?`<div class="md-g">${n} · ${xs.length}</div>${srt(xs).map(trow).join('')}`:'';
   let work=`<div class="box"><div class="box-h">${ico('list-checks')}<h2>Today's work</h2><span class="code">${doneToday.length}/${doneToday.length+td.length+ov.length} done</span></div>
-    ${grp('Overdue',ov)}${grp('Today',td)}${grp('Coming up',up.slice(0,6))}${inRev.length?`<div class="md-g">Sent for review · ${inRev.length}</div>${inRev.map(x=>`<div class="md-task"><div style="flex:1;min-width:0"><b>${esc(x.title)}</b>${trBadge(x)}<div class="code">${x.project?esc(pname(x.project))+' · ':''}${x.doneFile?esc(x.doneFile):''}</div></div><button type="button" class="btn sm ghost" data-tropen="${x.src}|${esc(x.id)}">Details</button></div>`).join('')}`:''}${!mine.length&&!inRev.length?'<div class="empty">Nothing assigned to you. Add your own tasks below.</div>':''}
+    ${grp('Overdue',ov)}${grp('Today',td)}${grp('Coming up',up.slice(0,6))}${doneRows.length?`<div class="md-g">Done today · ${doneRows.length}</div>${doneRows.join('')}`:''}${inRev.length?`<div class="md-g">Sent for review · ${inRev.length}</div>${inRev.map(x=>`<div class="md-task"><div style="flex:1;min-width:0"><b>${esc(x.title)}</b>${trBadge(x)}<div class="code">${x.project?esc(pname(x.project))+' · ':''}${x.doneFile?esc(x.doneFile):''}</div></div><button type="button" class="btn sm ghost" data-tropen="${x.src}|${esc(x.id)}">Details</button></div>`).join('')}`:''}${!mine.length&&!inRev.length?'<div class="empty">Nothing assigned to you. Add your own tasks below.</div>':''}
     ${MD.add?`<form id="mdAddForm" class="md-add"><input name="t" required placeholder="What do you need to do?" autofocus><input name="d" type="date" value="${d0}"><select name="p"><option value="">No project</option>${PJ().map(p=>`<option value="${p.id}">${esc(pname(p.id))}</option>`).join('')}</select><button class="btn sm pri">Add</button><button type="button" class="btn sm ghost" data-mdadd="0">Cancel</button></form>`
      :`<div class="srow"><button type="button" class="btn sm" data-mdadd="1">${ico('plus')}<span>Add a task</span></button></div>`}</div>`;
   work+=postsMine();
@@ -5954,13 +6110,15 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||t.name!=='project
   const who=new Set([...f.querySelectorAll('input[name=who]:checked')].map(x=>x.value));box.innerHTML=calPplHtml(t.value,who);calShpNote();});
 function calShpNote(){const f=document.getElementById('calForm');if(!f)return;const n=f.querySelector('#calShp');if(!n)return;const pid=f.elements.project.value,co=shpCompanies(pid),sel0=f.querySelector('[name=forOrg]'),cur=sel0?sel0.value:(f.dataset.forg||'');
   n.innerHTML=co.length?`<label class="code" style="display:flex;gap:6px;align-items:center">Company doing this<select name="forOrg" aria-label="Company doing this"><option value="">— not set</option>${co.map(([o,nn])=>`<option value="${esc(o)}" ${cur===o?'selected':''}>${esc(nn)}</option>`).join('')}</select></label><span class="code">Give it to the other company here — it goes to them as a task and their admin picks their person.</span>`:'';}
-const calDone=(cid,date,uid)=>(D.caldone||[]).find(x=>x.id===`${uid||ME.id}_${cid}_${date}`);
+const calFinOf=cid=>{const c=(D.cal||[]).find(x=>x.id===cid);return c&&!c.repeat&&c.fin?c.fin:null;};   // one-time work ticked finished by anyone on it = done for all
+const calDone=(cid,date,uid)=>{const c=(D.cal||[]).find(x=>x.id===cid);if(c&&!c.repeat&&c.fin)return c.fin;const r=(D.caldone||[]).find(x=>x.id===`${uid||ME.id}_${cid}_${date}`);
+  return r&&!(c&&!c.repeat&&c.unfin&&(+r.at||0)<c.unfin)?r:null;};   // one-time work un-ticked by someone: the earlier ticks no longer count
 const ymOf=d=>d.slice(0,7);
 function calAddM(ym,k){const [y,m]=ym.split('-').map(Number);const d=new Date(y,m-1+k,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
 const dimOf=(y,m)=>new Date(y,m,0).getDate();
 /* is one scheduled work on this date? */
 function calOn(c,d){
-  if(!c||!c.start||d<c.start)return false;if(c.until&&d>c.until)return false;if((c.skip||[]).includes(d))return false;
+  if(!c||!c.start||d<c.start)return false;if(c.fin&&!c.repeat&&c.fin.date&&d>c.fin.date)return false;if(c.until&&d>c.until)return false;if((c.skip||[]).includes(d))return false;   // one-time work ticked finished early is not shown on the days after
   const r=c.repeat||'';if(!r)return d<=(c.end&&c.end>=c.start?c.end:c.start);
   const a=dOf(c.start),b=dOf(d);
   if(r==='daily')return true;
@@ -6028,7 +6186,8 @@ function calDay(d){
   const busy=Object.entries(load).filter(([,k])=>k>=4);
   const row=x=>{const c=x.c,mine=x.src==='cal'&&x.who.includes(ME.id),dn=mine&&calDone(x.id,d);
     const doneN=x.src==='cal'?x.who.filter(u=>calDone(x.id,d,u)).length:0;
-    return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${dn?'checked':''} aria-label="Done">`:`<span class="cal-bar-c"></span>`}
+    const st=x.src!=='cal'?trRec(x.src,x.id):null;
+    return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${dn?'checked':''} aria-label="Done">`:st&&trTickable(x.src,st)?trTickBox(x.src,st):`<span class="cal-bar-c"></span>`}
       <div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}</b>
       <div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${c&&c.repeat?' · '+esc((CAL_REP.find(r=>r[0]===c.repeat)||[])[1]||''):''}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')+(onLeave(u,d)?' (on leave)':'')).join(', '):''}${x.src==='cal'&&x.who.length>1?` · ${doneN}/${x.who.length} done`:''}</div>
       ${c&&c.notes?`<div class="code" style="white-space:pre-wrap">${esc(c.notes)}</div>`:''}${c&&(c.files||[]).length?`<div class="dl-files">${c.files.map(f=>`<span class="dl-f"><a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico(fileIco(f))}${esc(f.name)}</a></span>`).join('')}</div>`:''}</div>
@@ -6049,7 +6208,7 @@ function calList(){
   const a=CAL.sel||today(),b=(()=>{const d=dOf(a);d.setDate(d.getDate()+59);return isoD(d);})();
   const xs=calItems(a,b).filter(x=>x.src==='cal'||x.first),by={};xs.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
   const ds=Object.keys(by).sort();
-  return `<div class="srow"><label class="code" style="display:flex;gap:6px;align-items:center">Sort each day<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div><div class="cal-list">${ds.length?ds.map(d=>`<div class="md-g">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}))}</div>${calSortRows(by[d],x=>{const mine=x.src==='cal'&&x.who.includes(ME.id),c=x.c;return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${calDone(x.id,d)?'checked':''} aria-label="Done">`:'<span class="cal-bar-c"></span>'}<div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}${x.src!=='cal'?' <span class="pill p-grey">starts</span>':''}</b><div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')).join(', '):''}</div></div>
+  return `<div class="srow"><label class="code" style="display:flex;gap:6px;align-items:center">Sort each day<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div><div class="cal-list">${ds.length?ds.map(d=>`<div class="md-g">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}))}</div>${calSortRows(by[d],x=>{const mine=x.src==='cal'&&x.who.includes(ME.id),c=x.c,st=x.src!=='cal'?trRec(x.src,x.id):null;return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${calDone(x.id,d)?'checked':''} aria-label="Done">`:st&&trTickable(x.src,st)?trTickBox(x.src,st):'<span class="cal-bar-c"></span>'}<div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}${x.src!=='cal'?' <span class="pill p-grey">starts</span>':''}</b><div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')).join(', '):''}</div></div>
       <div class="cal-act">${mine&&!calDone(x.id,d)&&x.project?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${x.src==='cal'&&calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}">Skip day</button>`:''}`:''}<button type="button" class="btn sm ghost" data-calday="${d}" data-calmode2="month">Day</button></div></div>`;})}`).join(''):`<div class="empty">Nothing in the next 60 days.</div>`}</div>`;}
 /* ================= Ready-made project templates for each kind of company =================
    A new project can start from a template: a construction schedule (construction companies), a design schedule
@@ -6204,8 +6363,15 @@ function calIcs(){const d0=today(),xs=(D.cal||[]).filter(c=>(c.who||[]).includes
 {const _ca=computeAlerts;computeAlerts=function(){const A_=_ca();try{if(canView('calendar'))calMine(today()).filter(x=>!x.done&&projLive(x.project)).forEach(x=>A_.push({sev:'med',txt:`Today: ${x.title}${x.project?' ('+pname(x.project)+')':''}`,view:canView('myday')?'myday':'calendar',pid:x.project}));}catch(_){}return A_;};}
 
 async function calTick(cid,d,on){const c=(D.cal||[]).find(x=>x.id===cid);if(!c)return;const id=`${ME.id}_${cid}_${d}`;
-  if(on)await write(()=>db.doc('caldone/'+id).set({user:ME.id,cal:cid,date:d,own:c.by||'',title:c.title,at:Date.now()}),'Done ✓');
-  else await write(()=>db.doc('caldone/'+id).delete(),null);render();calTaskDone(cid,ME.id,on);}
+  const once=!c.repeat,all=once&&((c.who||[]).length>1||(c.end&&c.end>c.start));   // one-time work: the tick finishes it for everyone on it, and it is not shown on the next days
+  const mineRec=(D.caldone||[]).find(x=>x.id===id);
+  if(on){await write(()=>db.doc('caldone/'+id).set({user:ME.id,cal:cid,date:d,own:c.by||'',title:c.title,at:Date.now()}),all?'Done ✓ — finished for everyone on it':'Done ✓');
+    if(once&&!c.fin&&await write(()=>db.doc('cal/'+cid).update({fin:{date:d}}),null))c.fin={by:ME.id,at:Date.now(),date:d};
+    calTaskDone(cid,ME.id,true);}   // my task shows completed at once (the server completes everyone's)
+  else{if(mineRec)await write(()=>db.doc('caldone/'+id).delete(),null);
+    if(once&&c.fin){if(await write(()=>db.doc('cal/'+cid).update({fin:null}),all?'Opened again for everyone on it':null)){delete c.fin;c.unfin=Date.now();}}
+    else calTaskDone(cid,ME.id,false);}
+  render();}
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset)return;
   if(t.dataset.calck){const [cid,d]=t.dataset.calck.split('|');calTick(cid,d,t.checked);return;}
   if(t.dataset.mdcal){const [cid,d]=t.dataset.mdcal.split('|');calTick(cid,d,t.checked);return;}
@@ -6647,6 +6813,22 @@ const trRec=(c,id)=>(D[c]||[]).find(x=>x.id===id);
 const trNeeds=t=>trOn()&&!!t&&!!t.who&&!!t.by&&t.by!==t.who&&!t.calId;   // given by someone else → they check it
 const trCanReview=t=>!!t&&ME&&(t.by===ME.id||actBoss());
 const trIsDone=(c,t)=>!!t&&t.status===TR_DONE(c);
+/* the tick box on a schedule activity (Tasks, My day, Calendar): done for everyone on it, even before its end date — it is not shown again on the next days.
+   Work given by someone else goes to them for review (as "Done (no file)" does); un-ticking opens it again as it was. */
+const trTickable=(c,t)=>(c==='tasks'||c==='dtasks')&&!!t&&!t.calId&&trCanWrite(c,t)&&(isWho(t,ME.id)||canEditView(c));
+const trTicked=(c,t)=>!!t&&(trIsDone(c,t)||t.status==='For review');
+const trTickBox=(c,t,cls)=>trTickable(c,t)?`<input type="checkbox" class="tr-tick ${cls||''}" data-trtick="${c}|${esc(t.id)}" ${trTicked(c,t)?'checked':''} aria-label="Done — finished for everyone on it" title="Done — finished for everyone on it">`:'';
+async function trTick(c,id,on,box){const t=trRec(c,id);if(!t)return;const now=Date.now(),d0=today();
+  if(on){if(trTicked(c,t))return;const rv=trNeeds(t)&&t.by!==ME.id&&isWho(t,ME.id),early=t.due&&t.due>d0?Math.round((dOf(t.due)-dOf(d0))/864e5):0;
+    const ok=await trPatch(c,id,{status:rv?'For review':TR_DONE(c),progress:100,doneAt:now,tickPre:{status:t.status||'Not started',progress:+t.progress||0},log:[...(t.log||[]),{k:'done',by:ME.id,at:now,t:'Ticked done'+(early?` — ${early} day${early>1?'s':''} early`:'')}]},
+      rv?`Sent to ${pnm(t.by)} for review`:whoAll(t).length>1?'Done ✓ — finished for everyone on it':'Done ✓');
+    if(!ok&&box)box.checked=false;}
+  else{if(!trTicked(c,t))return;if(t.status==='Completed'&&trNeeds(t)&&t.by!==ME.id&&!canEditView(c)){toast(`${pnm(t.by)} approved this — ask them to reopen it`);if(box)box.checked=true;return;}
+    const pre=t.tickPre||{status:'In progress',progress:Math.min(+t.progress||0,90)};
+    const ok=await trPatch(c,id,{status:pre.status==='Completed'||pre.status==='For review'?'In progress':pre.status,progress:Math.min(+pre.progress||0,90),doneAt:null,tickPre:null,log:[...(t.log||[]),{k:'reopen',by:ME.id,at:now,t:'Tick removed'}]},'Opened again');
+    if(!ok&&box)box.checked=true;}
+  render();}
+document.addEventListener('change',e=>{const i=e.target;if(i&&i.dataset&&i.dataset.trtick){const [c,id]=i.dataset.trtick.split('|');trTick(c,id,i.checked,i);}},true);
 const trGate=(c,t,st)=>t&&st===TR_DONE(c)&&t.status!==st&&t.who===ME.id&&!actBoss()&&trNeeds(t)?'For review':st;
 const trRel=()=>['Client','Site engineer','Supervisor'].includes(curRole());
 const trWhen=at=>{if(!at)return '';const d=new Date(at);return fd(new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10))+' '+d.toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'});};
@@ -6696,14 +6878,14 @@ async function trPatch(c,id,patch,msg){NTF.mine[c+'|'+id]=Date.now();const ok=aw
 
 /* ---------- the task page (history + actions) ---------- */
 const TRK={done:'finished it',back:'sent it back',ok:'approved it',note:'commented',reopen:'reopened it'};
-function trOpen(c,id,mode){const t=trRec(c,id);if(!t){toast('This task is no longer there');return;}
+function trOpen(c,id,mode,o){const t=trRec(c,id);if(!t){toast('This task is no longer there');return;}const sk='tr_'+c+'_'+id;if(mode==='back')sbaState(sk,!(o&&o.keep));
   const st=t.status||'Not started',done=trIsDone(c,t),rv=trCanReview(t),wk=isWho(t,ME.id),L=[...(t.log||[]),...(t.comments||[]).map(x=>({k:'note',byName:x.by,at:x.at,t:x.t}))].sort((a,b)=>(a.at||0)-(b.at||0));
   const doc=trDoc(t),canW=trCanWrite(c,t),hideF=trRel()&&t.who!==ME.id&&t.by!==ME.id;
   const ent=x=>`<div class="ap-note ${x.k==='back'?'back':''}"><div><b>${esc(x.byName||pnm(x.by))}</b> <span class="code">${esc(x.ph?'added '+((x.files||[]).length>1?'photos':'a photo'):TRK[x.k]||'')} · ${esc(trWhen(x.at))}${x.k==='back'&&x.who?' → '+esc(pnm(x.who)):''}${x.due?' · due '+esc(fd(x.due)):''}</span>${x.t?`<div>${esc(x.t)}</div>`:''}${x.key?`<div class="code">${ico('file')} ${esc(x.key)}${x.rev?' '+esc(x.rev):''}</div>`:''}${hideF?'':x.ph?trThumbs(x.files):trFiles(x.files)}${x.loc?`<a class="code" href="https://maps.google.com/?q=${+x.loc.lat},${+x.loc.lng}" target="_blank" rel="noopener">${ico('map-pin')} on map</a>`:''}</div></div>`;
   const ppl=schPeople();
   const backF=`<form id="trBackForm" class="tr-f" data-c="${c}" data-id="${esc(id)}"><b>${done?'Reopen with corrections':'Send back with corrections'}</b>
     <label>What needs to change (required)<textarea name="t" rows="3" required maxlength="1500" placeholder="e.g. Staircase width 1.2 m, dimension the toilet, update the door schedule"></textarea></label>
-    <label>Corrected / marked-up files (optional — DWG, PDF, photos…)<input type="file" name="files" multiple></label>
+    ${sbaBox(sk,doc,'tr|'+c+'|'+id,CANW&&canEditView('documents'))}
     <div class="e2form" style="padding:0"><label>Give it to<select name="who">${ppl.map(p=>`<option value="${esc(p.account)}" ${p.account===t.who?'selected':''}>${esc(p.name)}${p.account===t.who?' (did this)':''}</option>`).join('')}</select></label>
     <label>New due date<input type="date" name="due" value="${esc(t.due&&t.due>=today()?t.due:new Date(Date.now()+2*864e5).toISOString().slice(0,10))}"></label></div>
     ${doc&&CANW&&canEditView('documents')&&doc.status!=='Sent back'?`<label class="pl-chk"><input type="checkbox" name="doc" checked> Also mark the drawing <b>${esc(doc.dkey||doc.title)}${doc.rev?' '+esc(doc.rev):''}</b> as “Sent back” in the library</label>`:''}
@@ -6731,7 +6913,7 @@ function trOpen(c,id,mode){const t=trRec(c,id);if(!t){toast('This task is no lon
     <div><div class="md-g">History · ${L.length}</div>${L.length?L.map(ent).join(''):`<div class="code">Nothing yet. Finishing, comments and corrections are kept here.</div>`}</div>
     ${(rv||wk)&&canW?noteF:''}
    </div></div></div>`;
-  if(mode==='back')setTimeout(()=>{const a=document.querySelector('#trBackForm textarea');if(a)a.focus();},50);}
+  if(mode==='back'){sbaRestore(sk);setTimeout(()=>{const a=document.querySelector('#trBackForm textarea');if(a)a.focus();},50);}}
 
 async function trApprove(c,id,fs){const t=trRec(c,id);if(!t)return;if(t.status!=='For review'){toast(`This is now “${t.status||'Not started'}” — nothing to approve`);render();return;}
   let doc=trDoc(t),fixed=null;
@@ -6745,14 +6927,14 @@ async function trApprove(c,id,fs){const t=trRec(c,id);if(!t)return;if(t.status!=
   closeLayer();render();}
 async function trBack(c,id,f){const t=trRec(c,id);if(!t)return false;const txt=f.elements.t.value.trim();if(!txt){toast('Write what needs to change');return false;}
   const btn=f.querySelector('.btn.warn');if(btn)btn.disabled=true;
-  const up=await trUpload(f.elements.files.files);if(up===null){if(btn)btn.disabled=false;return false;}
+  const sk='tr_'+c+'_'+id,up=await sbaUpload(sk,trDoc(t));if(up===null){if(btn)btn.disabled=false;return false;}
   const who=f.elements.who?f.elements.who.value||t.who:t.who,due=f.elements.due?f.elements.due.value:'';const now=Date.now();
   const ok=await trPatch(c,id,{status:'Changes requested',progress:Math.min(+t.progress||0,90),who,...(due?{due}:{}),log:[...(t.log||[]),{k:'back',by:ME.id,at:now,t:txt,files:up,who,...(due?{due}:{})}]},`Sent back to ${pnm(who)}`);
   if(!ok){if(btn)btn.disabled=false;return false;}
   const doc=trDoc(t);
   if(doc&&f.elements.doc&&f.elements.doc.checked&&CANW&&canEditView('documents')){NTF.mine['documents|'+doc.id]=now;
     await write(()=>db.doc('documents/'+doc.id).update({appr:{},status:'Sent back',rel:null,rv:[...(doc.rv||[]),{k:'back',by:ME.id,at:now,t:txt,files:up,st:apStage(doc)}]}));}
-  closeLayer();render();return true;}
+  delete SBA[sk];closeLayer();render();return true;}
 async function trNote(c,id,f){const t=trRec(c,id);if(!t)return;const txt=f.elements.t.value.trim();const fs=f.elements.files.files;
   if(!txt&&!fs.length){toast('Write a comment or add a file');return;}const btn=f.querySelector('.btn');btn.disabled=true;
   const up=await trUpload(fs);if(up===null){btn.disabled=false;return;}
@@ -6775,7 +6957,7 @@ function trBadge(t){if(!t)return '';if(t.status==='Changes requested'){const b=t
   if(t.status==='For review')return ` <span class="pill p-amber">With ${esc(pnm(t.by))} for review</span>`;return '';}
 
 /* ---------- Drawings library: send a drawing to someone (reopens its task, or makes one) ---------- */
-function trSendForm(docId){const d=(D.documents||[]).find(x=>x.id===docId);if(!d)return;const key=d.dkey||d.title;
+function trSendForm(docId,o){const d=(D.documents||[]).find(x=>x.id===docId);if(!d)return;const key=d.dkey||d.title;sbaState('sd_'+docId,!(o&&o.keep));
   const all=(D.documents||[]).filter(x=>x.project===d.project&&(x.dkey||x.title)===key);const linked=trTasksOf(d.project,key,all.map(x=>x.id));
   const last=linked[0],ppl=schPeople().filter(p=>p.account!==ME.id);
   const prevBy=(all.slice().sort((a,b)=>(b.at||0)-(a.at||0)).find(x=>x.by&&x.by!==ME.id)||{}).by;const def=(last&&last[1].who!==ME.id&&last[1].who)||prevBy||'';
@@ -6783,13 +6965,13 @@ function trSendForm(docId){const d=(D.documents||[]).find(x=>x.id===docId);if(!d
    <form id="trSendForm" class="pane-b" data-doc="${esc(docId)}" style="display:grid;gap:10px"><div class="code">${esc(pname(d.project))}${d.rev?' · current '+esc(d.rev):''}</div>
     <label>Person<select name="who" required><option value="">Choose…</option>${ppl.map(p=>`<option value="${esc(p.account)}" ${p.account===def?'selected':''}>${esc(p.name)} — ${esc(p.role||'')}</option>`).join('')}</select></label>
     <label>What to do (required)<textarea name="t" rows="3" required maxlength="1500">${esc(`Please update ${key} as per the attached corrections and upload the new revision.`)}</textarea></label>
-    <label>Corrected / marked-up files (optional — DWG, PDF, photos…)<input type="file" name="files" multiple></label>
+    ${sbaBox('sd_'+docId,d,'sd|'+docId,CANW&&canEditView('documents'))}
     <label>Due date<input type="date" name="due" value="${new Date(Date.now()+2*864e5).toISOString().slice(0,10)}"></label>
     <div class="code" id="trSendHow">${last?`Reopens the task “${esc(last[1].title)}” (${esc(last[1].status||'')}, with ${esc(pnm(last[1].who))})${trIsDone(last[0],last[1])?` if you pick ${esc(pnm(last[1].who))}; anyone else gets a new task`:' — for whoever you pick'}.`:'A new task is made for this drawing.'} They see it in My day, the bell and as a notification, and finish it with <b>Upload corrected file</b> — it becomes the next revision.</div>
-    <div class="srow" style="padding:0;border:0"><button class="btn pri">${ico('send')}<span>Send</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div></div>`;}
+    <div class="srow" style="padding:0;border:0"><button class="btn pri">${ico('send')}<span>Send</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div></div>`;sbaRestore('sd_'+docId);}
 async function trSend(f){const d=(D.documents||[]).find(x=>x.id===f.dataset.doc);if(!d)return;const key=d.dkey||d.title,who=f.elements.who.value,txt=f.elements.t.value.trim(),due=f.elements.due.value;
   if(!who){toast('Choose the person');return;}if(!txt){toast('Write what to do');return;}const btn=f.querySelector('.btn.pri');btn.disabled=true;
-  const up=await trUpload(f.elements.files.files);if(up===null){btn.disabled=false;return;}const now=Date.now();
+  const up=await sbaUpload('sd_'+d.id,d);if(up===null){btn.disabled=false;return;}const now=Date.now();
   const all=(D.documents||[]).filter(x=>x.project===d.project&&(x.dkey||x.title)===key);const lk=trTasksOf(d.project,key,all.map(x=>x.id)).filter(([c,t])=>trCanWrite(c,t));
   const ex=lk.find(([c,t])=>t.who===who)||lk.find(([c,t])=>!trIsDone(c,t));   // the same person's task, or the open one (moved to the new person)
   const ent={k:'back',by:ME.id,at:now,t:txt,files:up,who,...(due?{due}:{}),key,rev:d.rev||''};let ok;
@@ -6798,7 +6980,7 @@ async function trSend(f){const d=(D.documents||[]).find(x=>x.id===f.dataset.doc)
     const id=(crypto.randomUUID?crypto.randomUUID():now.toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
     const disc=c==='dtasks'&&MOD.dtasks.fields.find(x=>x.k==='disc').o.includes(d.disc)?d.disc:'';NTF.mine[c+'|'+id]=now;
     ok=await write(()=>db.doc(c+'/'+id).set({project:d.project,title:`Update ${key}`,...(disc?{disc}:{}),who,by:ME.id,start:today(),...(due?{due}:{}),status:'Changes requested',progress:0,dkey:key,doneDisc:d.disc||'',files:up,notes:txt,log:[ent]}),`Sent to ${pnm(who)} — new task`);}
-  if(ok){closeLayer();render();}else btn.disabled=false;}
+  if(ok){delete SBA['sd_'+d.id];closeLayer();render();}else btn.disabled=false;}
 /* a line on a library row: who has this drawing now */
 function trLibLine(pid,x){const t=trTasksOf(pid,x.k,x.all.map(d=>d.id)).find(([c,t])=>!trIsDone(c,t));if(!t)return '';
   return `<div class="code"><button type="button" class="btn sm ghost" data-tropen="${t[0]}|${esc(t[1].id)}">${ico('list-checks')}<span>Task: ${esc(pnm(t[1].who))} · ${esc(t[1].status||'Not started')}</span></button></div>`;}
@@ -6825,6 +7007,7 @@ document.addEventListener('submit',e=>{const f=e.target;
 document.head.insertAdjacentHTML('beforeend',`<style>
 .tr-f{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel,#fff)}
 .tr-f textarea,.tr-f input[type=file]{width:100%}
+.tr-tick{width:20px;height:20px;flex:none;margin:0;accent-color:var(--pri,#15803d);cursor:pointer}.tr-tickl{display:inline-flex;align-items:center;gap:6px}.md-done b{text-decoration:line-through;opacity:.65}
 .tr-f .pl-chk{display:flex;gap:8px;align-items:flex-start;text-align:left}.tr-f .pl-chk input{margin-top:3px}
 .tr-doc{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
 .tr-back{font-size:12.5px;color:var(--red-ink,#b42318);margin-top:2px}
@@ -7135,7 +7318,7 @@ function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());con
       if(n.matches('input[type=file]'))return n.disabled||n.hasAttribute('data-nodrop')?null:n;
       const all=n.querySelectorAll('input[type=file]');if(all.length){const one=dzPick(all);return one;}
       if(n.matches('.box,form,.pane-f,#layer,dialog'))return null;}return null;};
-  const dzBox=i=>i.closest('label,.dm-drop,.ph-add,.att,.srow,form,.box')||i.parentElement;
+  const dzBox=i=>i.closest('.sba-box,label,.dm-drop,.ph-add,.att,.srow,form,.box')||i.parentElement;
   const dzOk=(f,acc)=>{if(!acc.length)return true;const nm=(f.name||'').toLowerCase(),ty=(f.type||(typeof fileType==='function'?fileType(nm):'')||'').toLowerCase();
     return acc.some(a=>a.startsWith('.')?nm.endsWith(a):a.endsWith('/*')?ty.startsWith(a.slice(0,-1)):ty===a);};
   const dzOff=()=>{if(dzOn){dzOn.classList.remove('drop-on');dzOn=null;}};
