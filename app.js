@@ -1,10 +1,10 @@
-/* bm-build:03ac5df6eeaa */
+/* bm-build:8e6a5674e529 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='03ac5df6eeaa';
+const BM_BUILD='8e6a5674e529';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkSave","mkSave2","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -4319,6 +4319,7 @@ async function openFile(id,isImg,name,gal){
   const nav=OPENF.gal?`<button type="button" class="fv-nav fv-prev" data-fvgo="-1" aria-label="Previous photo" ${gi===0?'disabled':''}>${ico('chevron-left')}</button><button type="button" class="fv-nav fv-next" data-fvgo="1" aria-label="Next photo" ${gi===gn-1?'disabled':''}>${ico('chevron-right')}</button><span class="fv-count">${gi+1} / ${gn}</span>`:'';
   const shell=(body,extra='')=>`<div class="drawer fv"><div class="pane fv-pane"><div class="pane-h"><h2 style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name||(isImg?'Photo':'File'))}</h2>${extra}
     <button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div><div class="pane-b" id="fvBody" style="padding:8px">${body}</div></div></div>`;
+  OPENF.z=1;OPENF.r=0;   // every file opens fitted to the screen, upright
   const pdfName=/\.pdf$/i.test(name||BMF.name[id]||'');if(pdfName)loadPdfJs().catch(()=>{});   // the PDF viewer loads while the file downloads
   let pre='';if(isImg){try{const c=await caches.open('bm-files');const h=await c.match('/f/'+id+'?t');if(h){OPENF.pu&&URL.revokeObjectURL(OPENF.pu);pre=OPENF.pu=URL.createObjectURL(await h.blob());}}catch(_){}}
   if(OPENF.t!==tok)return;
@@ -4329,20 +4330,53 @@ async function openFile(id,isImg,name,gal){
   const fname=/\.[a-z0-9]{2,5}$/i.test(nm)?nm:(BMF.name[id]&&/\.[a-z0-9]{2,5}$/i.test(BMF.name[id])?BMF.name[id]:nm+(img?'.jpg':pdf?'.pdf':''));
   if(pdf&&type!=='application/pdf')blob=new Blob([blob],{type:'application/pdf'});const tabOk=pdf||/^image\/(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(type);
   if(OPENF.u)URL.revokeObjectURL(OPENF.u);const u=OPENF.u=URL.createObjectURL(blob);OPENF.blob=blob;OPENF.fname=fname;
-  const acts=`<button type="button" class="btn sm" data-fshare="${esc(id)}|${esc(nm)}|${esc(type)}|${esc(nm)}">${ico('share-2')}<span>Share</span></button>
-    <button type="button" class="btn sm" data-fvdl>${ico('file-down')}<span>Download</span></button>${tabOk?`<a class="btn sm ghost fv-tab" href="${u}" target="_blank" rel="noopener" aria-label="Open in a new tab">${ico('external-link')}</a>`:''}`;
-  const body=img?`<div class="fv-img">${nav}<img src="${u}" alt="${esc(nm)}" style="max-width:100%;max-height:calc(100vh - 150px);display:block;margin:auto;border-radius:6px"></div>`
+  const acts=`<button type="button" class="btn sm" data-fshare="${esc(id)}|${esc(nm)}|${esc(type)}|${esc(nm)}" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>
+    <button type="button" class="btn sm" data-fvdl aria-label="Download" title="Download">${ico('file-down')}<span>Download</span></button>${tabOk?`<a class="btn sm ghost fv-tab" href="${u}" target="_blank" rel="noopener" aria-label="Open in a new tab">${ico('external-link')}</a>`:''}`;
+  const acts2=(img||pdf?fvTools():'')+acts;
+  const body=img?`<div class="fv-img">${nav}<div class="fv-rw"><img src="${u}" alt="${esc(nm)}" class="fv-z" data-img="1" style="max-width:100%;max-height:calc(100vh - 150px);display:block;margin:auto;border-radius:6px"></div></div>`
     :pdf?`<div id="fvPdf" class="fv-pdf"><div class="fv-msg">${ico('loader')}<span>Opening the PDF…</span></div></div>`
     :`<div class="fv-msg" style="flex-direction:column">${ico(fileIco({name:fname,type}))}<b>${esc(fname)}</b><span class="code">${(blob.size/1048576).toFixed(1)} MB · this kind of file opens in its own program (AutoCAD, Excel…)</span><button type="button" class="btn pri" data-fvdl>${ico('file-down')}<span>Download to open</span></button></div>`;
-  L.innerHTML=shell(body,acts);
+  L.innerHTML=shell(body,acts2);
+  if(img){const im=document.querySelector('#fvBody img.fv-z');if(im){const go=()=>{im.dataset.nw=im.naturalWidth||0;im.dataset.ar=im.naturalWidth?im.naturalHeight/im.naturalWidth:1;fvApply();};if(im.complete&&im.naturalWidth)go();else im.onload=go;}}
   if(pdf){try{await loadPdfJs();const doc=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;const box=document.getElementById('fvPdf');if(!box||OPENF.t!==tok)return;box.innerHTML='';
     const W=Math.min(box.clientWidth||800,1400),dpr=Math.min(2,devicePixelRatio||1);
     for(let n=1;n<=Math.min(doc.numPages,60);n++){const pg=await doc.getPage(n);const v0=pg.getViewport({scale:1}),sc=W/v0.width,v=pg.getViewport({scale:sc*dpr});
-      const c=document.createElement('canvas');c.width=v.width;c.height=v.height;c.style.width=W+'px';c.className='fv-page';box.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(OPENF.t!==tok)return;}
+      const c=document.createElement('canvas');c.width=v.width;c.height=v.height;c.style.width=W+'px';c.className='fv-page fv-z';c.dataset.nw=W;c.dataset.ar=v.height/v.width;const rw=document.createElement('div');rw.className='fv-rw';rw.appendChild(c);box.appendChild(rw);fvApply();await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(OPENF.t!==tok)return;}
     if(doc.numPages>60)box.insertAdjacentHTML('beforeend',`<div class="fv-msg">Showing 60 of ${doc.numPages} pages — download for the rest.</div>`);}
    catch(e){const box=document.getElementById('fvPdf');if(box)box.innerHTML=`<div class="fv-msg">Could not show the PDF here — use Download.</div>`;}}
 }
 const OPENF={};
+
+/* file viewer: zoom (− / + buttons, Ctrl + mouse wheel, two-finger pinch, double-click / double-tap) and rotate (90° steps), photos and PDFs */
+const FVZ=[0.5,0.75,1,1.25,1.5,2,3,4];
+function fvTools(){return `<span class="fv-tools" role="group" aria-label="Zoom and rotate"><button type="button" class="btn sm ghost" data-fvz="out" title="Zoom out (−)" aria-label="Zoom out">${ico('zoom-out')}</button><button type="button" class="btn sm ghost fv-zl" data-fvz="fit" title="Fit to screen (0)" aria-label="Fit to screen">100%</button><button type="button" class="btn sm ghost" data-fvz="in" title="Zoom in (+)" aria-label="Zoom in">${ico('zoom-in')}</button><button type="button" class="btn sm ghost" data-fvz="rot" title="Rotate (R)" aria-label="Rotate 90 degrees">${ico('rotate-cw')}</button></span>`;}
+function fvApply(keep){const b=document.getElementById('fvBody');if(!b)return;const z=OPENF.z||1,r=(((OPENF.r||0)%360)+360)%360,side=r%180!==0;
+  const fx=b.scrollWidth>b.clientWidth?(b.scrollLeft+b.clientWidth/2)/b.scrollWidth:.5,fy=b.scrollHeight>b.clientHeight?(b.scrollTop+b.clientHeight/2)/b.scrollHeight:0;
+  const cw=Math.max(120,(b.clientWidth||800)-16),mh=Math.max(160,innerHeight-150);
+  b.querySelectorAll('.fv-rw').forEach(w=>{const el=w.querySelector('.fv-z');if(!el)return;const nw=+el.dataset.nw||0,ar=+el.dataset.ar||1;if(!nw)return;const isImg=!!el.dataset.img;
+    let bw=side?cw/ar:Math.min(cw,1400);if(isImg){bw=Math.min(bw,nw,(side?mh:mh/ar));}   // fitted: the whole photo on screen; a PDF page: the full width
+    const dw=Math.max(40,Math.round(bw*z)),dh=Math.round(dw*ar);
+    Object.assign(el.style,{width:dw+'px',height:dh+'px',maxWidth:'none',maxHeight:'none',margin:'0',position:'absolute',left:'50%',top:'50%',transform:`translate(-50%,-50%) rotate(${r}deg)`});
+    Object.assign(w.style,{width:(side?dh:dw)+'px',height:(side?dw:dh)+'px'});});
+  const l=document.querySelector('.fv-zl');if(l)l.textContent=Math.round(z*100)+'%';b.classList.toggle('fv-zoomed',z>1.01);
+  if(keep!==false&&z>1.01)requestAnimationFrame(()=>{b.scrollLeft=fx*b.scrollWidth-b.clientWidth/2;if(fy)b.scrollTop=fy*b.scrollHeight-b.clientHeight/2;});}
+function fvZoom(k){if(!document.querySelector('.drawer.fv .fv-z'))return;let z=OPENF.z||1;
+  if(k==='in')z=FVZ.find(x=>x>z+0.01)||FVZ[FVZ.length-1];else if(k==='out')z=[...FVZ].reverse().find(x=>x<z-0.01)||FVZ[0];else if(k==='fit')z=1;
+  else if(k==='rot'){OPENF.r=((OPENF.r||0)+90)%360;}else if(typeof k==='number')z=Math.min(4,Math.max(0.5,k));
+  OPENF.z=z;fvApply();}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fvz]');if(!b)return;e.preventDefault();fvZoom(b.dataset.fvz);});
+document.addEventListener('dblclick',e=>{if(!e.target.closest||!e.target.closest('#fvBody .fv-z'))return;fvZoom((OPENF.z||1)>1.01?'fit':2);});
+document.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||!e.target.closest||!e.target.closest('#fvBody'))return;e.preventDefault();fvZoom((OPENF.z||1)*(e.deltaY<0?1.15:1/1.15));},{passive:false});
+document.addEventListener('keydown',e=>{if(!document.querySelector('.drawer.fv .fv-z'))return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
+  const k={'+':'in','=':'in','-':'out','_':'out','0':'fit','r':'rot','R':'rot'}[e.key];if(k&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();fvZoom(k);}});
+(()=>{let d0=0,z0=1,tap=0,raf=0;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  document.addEventListener('touchstart',e=>{if(!e.target.closest||!e.target.closest('#fvBody'))return;
+    if(e.touches.length===2){d0=dist(e.touches);z0=OPENF.z||1;}
+    else if(e.touches.length===1&&e.target.closest('.fv-z')){const now=Date.now();if(now-tap<300){e.preventDefault();fvZoom((OPENF.z||1)>1.01?'fit':2);tap=0;}else tap=now;}},{passive:false});
+  document.addEventListener('touchmove',e=>{if(e.touches.length!==2||!d0||!e.target.closest||!e.target.closest('#fvBody'))return;e.preventDefault();const z=z0*dist(e.touches)/d0;
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;OPENF.z=Math.min(4,Math.max(0.5,z));fvApply();});},{passive:false});
+  document.addEventListener('touchend',e=>{if(e.touches.length<2)d0=0;},{passive:true});})();
+addEventListener('resize',()=>{if(document.querySelector('.drawer.fv .fv-z'))fvApply(false);});
 document.addEventListener('change',e=>{const t=e.target;
   if(t&&(t.id==='f-project'||t.id==='f-date')&&DRAFT.k==='dpr'&&!DRAFT.id){const box=document.getElementById('f-items');if(!box)return;const rows=[...box.querySelectorAll('.wr-row')];
     if(rows.some(rw=>(DRAFT.photos['wr:'+rw.dataset.rk]||[]).length))return;
@@ -4415,10 +4449,10 @@ document.addEventListener('click',e=>{if(!e.target.closest||!CLOUD.blob)return;c
 /* photo viewer: next / previous by button, arrow keys or swipe */
 function fvGo(d){const g=OPENF.gal;if(!g||!document.querySelector('.drawer.fv'))return;const i=g.indexOf(OPENF.cur)+d;if(i<0||i>=g.length)return;openFile(g[i],true,'',g);}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fvgo]');if(b){e.preventDefault();fvGo(+b.dataset.fvgo);}});
-document.addEventListener('keydown',e=>{if(e.repeat||!OPENF.gal||!document.querySelector('.drawer.fv'))return;if(e.key==='ArrowRight')fvGo(1);else if(e.key==='ArrowLeft')fvGo(-1);});
+document.addEventListener('keydown',e=>{if(e.repeat||!OPENF.gal||!document.querySelector('.drawer.fv')||(OPENF.z||1)>1.01)return;if(e.key==='ArrowRight')fvGo(1);else if(e.key==='ArrowLeft')fvGo(-1);});
 (()=>{let x0=null,y0=0;document.addEventListener('touchstart',e=>{x0=e.target.closest&&e.target.closest('.fv-img')&&e.touches.length===1?e.touches[0].clientX:null;y0=x0===null?0:e.touches[0].clientY;},{passive:true});
   document.addEventListener('touchmove',e=>{if(e.touches.length>1)x0=null;},{passive:true});
-  document.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)fvGo(dx<0?1:-1);},{passive:true});})();
+  document.addEventListener('touchend',e=>{if(x0===null)return;if((OPENF.z||1)>1.01){x0=null;return;}const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)fvGo(dx<0?1:-1);},{passive:true});})();
 
 /* ================= Live cameras inside BuildMitr =================
  * • EZVIZ (and Hikvision cameras on an EZVIZ account): the admin connects the company's EZVIZ account once; live video
@@ -4855,6 +4889,7 @@ Object.assign(ICONS,{
   'hand':'<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
   'zoom-in':'<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/>',
   'zoom-out':'<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/>',
+  'rotate-cw':'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
   'check-check':'<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>','chevron-left':'<path d="m15 18-6-6 6-6"/>','chevron-right':'<path d="m9 18 6-6-6-6"/>',
   'save':'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
   'highlighter':'<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>',
@@ -7468,6 +7503,50 @@ function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());con
     if(!fs.length){toast('That kind of file can’t be added here.');return;}if(!i.multiple)fs=fs.slice(0,1);if(fs.length<all&&i.multiple)toast(`${all-fs.length} file(s) of a kind that can’t be added here were left out.`);
     try{const dt=new DataTransfer();fs.forEach(f=>dt.items.add(f));i.files=dt.files;}catch(_){toast('Drag and drop is not supported here — tap to choose the file.');return;}
     i.dispatchEvent(new Event('change',{bubbles:true}));});
+  /* paste to upload: Ctrl+V (⌘V on Mac) — or the Paste button beside an upload — puts a copied photo, screenshot or file into that upload,
+     exactly as if it had been chosen. The target is the upload last tapped / hovered, else the one upload in the open form (or page) that takes it. */
+  const PS_SKIP=['bkRestore','tplUp','imp-file','limp-file','qrFile','lh-file','lh-sig'];
+  const psOkInput=i=>i&&i.isConnected&&!i.disabled&&!i.hasAttribute('data-nodrop')&&!PS_SKIP.includes(i.id)&&!i.hasAttribute('data-mrfile')&&dzSeen(i);
+  const psAcc=i=>(i.accept||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+  let psLast=null;
+  const psMark=e=>{const i=e.target&&e.target.closest&&dzInput(e.target);if(i&&psOkInput(i))psLast=i;};
+  document.addEventListener('pointerdown',psMark,true);document.addEventListener('focusin',psMark,true);document.addEventListener('mouseover',psMark,{passive:true});
+  const psTarget=fs=>{
+    if(psOkInput(psLast)&&fs.some(f=>dzOk(f,psAcc(psLast)))&&(psLast.closest('#layer')||!document.querySelector('#layer .drawer')))return psLast;
+    const scope=document.querySelector('#layer .drawer')||document.getElementById('view');if(!scope)return null;
+    let c=[...scope.querySelectorAll('input[type=file]')].filter(psOkInput).filter(i=>fs.every(f=>dzOk(f,psAcc(i))));
+    if(c.length>1){const nc=c.filter(i=>!i.hasAttribute('capture'));if(nc.length)c=nc;}
+    if(c.length>1&&fs.every(f=>/^image\//.test(f.type))){const im=c.filter(i=>psAcc(i).some(a=>a.startsWith('image/')));if(im.length)c=im;}
+    return c[0]||null;};
+  const psName=f=>{if(f.name&&!/^image\.(png|jpe?g|gif|webp)$/i.test(f.name))return f;const ext=((f.type||'').split('/')[1]||'png').replace('jpeg','jpg').replace(/[^a-z0-9]/gi,'');const d=new Date(),p=n=>String(n).padStart(2,'0');
+    return new File([f],`Pasted ${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}.${ext||'png'}`,{type:f.type||'image/png',lastModified:Date.now()});};
+  const psPut=(i,fs0)=>{const acc=psAcc(i);let fs=fs0.map(psName).filter(f=>dzOk(f,acc));
+    if(!fs.length){toast('That kind of file can’t be added here.');return 0;}if(!i.multiple)fs=fs.slice(0,1);
+    try{const dt=new DataTransfer();if(i.multiple&&!i.hidden&&i.files)[...i.files].forEach(f=>dt.items.add(f));fs.forEach(f=>dt.items.add(f));i.files=dt.files;}
+    catch(_){toast('Pasting files is not supported here — tap the upload button to choose the file.');return 0;}
+    i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));
+    const z=dzBox(i);if(z){z.classList.add('drop-on');setTimeout(()=>z.classList.remove('drop-on'),700);}
+    toast(fs.length===1?`Pasted: ${fs[0].name}`:`Pasted ${fs.length} files`);return fs.length;};
+  document.addEventListener('paste',e=>{const cd=e.clipboardData;if(!cd)return;const fs=[...(cd.files||[])];if(!fs.length)return;
+    const a=document.activeElement,typing=a&&(a.isContentEditable||/^(TEXTAREA)$/.test(a.tagName)||(a.tagName==='INPUT'&&!/^(file|checkbox|radio|button|submit)$/.test(a.type)));
+    if(typing&&(cd.getData('text/plain')||'').trim())return;   // text copied from Word / Excel also carries a picture of it: paste the text
+    if(a&&a.closest&&a.closest('.st-tbl'))return;
+    const i=psTarget(fs);if(!i){if(document.querySelector('#layer .drawer,#view input[type=file]'))toast('Tap the upload button you want, then paste again.');return;}
+    e.preventDefault();psPut(i,fs);});
+  /* the Paste button (phones and tablets have no Ctrl+V for files): reads a copied photo / screenshot from the clipboard */
+  const psCan=()=>!!(navigator.clipboard&&navigator.clipboard.read&&window.DataTransfer);
+  const psBtnFor=i=>{if(!psOkInput(i)||i.hasAttribute('capture'))return;const z=i.closest('label')||i;const host=z.parentElement;if(!host||host.querySelector(':scope > [data-pastebtn]'))return;
+    if(i.id==='chatPhoto')return;   // chat: Ctrl+V or long-press Paste in the message box
+    const b=document.createElement('button');b.type='button';b.className='btn sm ghost';b.setAttribute('data-pastebtn','');b.title='Paste a copied photo or screenshot (Ctrl+V)';b.setAttribute('aria-label','Paste a copied photo or file');
+    b.innerHTML=`${ico('clipboard-paste')}<span>Paste</span>`;b._psIn=i;z.insertAdjacentElement('afterend',b);};
+  const psScan=()=>{if(!psCan())return;document.querySelectorAll('#layer input[type=file], #view input[type=file]').forEach(psBtnFor);};
+  let psT=0;new MutationObserver(()=>{if(psT)return;psT=setTimeout(()=>{psT=0;psScan();},120);}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pastebtn]');if(!b)return;e.preventDefault();e.stopPropagation();
+    const i=b._psIn&&b._psIn.isConnected?b._psIn:null;if(!i){toast('Open the upload again, then paste.');return;}
+    let items;try{items=await navigator.clipboard.read();}catch(_){toast('Paste was not allowed — copy a photo first, or press Ctrl+V / long-press and Paste.');return;}
+    const fs=[];for(const it of items){const t=it.types.find(x=>/^image\//.test(x))||it.types.find(x=>x==='application/pdf')||it.types.find(x=>!/^text\//.test(x));if(!t)continue;
+      try{const bl=await it.getType(t);fs.push(new File([bl],'',{type:t}));}catch(_){}}
+    if(!fs.length){toast('Nothing to paste — copy a photo or screenshot first.');return;}psPut(i,fs);},true);
   document.addEventListener('dragend',dzOff);document.addEventListener('drop',()=>{setTimeout(()=>{dzInner=false;},0);},true);}
 /* the alerts list is worked out again only when the data, the day, the language or the person changes (or after 10 s) —
    the bell number is drawn on every page, so this used to be repeated on every redraw */
