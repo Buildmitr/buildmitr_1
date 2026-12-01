@@ -1,12 +1,12 @@
-/* bm-build:3c1a75af00cc */
+/* bm-build:54a9cd91d81c */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='3c1a75af00cc';
+const BM_BUILD='54a9cd91d81c';
 const PK=(()=>{
-  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkSave","mkSave2","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkPen","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -61,6 +61,7 @@ const MOD={
     {k:'name',l:'Client name',t:'text',req:1,list:1},{k:'phone',l:'Phone',t:'text',list:1},{k:'email',l:'Email',t:'text',list:1},{k:'gstin',l:'GSTIN',t:'text'},{k:'state',l:'State (for GST)',t:'select',o:INDIAN_STATES},{k:'address',l:'Address',t:'textarea'}]},
   vendors:{label:'Vendors',te:'వెండర్లు',icon:'store',noProject:true,fields:[
     {k:'name',l:'Vendor / firm name',t:'text',req:1,list:1},{k:'type',l:'Supplies',t:'select',o:['Material supplier','Labour contractor','Sub-contractor','Equipment hire','Other'],list:1},
+    {k:'mats',l:'Materials supplied',t:'matsup',when:{k:'type',v:'Material supplier'},list:1},
     {k:'phone',l:'Phone',t:'text',list:1},{k:'gstin',l:'GSTIN',t:'text',list:1},{k:'address',l:'Address',t:'textarea'}]},
   tasks:{label:'Tasks',te:'పనులు',icon:'list-checks',fields:[
     {k:'project',l:'Project',t:'project',req:1,list:1},{k:'wbs',l:'WBS / activity ID',t:'text',list:1},{k:'title',l:'Task',t:'text',req:1,list:1},{k:'who',l:'Assigned to (one or more)',t:'member',multi:1,list:1},
@@ -327,8 +328,8 @@ function demoData(){
   const c2=add('clients',{name:'Mrs. Lakshmi Devi',phone:'9123456780',address:'Guntur',state:'Andhra Pradesh'});
   const p1=add('projects',{prefix:'BM-26-21',name:'Prasad Residence G+2',client:c1,address:'Plot 42, Kondapur, Hyderabad',loc:{lat:17.4632,lng:78.3631},start:dd(-40),end:dd(140),description:'3,600 sft, RCC framed',value:9200000,area:3600,created:T});
   const p2=add('projects',{prefix:'BM-26-18',name:'Lakshmi Villa G+1',client:c2,address:'Brodipet, Guntur',loc:{lat:16.3008,lng:80.4428},start:dd(-90),end:dd(60),description:'2,400 sft duplex',value:5600000,area:2400,created:T-1e6});
-  const v1=add('vendors',{name:'Sri Sai Cement Traders',type:'Material supplier',phone:'9000011111',gstin:'36AAACS1111K1Z2'});
-  const v2=add('vendors',{name:'Ramesh Steel',type:'Material supplier',phone:'9000022222'});
+  const v1=add('vendors',{name:'Sri Sai Cement Traders',type:'Material supplier',mats:'Cement, Sand',phone:'9000011111',gstin:'36AAACS1111K1Z2'});
+  const v2=add('vendors',{name:'Ramesh Steel',type:'Material supplier',mats:'Steel / TMT bars',phone:'9000022222'});
   const v3=add('vendors',{name:'Venkatesh Labour Contractor',type:'Labour contractor',phone:'9000033333'});
   const v4=add('vendors',{name:'Hanuman Earth Movers',type:'Equipment hire',phone:'9000044444'});
   const H1=36e5,cm1=add('campaigns',{name:'Kokapet villas – Meta lead form',channel:'Facebook ads',branch:'Hyderabad',start:dd(-30),spend:45000,notes:'25 km around Kokapet, age 30–55'});
@@ -1139,6 +1140,8 @@ function vSettings(){
 
 /* ================= Form drawer ================= */
 const DRAFT={photos:{}};
+const SUP_MATS=['Cement','Steel / TMT bars','Sand','Aggregate / jelly','Bricks','Blocks (AAC / concrete)','Ready-mix concrete','Tiles & granite','Paint','Plumbing & sanitary','Electrical','Wood & plywood','Hardware','Glass & aluminium','Waterproofing','Shuttering material'];
+const fWhenOk=(f,vals)=>!f.when||String((vals||{})[f.when.k]||'')===f.when.v;
 function fieldInput(f,v){
   const id='f-'+f.k,req=f.req?'required':'';
   const sel=(opts,val)=>`<select id="${id}" ${req}><option value="">—</option>${opts.map(([k,l])=>`<option value="${esc(k)}" ${String(val)===String(k)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
@@ -1161,11 +1164,14 @@ function fieldInput(f,v){
       return sel([...f.o,...((f.cf||f.k==='stage')&&v&&!f.o.includes(v)?[v]:[])].map(o=>[o,o]),v??(f.o[0]&&f.k==='status'?f.o[0]:''));   // a choice the company has since removed stays on the entry until changed
     case 'project':return sel(PJ().map(p=>[p.id,pname(p.id)]),v??(S.proj!=='all'&&f.k==='project'?S.proj:''));
     case 'member':if(f.multi){const pid=(DRAFT.vals&&DRAFT.vals.project)||(S.proj!=='all'?S.proj:'');return `<div id="${id}">${whoBoxHtml(pid,whoAll(DRAFT.vals||{who:v}),DRAFT.vals&&DRAFT.vals.forOrg)}</div>`;}return sel(D.members.map(m=>[m.id,nm(m.id)]),v);
-    case 'vendor':return sel(D.vendors.map(x=>[x.id,x.name]),v);
+    case 'vendor':return sel(D.vendors.map(x=>[x.id,x.name+(x.mats?' · '+String(x.mats).slice(0,60):'')]),v);
     case 'lead':return sel(D.leads.map(x=>[x.id,`${x.name}${x.phone?' · '+x.phone:''}`]),v);
     case 'campaign':return sel(D.campaigns.map(x=>[x.id,`${x.name}${x.channel?' · '+x.channel:''}`]),v);
     case 'labour':return sel(D.labour.map(x=>[x.id,`${x.name}${x.trade?' · '+x.trade:''}`]),v);
     case 'client':return sel(D.clients.map(x=>[x.id,x.name]),v);
+    case 'matsup':{const cur=String(v||'').split(',').map(x=>x.trim()).filter(Boolean),lc=cur.map(x=>x.toLowerCase()),other=cur.filter(x=>!SUP_MATS.some(m=>m.toLowerCase()===x.toLowerCase()));
+      return `<div id="${id}" class="checks" data-matsup>${SUP_MATS.map(m=>`<label><input type="checkbox" value="${esc(m)}" ${lc.includes(m.toLowerCase())?'checked':''}>${esc(trW(m))}</label>`).join('')}</div>
+        <input id="${id}-o" maxlength="300" placeholder="Other materials, separated by commas (e.g. Granite, UPVC windows)" aria-label="Other materials" value="${esc(other.join(', '))}">`;}
     case 'tplmulti':return `<div id="${id}" class="checks">${CHECKLISTS.map(t=>`<label><input type="checkbox" value="${t.id}" ${(v||[]).includes(t.id)?'checked':''}>${esc(t.title.replace(/^Checklist for /,''))}</label>`).join('')}</div>`;
     case 'task':{const ts=D.tasks.filter(t=>projOK(t.project)&&(S.proj==='all'||t.project===S.proj)).sort((a,b)=>(a.start||'').localeCompare(b.start||''));return sel(ts.map(t=>[t.id,`${S.proj==='all'?(proj(t.project)||{}).prefix+' · ':''}${t.wbs?t.wbs+' ':''}${t.title}`]),v);}
     case 'location':{const L=DRAFT.loc;
@@ -1208,7 +1214,7 @@ function openForm(k,id,preset){
     if(pp&&(!dprItems(preset||{}).length||preset._carry)){preset={...(preset||{}),project:pid,items:[...dprPlan(pp).map(x=>({trade:x.trade,work:x.work})),...dprItems(preset||{})]};DRAFT.carry=pp.date;}}
   DRAFT.carryRows=DRAFT.carry?JSON.stringify(dprPlan(prevPlan((preset||{}).project,(preset&&preset.date)||today())||{}).map(x=>[x.trade,x.work.trim()])):'';
   const vals=r||preset||null;DRAFT.vals=vals;DRAFT.lead=preset&&preset._lead||null;DRAFT.ms=preset&&preset._ms||null;
-  const body=m.fields.map(f=>`${f.sec?`<div class="f-sec">${esc(trW(f.sec))}</div>`:''}${f.t==='crew'||f.t==='matrows'||f.t==='workrows'?`<div class="f-grp"><span class="f-gl">${esc(trW(f.l))}</span>${fieldInput(f,vals?(f.t==='workrows'?(f.plan?dprPlan(vals):dprItems(vals)):vals[f.k]):undefined)}${k==='dpr'&&f.k==='items'?`<div id="dprCarry">${DRAFT.carry?`<div class="carry code">${ico('calendar')} Filled from the plan of ${fd(DRAFT.carry)} — change it to what was actually done today.</div>`:''}</div>`:''}</div>`:`<label class="${f.req?'req':''}" for="f-${f.k}">${esc(trW(f.l))}${fieldInput(f,vals?vals[f.k]:undefined)}</label>`}`).join('');
+  const body=m.fields.map(f=>`${f.sec?`<div class="f-sec">${esc(trW(f.sec))}</div>`:''}${f.t==='crew'||f.t==='matrows'||f.t==='workrows'?`<div class="f-grp"><span class="f-gl">${esc(trW(f.l))}</span>${fieldInput(f,vals?(f.t==='workrows'?(f.plan?dprPlan(vals):dprItems(vals)):vals[f.k]):undefined)}${k==='dpr'&&f.k==='items'?`<div id="dprCarry">${DRAFT.carry?`<div class="carry code">${ico('calendar')} Filled from the plan of ${fd(DRAFT.carry)} — change it to what was actually done today.</div>`:''}</div>`:''}</div>`:`<label class="${f.req?'req':''}" for="f-${f.k}"${f.when?` data-when="${esc(f.when.k)}" data-whenv="${esc(f.when.v)}"${fWhenOk(f,vals)?'':' hidden'}`:''}>${esc(trW(f.l))}${fieldInput(f,vals?vals[f.k]:undefined)}</label>`}`).join('');
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="entryForm">
     <div class="pane-h"><h2>${r?'Edit':isP?'Create':'Add'} ${esc((isP?(mktOnly()?'client project':'project'):k==='posts'?'post':m.label.replace(/s$/,'')).toLowerCase())}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
     <div class="pane-b">${body}</div>
@@ -1217,6 +1223,8 @@ function openForm(k,id,preset){
   const first=document.querySelector('.pane-b input:not([type=date]):not(#locSearch):not(#locPaste),.pane-b textarea');if(first)first.focus();
   if(m.fields.some(f=>f.t==='location')&&S.web)initMap();
 }
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.id||!t.closest||!t.closest('#entryForm'))return;const k=t.id.replace(/^f-/,'');
+  document.querySelectorAll(`#entryForm [data-when="${CSS.escape(k)}"]`).forEach(l=>{l.hidden=t.value!==l.dataset.whenv;});});   // fields that show only for one choice (Material supplier → materials)
 function closeLayer(){if(MAP){MAP.remove();MAP=null;PIN=null;}document.getElementById('layer').innerHTML='';if(S.dirtyL){S.dirtyL=false;setTimeout(()=>{if(!document.querySelector('.drawer'))render();},0);}}
 async function addPhotos(files,fk){
   if(S.demo){toast('Exit the demo to upload photos.');return;}
@@ -3150,6 +3158,7 @@ const AI_TOOLS=[
        if(v===undefined||v===''){if(f.req)missing.push(f.l);continue;}
        body[f.k]=f.t==='project'&&v===S.proj?v:toRef(f,v);}
      if(c==='projects'&&!body.client&&inF.client)body.client=toRef({t:'client'},inF.client);
+     for(const f of fs){if(f.when&&String(body[f.when.k]||'')!==f.when.v)delete body[f.k];else if(f.t==='matsup'&&body[f.k]!=null){const xs=(Array.isArray(body[f.k])?body[f.k]:String(body[f.k]).split(',')).map(x=>String(x).trim().slice(0,60)).filter(Boolean);body[f.k]=xs.filter((x,i)=>xs.findIndex(y=>y.toLowerCase()===x.toLowerCase())===i).slice(0,40).join(', ');}}
      if(missing.length)throw new Error('Missing required: '+missing.join(', '));
      if(c==='dpr'&&!dprWork(body).trim())throw new Error('A daily report needs the work done today: items as [{trade,work}] (trade one of the work types) or work.');
      if(ctx.signal.aborted)throw new Error('Stopped');
@@ -4312,12 +4321,18 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;
 /* ================= Open files inside the app ================= */
 function fileIdOf(href){const m=String(href||'').match(/drive\.google\.com\/file\/d\/([\w-]+)|lh3\.googleusercontent\.com\/d\/([\w-]+)|\/_blob\/([\w-]+)/);return m?(m[1]||m[2]||m[3]):null;}
 const appLink=id=>location.origin+location.pathname+'#f='+encodeURIComponent(id);
+/* the pencil in the file viewer: the drawing this file belongs to, if it can be marked up here */
+function fvPenDoc(fid){if(!A||S.demo||!S.ready||(typeof canEditView==='function'&&!canEditView('documents')))return null;
+  return (D.documents||[]).find(d=>d.status!=='Superseded'&&(d.files||[]).some(f=>f.id===fid&&/pdf|^image\/(jpe?g|png|webp)/.test(f.type||fileType(f.name))))||null;}
+function fvPage(){const P=OPENF.pdf,b=document.getElementById('fvBody');if(!P||!b)return 1;const top=b.getBoundingClientRect().top;let best=1,bd=1e9;
+  P.pages.forEach((p,i)=>{const c=p&&p.c;if(!c||!c.isConnected)return;const r=c.getBoundingClientRect(),dd=Math.abs(Math.max(r.top,top-r.height/2)-top)+(r.bottom<top?1e6:0);if(dd<bd){bd=dd;best=i+1;}});return best;}
 async function openFile(id,isImg,name,gal){
   const L=document.getElementById('layer');const tok=Date.now()+Math.random();OPENF.t=tok;OPENF.cur=id;
   OPENF.gal=gal&&gal.length>1&&gal.includes(id)?gal:null;const gi=OPENF.gal?OPENF.gal.indexOf(id):-1,gn=OPENF.gal?OPENF.gal.length:0;
   if(OPENF.gal)name=`Photo ${gi+1} of ${gn}`;
   const nav=OPENF.gal?`<button type="button" class="fv-nav fv-prev" data-fvgo="-1" aria-label="Previous photo" ${gi===0?'disabled':''}>${ico('chevron-left')}</button><button type="button" class="fv-nav fv-next" data-fvgo="1" aria-label="Next photo" ${gi===gn-1?'disabled':''}>${ico('chevron-right')}</button><span class="fv-count">${gi+1} / ${gn}</span>`:'';
-  const shell=(body,extra='')=>`<div class="drawer fv"><div class="pane fv-pane"><div class="pane-h"><h2 style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name||(isImg?'Photo':'File'))}</h2>${extra}
+  OPENF.args=[id,isImg,name,gal];const pd=fvPenDoc(id);
+  const shell=(body,extra='')=>`<div class="drawer fv"><div class="pane fv-pane"><div class="pane-h"><h2 style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name||(isImg?'Photo':'File'))}</h2>${extra}${pd?`<button type="button" class="btn ghost fv-pen" data-fvpen="${esc(pd.id)}" aria-pressed="false" aria-label="Mark up this drawing" title="Mark up — tap again to hide the tools; marks save by themselves">${ico('pencil')}</button>`:''}
     <button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div><div class="pane-b" id="fvBody" style="padding:8px">${body}</div></div></div>`;
   OPENF.z=1;OPENF.r=0;OPENF.pdf=null;   // every file opens fitted to the screen, upright
   const pdfName=/\.pdf$/i.test(name||BMF.name[id]||'');if(pdfName)loadPdfJs().catch(()=>{});   // the PDF viewer loads while the file downloads
@@ -5104,10 +5119,12 @@ function mkHit(p){const tol=12*mkU()/Math.max(1,MK.zoom*.75);
     return i;}
   return -1;}
 /* → drawings: mkMove */
+/* the pencil: on = markup tools shown; off = tools hidden (look, zoom and move only) and the marks save by themselves */
+/* → drawings: mkPen */
 function mkHB(){const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;}
 function mkDraw(){mkHB();const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const x=cv.getContext('2d');x.drawImage(MK.img,0,0);MK.shapes.forEach(s=>mkShape(x,s));if(MK.draw)mkShape(x,MK.draw);
   const s=MK.shapes[MK.sel];if(s){const [x0,y0,x1,y1]=mkBox(s),u=mkU(),g=6*u;x.save();x.setLineDash([6*u,4*u]);x.lineWidth=1.5*u;x.strokeStyle='#2563eb';x.strokeRect(x0-g,y0-g,x1-x0+2*g,y1-y0+2*g);x.restore();}}
-function mkPush(){MK.okLeave=false;MK.okClose=false;MK.hist.push(JSON.stringify(MK.shapes));if(MK.hist.length>150)MK.hist.shift();MK.redo=[];}
+function mkPush(){MK.okLeave=false;MK.okClose=false;MK.noAuto=false;MK.hist.push(JSON.stringify(MK.shapes));if(MK.hist.length>150)MK.hist.shift();MK.redo=[];}
 function mkUndo(){mkWrClose();if(!MK.hist.length)return;MK.redo.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.hist.pop());MK.sel=-1;mkTools();mkDraw();}
 function mkRedo(){mkWrClose();if(!MK.redo.length)return;MK.hist.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.redo.pop());MK.sel=-1;mkTools();mkDraw();}
 /* → drawings: mkDel */
@@ -5202,7 +5219,7 @@ const mkEnd=()=>{clearTimeout(MK.qsT);
   if(s.t==='callout'){if(Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])<12*mkU())s.b=[s.a[0]+40*mkU(),s.a[1]-30*mkU()];mkDraw();mkWrOpen({callout:true,a:s.a,b:s.b});return;}
   if(big){mkPush();MK.shapes.push(s);}mkDraw();};
 document.addEventListener('pointerup',mkEnd);document.addEventListener('pointercancel',mkEnd);
-document.addEventListener('keydown',e=>{if(!document.querySelector('.mk'))return;
+document.addEventListener('keydown',e=>{if(!document.querySelector('.mk'))return;if(MK.view&&e.key!=='Escape')return;   // tools hidden: keys don't change the marks
   if(e.target.id==='mkWrT'){if(e.key==='Escape'){e.preventDefault();mkWrClose();}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();mkWrOk();}return;}
   if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   const k=e.key.toLowerCase();
@@ -5218,8 +5235,17 @@ function mkTools(){const s=MK.shapes[MK.sel];try{mkSideSync();}catch(_){}
   document.querySelectorAll('[data-mkfs]').forEach(b=>b.classList.toggle('pri',b.dataset.mkfs===MK.fs));
   const del=document.querySelector('[data-mkdel]'),ed=document.querySelector('[data-mkedit]');if(del)del.hidden=!s;if(ed)ed.hidden=!mkIsTxt(s);
   const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;mkFit();}
+const mkDirty=()=>!!MK.doc&&!MK.ret&&JSON.stringify(MK.shapes)!==MK.saved;
+const mkCanAuto=()=>!!(A&&!S.demo&&MK.doc&&MK.img&&!MK.ret&&!MK.noAuto);
+/* marks save by themselves (pencil off, page change, close): one marked-up copy per drawing page per sitting — a later save replaces this sitting's earlier copy */
+/* → drawings: mkAuto */
+/* → drawings: mkUnsave */
 /* → drawings: mkSave */
 /* → drawings: mkSave2 */
+/* Undo on the “Marks saved” message: the saved copy is taken off the drawing again (the file stays in Drive); if the markup is still open the marks stay on screen, not saved */
+/* → drawings: mkUndoSave */
+/* leave the markup: back to the file viewer it was opened from, or close */
+/* → drawings: mkLeave */
 /* → drawings: mkClose */
 
 /* ---------- events ---------- */
@@ -5228,6 +5254,8 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-apgo]'))){const [id,st]=b.dataset.apgo.split('|');apDialog(id,'go',+st);return;}
   if((b=e.target.closest('[data-apback]'))){apDialog(b.dataset.apback,'back');return;}
   if((b=e.target.closest('[data-mkup]'))){mkOpen(b.dataset.mkup);return;}
+  if((b=e.target.closest('[data-fvpen]'))){const fid=OPENF.cur,args=OPENF.args,pg=fvPage();mkOpen(b.dataset.fvpen,fid,null,{fv:args,page:pg});return;}
+  if((b=e.target.closest('[data-mkpen]'))){mkPen();return;}
   if((b=e.target.closest('[data-mkx]'))){mkClose();return;}
   if((b=e.target.closest('[data-mktool]'))){if(MK.wr)mkWrOk();MK.tool=b.dataset.mktool;if(MK.tool!=='sel'){MK.sel=-1;mkDraw();}mkTools();return;}
   if((b=e.target.closest('[data-mkcol]'))){MK.color=b.dataset.mkcol;const t=document.getElementById('mkWrT');
@@ -7557,6 +7585,8 @@ document.addEventListener('change',e=>{const i=e.target;if(!i||!i.closest||!i.cl
 document.addEventListener('submit',e=>{if(e.target.id==='spForm'){e.preventDefault();spSave(e.target);}});
 
 function draw(){}
+function toastAct(m,lbl,fn,ms){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast toast-act';d.setAttribute('role','status');
+  const sp=document.createElement('span');sp.textContent=m;const b=document.createElement('button');b.type='button';b.className='t-act';b.textContent=lbl;b.onclick=()=>{d.remove();fn();};d.append(sp,b);document.body.appendChild(d);setTimeout(()=>d.remove(),ms||10000);}
 function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2800);}
 /* one-line text boxes that wrap: a long name shows in full over several lines, the box grows with the text, Enter saves */
 {const fit=el=>{el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';};
@@ -7969,6 +7999,9 @@ document.addEventListener('submit',async e=>{
     if(f.t==='tplmulti'){const box=document.getElementById('f-'+f.k);body[f.k]=box?[...box.querySelectorAll('input:checked')].map(x=>x.value):[];continue;}
     if(f.t==='member'&&f.multi){const box=document.getElementById('f-'+f.k);if(box){Object.assign(body,whoSet(whoPicked(box,'whof')));const co=box.querySelector('[data-forg]');if(co)body.forOrg=co.value;}continue;}
     if(f.t==='projects'){const box=document.getElementById('f-'+f.k);body[f.k]=box?[...box.querySelectorAll('input:checked')].map(x=>x.value):[];continue;}
+    if(f.when&&String((document.getElementById('f-'+f.when.k)||{}).value||'')!==f.when.v){body[f.k]='';continue;}   // a field that only belongs to another choice (e.g. materials for a labour contractor) is cleared
+    if(f.t==='matsup'){const box=document.getElementById('f-'+f.k),o=(document.getElementById('f-'+f.k+'-o')||{}).value||'';const xs=[...(box?[...box.querySelectorAll('input:checked')].map(x=>x.value):[]),...o.split(',').map(x=>x.trim().slice(0,60)).filter(Boolean)];
+      body[f.k]=xs.filter((x,i)=>xs.findIndex(y=>y.toLowerCase()===x.toLowerCase())===i).slice(0,40).join(', ');continue;}
     let v=(document.getElementById('f-'+f.k)||{}).value;v=typeof v==='string'?v.trim():v;
     if((f.t==='number'||f.t==='money')&&v!=='')v=+v;
     body[f.k]=v??'';
