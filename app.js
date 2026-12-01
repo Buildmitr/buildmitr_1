@@ -1,12 +1,12 @@
-/* bm-build:0775d67b227b */
+/* bm-build:3c1a75af00cc */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='0775d67b227b';
+const BM_BUILD='3c1a75af00cc';
 const PK=(()=>{
-  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkSave","mkSave2","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkSave","mkSave2","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -4650,7 +4650,8 @@ const DL_STD={
   Interiors:Object.values(DL_GROUPS.Interiors).flat()};
 const DL_CAT={Architecture:'Architectural drawing',Structure:'Structural drawing',MEP:'Electrical / plumbing','3D views':'3D view / render',Interiors:'Interior drawing'};
 /* drawings made once for every floor (listed as "Floor plans — First floor" …); roof drawings are per floor roof */
-const DL_PERFLOOR={Architecture:['Floor plans'],Structure:['Roof shuttering layouts','Slab reinforcement details','Beam reinforcement details'],MEP:['Electrical layout','Lighting layout','Water supply (plumbing) layout','Drainage layout','AC / HVAC layout'],Interiors:['False ceiling layout','Lighting layout','Furniture layout','Flooring layout']};
+const DL_PERFLOOR={Architecture:['Floor plans','Furniture layout'],Structure:['Roof shuttering layouts','Slab reinforcement details','Beam reinforcement details','Lintel & chajja details'],MEP:['Electrical layout','Lighting layout','Water supply (plumbing) layout','Drainage layout','AC / HVAC layout','Fire safety layout','CCTV, data & low-voltage layout'],Interiors:['False ceiling layout','False ceiling sections & details','Lighting layout','Switchboard & electrical points layout','Furniture layout','Loose furniture layout','Loft layout','Flooring layout','Wallpaper & paint layout','Toilet wall & floor tile layout']};
+const dlPf=(disc,it)=>!!it&&(!!it.pf||(!it.pfOff&&(DL_PERFLOOR[disc]||[]).includes(it.n)));   // a drawing made for every floor (also in a list the company saved earlier, unless they switched it off)
 const FLOOR_NAMES=['Ground floor','First floor','Second floor','Third floor','Fourth floor','Fifth floor','Sixth floor','Seventh floor','Eighth floor','Ninth floor','Tenth floor'];
 const dlKey=p=>`${n(p.nfloors)||''}|${p.base||''}`;
 function dlFloors(pid){const p=proj(pid)||{};
@@ -4697,8 +4698,8 @@ document.addEventListener('input',e=>{if(!DLE.L||!e.target.closest||!e.target.cl
   if('dletl' in ds)T.l=t.value;
   else if(ds.dleg!==undefined)T.groups[+ds.dleg].g=t.value;
   else if(ds.dlei){const [g,i]=ds.dlei.split('|').map(Number);T.groups[g].items[i].n=t.value;}
-  else if(ds.dlepf){const [g,i]=ds.dlepf.split('|').map(Number);T.groups[g].items[i].pf=t.checked;}});
-document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(DLE.L&&ds.dlepf){const [g,i]=ds.dlepf.split('|').map(Number);DLE.L[DLE.t].groups[g].items[i].pf=e.target.checked;}});
+  else if(ds.dlepf){const [g,i]=ds.dlepf.split('|').map(Number);const it=T.groups[g].items[i];it.pf=t.checked;if(t.checked)delete it.pfOff;else it.pfOff=true;}});
+document.addEventListener('change',e=>{const ds=e.target.dataset||{};if(DLE.L&&ds.dlepf){const [g,i]=ds.dlepf.split('|').map(Number);const it=DLE.L[DLE.t].groups[g].items[i];it.pf=e.target.checked;if(e.target.checked)delete it.pfOff;else it.pfOff=true;}});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-dledit],[data-dlet],[data-dleaddt],[data-dledelt],[data-dlemvt],[data-dleaddg],[data-dledelg],[data-dleaddi],[data-dledeli],[data-dlemv],[data-dlesave]');if(!b)return;
   const ds=b.dataset;if('dledit' in ds){dleOpen();return;}
   const L=DLE.L;if(!L)return;const T=L[DLE.t];const swap=(a,i,j)=>{if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];};
@@ -4728,8 +4729,8 @@ function dlItems(pid,disc){
   /* drawings made for every floor: grouped floor first (Ground floor roof → shuttering, slab, beams; then First floor roof …) */
   const names=[],FL={};
   (t?t.groups:[]).forEach(G=>{const its=G.items||[];for(let i=0;i<its.length;){
-    if(!its[i].pf){names.push(its[i].n);i++;continue;}
-    let j=i;while(j<its.length&&its[j].pf)j++;const run=its.slice(i,j);i=j;
+    if(!dlPf(disc,its[i])){names.push(its[i].n);i++;continue;}
+    let j=i;while(j<its.length&&dlPf(disc,its[j]))j++;const run=its.slice(i,j);i=j;
     if(run.length<2){fl.forEach(f=>names.push(dlFloorKey(run[0].n,f)));continue;}
     const roofs=run.every(it=>/roof|slab|beam/i.test(it.n));
     fl.forEach(f=>run.forEach(it=>{const k=dlFloorKey(it.n,f),sub=it.n.replace(/^Roof /i,'').replace(/layouts$/i,'layout');if(FL[k])return;
@@ -5032,7 +5033,7 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
 /* ---------- pen markup ---------- */
 const dlMarkFile=d=>((d&&d.files)||[]).find(f=>/pdf|^image\/(jpe?g|png|webp)/.test(f.type||fileType(f.name)))||null;
 const dlMarkable=d=>!!dlMarkFile(d);
-const MK={doc:null,file:null,img:null,shapes:[],tool:'pen',color:'#e11d48',size:2,fs:'M',bg:false,zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:null,wr:null,drag:null,erasing:false};
+const MK={opa:1,pencil:null,recent:[],doc:null,file:null,img:null,shapes:[],tool:'pen',color:'#e11d48',size:2,fs:'M',bg:false,zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:null,wr:null,drag:null,erasing:false};
 const MK_COLORS=['#e11d48','#f97316','#facc15','#16a34a','#2563eb','#7c3aed','#111827','#ffffff'];
 const MK_FS={S:14,M:20,L:30,XL:44};
 const MK_TOOLS=[['sel','mouse-pointer-2','Select — tap a mark to move it, change its colour or delete it; tap text again to edit'],['pen','pen-tool','Pen'],['hl','highlighter','Highlighter'],['line','minus','Straight line'],['arrow','move-up-right','Arrow'],
@@ -5046,7 +5047,7 @@ async function loadPdfJs(){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/
 /* → drawings: mkPage */
 /* → drawings: mkReady */
 function mkFit(){const cv=document.getElementById('mkCv'),st=document.getElementById('mkStage');if(!cv||!st)return;const k=Math.min((st.clientWidth-8)/cv.width,(st.clientHeight-8)/cv.height);
-  cv.style.width=Math.round(cv.width*k*MK.zoom)+'px';cv.style.height=Math.round(cv.height*k*MK.zoom)+'px';cv.style.touchAction=MK.tool==='hand'?'auto':'none';
+  cv.style.width=Math.round(cv.width*k*MK.zoom)+'px';cv.style.height=Math.round(cv.height*k*MK.zoom)+'px';cv.style.touchAction='none';st.style.touchAction='none';const zl=document.querySelector('.mk-zl');if(zl)zl.textContent=Math.round(MK.zoom*100)+'%';
   cv.style.cursor=MK.tool==='hand'?'grab':MK.tool==='sel'?'default':MK.tool==='text'?'text':MK.tool==='erase'?'cell':'crosshair';st.classList.toggle('zoomed',MK.zoom>1);}
 const mkU=()=>Math.max(MK.img?MK.img.width:1000,MK.img?MK.img.height:1000)/700;   // 1 "screen pixel" in drawing pixels
 /* text layout: lines, font size, width/height (legacy text kept its size from the line width) */
@@ -5057,9 +5058,11 @@ function mkWrap(x,t,max){const out=[];String(t||'').split('\n').forEach(par=>{le
 function mkTxtLay(x,s){const u=mkU(),fs=(s.fs&&MK_FS[s.fs]?MK_FS[s.fs]:12+5*(s.w||2))*u;x.font=`600 ${fs}px system-ui,-apple-system,sans-serif`;const L=mkWrap(x,s.s,Math.max(fs*6,(MK.img?MK.img.width:2000)*.6));   // long lines wrap within 60% of the drawing's width
   return {fs,L,w:Math.max(fs*.5,...L.map(l=>x.measureText(l).width)),h:L.length*fs*1.2,pad:fs*.35};}
 const mkTxtAt=s=>s.t==='callout'?s.b:s.a;
-function mkShape(x,s){const u=mkU();x.save();x.strokeStyle=s.c;x.fillStyle=s.c;x.lineWidth=(s.t==='hl'?7:1.6)*(s.w||2)*u;x.lineCap='round';x.lineJoin='round';x.globalAlpha=s.t==='hl'?.35:1;
+function mkShape(x,s){const u=mkU();x.save();x.strokeStyle=s.c;x.fillStyle=s.c;x.lineWidth=(s.t==='hl'?7:1.6)*(s.w||2)*u;x.lineCap='round';x.lineJoin='round';x.globalAlpha=(s.t==='hl'?.35:1)*(s.o>0&&s.o<1?s.o:1);
   const head=(x1,y1,x2,y2)=>{const an=Math.atan2(y2-y1,x2-x1),h=(10+4*(s.w||2))*u;x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-h*Math.cos(an-.45),y2-h*Math.sin(an-.45));x.lineTo(x2-h*Math.cos(an+.45),y2-h*Math.sin(an+.45));x.closePath();x.fill();};
-  if(s.t==='pen'||s.t==='hl'){x.beginPath();s.p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));if(s.p.length===1)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke();}
+  if(s.t==='pen'&&!(s.o>0&&s.o<1)&&s.p.length>1&&s.p.some(q=>q[2]>0)){const w0=x.lineWidth,bw=q=>Math.round((0.35+1.3*(q[2]||.5))*8)/8;   // a pencil stroke: thickness follows the pressure
+    let i=1;while(i<s.p.length){const k=bw(s.p[i]);x.lineWidth=w0*k;x.beginPath();x.moveTo(s.p[i-1][0],s.p[i-1][1]);while(i<s.p.length&&bw(s.p[i])===k){x.lineTo(s.p[i][0],s.p[i][1]);i++;}x.stroke();}}
+  else if(s.t==='pen'||s.t==='hl'){x.beginPath();s.p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));if(s.p.length===1)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke();}
   else if(s.t==='box'){x.strokeRect(s.a[0],s.a[1],s.b[0]-s.a[0],s.b[1]-s.a[1]);}
   else if(s.t==='ring'){x.beginPath();x.ellipse((s.a[0]+s.b[0])/2,(s.a[1]+s.b[1])/2,Math.abs(s.b[0]-s.a[0])/2||1,Math.abs(s.b[1]-s.a[1])/2||1,0,0,Math.PI*2);x.stroke();}
   else if(s.t==='line'){x.beginPath();x.moveTo(s.a[0],s.a[1]);x.lineTo(s.b[0],s.b[1]);x.stroke();}
@@ -5123,24 +5126,75 @@ function mkWrOk(){const o=MK.wr,t=document.getElementById('mkWrT');if(!o||!t)ret
 function mkKeepIn(s){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const m=mkTxtLay(cv.getContext('2d'),s),o=mkTxtAt(s);
   o[0]=Math.max(m.pad,Math.min(o[0],MK.img.width-m.pad-m.w));o[1]=Math.max(m.pad,Math.min(o[1],MK.img.height-m.pad-m.h));}
 const mkIsTxt=s=>s&&(s.t==='text'||s.t==='callout');
-document.addEventListener('pointerdown',e=>{if(e.target.id==='mkCv'&&MK.tool==='hand'&&e.pointerType==='mouse'){const st=document.getElementById('mkStage');MK.pan={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop};e.preventDefault();return;}
+function mkPlace(T,p){if(T==='text'){mkWrOpen({a:p});return;}mkPush();MK.shapes.push({t:T,c:MK.color,w:MK.size,a:p});mkDraw();}
+document.addEventListener('pointerdown',e=>{if(e.target.id==='mkCv'&&MK.tool==='hand'&&e.pointerType!=='touch'){const st=document.getElementById('mkStage');MK.pan={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop};e.preventDefault();return;}
   if(e.target.id!=='mkCv'||MK.tool==='hand')return;e.preventDefault();const p=mkPt(e);
   if(MK.wr){mkWrOk();if(MK.tool==='text')return;}
   const T=MK.tool;
-  if(T==='text'){mkWrOpen({a:p});return;}
-  if(T==='tick'||T==='cross'||T==='ask'){mkPush();MK.shapes.push({t:T,c:MK.color,w:MK.size,a:p});mkDraw();return;}
+  if(T==='text'||T==='tick'||T==='cross'||T==='ask'){if(e.pointerType==='touch'){MK.pend={T,p,id:e.pointerId};return;}mkPlace(T,p);return;}
   if(T==='erase'){MK.erasing=true;MK.ersnap=JSON.stringify(MK.shapes);MK.erased=0;const i=mkHit(p);if(i>=0){MK.shapes.splice(i,1);MK.erased++;MK.sel=-1;mkDraw();}try{e.target.setPointerCapture(e.pointerId);}catch(_){}return;}
   if(T==='sel'){const i=mkHit(p);if(i<0){MK.sel=-1;mkTools();mkDraw();return;}
     if(i===MK.sel&&mkIsTxt(MK.shapes[i])&&Date.now()-(MK.selAt||0)>250){MK.drag={i,last:p,snap:JSON.stringify(MK.shapes),moved:false,edit:true};}
     else{MK.sel=i;MK.selAt=Date.now();MK.drag={i,last:p,snap:JSON.stringify(MK.shapes),moved:false};mkTools();mkDraw();}
     try{e.target.setPointerCapture(e.pointerId);}catch(_){}return;}
-  try{e.target.setPointerCapture(e.pointerId);}catch(_){}MK.draw=T==='pen'||T==='hl'?{t:T,c:MK.color,w:MK.size,p:[p]}:{t:T,c:MK.color,w:MK.size,a:p,b:p};mkDraw();});
+  try{e.target.setPointerCapture(e.pointerId);}catch(_){}const pr=e.pointerType==='pen'&&e.pressure>0?[Math.round(e.pressure*100)/100]:[];
+  MK.draw=T==='pen'||T==='hl'?{t:T,c:MK.color,w:MK.size,...(MK.opa<1?{o:MK.opa}:{}),p:[[...p,...pr]]}:{t:T,c:MK.color,w:MK.size,...(MK.opa<1?{o:MK.opa}:{}),a:p,b:p};MK.drawPt=e.pointerType;MK.qsP=null;mkQsArm(p);mkDraw();});
 document.addEventListener('pointermove',e=>{if(MK.pan){const st=document.getElementById('mkStage');if(st){st.scrollLeft=MK.pan.l-(e.clientX-MK.pan.x);st.scrollTop=MK.pan.t-(e.clientY-MK.pan.y);}return;}
   if(e.target.id!=='mkCv')return;
   if(MK.erasing){e.preventDefault();const i=mkHit(mkPt(e));if(i>=0){MK.shapes.splice(i,1);MK.erased++;mkDraw();}return;}
   if(MK.drag){e.preventDefault();const p=mkPt(e),d=MK.drag,s=MK.shapes[d.i];if(!s)return;const dx=p[0]-d.last[0],dy=p[1]-d.last[1];if(!d.moved&&Math.hypot(dx,dy)<3*mkU())return;d.moved=true;d.last=p;mkMove(s,dx,dy);mkDraw();return;}
-  if(!MK.draw)return;e.preventDefault();const p=mkPt(e);if(MK.draw.p)MK.draw.p.push(p);else MK.draw.b=p;mkDraw();});
-const mkEnd=()=>{
+  if(!MK.draw)return;e.preventDefault();if(MK.draw.qs){if(MK.draw.t==='ring')return;const q=mkPt(e);if(MK.draw.p)MK.draw.p[1]=q;else MK.draw.b=q;mkDraw();return;}const p=mkPt(e);if(MK.draw.p){const L=MK.draw.p[MK.draw.p.length-1];if(L&&L[0]===p[0]&&L[1]===p[1])return;}if(MK.draw.p)MK.draw.p.push(e.pointerType==='pen'&&e.pressure>0?[...p,Math.round(e.pressure*100)/100]:p);else MK.draw.b=p;mkQsArm(p);mkDraw();});
+/* ---- touch & pencil, like drawing apps (Procreate): pinch to zoom, two fingers to move, two-finger tap = undo, three-finger tap = redo,
+   Apple Pencil / stylus draws with pressure and fingers only move (palm rejection), hold at the end of a stroke = straight line / circle ---- */
+function mkZoomTo(z,cx,cy){const cv=document.getElementById('mkCv'),st=document.getElementById('mkStage');if(!cv||!st)return;z=Math.max(1,Math.min(8,z));
+  const r=cv.getBoundingClientRect(),fx=r.width?(cx-r.left)/r.width:.5,fy=r.height?(cy-r.top)/r.height:.5;MK.zoom=z;mkFit();
+  const r2=cv.getBoundingClientRect();st.scrollLeft+=(r2.left+fx*r2.width)-cx;st.scrollTop+=(r2.top+fy*r2.height)-cy;}
+/* → drawings: mkQsArm */
+const MKG={pts:new Map(),g:null,ign:new Set(),pen:0,pIgn:new Set()};
+/* → drawings: mkGReset */
+/* → drawings: mkGestStart */
+document.addEventListener('pointerdown',e=>{const st=document.getElementById('mkStage');if(!st||!st.contains(e.target))return;
+  if(e.pointerType==='pen'&&MK.pencil===null){MK.pencil=true;mkSideSync();toast('Pencil found: draw with the Pencil, move and zoom with fingers (✍ turns this off)');}
+  if(e.pointerType==='pen'){MKG.pen=1;MKG.pts.forEach((_,id)=>MKG.pIgn.add(id));MKG.pts.clear();MKG.ign.clear();MKG.g=null;MK.pend=null;if(MK.draw&&MK.drawPt==='touch'){MK.draw=null;clearTimeout(MK.qsT);}}
+  if(e.pointerType!=='touch')return;
+  if(MKG.pen){e.stopImmediatePropagation();e.preventDefault();MKG.pIgn.add(e.pointerId);return;}   // a hand resting on the screen while the Pencil draws
+  MKG.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(MKG.pts.size===2){e.stopImmediatePropagation();e.preventDefault();MKG.pts.forEach((_,id)=>MKG.ign.add(id));mkGestStart();return;}
+  if(MKG.pts.size>2){e.stopImmediatePropagation();MKG.ign.add(e.pointerId);if(MKG.g)MKG.g.n=Math.max(MKG.g.n,MKG.pts.size);return;}
+  if(MK.pencil||MK.tool==='hand'){e.stopImmediatePropagation();e.preventDefault();MKG.ign.add(e.pointerId);MKG.g={one:1,x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop,t0:Date.now(),moved:false};}   // one finger moves the drawing
+},true);
+document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&MKG.pIgn.has(e.pointerId)){e.stopImmediatePropagation();e.preventDefault();return;}if(e.pointerType!=='touch'||!MKG.pts.has(e.pointerId))return;MKG.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!MKG.ign.has(e.pointerId))return;e.stopImmediatePropagation();e.preventDefault();const g=MKG.g,st=document.getElementById('mkStage');if(!g||!st)return;
+  if(g.one){const dx=e.clientX-g.x,dy=e.clientY-g.y;if(Math.hypot(dx,dy)>6)g.moved=true;st.scrollLeft=g.l-dx;st.scrollTop=g.t-dy;return;}
+  const P=[...MKG.pts.values()];if(P.length<2)return;const d=Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y),m=[(P[0].x+P[1].x)/2,(P[0].y+P[1].y)/2];
+  if(Math.abs(d-g.d0)>8||Math.hypot(m[0]-g.m0[0],m[1]-g.m0[1])>8)g.moved=true;
+  mkZoomTo(g.z0*d/g.d0,m[0],m[1]);st.scrollLeft-=m[0]-g.mL[0];st.scrollTop-=m[1]-g.mL[1];g.mL=m;},true);
+const mkTouchEnd=e=>{if(e.pointerType==='touch'&&MKG.pIgn.delete(e.pointerId)){e.stopImmediatePropagation();return;}if(e.pointerType!=='touch'||!MKG.pts.has(e.pointerId))return;const ig=MKG.ign.has(e.pointerId);MKG.pts.delete(e.pointerId);MKG.ign.delete(e.pointerId);
+  if(ig)e.stopImmediatePropagation();const g=MKG.g;
+  if(MK.pend&&MK.pend.id===e.pointerId){const P=MK.pend;MK.pend=null;if(e.type==='pointerup'&&!g&&!MKG.pts.size)mkPlace(P.T,P.p);}
+  if(!g)return;
+  if(e.type==='pointercancel'){if(!MKG.pts.size)MKG.g=null;return;}
+  if(g.one){MKG.g=null;return;}
+  if(MKG.pts.size===0){MKG.g=null;const quick=Date.now()-g.t0<350;
+    if(quick&&!g.moved){if(g.n>=3)mkRedo();else mkUndo();toast(g.n>=3?'Redo':'Undo');return;}                     // two-finger tap = undo, three = redo
+    if(quick&&g.moved&&MK.zoom<g.z0*.8){const st=document.getElementById('mkStage'),r=st.getBoundingClientRect();mkZoomTo(1,r.left+r.width/2,r.top+r.height/2);}}};   // a quick pinch in fits the drawing
+document.addEventListener('pointerup',mkTouchEnd,true);document.addEventListener('pointercancel',mkTouchEnd,true);
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(e.pointerType==='pen')MKG.pen=0;},true));
+document.addEventListener('pointerdown',e=>{if(MK.pencil&&e.pointerType==='touch'&&e.target.id==='mkCv')e.stopImmediatePropagation();},true);   // palm on the screen never draws while the Pencil is used
+/* Safari's own page zoom would fight the pinch */
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(!document.getElementById('mkStage'))return;e.preventDefault();
+  if(MKG.pts.size||MKG.pIgn.size||MKG.pen)return;if(t==='gesturestart'){MKG.gz=MK.zoom;return;}if(MKG.gz&&e.scale)mkZoomTo(MKG.gz*e.scale,e.clientX,e.clientY);},{passive:false}));   // Mac Safari trackpad pinch
+document.addEventListener('wheel',e=>{const st=document.getElementById('mkStage');if(!st||!st.contains(e.target)||!(e.ctrlKey||e.metaKey))return;e.preventDefault();mkZoomTo(MK.zoom*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY);},{passive:false});   // trackpad pinch / Ctrl+wheel
+function mkSideSync(){const a=document.getElementById('mkSzR'),b=document.getElementById('mkOpR'),c=document.querySelector('[data-mkpencil]');const s=MK.shapes[MK.sel];
+  if(a)a.value=s&&!mkIsTxt(s)&&s.w?s.w:MK.size;if(b)b.value=Math.round((s&&!mkIsTxt(s)?(s.o||1):MK.opa)*100);if(c){c.setAttribute('aria-pressed',MK.pencil?'true':'false');c.classList.toggle('pri',!!MK.pencil);}}
+/* → drawings: mkRecent */
+document.addEventListener('input',e=>{const t=e.target;if(!document.querySelector('.mk'))return;const s=MK.shapes[MK.sel];
+  if(t.id==='mkSzR'){MK.size=+t.value;if(s&&!mkIsTxt(s)&&s.w!==MK.size){if(!MK.slSnap){MK.slSnap=1;mkPush();}s.w=MK.size;mkDraw();}mkTools();}
+  else if(t.id==='mkOpR'){MK.opa=Math.max(.1,Math.min(1,+t.value/100));if(s&&!mkIsTxt(s)){if(!MK.slSnap){MK.slSnap=1;mkPush();}if(MK.opa<1)s.o=MK.opa;else delete s.o;mkDraw();}}
+  else if(t.id==='mkColPick'){MK.color=t.value;if(MK.wr){MK.wr.c=t.value;const ta=document.getElementById('mkWrT');if(ta)ta.style.color=t.value;mkTools();return;}if(s&&s.c!==MK.color){if(!MK.slSnap){MK.slSnap=1;mkPush();}s.c=MK.color;mkDraw();}mkTools();}});
+document.addEventListener('change',e=>{if(['mkSzR','mkOpR','mkColPick'].includes(e.target.id)){MK.slSnap=0;if(e.target.id==='mkColPick')mkRecent(e.target.value);if(e.target.id!=='mkColPick')try{e.target.blur();}catch(_){}}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mkpencil]');if(!b)return;MK.pencil=!MK.pencil;mkSideSync();toast(MK.pencil?'Pencil only: fingers move and zoom':'Fingers draw too');});
+const mkEnd=()=>{clearTimeout(MK.qsT);
   if(MK.pan){MK.pan=null;return;}
   if(MK.erasing){MK.erasing=false;if(MK.erased){MK.hist.push(MK.ersnap);MK.redo=[];MK.okLeave=false;}mkTools();return;}
   if(MK.drag){const d=MK.drag;MK.drag=null;if(d.moved){MK.hist.push(d.snap);MK.redo=[];MK.okLeave=false;}else if(d.edit)mkWrOpen({i:d.i});mkDraw();return;}
@@ -5157,7 +5211,7 @@ document.addEventListener('keydown',e=>{if(!document.querySelector('.mk'))return
   else if((e.key==='Delete'||e.key==='Backspace')&&MK.sel>=0){e.preventDefault();mkDel();}
   else if(e.key==='Escape'&&MK.sel>=0){MK.sel=-1;mkTools();mkDraw();}});
 window.addEventListener('resize',()=>{if(document.getElementById('mkCv'))mkFit();});
-function mkTools(){const s=MK.shapes[MK.sel];
+function mkTools(){const s=MK.shapes[MK.sel];try{mkSideSync();}catch(_){}
   document.querySelectorAll('[data-mktool]').forEach(b=>b.classList.toggle('pri',b.dataset.mktool===MK.tool));
   const c=s?s.c:MK.color,w=s&&s.w?s.w:MK.size;document.querySelectorAll('[data-mkcol]').forEach(b=>b.classList.toggle('on',b.dataset.mkcol===c));
   document.querySelectorAll('[data-mksz]').forEach(b=>b.classList.toggle('pri',+b.dataset.mksz===w));
@@ -5187,7 +5241,7 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-mkdel]'))){mkDel();return;}
   if((b=e.target.closest('[data-mkedit]'))){if(mkIsTxt(MK.shapes[MK.sel]))mkWrOpen({i:MK.sel});return;}
   if((b=e.target.closest('[data-mkclear]'))){if(!MK.shapes.length)return;mkPush();MK.shapes=[];MK.sel=-1;mkWrClose();mkTools();mkDraw();toast('Cleared — Undo brings the marks back');return;}
-  if((b=e.target.closest('[data-mkz]'))){MK.zoom=Math.max(1,Math.min(6,MK.zoom*(+b.dataset.mkz>0?1.5:1/1.5)));if(MK.zoom>1&&MK.tool!=='hand')toast('Use ✋ to move around the drawing');mkFit();return;}
+  if((b=e.target.closest('[data-mkz]'))){const st=document.getElementById('mkStage'),r=st&&st.getBoundingClientRect();const z=+b.dataset.mkz===0?1:MK.zoom*(+b.dataset.mkz>0?1.5:1/1.5);if(r)mkZoomTo(z,r.left+r.width/2,r.top+r.height/2);else{MK.zoom=Math.max(1,Math.min(8,z));mkFit();}return;}
   if((b=e.target.closest('[data-mkpg]'))){mkPage(MK.page+ +b.dataset.mkpg);return;}
 },true);
 document.addEventListener('input',e=>{if(e.target&&e.target.closest&&e.target.closest('#mkForm')&&e.target.tagName==='TEXTAREA'){const t=e.target;t.style.height='auto';t.style.height=Math.min(120,t.scrollHeight+2)+'px';}});
