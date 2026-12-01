@@ -1,4 +1,4 @@
-/* bm-build:897e1fee52c6 */
+/* bm-build:aa4f393bd6e0 */
 /* BuildMitr page code: reports */
 function vReports(){
   const ps=S.proj==='all'?PJ():PJ().filter(p=>p.id===S.proj);
@@ -108,7 +108,7 @@ function cashFlow(){
 }
 function gstSplit(inv){
   const rate=GST[inv.gst]||0;const c=D.clients.find(x=>x.id===inv.client)||{};const os=orgVal('state'),cs=c.state||'';
-  const inter=os&&cs&&os!==cs;const tax=n(inv.amount)*rate;
-  return {rate,inter,tax,cgst:inter?0:tax/2,sgst:inter?0:tax/2,igst:inter?tax:0,pos:cs||os||''};
+  const inter=os&&cs&&os!==cs;const half=Math.round(n(inv.amount)*rate*50)/100,tax=inter?Math.round(n(inv.amount)*rate*100)/100:2*half;
+  return {rate,inter,tax,cgst:inter?0:half,sgst:inter?0:half,igst:inter?tax:0,pos:cs||os||''};
 }
 PK.done("reports");

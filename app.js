@@ -1,12 +1,12 @@
-/* bm-build:d6f26d2acaf7 */
+/* bm-build:aa4f393bd6e0 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='d6f26d2acaf7';
+const BM_BUILD='aa4f393bd6e0';
 const PK=(()=>{
-  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkSave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkSave","mkSave2","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -1578,7 +1578,7 @@ function vClient(){
     const now=ts.filter(x=>x.status==='In progress'),next=ts.filter(x=>x.status==='Not started').slice(0,3);
     const dprs=by('dpr').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,4);
     const photos=dprs.flatMap(d=>(d.photos||[]).map(id=>({id,date:d.date}))).slice(0,8);
-    const docs=by('documents').filter(d=>d.status==='Approved'&&relOK(d));
+    const docs=cliDocs(by('documents'));
     const ms=by('milestones');const inv=by('invoices').filter(i=>i.kind==='Tax invoice'||i.kind==='RA bill');
     const cos=by('changes').filter(c=>c.status==='Requested');
     const cams=D.cameras.filter(c=>c.project===p.id&&camAllowed(c));
@@ -2101,9 +2101,11 @@ function vCPay(){
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-dapp]');if(!b)return;const [id,st]=b.dataset.dapp.split('|');const d=D.documents.find(x=>x.id===id);if(!d)return;
   let note='';if(st==='Changes requested'){note=(prompt('What should change in “'+(d.title||'this drawing')+'”?')||'').trim();if(!note)return;}
   b.disabled=true;if(await write(()=>db.doc('documents/'+id).update({capp:st,cnote:note}),st==='Approved'?'Approved — thank you':'Sent back to the office with your comments')){d.capp=st;d.cnote=note;render();}else b.disabled=false;});
+/* what a client sees: for each drawing the newest revision that was approved and released (an older approved one stays until the new one is approved) */
+function cliDocs(list){const best={};(list||[]).filter(d=>relOK(d)&&(d.status==='Approved'||(d.status==='Superseded'&&d.appr&&d.appr.s3))).forEach(d=>{const k=d.project+'|'+(d.dkey||d.title);if(!best[k]||(d.at||0)>(best[k].at||0))best[k]=d;});return Object.values(best);}
 function vCDocs(){
-  const ids=new Set(PJ().map(p=>p.id));const docs=D.documents.filter(d=>ids.has(d.project)&&d.status==='Approved'&&relOK(d));
-  const wait=docs.filter(d=>d.capp==='Waiting');
+  const ids=new Set(PJ().map(p=>p.id));const docs=cliDocs(D.documents.filter(d=>ids.has(d.project)));
+  const wait=docs.filter(d=>d.capp==='Waiting'&&d.status==='Approved');   // an older revision kept on view (a new one is being drawn) is not asked about
   const waitBox=wait.length?`<div class="box"><div class="box-h">${ico('check')}<h2>Waiting for your approval</h2><span class="code">${wait.length}</span></div>${wait.map(d=>`<div class="srow" style="flex-wrap:wrap;gap:6px"><div style="flex:1;min-width:160px"><b>${esc(d.title)}</b> <span class="code">${esc(d.rev||'')} · ${esc(pname(d.project))}</span></div>
     ${(d.files||[]).map(f=>`<a class="btn sm" href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico('file-text')}Open</a>`).join('')}${safeUrl(d.link)?`<a class="btn sm" href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Open</a>`:''}
     <button type="button" class="btn sm pri" data-dapp="${esc(d.id)}|Approved">${ico('check')}Approve</button><button type="button" class="btn sm" data-dapp="${esc(d.id)}|Changes requested">${ico('pencil')}Ask for changes</button></div>`).join('')}</div>`:'';
@@ -2414,6 +2416,19 @@ const I18N_KEEP_BASE='BOQ,GST,GSTIN,PO,DPR,RA,UPI,IFSC,HSN,SAC,CSV,Excel,PDF,Wha
 let I18N_USERKEEP='';try{I18N_USERKEEP=localStorage.getItem('bm-keep')||'';}catch(_){}
 let KEEP=new Set();function buildKeep(){KEEP=new Set((I18N_KEEP_BASE+','+I18N_USERKEEP).split(',').map(x=>x.trim()).filter(Boolean));TRC.te.clear();TRC.hi.clear();}
 const TRC={te:new Map(),hi:new Map()};
+Object.assign(I18N,{   // menu & page names that had no Telugu / Hindi (company-type names too)
+"Calendar":["క్యాలెండర్","कैलेंडर"],"Notices":["నోటీసులు","सूचनाएं"],"Attendance & leave":["హాజరు & సెలవు","हाज़िरी और छुट्टी"],
+"Staff work time":["సిబ్బంది పని సమయం","स्टाफ़ का काम का समय"],"My work time":["నా పని సమయం","मेरा काम का समय"],
+"Quotations & invoices":["కొటేషన్లు & ఇన్వాయిస్‌లు","कोटेशन और बिल"],"Schedule planner":["షెడ్యూల్ ప్లానర్","शेड्यूल प्लानर"],
+"My day":["నా రోజు","मेरा दिन"],"Common library":["కామన్ లైబ్రరీ","साझा लाइब्रेरी"],"Design schedule":["డిజైన్ షెడ్యూల్","डिज़ाइन शेड्यूल"],
+"Construction schedule":["నిర్మాణ షెడ్యూల్","निर्माण शेड्यूल"],"Meetings & notes":["మీటింగ్‌లు & నోట్స్","मीटिंग और नोट्स"],
+"Agency dashboard":["ఏజెన్సీ డాష్‌బోర్డ్","एजेंसी डैशबोर्ड"],"Posts & content":["పోస్ట్‌లు & కంటెంట్","पोस्ट और कंटेंट"],
+"Content schedule":["కంటెంట్ షెడ్యూల్","कंटेंट शेड्यूल"],"Files & briefs":["ఫైళ్లు & బ్రీఫ్‌లు","फ़ाइलें और ब्रीफ़"],
+"Enquiries (new clients)":["ఎంక్వైరీలు (కొత్త క్లయింట్లు)","पूछताछ (नए ग्राहक)"],"Our own marketing":["మా సొంత మార్కెటింగ్","हमारी अपनी मार्केटिंग"],
+"Content planning":["కంటెంట్ ప్లానింగ్","कंटेंट प्लानिंग"],"Clients & files":["క్లయింట్లు & ఫైళ్లు","ग्राहक और फ़ाइलें"],
+"Client projects":["క్లయింట్ ప్రాజెక్టులు","ग्राहक प्रोजेक्ट"],"Time per client":["ఒక్కో క్లయింట్‌కు సమయం","हर ग्राहक पर समय"],
+"Client feedback":["క్లయింట్ అభిప్రాయం","ग्राहक की राय"],"Creative desk":["క్రియేటివ్ డెస్క్","क्रिएटिव डेस्क"],
+"New clients pipeline":["కొత్త క్లయింట్ల పైప్‌లైన్","नए ग्राहकों की पाइपलाइन"],"Work & feedback":["పని & అభిప్రాయం","काम और राय"]});
 const I18N_LO={};Object.keys(I18N).forEach(k=>{const l=k.toLowerCase();if(!(l in I18N_LO))I18N_LO[l]=k;});
 buildKeep();
 function phr(s){const li=LANG==='te'?0:1;if(KEEP.has(s))return s;let e=I18N[s];if(!e){const k=I18N_LO[s.toLowerCase()];if(k&&s.length>1)e=I18N[k];}return e?e[li]:null;}
@@ -4563,12 +4578,16 @@ document.addEventListener('submit',e=>{if(e.target.id!=='dlFlForm')return;e.prev
   const above=list.filter(x=>!/cellar|stilt/i.test(x)).length,base=[list.some(x=>/cellar/i.test(x))?'Cellar':'',list.some(x=>/stilt/i.test(x))?'Stilt floor':''].filter(Boolean).join(' + ')||'None';
   write(()=>db.doc('projects/'+S.proj).update({floors:list,nfloors:above,base,floorsKey:`${above}|${base}`}),`Floors saved: ${list.length}`).then(ok=>{if(ok){DL.flEdit=false;render();}});},true);
 /* → drawings: dlUpload */
-async function dlUploadTo(pid,disc,key,files,extra){
+const DL_UPB=new Set();
+async function dlUploadTo(pid,disc,key,files,extra){const lk=pid+'|'+disc+'|'+key;if(DL_UPB.has(lk)){toast(`${key} is still uploading — wait for it to finish, then upload again.`);return false;}
+  DL_UPB.add(lk);try{return await dlUploadTo0(pid,disc,key,files,extra);}finally{DL_UPB.delete(lk);}}
+async function dlUploadTo0(pid,disc,key,files,extra){
   if(!A){toast('File upload needs Contributor access.');return false;}
   const prev=dlItems(pid,disc).find(x=>x.k===key);const up=[];
+  const big=[...files].find(f=>f.size>10*1048576);   // one file too big or one upload failing: nothing is filed (no revision with files missing, the task is not finished)
+  if(big){toast(`${big.name} is over 10 MB — nothing was uploaded. Save it as PDF, zip it, or put it on Drive and add the link.`);return false;}
   for(const file of [...files]){const type=fileType(file.name)||file.type||'application/octet-stream';
-    if(file.size>10*1048576){toast(`${file.name} is over 10 MB — save it as PDF, zip it, or put it on Drive and add the link.`);continue;}
-    toast(`Uploading ${file.name}…`);try{const r=await A.upload(file,{type});up.push({id:r.id,name:file.name,type});}catch(e){toast(`${file.name}: ${e.message||'upload failed'}`);}}
+    toast(`Uploading ${file.name}…`);try{const r=await A.upload(file,{type});up.push({id:r.id,name:file.name,type});}catch(e){toast(`${file.name}: ${e.message||'upload failed'} — nothing was filed, please try again`);return false;}}
   if(!up.length)return false;extra=extra||{};
   const cur=prev&&prev.cur;const revN=prev?prev.all.filter(d=>(d.files||[]).length||d.link).length:0;
   const list=[];
@@ -4765,7 +4784,9 @@ const AP_WHO_DEF={2:['Admin','Project manager','Senior architect','Architect','S
 const apWho=st=>{const o=(orgMain().apprRoles||{})[st];return Array.isArray(o)&&o.length?o:AP_WHO_DEF[st];};
 /* my own role for approvals: the owner is Admin; everyone else by their team role (a project manager is not the senior architect) */
 function apMyRole(){if(S.viewAs)return S.viewAs;if(ME.isOwner)return 'Admin';const t=myTeamRec();if(t&&t.role)return t.role;if(S.demo||(S.web&&!S.cloud))return 'Admin';return isAdmin()?'Project manager':'';}
-function apCan(st){if(!CANW)return false;if(st===1)return canEditView('documents');const r=apMyRole();return r==='Admin'||apWho(st).includes(r);}
+const projShared=pid=>!!pid&&(D.projects||[]).some(p=>p.id===pid&&p.shared);   // a project another company shared with us
+function apCan(st,pid){if(!CANW)return false;if(st>=3&&projShared(pid))return false;   // only the company that owns the project gives final approval
+if(st===1)return canEditView('documents');const r=apMyRole();return r==='Admin'||apWho(st).includes(r);}
 /* stage reached: 0 = not submitted / sent back, 1 = drafted, 2 = checked, 3 = approved */
 function apStage(d){if(!d)return 0;if(d.status==='Approved')return 3;if(d.status==='Sent back'||d.status==='Superseded'&&!d.appr)return 0;
   const a=d.appr;if(a)return a.s3?3:a.s2?2:a.s1?1:0;return d.status==='For approval'?1:((d.files||[]).length||d.link)&&d.fu?1:0;}
@@ -4786,7 +4807,7 @@ async function apSave(id,kind,st,txt,wa,rel){const d=D.documents.find(x=>x.id===
   const ok=await write(()=>db.doc('documents/'+id).update({appr:a,status,rv,...relX}),kind==='back'?`${t}: sent back`:`${t}: ${AP_STEPS[st-1].n.toLowerCase()}`);
   if(!ok)return;
   if(kind!=='back'&&st===3){const tk=trTasksOf(d.project,d.dkey||d.title,[d.id]).find(([c,x])=>x.status==='For review');   // approving the drawing approves the task that made it
-    if(tk&&trCanWrite(tk[0],tk[1]))await trPatch(tk[0],tk[1].id,{status:TR_DONE(tk[0]),progress:100,log:[...(tk[1].log||[]),{k:'ok',by:ME.id,at:now,t:'Approved in the Drawings library',key:d.dkey||d.title,rev:d.rev||''}]});}
+    if(tk&&trCanWrite(tk[0],tk[1])&&!(isWho(tk[1],ME.id)&&!trCanReview(tk[1])))await trPatch(tk[0],tk[1].id,{status:TR_DONE(tk[0]),progress:100,log:[...(tk[1].log||[]),{k:'ok',by:ME.id,at:now,t:'Approved in the Drawings library',key:d.dkey||d.title,rev:d.rev||''}]});}
   if(kind==='back'){const tk=trTasksOf(d.project,d.dkey||d.title,[d.id])[0];   // the task that made this drawing goes back to its person
     if(tk&&trCanWrite(tk[0],tk[1]))await trPatch(tk[0],tk[1].id,{status:'Changes requested',progress:Math.min(+tk[1].progress||0,90),log:[...(tk[1].log||[]),{k:'back',by:ME.id,at:now,t:txt,files:up,who:tk[1].who,key:d.dkey||d.title,rev:d.rev||''}]});}
   closeLayer();render();
@@ -4841,7 +4862,7 @@ const MK_FS={S:14,M:20,L:30,XL:44};
 const MK_TOOLS=[['sel','mouse-pointer-2','Select — tap a mark to move it, change its colour or delete it; tap text again to edit'],['pen','pen-tool','Pen'],['hl','highlighter','Highlighter'],['line','minus','Straight line'],['arrow','move-up-right','Arrow'],
   ['box','square','Box'],['ring','circle','Circle'],['cloud','cloud','Revision cloud'],['text','type','Text — tap where to write'],['callout','message-square-text','Note with arrow — drag from the spot to where the note goes'],
   ['tick','check','Tick ✓'],['cross','x','Cross ✗'],['ask','circle-help','Question ?'],['erase','eraser','Eraser — tap or drag over marks to remove them'],['hand','hand','Move around the drawing']];
-const mkCanBack=d=>!!d&&d.status!=='Superseded'&&apStage(d)>=1&&apCan(Math.min(apStage(d)+1,3));
+const mkCanBack=d=>!!d&&d.status!=='Superseded'&&apStage(d)>=1&&apCan(Math.min(apStage(d)+1,3),d.project);
 async function loadPdfJs(){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',()=>window.pdfjsLib);
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
 /* → drawings: mkOpen */
@@ -4853,7 +4874,11 @@ function mkFit(){const cv=document.getElementById('mkCv'),st=document.getElement
   cv.style.cursor=MK.tool==='hand'?'grab':MK.tool==='sel'?'default':MK.tool==='text'?'text':MK.tool==='erase'?'cell':'crosshair';st.classList.toggle('zoomed',MK.zoom>1);}
 const mkU=()=>Math.max(MK.img?MK.img.width:1000,MK.img?MK.img.height:1000)/700;   // 1 "screen pixel" in drawing pixels
 /* text layout: lines, font size, width/height (legacy text kept its size from the line width) */
-function mkTxtLay(x,s){const u=mkU(),fs=(s.fs&&MK_FS[s.fs]?MK_FS[s.fs]:12+5*(s.w||2))*u;x.font=`600 ${fs}px system-ui,-apple-system,sans-serif`;const L=String(s.s||'').split('\n');
+function mkWrap(x,t,max){const out=[];String(t||'').split('\n').forEach(par=>{let ln='';par.split(/(\s+)/).forEach(w=>{if(!w)return;const tryL=ln+w;if(!ln||x.measureText(tryL).width<=max){ln=tryL;return;}
+    out.push(ln.replace(/\s+$/,''));ln=w.replace(/^\s+/,'');});
+  while(ln&&x.measureText(ln).width>max){let k=ln.length;while(k>1&&x.measureText(ln.slice(0,k)).width>max)k--;out.push(ln.slice(0,k));ln=ln.slice(k);}   // a very long word is broken too
+  out.push(ln);});return out;}
+function mkTxtLay(x,s){const u=mkU(),fs=(s.fs&&MK_FS[s.fs]?MK_FS[s.fs]:12+5*(s.w||2))*u;x.font=`600 ${fs}px system-ui,-apple-system,sans-serif`;const L=mkWrap(x,s.s,Math.max(fs*6,(MK.img?MK.img.width:2000)*.6));   // long lines wrap within 60% of the drawing's width
   return {fs,L,w:Math.max(fs*.5,...L.map(l=>x.measureText(l).width)),h:L.length*fs*1.2,pad:fs*.35};}
 const mkTxtAt=s=>s.t==='callout'?s.b:s.a;
 function mkShape(x,s){const u=mkU();x.save();x.strokeStyle=s.c;x.fillStyle=s.c;x.lineWidth=(s.t==='hl'?7:1.6)*(s.w||2)*u;x.lineCap='round';x.lineJoin='round';x.globalAlpha=s.t==='hl'?.35:1;
@@ -4895,13 +4920,15 @@ function mkHit(p){const tol=12*mkU()/Math.max(1,MK.zoom*.75);
     if(s.t==='callout'&&mkSeg(p,s.a,s.b)<tol)return i;
     const [x0,y0,x1,y1]=s.t==='callout'?(()=>{const m=mkTxtLay(document.getElementById('mkCv').getContext('2d'),s);return [s.b[0]-m.pad,s.b[1]-m.pad,s.b[0]+m.w+m.pad,s.b[1]+m.h+m.pad];})():mkBox(s);
     const inside=p[0]>=x0-tol&&p[0]<=x1+tol&&p[1]>=y0-tol&&p[1]<=y1+tol;if(!inside)continue;
-    if(s.t==='box'||s.t==='ring'||s.t==='cloud'){if(Math.min(Math.abs(p[0]-x0),Math.abs(p[0]-x1),Math.abs(p[1]-y0),Math.abs(p[1]-y1))<tol*1.5)return i;continue;}
+    if(s.t==='ring'){const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=Math.max(1,(x1-x0)/2),ry=Math.max(1,(y1-y0)/2),q=Math.hypot((p[0]-cx)/rx,(p[1]-cy)/ry);if(Math.abs(q-1)*Math.min(rx,ry)<tol*1.5)return i;continue;}
+    if(s.t==='box'||s.t==='ring'||s.t==='cloud'){if(Math.min(Math.abs(p[0]-x0),Math.abs(p[0]-x1),Math.abs(p[1]-y0),Math.abs(p[1]-y1))<tol*.8)return i;continue;}
     return i;}
   return -1;}
 /* → drawings: mkMove */
-function mkDraw(){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const x=cv.getContext('2d');x.drawImage(MK.img,0,0);MK.shapes.forEach(s=>mkShape(x,s));if(MK.draw)mkShape(x,MK.draw);
+function mkHB(){const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;}
+function mkDraw(){mkHB();const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const x=cv.getContext('2d');x.drawImage(MK.img,0,0);MK.shapes.forEach(s=>mkShape(x,s));if(MK.draw)mkShape(x,MK.draw);
   const s=MK.shapes[MK.sel];if(s){const [x0,y0,x1,y1]=mkBox(s),u=mkU(),g=6*u;x.save();x.setLineDash([6*u,4*u]);x.lineWidth=1.5*u;x.strokeStyle='#2563eb';x.strokeRect(x0-g,y0-g,x1-x0+2*g,y1-y0+2*g);x.restore();}}
-function mkPush(){MK.hist.push(JSON.stringify(MK.shapes));if(MK.hist.length>150)MK.hist.shift();MK.redo=[];}
+function mkPush(){MK.okLeave=false;MK.okClose=false;MK.hist.push(JSON.stringify(MK.shapes));if(MK.hist.length>150)MK.hist.shift();MK.redo=[];}
 function mkUndo(){mkWrClose();if(!MK.hist.length)return;MK.redo.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.hist.pop());MK.sel=-1;mkTools();mkDraw();}
 function mkRedo(){mkWrClose();if(!MK.redo.length)return;MK.hist.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.redo.pop());MK.sel=-1;mkTools();mkDraw();}
 /* → drawings: mkDel */
@@ -4920,7 +4947,8 @@ function mkWrOk(){const o=MK.wr,t=document.getElementById('mkWrT');if(!o||!t)ret
 function mkKeepIn(s){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const m=mkTxtLay(cv.getContext('2d'),s),o=mkTxtAt(s);
   o[0]=Math.max(m.pad,Math.min(o[0],MK.img.width-m.pad-m.w));o[1]=Math.max(m.pad,Math.min(o[1],MK.img.height-m.pad-m.h));}
 const mkIsTxt=s=>s&&(s.t==='text'||s.t==='callout');
-document.addEventListener('pointerdown',e=>{if(e.target.id!=='mkCv'||MK.tool==='hand')return;e.preventDefault();const p=mkPt(e);
+document.addEventListener('pointerdown',e=>{if(e.target.id==='mkCv'&&MK.tool==='hand'&&e.pointerType==='mouse'){const st=document.getElementById('mkStage');MK.pan={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop};e.preventDefault();return;}
+  if(e.target.id!=='mkCv'||MK.tool==='hand')return;e.preventDefault();const p=mkPt(e);
   if(MK.wr){mkWrOk();if(MK.tool==='text')return;}
   const T=MK.tool;
   if(T==='text'){mkWrOpen({a:p});return;}
@@ -4931,13 +4959,15 @@ document.addEventListener('pointerdown',e=>{if(e.target.id!=='mkCv'||MK.tool==='
     else{MK.sel=i;MK.selAt=Date.now();MK.drag={i,last:p,snap:JSON.stringify(MK.shapes),moved:false};mkTools();mkDraw();}
     try{e.target.setPointerCapture(e.pointerId);}catch(_){}return;}
   try{e.target.setPointerCapture(e.pointerId);}catch(_){}MK.draw=T==='pen'||T==='hl'?{t:T,c:MK.color,w:MK.size,p:[p]}:{t:T,c:MK.color,w:MK.size,a:p,b:p};mkDraw();});
-document.addEventListener('pointermove',e=>{if(e.target.id!=='mkCv')return;
+document.addEventListener('pointermove',e=>{if(MK.pan){const st=document.getElementById('mkStage');if(st){st.scrollLeft=MK.pan.l-(e.clientX-MK.pan.x);st.scrollTop=MK.pan.t-(e.clientY-MK.pan.y);}return;}
+  if(e.target.id!=='mkCv')return;
   if(MK.erasing){e.preventDefault();const i=mkHit(mkPt(e));if(i>=0){MK.shapes.splice(i,1);MK.erased++;mkDraw();}return;}
   if(MK.drag){e.preventDefault();const p=mkPt(e),d=MK.drag,s=MK.shapes[d.i];if(!s)return;const dx=p[0]-d.last[0],dy=p[1]-d.last[1];if(!d.moved&&Math.hypot(dx,dy)<3*mkU())return;d.moved=true;d.last=p;mkMove(s,dx,dy);mkDraw();return;}
   if(!MK.draw)return;e.preventDefault();const p=mkPt(e);if(MK.draw.p)MK.draw.p.push(p);else MK.draw.b=p;mkDraw();});
 const mkEnd=()=>{
-  if(MK.erasing){MK.erasing=false;if(MK.erased){MK.hist.push(MK.ersnap);MK.redo=[];}mkTools();return;}
-  if(MK.drag){const d=MK.drag;MK.drag=null;if(d.moved){MK.hist.push(d.snap);MK.redo=[];}else if(d.edit)mkWrOpen({i:d.i});mkDraw();return;}
+  if(MK.pan){MK.pan=null;return;}
+  if(MK.erasing){MK.erasing=false;if(MK.erased){MK.hist.push(MK.ersnap);MK.redo=[];MK.okLeave=false;}mkTools();return;}
+  if(MK.drag){const d=MK.drag;MK.drag=null;if(d.moved){MK.hist.push(d.snap);MK.redo=[];MK.okLeave=false;}else if(d.edit)mkWrOpen({i:d.i});mkDraw();return;}
   if(!MK.draw)return;const s=MK.draw;MK.draw=null;const big=s.p||Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])>3;
   if(s.t==='callout'){if(Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])<12*mkU())s.b=[s.a[0]+40*mkU(),s.a[1]-30*mkU()];mkDraw();mkWrOpen({callout:true,a:s.a,b:s.b});return;}
   if(big){mkPush();MK.shapes.push(s);}mkDraw();};
@@ -4959,6 +4989,7 @@ function mkTools(){const s=MK.shapes[MK.sel];
   const del=document.querySelector('[data-mkdel]'),ed=document.querySelector('[data-mkedit]');if(del)del.hidden=!s;if(ed)ed.hidden=!mkIsTxt(s);
   const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;mkFit();}
 /* → drawings: mkSave */
+/* → drawings: mkSave2 */
 /* → drawings: mkClose */
 
 /* ---------- events ---------- */
@@ -4969,8 +5000,9 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-mkup]'))){mkOpen(b.dataset.mkup);return;}
   if((b=e.target.closest('[data-mkx]'))){mkClose();return;}
   if((b=e.target.closest('[data-mktool]'))){if(MK.wr)mkWrOk();MK.tool=b.dataset.mktool;if(MK.tool!=='sel'){MK.sel=-1;mkDraw();}mkTools();return;}
-  if((b=e.target.closest('[data-mkcol]'))){MK.color=b.dataset.mkcol;const s=MK.shapes[MK.sel];if(s&&s.c!==MK.color){mkPush();s.c=MK.color;mkDraw();}
-    const t=document.getElementById('mkWrT');if(t&&MK.wr){t.style.color=MK.color;MK.wr.c=MK.color;}mkTools();return;}
+  if((b=e.target.closest('[data-mkcol]'))){MK.color=b.dataset.mkcol;const t=document.getElementById('mkWrT');
+    if(t&&MK.wr){t.style.color=MK.color;MK.wr.c=MK.color;mkTools();t.focus();return;}   // while writing: applied on Place (Cancel keeps the old colour)
+    const s=MK.shapes[MK.sel];if(s&&s.c!==MK.color){mkPush();s.c=MK.color;mkDraw();}mkTools();return;}
   if((b=e.target.closest('[data-mksz]'))){MK.size=+b.dataset.mksz;const s=MK.shapes[MK.sel];if(s&&!mkIsTxt(s)&&s.w!==MK.size){mkPush();s.w=MK.size;mkDraw();}mkTools();return;}
   if((b=e.target.closest('[data-mkfs]'))){MK.fs=b.dataset.mkfs;mkTools();const t=document.getElementById('mkWrT');if(t)t.focus();return;}
   if((b=e.target.closest('[data-mkwr]'))){b.dataset.mkwr==='ok'?mkWrOk():mkWrClose();return;}
@@ -5384,8 +5416,8 @@ function recFileIds(r){const out=new Set();const walk=(v,k)=>{if(!v)return;
   Object.entries(r||{}).forEach(([k,v])=>walk(v,k));return [...out].filter(id=>/^[\w-]{2,100}$/.test(id));}
 async function trashFiles(ids){ids=[...new Set((ids||[]).filter(Boolean))];if(!ids.length||!S.cloud||!canDelFiles())return;
   try{const c=await caches.open('bm-files');await Promise.all(ids.flatMap(id=>[c.delete('/_blob/'+id),c.delete('/f/'+id),c.delete('/f/'+id+'?t')]));}catch(_){}
-  if(WT.srv!==true)return;   // older server: the record no longer points to the file; the Drive copy stays
-  try{await gasApi('delFile',{ids});}catch(_){}}
+  // the Drive copy is always kept: the same file can be on another entry (a task's approval, a comment), and a removed entry is kept in the server's trash copy
+}
 
 /* ---- form: file and photo lists with ✕ ---- */
 function flChips(fk){return (DRAFT.files[fk]||[]).map((x,i)=>{const can=canDelFiles()||(DRAFT.fresh&&DRAFT.fresh.has(x.id));
@@ -5679,15 +5711,15 @@ function feedBox(){
   const h=`<div class="box-h">${ico('calendar')}<h2>Google Calendar & Google Sheets</h2></div>`;
   if(!FEED.tok)return `<div class="box" id="feedBox">${h}<div style="padding:0 16px 16px;display:grid;gap:10px;max-width:680px"><p class="code" style="margin:0">See your BuildMitr tasks, calendar work, site visits and payment stages in Google Calendar, and keep a Google Sheet that fills itself from BuildMitr. You get private links that show only what you can see here.</p>
     ${FEED.err?`<div class="note warn">${ico('alert-triangle')}<span>${esc(FEED.err)}</span></div>`:''}<button type="button" class="btn pri" style="width:max-content" data-feedmk>${ico('link')}<span>Make my private links</span></button></div></div>`;
-  const fl=FEED_LIST.filter(([k])=>canView(k));if(fl.length&&!fl.some(([k])=>k===FEED.col))FEED.col=fl[0][0];
+  const fl=curRole()==='Marketing'?[]:curRole()==='Client'?FEED_LIST.filter(([k])=>['dpr','milestones','payments'].includes(k)):FEED_LIST.filter(([k])=>canView(k));if(fl.length&&!fl.some(([k])=>k===FEED.col))FEED.col=fl[0][0];
   const cal=feedUrl('cal=1'),cs=feedUrl(`csv=${FEED.col}${FEED.p?'&p='+encodeURIComponent(FEED.p):''}`),f=`=IMPORTDATA("${cs}")`;
   const copy=(v,l)=>`<div class="feed-l"><input readonly value="${esc(v)}" aria-label="${esc(l)}"><button type="button" class="btn sm" data-copy="${esc(v)}">${ico('copy')}<span>Copy</span></button></div>`;
   return `<div class="box" id="feedBox">${h}<div style="padding:0 16px 16px;display:grid;gap:14px;max-width:680px">
     <div><b>Google Calendar</b><ol class="code feed-s"><li>Copy this link.</li><li>Open <a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar → Other calendars → + → From URL</a>.</li><li>Paste it and tap <b>Add calendar</b>. Google refreshes it every few hours.</li></ol>${copy(cal,'Calendar link')}</div>
-    <div><b>Google Sheets (fills itself)</b>
+    ${fl.length?`<div><b>Google Sheets (fills itself)</b>
       <div class="fhead" style="margin:6px 0"><label class="code">What<select data-feedcol>${fl.map(([k,l])=>`<option value="${k}" ${FEED.col===k?'selected':''}>${l}</option>`).join('')}</select></label>
         <label class="code">Project<select data-feedp><option value="">All my projects</option>${PJ().filter(p=>!p.shared).map(p=>`<option value="${esc(p.id)}" ${FEED.p===p.id?'selected':''}>${esc(pname(p.id))}</option>`).join('')}</select></label></div>
-      <ol class="code feed-s"><li>Open a new Google Sheet (<a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>).</li><li>Click cell A1, paste this formula and press Enter.</li><li>The sheet updates by itself about every hour.</li></ol>${copy(f,'Sheet formula')}</div>
+      <ol class="code feed-s"><li>Open a new Google Sheet (<a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>).</li><li>Click cell A1, paste this formula and press Enter.</li><li>The sheet updates by itself about every hour.</li></ol>${copy(f,'Sheet formula')}</div>`:''}
     <div class="note">${ico('lock')}<span>Anyone who has these links can see the same data you can. Don't post them in public groups. If a link leaks, make new ones — the old ones stop working.</span></div>
     <button type="button" class="btn sm" style="width:max-content" data-feedreset>${ico('refresh-cw')}<span>Make new links</span></button></div></div>`;}
 document.addEventListener('click',e=>{if(!e.target.closest)return;
@@ -5945,7 +5977,7 @@ function vMyDay(){
   const doneRows=[...calMine(d0).filter(x=>x.done).map(x=>`<div class="md-task md-done"><input type="checkbox" data-mdcal="${esc(x.id)}" checked aria-label="Done — untick to open it again"><div style="flex:1;min-width:0"><b>${esc(x.title)}</b><div class="code">${x.project?esc(pname(x.project)):''}</div></div></div>`),
     ...doneSch.map(x=>`<div class="md-task md-done">${trTickBox(x.src,x)}<div style="flex:1;min-width:0"><b>${esc(x.title)}</b><div class="code">${x.src==='dtasks'?'Design':'Site'}${x.project?' · '+esc(pname(x.project)):''}${x.status==='For review'?' · with '+esc(pnm(x.by))+' for review':''}</div></div></div>`)];
   const trow=x=>`<div class="md-task ${dueOf(x)&&dueOf(x)<d0?'ov':''}">${x.src==='ptask'?`<input type="checkbox" data-mdpt="${esc(x.id)}" aria-label="Done">`:x.src==='cal'?`<input type="checkbox" data-mdcal="${esc(x.id)}" aria-label="Done">`:`${trTickBox(x.src,x)}<span class="pill p-grey">${x.src==='dtasks'?'Design':'Site'}</span>`}<div style="flex:1;min-width:0"><b>${x.first?'⭐ ':''}${esc(x.title)}</b>${trBadge(x)}${(x.chk||[]).length?`<div class="qt-chk">${x.chk.map((c,i)=>`<label><input type="checkbox" data-qtchk="${x.src}|${esc(x.id)}|${i}" ${c.done?'checked':''}> ${esc(c.t)}</label>`).join('')}<span class="code">${x.chk.filter(c=>c.done).length}/${x.chk.length}</span></div>`:''}${(x.files||[]).length&&x.src!=='cal'?`<div class="dl-files">${x.files.map(f=>`<span class="dl-f"><a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico(fileIco(f))}${esc(f.name)}</a></span>`).join('')}</div>`:''}<div class="code">${x.src==='tasks'||x.src==='dtasks'?(x.src==='dtasks'&&x.disc?esc(secOf(x))+' · ':'')+(x.by&&x.by!==ME.id?'Assigned by '+esc(pnm(x.by))+' · ':''):''}${x.src==='cal'?(calPn(x)?esc(calPn(x))+' · ':'')+esc(x.kind||'')+' · ':x.project?esc(pname(x.project))+' · ':''}${dueOf(x)?(dueOf(x)<d0?'Overdue · ':'Due ')+fd(dueOf(x)):'No date'}${x.src!=='ptask'&&x.progress?' · '+x.progress+'%':''}</div></div>
-    ${x.src!=='ptask'&&(x.project||x.src!=='cal')?`<button type="button" class="btn sm" data-fin="${x.src==='cal'?'cal|'+esc(x.cid)+'|'+esc(x.date):x.src+'|'+esc(x.id)+'|'}" title="Upload the finished file into the Drawings library and mark this done">${ico('upload')}<span>${x.status==='Changes requested'?'Upload corrected file':'Upload & finish'}</span></button>`:''}${x.src==='tasks'||x.src==='dtasks'?`${A&&trCanWrite(x.src,x)?trCamBtn(x.src,x.id):''}<button type="button" class="btn sm ghost" data-tropen="${x.src}|${esc(x.id)}" title="Details, history and comments">${ico('message-square')}<span>Details</span></button>`:''}
+    ${x.src!=='ptask'&&(x.project||x.src!=='cal')&&!REL_ROLES.includes(curRole())?`<button type="button" class="btn sm" data-fin="${x.src==='cal'?'cal|'+esc(x.cid)+'|'+esc(x.date):x.src+'|'+esc(x.id)+'|'}" title="Upload the finished file into the Drawings library and mark this done">${ico('upload')}<span>${x.status==='Changes requested'?'Upload corrected file':'Upload & finish'}</span></button>`:''}${x.src==='tasks'||x.src==='dtasks'?`${A&&trCanWrite(x.src,x)?trCamBtn(x.src,x.id):''}<button type="button" class="btn sm ghost" data-tropen="${x.src}|${esc(x.id)}" title="Details, history and comments">${ico('message-square')}<span>Details</span></button>`:''}
     ${x.src==='cal'?`<button type="button" class="btn sm" data-go="calendar" data-calday="${esc(x.date)}">${x.time?esc(x.time):'Calendar'}</button>`:x.src==='ptask'?`<button type="button" class="btn sm ghost" data-mdptdel="${esc(x.id)}" aria-label="Remove">${ico('x')}</button>`:`<button type="button" class="btn sm" data-go="${x.src==='dtasks'?'designsched':'schedule'}" ${x.project?`data-pid="${esc(x.project)}"`:''} data-mopen>Open</button>`}</div>`;
   const srt=xs=>[...xs].sort((a,b)=>(b.status==='Changes requested'?1:0)-(a.status==='Changes requested'?1:0)||(b.first?1:0)-(a.first?1:0)||String(dueOf(a)||'9999').localeCompare(String(dueOf(b)||'9999')));
   const grp=(n,xs)=>xs.length?`<div class="md-g">${n} · ${xs.length}</div>${srt(xs).map(trow).join('')}`:'';
@@ -6194,7 +6226,7 @@ function calDay(d){
       <div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}</b>
       <div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${c&&c.repeat?' · '+esc((CAL_REP.find(r=>r[0]===c.repeat)||[])[1]||''):''}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')+(onLeave(u,d)?' (on leave)':'')).join(', '):''}${x.src==='cal'&&x.who.length>1?` · ${doneN}/${x.who.length} done`:''}</div>
       ${c&&c.notes?`<div class="code" style="white-space:pre-wrap">${esc(c.notes)}</div>`:''}${c&&(c.files||[]).length?`<div class="dl-files">${c.files.map(f=>`<span class="dl-f"><a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico(fileIco(f))}${esc(f.name)}</a></span>`).join('')}</div>`:''}</div>
-      ${x.src==='cal'&&(calCanEdit(c)||mine)?`<div class="cal-act">${mine&&!dn&&x.project?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}" title="Not on this day">Skip day</button>`:''}`:''}</div>`:x.src!=='cal'?`<button type="button" class="btn sm" data-go="${x.src==='dtasks'?'designsched':'schedule'}" ${x.project?`data-pid="${esc(x.project)}"`:''} data-mopen>Open</button>`:''}</div>`;};
+      ${x.src==='cal'&&(calCanEdit(c)||mine)?`<div class="cal-act">${mine&&!dn&&x.project&&!REL_ROLES.includes(curRole())?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}" title="Not on this day">Skip day</button>`:''}`:''}</div>`:x.src!=='cal'?`<button type="button" class="btn sm" data-go="${x.src==='dtasks'?'designsched':'schedule'}" ${x.project?`data-pid="${esc(x.project)}"`:''} data-mopen>Open</button>`:''}</div>`;};
   return `<div class="cal-day"><div class="srow"><b style="flex:1">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}${hol?` · ${esc(hol)}`:''}</b>${calCanEdit(null)?`<button type="button" class="btn sm" data-caladd="${d}" data-caltask="1">${ico('plus')}<span>New task this day</span></button>`:''}</div>
     ${busy.length&&calAll()?`<div class="note">${ico('alert-triangle')}<span>Busy day: ${busy.map(([u,k])=>`${esc(pnm(u))} has ${k} works`).join(', ')}.</span></div>`:''}
     ${xs.length>1?`<div class="srow" style="padding-top:0"><label class="code" style="display:flex;gap:6px;align-items:center">Sort<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div>`:''}
@@ -6212,7 +6244,7 @@ function calList(){
   const xs=calItems(a,b).filter(x=>x.src==='cal'||x.first),by={};xs.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
   const ds=Object.keys(by).sort();
   return `<div class="srow"><label class="code" style="display:flex;gap:6px;align-items:center">Sort each day<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div><div class="cal-list">${ds.length?ds.map(d=>`<div class="md-g">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}))}</div>${calSortRows(by[d],x=>{const mine=x.src==='cal'&&x.who.includes(ME.id),c=x.c,st=x.src!=='cal'?trRec(x.src,x.id):null;return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${calDone(x.id,d)?'checked':''} aria-label="Done">`:st&&trTickable(x.src,st)?trTickBox(x.src,st):'<span class="cal-bar-c"></span>'}<div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}${x.src!=='cal'?' <span class="pill p-grey">starts</span>':''}</b><div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')).join(', '):''}</div></div>
-      <div class="cal-act">${mine&&!calDone(x.id,d)&&x.project?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${x.src==='cal'&&calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}">Skip day</button>`:''}`:''}<button type="button" class="btn sm ghost" data-calday="${d}" data-calmode2="month">Day</button></div></div>`;})}`).join(''):`<div class="empty">Nothing in the next 60 days.</div>`}</div>`;}
+      <div class="cal-act">${mine&&!calDone(x.id,d)&&x.project&&!REL_ROLES.includes(curRole())?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${x.src==='cal'&&calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}">Skip day</button>`:''}`:''}<button type="button" class="btn sm ghost" data-calday="${d}" data-calmode2="month">Day</button></div></div>`;})}`).join(''):`<div class="empty">Nothing in the next 60 days.</div>`}</div>`;}
 /* ================= Ready-made project templates for each kind of company =================
    A new project can start from a template: a construction schedule (construction companies), a design schedule
    (architecture / structural design) or a monthly content plan (digital marketing), with payment stages. */
@@ -6528,7 +6560,8 @@ function actLog(c,id,prev,next){
       if(!prev)return add('uploaded',`Drawing added: ${next.title||id}${next.rev?' '+next.rev:''}${tk?' — task done: '+tk:''}`,[],next.project);
       const ch=DOC_FLDS.filter(k=>JSON.stringify(prev[k])!==JSON.stringify(next[k]));if(!ch.length)return;
       const what=(prev.rev!==next.rev||JSON.stringify(prev.revs)!==JSON.stringify(next.revs)||prev.file!==next.file||prev.url!==next.url)?`new revision${next.rev?' '+next.rev:''}`:prev.status!==next.status?(next.status||'status changed'):prev.rel!==next.rel?(next.rel?'released to client / site':'withdrawn'):'details changed';
-      const toU=prev.status!==next.status&&['Sent back','Approved'].includes(next.status)&&next.by&&next.by!==ME.id?[next.by]:[];   // the person who drew it hears about it
+      let toU=prev.status!==next.status&&['Sent back','Approved'].includes(next.status)&&next.by&&next.by!==ME.id?[next.by]:[];   // the person who drew it hears about it
+      if(toU.length){try{const tl=trTasksOf(next.project,next.dkey||next.title,[id]),tk=next.status==='Approved'?tl.find(([,x])=>x.status==='For review'):tl[0];if(tk&&isWho(tk[1],next.by)&&trCanWrite(tk[0],tk[1]))toU=[];}catch(_){}}   // …unless their task's own message ("Corrections for you" / approved) already tells them
       return add('updated',`Drawing updated: ${next.title||id} — ${what}${tk&&prev.task!==next.task?' (task done: '+tk+')':''}`,toU,next.project);}
     if(c==='stdlib'){const ch=!prev||JSON.stringify(prev.files)!==JSON.stringify(next.files);if(!ch)return;const fo=(stdFolders().find(f=>f.id===next.folder)||{}).name||'';
       return add(prev?'updated':'uploaded',`Common library${fo?' › '+fo:''}: ${next.title}${prev?' — new version':' added'}`,[],'' ,'stdlib');}
@@ -6593,6 +6626,7 @@ function calBackfill(){if(!actBoss()&&!canEditView("tasks"))return;if(CT_BACK||!
 /* → drawings: finForm */
 /* → drawings: finNew */
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='finKey')finNew();
+  if(t.id==='finProj'){const f=t.form;finForm(f.dataset.src,f.dataset.id,f.dataset.date,t.value);return;}
   if(t.id==='finDisc'){const f=t.form,pid=f.dataset.pid;const k=document.getElementById('finKey');k.innerHTML=`<option value="__new">+ New drawing (name below)</option>`+dlItems(pid,t.value).map(x=>`<option>${esc(x.k)}</option>`).join('');finNew();}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fin]');if(!b)return;const [src,id,date]=b.dataset.fin.split('|');finForm(src,id,date);});
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='finForm')return;e.preventDefault();
@@ -6606,7 +6640,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='finForm
   if(src==='cal')await calTick(id,date,true);
   else{const t0=(D[src]||[]).find(x=>x.id===id);
     if(t0&&trCanWrite(src,t0)){const rv=trNeeds(t0),now=Date.now();NTF.mine[src+'|'+id]=now;
-      try{await db.doc(src+'/'+id).update({status:rv?'For review':'Completed',progress:100,doneFile:key,doneDisc:disc,doneDoc:ok.id||'',doneAt:now,log:[...(t0.log||[]),{k:'done',by:ME.id,at:now,t:f.elements.note.value.trim(),key,rev:ok.rev||'',files:ok.files||[]}]});
+      try{await db.doc(src+'/'+id).update({status:rv?'For review':'Completed',progress:100,doneFile:key,doneDisc:disc,doneDoc:ok.id||'',doneAt:now,...(t0.project?{}:{project:pid}),log:[...(t0.log||[]),{k:'done',by:ME.id,at:now,t:f.elements.note.value.trim(),key,rev:ok.rev||'',files:ok.files||[]}]});
         closeLayer();toast(rv?`${key} filed — sent to ${pnm(t0.by)} for review ✓`:`${key} filed in the library — task done ✓`);render();return;}
       catch(e2){closeLayer();toast(`${key} is filed in the library, but the task could not be updated (${(e2&&e2.message)||'no connection'}) — open the task and tap Done`);render();return;}}
     closeLayer();toast(`${key} is filed in the library. You cannot change this task — tell ${t0&&t0.by?pnm(t0.by):'the admin'} it is done`);render();return;}
@@ -6814,19 +6848,19 @@ const TR_DONE=c=>c==='issues'?'Resolved':'Completed';
 const trOn=()=>orgMain().taskReview!==false;
 const trRec=(c,id)=>(D[c]||[]).find(x=>x.id===id);
 const trNeeds=t=>trOn()&&!!t&&!!t.who&&!!t.by&&t.by!==t.who&&!t.calId;   // given by someone else → they check it
-const trCanReview=t=>!!t&&ME&&(t.by===ME.id||actBoss());
+const trCanReview=t=>!!t&&ME&&(t.by===ME.id||(actBoss()&&!projShared(t.project)));
 const trIsDone=(c,t)=>!!t&&t.status===TR_DONE(c);
 /* the tick box on a schedule activity (Tasks, My day, Calendar): done for everyone on it, even before its end date — it is not shown again on the next days.
    Work given by someone else goes to them for review (as "Done (no file)" does); un-ticking opens it again as it was. */
-const trTickable=(c,t)=>(c==='tasks'||c==='dtasks')&&!!t&&!t.calId&&trCanWrite(c,t)&&(isWho(t,ME.id)||canEditView(c));
+const trTickable=(c,t)=>(c==='tasks'||c==='dtasks')&&!!t&&!t.calId&&trCanWrite(c,t)&&(isWho(t,ME.id)||t.by===ME.id||actBoss());   // the people on the work, who gave it, or the admin / project manager
 const trTicked=(c,t)=>!!t&&(trIsDone(c,t)||t.status==='For review');
 const trTickBox=(c,t,cls)=>trTickable(c,t)?`<input type="checkbox" class="tr-tick ${cls||''}" data-trtick="${c}|${esc(t.id)}" ${trTicked(c,t)?'checked':''} aria-label="Done — finished for everyone on it" title="Done — finished for everyone on it">`:'';
 async function trTick(c,id,on,box){const t=trRec(c,id);if(!t)return;const now=Date.now(),d0=today();
-  if(on){if(trTicked(c,t))return;const rv=trNeeds(t)&&t.by!==ME.id&&isWho(t,ME.id),early=t.due&&t.due>d0?Math.round((dOf(t.due)-dOf(d0))/864e5):0;
+  if(on){if(trTicked(c,t))return;const rv=trNeeds(t)&&t.by!==ME.id&&!actBoss(),early=t.due&&t.due>d0?Math.round((dOf(t.due)-dOf(d0))/864e5):0;
     const ok=await trPatch(c,id,{status:rv?'For review':TR_DONE(c),progress:100,doneAt:now,tickPre:{status:t.status||'Not started',progress:+t.progress||0},log:[...(t.log||[]),{k:'done',by:ME.id,at:now,t:'Ticked done'+(early?` — ${early} day${early>1?'s':''} early`:'')}]},
       rv?`Sent to ${pnm(t.by)} for review`:whoAll(t).length>1?'Done ✓ — finished for everyone on it':'Done ✓');
     if(!ok&&box)box.checked=false;}
-  else{if(!trTicked(c,t))return;if(t.status==='Completed'&&trNeeds(t)&&t.by!==ME.id&&!canEditView(c)){toast(`${pnm(t.by)} approved this — ask them to reopen it`);if(box)box.checked=true;return;}
+  else{if(!trTicked(c,t))return;if(t.status==='Completed'&&trNeeds(t)&&t.by!==ME.id&&!actBoss()){toast(`${pnm(t.by)} approved this — ask them to reopen it`);if(box)box.checked=true;return;}
     const pre=t.tickPre||{status:'In progress',progress:Math.min(+t.progress||0,90)};
     const ok=await trPatch(c,id,{status:pre.status==='Completed'||pre.status==='For review'?'In progress':pre.status,progress:Math.min(+pre.progress||0,90),doneAt:null,tickPre:null,log:[...(t.log||[]),{k:'reopen',by:ME.id,at:now,t:'Tick removed'}]},'Opened again');
     if(!ok&&box)box.checked=true;}
@@ -6891,12 +6925,12 @@ function trOpen(c,id,mode,o){const t=trRec(c,id);if(!t){toast('This task is no l
     ${sbaBox(sk,doc,'tr|'+c+'|'+id,CANW&&canEditView('documents'))}
     <div class="e2form" style="padding:0"><label>Give it to<select name="who">${ppl.map(p=>`<option value="${esc(p.account)}" ${p.account===t.who?'selected':''}>${esc(p.name)}${p.account===t.who?' (did this)':''}</option>`).join('')}</select></label>
     <label>New due date<input type="date" name="due" value="${esc(t.due&&t.due>=today()?t.due:new Date(Date.now()+2*864e5).toISOString().slice(0,10))}"></label></div>
-    ${doc&&CANW&&canEditView('documents')&&doc.status!=='Sent back'?`<label class="pl-chk"><input type="checkbox" name="doc" checked> Also mark the drawing <b>${esc(doc.dkey||doc.title)}${doc.rev?' '+esc(doc.rev):''}</b> as “Sent back” in the library</label>`:''}
+    ${doc&&CANW&&canEditView('documents')&&doc.status!=='Sent back'&&apCan(Math.min(Math.max(apStage(doc),1)+1,3),doc.project)?`<label class="pl-chk"><input type="checkbox" name="doc" checked> Also mark the drawing <b>${esc(doc.dkey||doc.title)}${doc.rev?' '+esc(doc.rev):''}</b> as “Sent back” in the library</label>`:''}
     <div class="srow" style="padding:0;border:0"><button class="btn warn">${ico('corner-up-left')}<span>${done?'Reopen & send':'Send back'}</span></button><button type="button" class="btn ghost" data-tropen="${c}|${esc(id)}">Cancel</button></div></form>`;
   const noteF=`<form id="trNoteForm" class="tr-f" data-c="${c}" data-id="${esc(id)}"><label>Comment${wk?' / question':''}<textarea name="t" rows="2" maxlength="1500" placeholder="${wk?'e.g. Done the plan, need the door sizes':'e.g. Also check the lintel levels'}"></textarea></label>
     <label>Files (optional)<input type="file" name="files" multiple></label><div class="srow" style="padding:0;border:0"><button class="btn">${ico('message-square')}<span>Add comment</span></button></div></form>`;
   const acts=[];
-  if(wk&&!done&&st!=='For review'){if(c!=='issues'&&t.project)acts.push(`<button type="button" class="btn pri" data-fin="${c}|${esc(id)}|">${ico('upload')}<span>${st==='Changes requested'?'Upload corrected file':'Upload & finish'}</span></button>`);
+  if(wk&&!done&&st!=='For review'){if(c!=='issues'&&t.project&&!REL_ROLES.includes(curRole()))acts.push(`<button type="button" class="btn pri" data-fin="${c}|${esc(id)}|">${ico('upload')}<span>${st==='Changes requested'?'Upload corrected file':'Upload & finish'}</span></button>`);
     acts.push(`<button type="button" class="btn" data-trdone="${c}|${esc(id)}">${ico('check')}<span>${c==='issues'?'Mark fixed':'Done (no file)'}</span></button>`);}
   if(rv&&st==='For review')acts.push(`<button type="button" class="btn pri" data-trok="${c}|${esc(id)}">${ico('check-check')}<span>Approve</span></button><button type="button" class="btn warn" data-trback="${c}|${esc(id)}">${ico('corner-up-left')}<span>Send back with corrections</span></button>${(doc||t.doneFile)&&t.project&&CANW&&canEditView('documents')?`<label class="btn" title="You fixed it yourself: your file becomes the next revision in the library and the task is approved">${ico('upload')}<span>Upload my corrected version & approve</span><input type="file" hidden multiple data-trfix="${c}|${esc(id)}"></label>`:''}`);
   else if(rv&&canW&&mode!=='back')acts.push(`<button type="button" class="btn ${done?'':'ghost'}" data-trback="${c}|${esc(id)}">${ico('corner-up-left')}<span>${done?'Reopen with corrections':'Send corrections'}</span></button>`);
@@ -6925,7 +6959,7 @@ async function trApprove(c,id,fs){const t=trRec(c,id);if(!t)return;if(t.status!=
     doc=(D.documents||[]).find(x=>x.id===fixed.id)||{id:fixed.id,project:pid,dkey:key,title:key,rev:fixed.rev,files:fixed.files,status:'For checking',appr:{s1:{by:ME.id,at:Date.now()}},rv:[]};}
   const now=Date.now();
   if(!await trPatch(c,id,{status:TR_DONE(c),progress:100,log:[...(t.log||[]),{k:'ok',by:ME.id,at:now,...(fixed?{t:'Approved with my corrected file',key:doc&&(doc.dkey||doc.title),rev:fixed.rev,files:fixed.files}:{})}]},`Approved: ${t.title}`))return;
-  if(doc&&apCan(3)&&(fixed||(doc.status!=='Superseded'&&apStage(doc)<3&&doc.status!=='Sent back'))){NTF.mine['documents|'+doc.id]=now;const a={...(doc.appr||{})};for(let i=1;i<=3;i++)if(!a['s'+i])a['s'+i]={by:ME.id,at:now};
+  if(doc&&apCan(3,doc.project)&&(fixed||(doc.status!=='Superseded'&&apStage(doc)<3&&doc.status!=='Sent back'))){NTF.mine['documents|'+doc.id]=now;const a={...(doc.appr||{})};for(let i=1;i<=3;i++)if(!a['s'+i])a['s'+i]={by:ME.id,at:now};
     if(await write(()=>db.doc('documents/'+doc.id).update({appr:a,status:'Approved',rv:[...(doc.rv||[]),{k:'go',by:ME.id,at:now,st:3,t:'Approved with the task'}]})))toast(`Approved: ${t.title} — and ${doc.dkey||doc.title}${doc.rev?' '+doc.rev:''} in the library`);}
   closeLayer();render();}
 async function trBack(c,id,f){const t=trRec(c,id);if(!t)return false;const txt=f.elements.t.value.trim();if(!txt){toast('Write what needs to change');return false;}
@@ -7010,6 +7044,7 @@ document.addEventListener('submit',e=>{const f=e.target;
 document.head.insertAdjacentHTML('beforeend',`<style>
 .tr-f{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel,#fff)}
 .tr-f textarea,.tr-f input[type=file]{width:100%}
+.dl-revs{display:inline-block;vertical-align:top}.dl-revs summary{cursor:pointer;text-decoration:underline dotted}.dl-rev{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0}
 .tr-tick{width:20px;height:20px;flex:none;margin:0;accent-color:var(--pri,#15803d);cursor:pointer}.tr-tickl{display:inline-flex;align-items:center;gap:6px}.md-done b{text-decoration:line-through;opacity:.65}
 .tr-f .pl-chk{display:flex;gap:8px;align-items:flex-start;text-align:left}.tr-f .pl-chk input{margin-top:3px}
 .tr-doc{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px}

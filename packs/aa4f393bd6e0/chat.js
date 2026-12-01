@@ -1,4 +1,4 @@
-/* bm-build:897e1fee52c6 */
+/* bm-build:aa4f393bd6e0 */
 /* BuildMitr page code: chat */
 function tickState(m,key){
   const mem=threadMembers(m.project,m.grp).filter(x=>x.id!==m.from);
@@ -157,7 +157,7 @@ function renderMsgs(open){
       ${m.text?`<div class="bub-tx">${esc(m.text)}</div>`:''}
       ${(m.photos||[]).length?`<div class="bub-ph">${m.photos.map(id=>`<a href="/_blob/${esc(id)}" target="_blank" rel="noopener"><img src="/_blob/${esc(id)}" alt="Photo" loading="lazy"></a>`).join('')}</div>`:''}`}
       <div class="bub-ft">${m.pinned&&!m.deleted?'<span title="Pinned">📌</span>':''}${isStar(m.id)?'<span title="Starred">⭐</span>':''}${m.edited&&!m.deleted?'<span>Edited</span>':''}<span>${esc(new Date(m.at).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'}))}</span>${mine&&!m.deleted?`<button class="tick ${ts.cls}" data-seen="${m.id}" title="${esc(ts.title)}" aria-label="${esc(ts.title)}">${ts.txt}</button>`:''}</div>
-      ${Object.keys(rc).length&&!m.deleted?`<div class="reacts">${Object.entries(rc).map(([e,c])=>`<button class="rchip ${myR===e?'on':''}" data-react="${m.id}|${e}" title="${esc(Object.entries(m.react).filter(([,v])=>v===e).map(([u])=>chatName(u)).join(', '))}">${e}${c>1?` ${c}`:''}</button>`).join('')}</div>`:''}
+      ${Object.keys(rc).length&&!m.deleted?`<div class="reacts">${Object.entries(rc).filter(([e])=>EMO.includes(e)).map(([e,c])=>`<button class="rchip ${myR===e?'on':''}" data-react="${esc(m.id)}|${esc(e)}" title="${esc(Object.entries(m.react).filter(([,v])=>v===e).map(([u])=>chatName(u)).join(', '))}">${e}${c>1?` ${c}`:''}</button>`).join('')}</div>`:''}
       ${S.chatSeen===m.id?`<div class="bub-seen">${ts.mem.map(x=>{const l=lastSeen(open.key,x.id);return `<div><span>${esc(x.name)} ${roleBadge(x.id)}</span><span>${l>=m.at?'Seen '+esc(tm(l)):'Not seen yet'}</span></div>`;}).join('')}</div>`:''}
     </div></div>`;}).join('');
 }
@@ -197,10 +197,10 @@ async function msgAction(k,id){
   if(k==='pin'){if(S.viewAs){toast('Preview only.');return;}await write(()=>db.doc('chats/'+id).update({pinned:!m.pinned,pinnedAt:Date.now(),pinnedBy:me}),m.pinned?'Unpinned':'Pinned to the top of this chat');return;}
   if(k==='edit'){S.chatEdit=id;S.chatReply=null;S.chatDraft=m.text||'';S.chatFocus=true;render();return;}
   if(k==='delfme'){const h=myPrefs().hidden||[];if(await savePrefs({hidden:[...h,id]}))snack('Message deleted for you',async()=>{await savePrefs({hidden:h});});return;}
-  if(k==='delall'){if(S.viewAs){toast('Preview only.');return;}await write(()=>db.doc('chats/'+id).update({deleted:true,text:'',photos:[],react:{},pinned:false,delAt:Date.now()}),'Deleted for everyone');return;}
+  if(k==='delall'){if(S.viewAs){toast('Preview only.');return;}if(!(S.delAllSure&&S.delAllSure.id===id&&Date.now()-S.delAllSure.t<8000)){S.delAllSure={id,t:Date.now()};openMsgMenu(id);const bb=document.querySelector(`[data-mact="delall|${id}"] span`);if(bb)bb.textContent='Tap again to delete for everyone';return;}S.delAllSure=null;await write(()=>db.doc('chats/'+id).update({deleted:true,text:'',photos:[],react:{},pinned:false,delAt:Date.now()}),'Deleted for everyone');return;}
 }
 async function msgReact(id,e){
-  const m=D.chats.find(x=>x.id===id);if(!m)return;if(S.viewAs){toast('Preview only.');closeLayer();return;}
+  const m=D.chats.find(x=>x.id===id);if(!m||!EMO.includes(e))return;if(S.viewAs){toast('Preview only.');closeLayer();return;}
   const me=myChatId();const r={...(m.react||{})};if(r[me]===e)delete r[me];else r[me]=e;closeLayer();
   await write(()=>db.doc('chats/'+id).update({react:r}));
 }

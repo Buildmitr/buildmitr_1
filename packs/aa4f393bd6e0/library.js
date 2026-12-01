@@ -1,4 +1,4 @@
-/* bm-build:897e1fee52c6 */
+/* bm-build:aa4f393bd6e0 */
 /* BuildMitr page code: library */
 function stdAccTxt(list){list=(list||[]).filter(x=>x!=='Admin'&&x!=='Project manager');if(!list.length)return 'Admin & project manager only';const ppl=list.filter(x=>D.team.some(t=>t.account===x));
   return 'Admin, project manager, '+[list.includes('all')?'everyone in the team':'',...list.filter(x=>x!=='all'&&!ppl.includes(x)),...ppl.map(u=>pnm(u))].filter(Boolean).join(', ');}
@@ -16,7 +16,7 @@ function vStdLib(){
   const row=x=>{const f=stdF(x.folder),mine=x.by===ME.id,canEd=boss||(mine&&stdCanUp(f));
     return `<div class="std-r"><div style="flex:1;min-width:0"><b>${esc(x.title)}</b>${x.rev?` <span class="pill p-grey">${esc(x.rev)}</span>`:''}
       <div class="dl-files">${(x.files||[]).map(fl=>`<span class="dl-f"><a href="/_blob/${esc(fl.id)}" target="_blank" rel="noopener">${ico(fileIco(fl))}${esc(fl.name)}</a></span>`).join('')}</div>
-      <div class="code">${[q&&f?esc(f.name):'',x.by&&pnm(x.by)!=='—'?esc(pnm(x.by)):'',x.at?fd(new Date(x.at).toISOString().slice(0,10)):''].filter(Boolean).join(' · ')}${x.notes?' · '+esc(x.notes):''}</div>${(x.old||[]).length?`<details class="std-old"><summary class="code">${x.old.length} older version${x.old.length>1?'s':''}</summary>${x.old.map(o=>`<div class="code">${esc(o.rev||'—')}${o.at?' · '+fd(new Date(o.at).toISOString().slice(0,10)):''}: ${(o.files||[]).map(fl=>`<a href="/_blob/${esc(fl.id)}" target="_blank" rel="noopener">${esc(fl.name)}</a>`).join(', ')}</div>`).join('')}</details>`:''}</div>
+      <div class="code">${[q&&f?esc(f.name):'',x.by&&pnm(x.by)!=='—'?esc(pnm(x.by)):'',x.at?fdAt(x.at):''].filter(Boolean).join(' · ')}${x.notes?' · '+esc(x.notes):''}</div>${(x.old||[]).length?`<details class="std-old"><summary class="code">${x.old.length} older version${x.old.length>1?'s':''}</summary>${x.old.map(o=>`<div class="code">${esc(o.rev||'—')}${o.at?' · '+fdAt(o.at):''}: ${(o.files||[]).map(fl=>`<a href="/_blob/${esc(fl.id)}" target="_blank" rel="noopener">${esc(fl.name)}</a>`).join(', ')}</div>`).join('')}</details>`:''}</div>
       <div class="cal-act">${PJ().length&&CANW0&&canEditView('documents')?`<button type="button" class="btn sm" data-stdproj="${esc(x.id)}" title="Copy into a project's Drawings library">${ico('files')}<span>To project</span></button>`:''}
       ${stdCanUp(f)?`<button type="button" class="btn sm" data-stdup="${esc(x.folder)}|${esc(x.id)}">${ico('upload')}<span>New version</span></button>`:''}
       ${canEd?`<button type="button" class="btn sm ghost" data-stddel="${esc(x.id)}" aria-label="Delete">${ico('trash-2')}</button>`:''}</div></div>`;};
