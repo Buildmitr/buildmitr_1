@@ -1,4 +1,4 @@
-/* bm-build:8e6a5674e529 */
+/* bm-build:0775d67b227b */
 /* BuildMitr page code: forms */
 function accDoc(pid,tid){return D.formAccess.find(a=>a.id===`${pid}__${tid}`)||null;}
 function formLevel(pid,tid){

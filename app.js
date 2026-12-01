@@ -1,10 +1,10 @@
-/* bm-build:4c4e861fc60f */
+/* bm-build:0775d67b227b */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='4c4e861fc60f';
+const BM_BUILD='0775d67b227b';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkSave","mkSave2","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -4324,6 +4324,7 @@ async function openFile(id,isImg,name,gal){
   let pre='';if(isImg){try{const c=await caches.open('bm-files');const h=await c.match('/f/'+id+'?t');if(h){OPENF.pu&&URL.revokeObjectURL(OPENF.pu);pre=OPENF.pu=URL.createObjectURL(await h.blob());}}catch(_){}}
   if(OPENF.t!==tok)return;
   L.innerHTML=shell(pre?`<div class="fv-img">${nav}<img src="${pre}" alt="" style="max-width:100%;max-height:calc(100vh - 150px);display:block;margin:auto;border-radius:6px;filter:blur(1px)"><div class="fv-msg">${ico('loader')}<span>Loading full size…</span></div></div>`:`<div class="fv-msg">${ico('loader')}<span>Opening ${esc(name||'the file')}…</span></div>`);
+  if(!isImg&&pdfName&&CLOUD.blob)fvWaitPdf(id,tok,name||BMF.name[id]||'the drawing');   // a quick preview + a seconds count while a big drawing downloads
   let blob;try{blob=await (await bmBlob(id)).blob();}catch(e){if(OPENF.t===tok)L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>${esc(e.message||'Could not open this file.')}</span></div>`);return;}
   if(OPENF.t!==tok)return;
   const nm=name||BMF.name[id]||'File',type=blob.type||'',img=/^image\//.test(type),pdf=/pdf/.test(type)||/\.pdf$/i.test(nm);
@@ -4348,6 +4349,32 @@ async function openFile(id,isImg,name,gal){
    catch(e){const box=document.getElementById('fvPdf');if(box)box.innerHTML=`<div class="fv-msg">Could not show the PDF here — use Download.</div>`;}}
 }
 const OPENF={};
+
+/* opening a drawing for the first time on this device: the file comes through the BuildMitr server (a few seconds, ~1 s per MB on 4G).
+   Meanwhile: Drive's small preview of page 1 is shown as soon as it arrives, and the seconds are counted so it never looks stuck.
+   (Opened once, a drawing is kept on the device and opens at once next time.) */
+async function fvWaitPdf(id,tok,nm){let cached=false;try{const c=await caches.open('bm-files');cached=!!(await c.match('/f/'+id));}catch(_){}
+  if(cached||OPENF.t!==tok)return;const t0=Date.now();
+  const tick=()=>{if(OPENF.t!==tok)return clearInterval(iv);const m=document.querySelector('#fvBody > .fv-msg span, #fvBody .fv-wait span');if(!m||document.getElementById('fvPdf'))return clearInterval(iv);
+    const sec=Math.round((Date.now()-t0)/1000);m.textContent=`Downloading ${nm}… ${sec} s`+(sec>=5?' — big drawings take longer the first time; after that they open at once on this device':'');};
+  const iv=setInterval(tick,1000);
+  try{const r=await gasApi('files',{ids:[id],thumb:1});const f=(r.files||[])[0];if(!f||!f.b64||OPENF.t!==tok)return;
+    const b=document.getElementById('fvBody');if(!b||document.getElementById('fvPdf'))return;const msg=b.querySelector('.fv-msg');if(!msg)return;
+    b.innerHTML=`<div class="fv-wait"><img class="fv-pre" alt="Preview" src="data:${esc(f.type||'image/png')};base64,${f.b64}"><div class="fv-msg">${ico('loader')}<span>${esc(msg.textContent)}</span></div></div>`;
+  }catch(_){}}
+/* drawings pages: the newest drawings of the project start downloading in the background (one at a time, at most 3, not on slow or
+   data-saver connections), so tapping one opens it at once */
+{const PF={done:new Set(),bytes:0,t:0,run:false};
+  const netOk=()=>{const c=navigator.connection;return !(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')));};
+  const pdfOf=f=>f&&f.id&&(/pdf/i.test(f.type||'')||/\.pdf$/i.test(f.name||''));
+  async function pfRun(){if(PF.run||!CLOUD.blob||!S.ready||!netOk()||PF.bytes>60e6)return;const v=S.view;if(!['drawlib','documents','cdocs','client','desk','project'].includes(v))return;
+    PF.run=true;try{const ids=(D.documents||[]).filter(d=>inProj(d)&&(typeof relOK!=='function'||relOK(d))&&!/superseded/i.test(d.status||'')).sort((a,b)=>(b.at||0)-(a.at||0))
+      .flatMap(d=>(d.files||[]).filter(pdfOf).map(f=>f.id)).filter(id=>!PF.done.has(id)).slice(0,6);
+    let n=0;const c=await caches.open('bm-files');
+    for(const id of ids){if(n>=3||S.view!==v||document.querySelector('.drawer.fv'))break;PF.done.add(id);if(await c.match('/f/'+id))continue;n++;
+      try{const b=await (await bmBlob(id)).blob();PF.bytes+=b.size;}catch(_){}}}catch(_){}finally{PF.run=false;}}
+  const kick=()=>{clearTimeout(PF.t);PF.t=setTimeout(()=>{try{if(window.requestIdleCallback)requestIdleCallback(()=>{pfRun();},{timeout:2000});else setTimeout(pfRun,300);}catch(_){}},1500);};
+  const _r=render;render=function(){const o=_r.apply(this,arguments);try{kick();}catch(_){}return o;};}
 
 /* file viewer: zoom (− / + buttons, Ctrl + mouse wheel, two-finger pinch, double-click / double-tap) and rotate (90° steps), photos and PDFs */
 const FVZ=[0.5,0.75,1,1.25,1.5,2,3,4,6,8];
