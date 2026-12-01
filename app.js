@@ -1,10 +1,10 @@
-/* bm-build:897e1fee52c6 */
+/* bm-build:d6f26d2acaf7 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='897e1fee52c6';
+const BM_BUILD='d6f26d2acaf7';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkDel","mkSave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -261,7 +261,7 @@ const NAV=[
   {g:'',items:[['settings','settings','Settings','సెట్టింగ్‌లు'],['audit','history','Change history','మార్పుల చరిత్ర']]},
 ];
 const GST={'GST 18%':.18,'GST 12%':.12,'GST 5%':.05};
-function invTotal(r){return (+r.amount||0)*(1+(GST[r.gst]||0));}
+function invTotal(r){return Math.round((+r.amount||0)*(1+(GST[r.gst]||0))*100)/100;}
 function equipCost(r){const e=D.equipment.find(x=>x.id===r.equip);return (+r.hours||0)*(+(e&&e.rate)||0);}
 
 /* ================= Helpers ================= */
@@ -286,7 +286,8 @@ const LOC=()=>LANG==='te'?'te-IN':LANG==='hi'?'hi-IN':'en-IN';
 const FDX={f:{},c:new Map()};
 const fd=s=>{if(!s)return '—';const l=LOC(),k=l+'|'+s;let v=FDX.c.get(k);if(v!==undefined)return v;
   const f=FDX.f[l]||(FDX.f[l]=new Intl.DateTimeFormat(l,{day:'numeric',month:'short',year:'2-digit'}));
-  const d=new Date(s+'T00:00');v=isNaN(d)?d.toLocaleDateString(l,{day:'numeric',month:'short',year:'2-digit'}):f.format(d);if(FDX.c.size>20000)FDX.c.clear();FDX.c.set(k,v);return v;};
+  let d=new Date(s+'T00:00');if(isNaN(d))d=new Date(isNaN(+s)?s:+s);v=isNaN(d)?'—':f.format(d);if(FDX.c.size>20000)FDX.c.clear();FDX.c.set(k,v);return v;};
+const fdAt=t=>{if(t==null||t==='')return '—';const d=new Date(typeof t==='string'&&/^\d+$/.test(t)?+t:t);return isNaN(d)?'—':fd(new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10));};   // a saved time (e.g. upload time) as a local date; '—' if missing
 const NFX={i:new Intl.NumberFormat('en-IN'),n:new Intl.NumberFormat('en-IN',{maximumFractionDigits:2})};
 const inr=n=>'₹'+NFX.i.format(Math.round(+n||0));
 const num=n=>NFX.n.format(+n||0);
@@ -309,7 +310,7 @@ const vname=id=>(D.vendors.find(v=>v.id===id)||{}).name||'—';
 const lname=id=>(D.labour.find(v=>v.id===id)||{}).name||'—';
 const cname=id=>(D.clients.find(v=>v.id===id)||{}).name||'—';
 const ename=id=>(D.equipment.find(v=>v.id===id)||{}).name||'—';
-const inProj=r=>S.proj==='all'?(!r.project||(projOK(r.project)&&!projArch(r.project))):r.project===S.proj;
+const inProj=r=>S.proj==='all'?(!r.project||(projOK(r.project)&&!projArch(r.project))):(r.project===S.proj&&projOK(S.proj));
 const canDel=r=>CANW&&(ME.canEdit||ME.isOwner||r.by===ME.id);
 const orgName=()=>(D.org.find(o=>o.id==='main')||{}).name||'Your company';
 
@@ -728,7 +729,7 @@ function vDashboard(){
     ${dTile(pend.length,'Material requests pending','requests')}
     ${canMoney()?`${dTile(inA,'Received from clients','payments',inr(inA))}
     ${dTile(outA,'Paid out','payments',inr(outA))}
-    ${(v=>dTile(v,'Due on invoices','invoices',inr(v)))(f(D.invoices).filter(i=>(i.kind==='Tax invoice'||i.kind==='RA bill')&&i.status!=='Paid').reduce((s,i)=>s+invTotal(i)-(+i.got||0),0))}`:''}
+    ${canView('invoices')?(v=>dTile(v,'Due on invoices','invoices',inr(v)))(f(D.invoices).filter(i=>(i.kind==='Tax invoice'||i.kind==='RA bill')&&i.status!=='Paid').reduce((s,i)=>s+Math.max(0,invTotal(i)-(+i.got||0)),0)):''}`:''}
     ${canView('leads')?dTile(D.leads.filter(l=>l.follow&&l.follow<=t&&!['Won','Lost'].includes(l.stage)).length,'Lead follow-ups due','followups'):''}
     ${(v=>dTile(v,'Equipment hours today','equiplog',num(v)))(f(D.equiplog).filter(x=>x.date===t).reduce((s,x)=>s+(+x.hours||0),0))}
   `;return /class="tile/.test(h)?`<div class="box tiles dash-tiles">${h}</div>`:'';},
@@ -1577,7 +1578,7 @@ function vClient(){
     const now=ts.filter(x=>x.status==='In progress'),next=ts.filter(x=>x.status==='Not started').slice(0,3);
     const dprs=by('dpr').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,4);
     const photos=dprs.flatMap(d=>(d.photos||[]).map(id=>({id,date:d.date}))).slice(0,8);
-    const docs=by('documents').filter(d=>d.status==='Approved');
+    const docs=by('documents').filter(d=>d.status==='Approved'&&relOK(d));
     const ms=by('milestones');const inv=by('invoices').filter(i=>i.kind==='Tax invoice'||i.kind==='RA bill');
     const cos=by('changes').filter(c=>c.status==='Requested');
     const cams=D.cameras.filter(c=>c.project===p.id&&camAllowed(c));
@@ -1594,7 +1595,7 @@ function vClient(){
       ${cos.length?`<div style="padding:0 16px 14px"><h3 class="code" style="margin:0 0 6px">CHANGES WAITING FOR YOUR APPROVAL</h3>${cos.map(c=>`<div class="siteloc" style="padding:8px 0;border-top:1px solid var(--line)"><div style="flex:1;min-width:180px"><b>${esc(c.no)}</b> ${esc(c.desc)}<div class="code">Cost ${inr(c.amount)}${c.days?' · '+c.days+' days':''}</div></div>${CANW?`<button class="btn sm pri" data-coapp="${c.id}:Approved">${ico('check')}Approve</button><button class="btn sm" data-coapp="${c.id}:Rejected">Reject</button>`:''}</div>`).join('')}</div>`:''}
       <div class="grid2" style="padding:0 16px 14px">
         <div>${canView('cpay')?`<h3 class="code" style="margin:0 0 6px">PAYMENT STAGES</h3>`:''}${!canView('cpay')?'':ms.length?ms.map(m=>{const st=msStatus(m);return `<div class="siteloc" style="padding:5px 0;gap:8px"><span style="flex:1">${esc(m.stage)}</span><b>${inr(msAmount(m))}</b><span class="pill ${MS_PILL[st]}">${st}</span></div>`;}).join(''):'<div class="code">—</div>'}</div>
-        <div>${canView('cdocs')?`<h3 class="code" style="margin:0 0 6px">APPROVED DRAWINGS</h3>`:''}${!canView('cdocs')?'':docs.length?docs.map(d=>`<div style="margin:4px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${esc(d.title)} <span class="code">${esc(d.rev||'')}</span>${(d.files||[]).map(f=>`<a class="btn sm" href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico('file-text')}Open</a>`).join('')}${d.link?`<a class="btn sm" href="${esc(d.link)}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Open</a>`:''}</div>`).join(''):'<div class="code">—</div>'}
+        <div>${canView('cdocs')?`<h3 class="code" style="margin:0 0 6px">APPROVED DRAWINGS</h3>`:''}${!canView('cdocs')?'':docs.length?docs.map(d=>`<div style="margin:4px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${esc(d.title)} <span class="code">${esc(d.rev||'')}</span>${(d.files||[]).map(f=>`<a class="btn sm" href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico('file-text')}Open</a>`).join('')}${safeUrl(d.link)?`<a class="btn sm" href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Open</a>`:''}</div>`).join(''):'<div class="code">—</div>'}
           ${cams.length&&canView('cctv')?`<button class="btn sm" data-go="cctv" style="margin-top:8px">${ico('cctv')}Watch site cameras (${cams.length})</button>`:''}</div></div></div>`;
   }).join('');
 }
@@ -1692,11 +1693,11 @@ function computeAlerts(){
   D.requests.filter(r=>r.status==='Pending').forEach(r=>add('med',`Material request pending: ${r.material} ${num(r.qty)} ${r.unit||''}${r.needBy?` by ${fd(r.needBy)}`:''}`,'requests',r.project,r.needBy));
   D.forms.filter(f=>f.status==='Submitted').forEach(f=>{if(isAdmin())add('med',`Checklist waiting for your approval: ${f.title}`,'forms',f.project);});
   D.documents.filter(d=>d.status==='For approval').forEach(d=>add('med',`Drawing for approval: ${d.title} ${d.rev||''}`,'documents',d.project));
-  D.changes.filter(c=>c.status==='Requested').forEach(c=>add('med',`Change order ${c.no} waiting for approval (${inr(c.amount)})`,'changes',c.project));
-  D.invoices.filter(i=>(i.kind==='Tax invoice'||i.kind==='RA bill')&&i.status!=='Paid'&&i.date&&(Date.now()-new Date(i.date+'T00:00'))>15*864e5).forEach(i=>add('high',`Payment overdue: ${i.no} — ${inr(invTotal(i)-n(i.got))} from ${cname(i.client)}`,'invoices',i.project,i.date));
+  D.changes.filter(c=>c.status==='Requested').forEach(c=>add('med',`Change order ${c.no} waiting for approval${moneyHidden()?'':' ('+inr(c.amount)+')'}`,'changes',c.project));
+  D.invoices.filter(i=>(i.kind==='Tax invoice'||i.kind==='RA bill')&&i.status!=='Paid'&&invTotal(i)-n(i.got)>1&&i.date&&(Date.now()-new Date(i.date+'T00:00'))>15*864e5).forEach(i=>add('high',`Payment overdue: ${i.no} — ${inr(invTotal(i)-n(i.got))} from ${cname(i.client)}`,'invoices',i.project,i.date));
   D.milestones.filter(m=>msStatus(m)==='Due').forEach(m=>add('high',`Stage reached — raise invoice: ${m.stage} (${inr(msAmount(m))})`,'milestones',m.project));
   D.cameras.filter(c=>c.status==='Offline'&&camAllowed(c)).forEach(c=>add('low',`Camera offline: ${c.name}`,'cctv',c.project));
-  rateHistory().filter(r=>r.jump>=10).forEach(r=>add('low',`Price up ${r.jump}%: ${r.material} now ${inr(r.last)}/${r.unit} (avg ${inr(r.avg)})`,'reports'));
+  rateHistory().filter(r=>r.jump>=10).forEach(r=>add('low',moneyHidden()?`Price up ${r.jump}%: ${r.material}`:`Price up ${r.jump}%: ${r.material} now ${inr(r.last)}/${r.unit} (avg ${inr(r.avg)})`,'reports'));
   const o={high:0,med:1,low:2};return A_.sort((a,b)=>o[a.sev]-o[b.sev]);
 }
 /* ================= Alerts: two tabs (Needs action / Updates), type chips, search, sort ================= */
@@ -1704,7 +1705,7 @@ const AL={tab:'act',cat:'',sort:'urgent',q:'',unread:false,snap:0};
 const AL_CAT={tasks:'Tasks',designsched:'Tasks',myday:'Tasks',issues:'Site',inventory:'Site',requests:'Site',cctv:'Site',forms:'Approvals',documents:'Approvals',changes:'Approvals',invoices:'Money',milestones:'Money',reports:'Money',leads:'Sales',team:'Team'};
 const AL_ICO={Tasks:'list-checks',Site:'hard-hat',Approvals:'clipboard-check',Money:'indian-rupee',Sales:'target',Team:'users',Reviews:'eye',Drawings:'pencil-ruler',Assigned:'calendar-check',Other:'bell'};
 const alUpdCat=a=>['review','returned','approved','comment'].includes(a.action)?'Reviews':['uploaded','updated'].includes(a.action)?'Drawings':['assigned','scheduled'].includes(a.action)?'Assigned':'Other';
-const alAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':m<2880?'yesterday':fd(new Date(t).toISOString().slice(0,10));};
+const alAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':m<2880?'yesterday':fdAt(t);};
 function alItems(){const t=today();
   const act=computeAlerts().filter(a=>S.proj==='all'||!a.pid||a.pid===S.proj).map((a,i)=>({k:'a'+i,sev:a.sev,txt:a.txt,pid:a.pid||'',cat:AL_CAT[a.view]||'Other',when:a.d||'',who:a.who||'',
     meta:a.d?(a.d<t?'Since '+fd(a.d):fd(a.d)):'',btn:`<button class="btn sm" data-alertgo="${a.view}|${a.pid||''}">Open</button>`}));
@@ -2039,7 +2040,7 @@ function vDesk(){
   const photos=[...D.dpr,...D.workupd].filter(inP).filter(d=>(d.date||'')>=wk).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).flatMap(d=>(d.photos||[]).map(id=>({id,d}))).slice(0,12);
   const sw=s=>({'For approval':'p-amber','Draft':'p-grey','Approved':'p-green','Superseded':'p-grey'}[s]||'p-grey');
   const docRow=d=>`<div class="srow"><div style="flex:1;min-width:0"><b>${esc(d.title)}</b> <span class="code">${esc(d.rev||'')}</span><div class="code">${esc(pname(d.project))} · ${esc(d.cat||'')}</div></div><span class="pill ${sw(d.status)}">${esc(d.status||'—')}</span>
-    ${(d.files||[]).slice(0,1).map(f=>`<a class="btn sm ghost" href="/_blob/${esc(f.id)}" target="_blank" rel="noopener" aria-label="Open">${ico('file-text')}</a>`).join('')}${d.link?`<a class="btn sm ghost" href="${esc(d.link)}" target="_blank" rel="noopener noreferrer" aria-label="Open link">${ico('external-link')}</a>`:''}${CANW&&canEditView('documents')?`<button class="btn sm ghost" data-edit="documents:${d.id}" aria-label="Edit">${ico('pencil')}</button>`:''}</div>`;
+    ${(d.files||[]).slice(0,1).map(f=>`<a class="btn sm ghost" href="/_blob/${esc(f.id)}" target="_blank" rel="noopener" aria-label="Open">${ico('file-text')}</a>`).join('')}${safeUrl(d.link)?`<a class="btn sm ghost" href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener noreferrer" aria-label="Open link">${ico('external-link')}</a>`:''}${CANW&&canEditView('documents')?`<button class="btn sm ghost" data-edit="documents:${d.id}" aria-label="Edit">${ico('pencil')}</button>`:''}</div>`;
   return header(hello(),CANW&&canEditView('documents')?`<button class="btn pri" data-add="documents">${ico('upload')}Upload drawing / revision</button>`:'')+qtBox()+trReviewBox()+
   `<div class="box tiles"><div class="tile"><b style="color:${forA.length?'var(--amber-ink)':'inherit'}">${forA.length}</b><span>Waiting for approval</span></div><div class="tile"><b>${draft.length}</b><span>Drafts</span></div>
    <div class="tile"><b>${appr.length}</b><span>Approved drawings</span></div><div class="tile"><b>${iss.length}</b><span>Open site questions</span></div><div class="tile"><b>${cos.length}</b><span>Change orders open</span></div><div class="tile"><b>${upcoming.length}</b><span>Work starting in 3 weeks</span></div></div>
@@ -2712,7 +2713,7 @@ async function cloudAfterLoad(){
     else if(!t&&ME.isOwner)await db.collection('team').add({name:ME.name,email:me.email,phone:'',role:'Admin',access:'Full access',projects:['all'],account:me.id,status:'Active',by:me.id,at:Date.now()});
     await db.doc('members/'+me.id).set({joined:Date.now(),email:me.email});}catch(_){}
 }
-function cloudForget(){CLOUD.token='';bmClearCache();try{localStorage.removeItem('bm-token');localStorage.removeItem('bm-org');}catch(_){}}
+function cloudForget(){CLOUD.token='';bmClearCache();try{caches.delete('bm-files');}catch(_){}try{localStorage.removeItem('bm-token');localStorage.removeItem('bm-org');}catch(_){}}
 async function cloudSignOut(){cloudForget();location.reload();}
 /* ---- data layer: same interface the app already uses (collection / doc / onSnapshot) ---- */
 function gasDb(org,pre){
@@ -3679,7 +3680,8 @@ let DM=null;   // the document being edited
 /* → estimates: docClient */
 const docSub=d=>(d.items||[]).reduce((s,x)=>s+n(x.amt),0);
 function docTotals(d){const sub=docSub(d),rate=GST[d.gst]||0,c=D.clients.find(x=>x.id===d.client)||{},os=orgVal('state'),cs=c.state||'',inter=!!(os&&cs&&os!==cs);
-  const tax=sub*rate;return {sub,rate,tax,inter,total:sub+tax,got:n(d.got)};}
+  const sub2=Math.round(sub*100)/100,tax=inter?Math.round(sub2*rate*100)/100:2*Math.round(sub2*rate*50)/100;   // CGST + SGST halves rounded to paise first, so the lines add up to the total
+  return {sub:sub2,rate,tax,inter,total:Math.round((sub2+tax)*100)/100,got:n(d.got)};}
 
 /* ---------- layout ---------- */
 let MCTX=null;
@@ -4148,7 +4150,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     const list=rows.map((id,i)=>{const t=TS().find(x=>x.id===id);by[t.wbs||'']=String(i+1);return [t,String(i+1)];});
     const out=list.map(([t,w])=>[TC(),t.id,{...recOf(t),wbs:w,pred:String(t.pred||'').split(/\s*,\s*/).filter(Boolean).map(p=>by[p]||p).join(', ')}]);
     if(await write(()=>dbBatch(out),`Renumbered 1 to ${out.length}`))render();return;}
-  if(b.id==='stDups'){const G={};ts.forEach(t=>(G[schDupKey(t)]=G[schDupKey(t)]||[]).push(t));const ids=[];
+  if(b.id==='stDups'){if(!(S.stDupSure&&Date.now()-S.stDupSure<8000)){S.stDupSure=Date.now();const sp=b.querySelector('span');if(sp)sp.textContent='Tap again to remove duplicates';return;}S.stDupSure=0;const G={};ts.filter(t=>!/^new activity$/i.test(String(t.title||'').trim())).forEach(t=>(G[schDupKey(t)]=G[schDupKey(t)]||[]).push(t));const ids=[];
     Object.values(G).filter(g=>g.length>1).forEach(g=>{g.sort((a,c)=>((+c.progress||0)*10+(c.comments||[]).length)-((+a.progress||0)*10+(a.comments||[]).length));g.slice(1).forEach(t=>ids.push(t.id));});if(await write(async()=>{for(const id of ids)await db.doc(TC()+'/'+id).delete();},`${ids.length} duplicate${ids.length>1?'s':''} removed`))render();return;}
   if(b.id==='stDelSel'){const ids=[...(S.stSel||[])];if(!ids.length)return;if(!b.dataset.sure&&!(S.stSure&&Date.now()-S.stSure<8000)){b.dataset.sure=1;S.stSure=Date.now();b.querySelector('span').textContent=`Tap again to delete ${ids.length}`;return;}
     S.stSure=0;if(await write(async()=>{for(const id of ids)await db.doc(TC()+'/'+id).delete();},`${ids.length} activit${ids.length>1?'ies':'y'} deleted`)){S.stSel=new Set();render();}return;}});
@@ -4219,9 +4221,10 @@ async function openFile(id,isImg,name,gal){
   if(OPENF.t!==tok)return;
   const nm=name||BMF.name[id]||'File',type=blob.type||'',img=/^image\//.test(type),pdf=/pdf/.test(type)||/\.pdf$/i.test(nm);
   const fname=/\.[a-z0-9]{2,5}$/i.test(nm)?nm:(BMF.name[id]&&/\.[a-z0-9]{2,5}$/i.test(BMF.name[id])?BMF.name[id]:nm+(img?'.jpg':pdf?'.pdf':''));
+  if(pdf&&type!=='application/pdf')blob=new Blob([blob],{type:'application/pdf'});const tabOk=pdf||/^image\/(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(type);
   if(OPENF.u)URL.revokeObjectURL(OPENF.u);const u=OPENF.u=URL.createObjectURL(blob);OPENF.blob=blob;OPENF.fname=fname;
   const acts=`<button type="button" class="btn sm" data-fshare="${esc(id)}|${esc(nm)}|${esc(type)}|${esc(nm)}">${ico('share-2')}<span>Share</span></button>
-    <button type="button" class="btn sm" data-fvdl>${ico('file-down')}<span>Download</span></button>${img||pdf?`<a class="btn sm ghost fv-tab" href="${u}" target="_blank" rel="noopener" aria-label="Open in a new tab">${ico('external-link')}</a>`:''}`;
+    <button type="button" class="btn sm" data-fvdl>${ico('file-down')}<span>Download</span></button>${tabOk?`<a class="btn sm ghost fv-tab" href="${u}" target="_blank" rel="noopener" aria-label="Open in a new tab">${ico('external-link')}</a>`:''}`;
   const body=img?`<div class="fv-img">${nav}<img src="${u}" alt="${esc(nm)}" style="max-width:100%;max-height:calc(100vh - 150px);display:block;margin:auto;border-radius:6px"></div>`
     :pdf?`<div id="fvPdf" class="fv-pdf"><div class="fv-msg">${ico('loader')}<span>Opening the PDF…</span></div></div>`
     :`<div class="fv-msg" style="flex-direction:column">${ico(fileIco({name:fname,type}))}<b>${esc(fname)}</b><span class="code">${(blob.size/1048576).toFixed(1)} MB · this kind of file opens in its own program (AutoCAD, Excel…)</span><button type="button" class="btn pri" data-fvdl>${ico('file-down')}<span>Download to open</span></button></div>`;
@@ -7080,7 +7083,7 @@ async function exportCsv(k){
   else if(k==='balances'){const b=balanceRows();headers=['Type','Name','Billed','Paid / received','Balance'];rows=[...b.cli,...b.vend].map(r=>[r.kind,r.name,Math.round(r.billed),Math.round(r.paid),Math.round(r.bal)]);}
   else{const m=modOf(k);const fs=m.fields.filter(f=>f.t!=='photos');headers=[...fs.map(f=>f.l),'Added by'];
     rows=D[k].filter(r=>(m.noProject?true:inProj(r))&&(k!=='documents'||relOK(r))).map(r=>[...fs.map(f=>{const v=r[f.k];return f.t==='project'?pname(v):f.t==='member'?(f.multi?whoTxt(r):pnm(v)):f.t==='vendor'?vname(v):f.t==='labour'?lname(v):f.t==='client'?cname(v):f.t==='equipment'?ename(v):f.t==='files'?(v||[]).map(x=>x.name).join('; '):f.t==='workrows'?(f.plan?dprPlan(r).map(x=>`${x.trade}: ${x.work.trim()}`).join(' | '):dprWork({...r,work:''}).replace(/\n/g,' | ')):f.t==='crew'?crewTxt(v):f.t==='matrows'?dprMats({mats:v}).map(x=>`${x.item} ${x.qty!==''&&x.qty!=null?x.qty:''} ${x.unit||''} (${x.kind||'Received'})`.replace(/\s+/g,' ')).join('; '):f.t==='projects'?((v||[]).includes('all')?'All projects':(v||[]).map(pname).join('; ')):v??'';}),nm(r.by)]);}
-  const csv='﻿'+[headers,...rows].map(r=>r.map(v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(',')).join('\r\n');
+  const csv='﻿'+[headers,...rows].map(r=>r.map(v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s)&&!/^[-+]?\d[\d,.]*$/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(',')).join('\r\n');
   const pn=S.proj==='all'?'all-projects':(proj(S.proj)?.prefix||proj(S.proj)?.name||'project').replace(/[^\w-]+/g,'-');
   await saveFile(`BuildMitr-${k}-${pn}-${today()}.csv`,new Blob([csv],{type:'text/csv'}));
 }
@@ -7438,7 +7441,7 @@ document.addEventListener('click',e=>{
     OPENG.has(g)?OPENG.delete(g):OPENG.add(g);side();draw();return;}
   if(el.classList.contains('drawer')){if(e.target===el)closeLayer();return;}
   const d=el.dataset;
-  if(!d.del&&!d.reset&&!d.fdel&&!d.tdelx&&!d.gdel&&!d.rgdel&&el.id!=='chatRmAll'&&S.confirm)S.confirm=null;
+  if(!d.del&&!d.reset&&!d.fdel&&!d.tdelx&&!d.gdel&&!d.rgdel&&!d.coapp&&el.id!=='chatRmAll'&&S.confirm)S.confirm=null;
   if('close' in d){closeLayer();render();return;}
   if(el.id==='signOut'||el.id==='lgOut'){cloudSignOut();return;}
   if(el.id==='lgBack'){if(LG.signup){LG.signup=false;LG.spw='';lgSet('signup');return;}lgSet('email');return;}
@@ -7521,7 +7524,7 @@ document.addEventListener('click',e=>{
   if(d.raise){raiseInvoice(d.raise);return;}
   if(d.alertgo){const[v,pid]=d.alertgo.split('|');if(pid)S.proj=pid;S.view=v;render();scrollTo(0,0);return;}
   if(d.viewas!==undefined){S.viewAsPerson=null;S.viewAs=d.viewas||null;S.viewAsCrole=d.viewcrole||'';S.view=homeView();render();scrollTo(0,0);return;}
-  if(d.coapp){const[id,st]=d.coapp.split(':');write(()=>db.doc('changes/'+id).update({status:st,clientAt:Date.now(),clientBy:ME.id}),st==='Approved'?'Change approved — thank you':'Change rejected').then(ok=>{if(ok)audit(st.toLowerCase(),'changes',id,'By client');});return;}
+  if(d.coapp){const[id,st]=d.coapp.split(':');if(S.confirm!=='co'+d.coapp){S.confirm='co'+d.coapp;const c0=D.changes.find(x=>x.id===id)||{};toast(`Tap ${st==='Approved'?'Approve':'Reject'} again to confirm${c0.amount?' ('+inr(c0.amount)+')':''}.`);return;}S.confirm=null;write(()=>db.doc('changes/'+id).update({status:st,clientAt:Date.now(),clientBy:ME.id}),st==='Approved'?'Change approved — thank you':'Change rejected').then(ok=>{if(ok)audit(st.toLowerCase(),'changes',id,'By client');});return;}
   if(d.attmark){ATT.marks[d.attmark]=ATT.marks[d.attmark]===d.v?'':d.v;render();return;}
   if(d.attallset!==undefined){Object.keys(ATT.marks).forEach(k=>ATT.marks[k]=d.attallset);render();return;}
   if(d.attall){S.attAll=!S.attAll;render();return;}
@@ -7657,6 +7660,7 @@ document.addEventListener('submit',async e=>{
   if(DRAFT.k==='dpr'){body.civil='';body.electrical='';body.plumbing='';}
   if(DRAFT.k==='dpr'&&!dprWork(body).trim()){toast('Write the work done today — pick the work type (Civil, Electrical, Plumbing…) and write what was done.');return;}
   if(body.link&&!/^https:\/\//i.test(body.link)){toast('Link must start with https://');return;}
+  {const bu=DRAFT.fields.find(f=>f.t==='url'&&body[f.k]&&!/^https?:\/\//i.test(String(body[f.k])));if(bu){toast(trW(bu.l)+': the link must start with https://');return;}}
   const k=DRAFT.k,id=DRAFT.id;
   if(body.gstin){body.gstin=body.gstin.toUpperCase().replace(/\s/g,'');if(!GSTIN_RE.test(body.gstin)){toast('GSTIN format looks wrong — it has 15 characters, like 36ABCDE1234F1Z5.');return;}}
   if(TR_COLS.includes(k)&&id&&body.status)body.status=trGate(k,(D[k]||[]).find(x=>x.id===id),body.status);

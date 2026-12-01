@@ -1,4 +1,4 @@
-/* bm-build:41a438c47e0c */
+/* bm-build:d6f26d2acaf7 */
 /* BuildMitr page code: cameras */
 function loadHls(){if(window.Hls)return Promise.resolve();return new Promise((ok,bad)=>{const j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js';j.onload=ok;j.onerror=bad;document.head.appendChild(j);});}
 function vCctv(){
@@ -13,7 +13,7 @@ function vCctv(){
       <div class="cam-b"><b>${esc(c.name)}</b><div class="code">${esc(pname(c.project))}${c.spot?' · '+esc(c.spot):''}</div>
       <div class="meta"><span>${ico('video')}${esc(c.brand)}${c.model?' '+esc(c.model):''}</span><span>${ico(c.clientView==='Yes'?'eye':'eye-off')}Client ${c.clientView==='Yes'?'can view':'hidden'}</span><span>${ico('users')}${c.teamView==='Admin & project managers only'?'Managers only':'All team'}</span></div>
       <div class="acts" style="display:flex;gap:6px;flex-wrap:wrap">${canWatch(c)?`<button class="btn sm pri" data-camplay="${c.id}">${ico('monitor-play')}Watch live</button><button type="button" class="btn sm" data-camfull="${c.id}" aria-label="Full screen">${ico('maximize')}</button>`:''}${c.live&&camKind(c.live)==='web'?`<a class="btn sm ghost" href="${esc(c.live)}" target="_blank" rel="noopener noreferrer" aria-label="Open link">${ico('external-link')}</a>`:''}
-        ${c.app?`<a class="btn sm" href="${esc(c.app)}" target="_blank" rel="noopener noreferrer">${ico('smartphone')}Open in ${esc(b.app.split(' ')[0])}</a>`:`<a class="btn sm" href="${esc(playSearch(c.brand))}" target="_blank" rel="noopener noreferrer">${ico('smartphone')}Get ${esc(b.app.split(' ')[0])} app</a>`}
+        ${c.app&&!/^\s*(javascript|data|vbscript|file):/i.test(c.app)?`<a class="btn sm" href="${esc(String(c.app).trim())}" target="_blank" rel="noopener noreferrer">${ico('smartphone')}Open in ${esc(b.app.split(' ')[0])}</a>`:`<a class="btn sm" href="${esc(playSearch(c.brand))}" target="_blank" rel="noopener noreferrer">${ico('smartphone')}Get ${esc(b.app.split(' ')[0])} app</a>`}
         ${CANW&&isAdmin()?`<button class="btn sm ghost" data-edit="cameras:${c.id}" aria-label="Edit">${ico('pencil')}</button>`:''}</div>
       ${isAdmin()?`<details class="code"><summary style="cursor:pointer">How to give live access (${esc(c.brand)})</summary><p style="margin:6px 0">${esc(b.share)}</p><p style="margin:6px 0"><b>Live inside BuildMitr:</b> ${esc(b.stream)}</p>${c.serial?`<p style="margin:6px 0">Device / NVR ID: ${esc(c.serial)}${c.channel?' · channel '+esc(c.channel):''}</p>`:''}</details>`:''}</div></div>`;}).join('')}</div>`;
 }

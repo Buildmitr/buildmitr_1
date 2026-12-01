@@ -1,4 +1,4 @@
-/* bm-build:41a438c47e0c */
+/* bm-build:d6f26d2acaf7 */
 /* BuildMitr page code: planning */
 function whoPickOpen(ids){ids=ids.filter(id=>TS().some(t=>t.id===id));if(!ids.length)return;const one=ids.length===1,t=one?TS().find(x=>x.id===ids[0]):null;{const ps=new Set(ids.map(id=>(TS().find(x=>x.id===id)||{}).project));S._whoPid=ps.size===1?[...ps][0]:null;}setTimeout(()=>{S._whoPid=null;},0);   // other company's people only when all ticked rows are in one shared project
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="whoPickForm" data-ids="${esc(ids.join(','))}">
@@ -310,7 +310,8 @@ async function plSave(){
     const lastOf=pre=>{const xs=on.filter(r=>r.key.startsWith(pre));return xs.length?xs[xs.length-1].key:null;};
     const ms=[['Booking / agreement',5,null],['Foundation & footings',10,k('ftg')],['Plinth beam',5,k('plinth')],...slabs.map(r=>[r.title.replace('Beams & roof slab — ','')+' roof slab',se,r.key]),
       ['Brickwork / blockwork',10,lastOf('bw')],['Plastering',10,k('epl')||lastOf('ipl')],['Flooring & tiling',10,lastOf('fl')],['Doors, windows, electrical & plumbing',10,k('fit')],['Painting & handover',10,k('clean')]];
-    const tot=ms.reduce((s,m)=>s+m[1],0);ms.filter(([st])=>!msKeep.has(st)).forEach(([st,pc,key])=>recs.push(['milestones',nid(),{project:p.id,stage:st,pct:+(pc*100/tot).toFixed(1),plm:1,...(key?{task:ids[key]}:{due:c.start}),by:ME.id,at:now}]));}
+    const tot=ms.reduce((s,m)=>s+m[1],0);ms.forEach(m=>m[3]=+(m[1]*100/tot).toFixed(1));if(ms.length){const used=ms.slice(0,-1).reduce((s,m)=>s+m[3],0);ms[ms.length-1][3]=+(100-used).toFixed(1);}   // stages always add up to exactly 100%
+    ms.filter(([st])=>!msKeep.has(st)).forEach(([st,pc,key,pct])=>recs.push(['milestones',nid(),{project:p.id,stage:st,pct,plm:1,...(key?{task:ids[key]}:{due:c.start}),by:ME.id,at:now}]));}
   const plan=JSON.parse(JSON.stringify({ptype:PL.ptype,start:PL.start,months:PL.months,city:PL.city,sun:PL.sun,floors:PL.floors,rooms:PL.rooms,toilets:PL.toilets,kitchens:PL.kitchens,lifts:PL.lifts,scope:PL.scope,hol:PL.hol,ed:PL.ed,ms:!!(document.getElementById('pl-ms')||{}).checked,at:now}));
   const msg=old.length?`Activity schedule updated: ${upd} changed${add?`, ${add} added`:''}${del.length?`, ${del.length} removed`:''}${keepOff.length?` (${keepOff.length} already started kept)`:''} · ${fd(c.start)} → ${fd(c.end)}`
     :`Schedule saved: ${on.length} activities, ${fd(c.start)} → ${fd(c.end)}`;

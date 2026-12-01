@@ -1,4 +1,4 @@
-/* bm-build:41a438c47e0c */
+/* bm-build:d6f26d2acaf7 */
 /* BuildMitr page code: extras */
 function waLink(k,r){return 'https://wa.me/?text='+encodeURIComponent(waText(k,r));}
 async function convertLead(id){
@@ -25,7 +25,7 @@ function vAttBulk(){
   const cnt=s=>workers.filter(w=>ATT.marks[w.id]===s).length;
   const pay=workers.reduce((s,w)=>s+(ATT.marks[w.id]==='Present'?1:ATT.marks[w.id]==='Half day'?.5:0)*n(w.wage)+n(ATT.ot[w.id])*n(w.wage)/8,0);
   return header(label('attbulk'),CANW?`<button class="btn" data-add="labour">${ico('plus')}Add worker</button>`:'')+
-  `<div class="box"><div class="filters"><label class="code" style="display:flex;gap:6px;align-items:center">Project<select id="att-proj">${ps.map(p=>`<option value="${p.id}" ${p.id===ATT.pid?'selected':''}>${esc(pname(p.id))}</option>`).join('')}</select></label>
+  `<div class="box"><div class="filters"><label class="code" style="display:flex;gap:6px;align-items:center;min-width:0;max-width:100%">Project<select id="att-proj" style="min-width:0;flex:1 1 auto;max-width:100%;text-overflow:ellipsis">${ps.map(p=>`<option value="${p.id}" ${p.id===ATT.pid?'selected':''}>${esc(pname(p.id))}</option>`).join('')}</select></label>
     <label class="code" style="display:flex;gap:6px;align-items:center">Date<input type="date" id="att-date" value="${ATT.date}" style="width:auto"></label>
     <button class="btn sm" data-attall="1">${ATT.pid&&S.attAll?'Only this project\'s workers':'Show workers from other sites'}</button>
     <span class="code" style="margin-left:auto">${cnt('Present')} present · ${cnt('Half day')} half · ${cnt('Absent')} absent · wages ${inr(pay)}</span></div>

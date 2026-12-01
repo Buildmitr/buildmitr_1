@@ -125,7 +125,7 @@ async function agAI(id,o){
   if(!S.cloud)throw new Error(S.demo||S.web?'AI agents work after you sign in (not in the demo).':'AI agents need the BuildMitr server.');
   let data=o.data||{},js=JSON.stringify(data);
   for(let i=0;js.length>55000&&i<8;i++){data=JSON.parse(js);Object.keys(data).forEach(k=>{if(Array.isArray(data[k])&&data[k].length>4)data[k]=data[k].slice(-Math.ceil(data[k].length/2));});js=JSON.stringify(data);}
-  if(js.length>55000)js=js.slice(0,55000);
+  if(js.length>55000){data=JSON.parse(js);const ks=Object.keys(data).sort((x,y)=>JSON.stringify(data[y]).length-JSON.stringify(data[x]).length);for(const k of ks){if(js.length<=55000)break;if(Array.isArray(data[k]))data[k]=data[k].slice(-2);else if(typeof data[k]==='string')data[k]=data[k].slice(0,2000);js=JSON.stringify(data);}if(js.length>55000)js=JSON.stringify({note:'Data too large — summary only',keys:Object.keys(data)});}   // always valid JSON
   try{return (await gasApi('agent',{agent:id,input:o.input||'',data:js,media:o.media||[],files:o.files||[]})).json||{};}
   catch(e){if(/Unknown request/i.test(e.message||''))throw new Error('Your BuildMitr server needs the AI Agents update (Apps Script → Deploy → new version).');throw e;}
 }

@@ -1,7 +1,7 @@
 // BuildMitr offline support: keeps the app and its helper libraries on the phone
-const VER='buildmitr-v103',BUILD='897e1fee52c6';   // BUILD is written by the website build on every deploy
+const VER='buildmitr-v103',BUILD='d6f26d2acaf7';   // BUILD is written by the website build on every deploy
 const CACHE=VER+'-'+BUILD;
-const PACKS=["./packs/897e1fee52c6/admin.js", "./packs/897e1fee52c6/ai.js", "./packs/897e1fee52c6/cameras.js", "./packs/897e1fee52c6/chat.js", "./packs/897e1fee52c6/drawings.js", "./packs/897e1fee52c6/estimates.js", "./packs/897e1fee52c6/extras.js", "./packs/897e1fee52c6/forms.js", "./packs/897e1fee52c6/library.js", "./packs/897e1fee52c6/marketing.js", "./packs/897e1fee52c6/meetings.js", "./packs/897e1fee52c6/office.js", "./packs/897e1fee52c6/planning.js", "./packs/897e1fee52c6/reports.js"];   // the other pages' code files — written by the website build
+const PACKS=["./packs/d6f26d2acaf7/admin.js", "./packs/d6f26d2acaf7/ai.js", "./packs/d6f26d2acaf7/cameras.js", "./packs/d6f26d2acaf7/chat.js", "./packs/d6f26d2acaf7/drawings.js", "./packs/d6f26d2acaf7/estimates.js", "./packs/d6f26d2acaf7/extras.js", "./packs/d6f26d2acaf7/forms.js", "./packs/d6f26d2acaf7/library.js", "./packs/d6f26d2acaf7/marketing.js", "./packs/d6f26d2acaf7/meetings.js", "./packs/d6f26d2acaf7/office.js", "./packs/d6f26d2acaf7/planning.js", "./packs/d6f26d2acaf7/reports.js"];   // the other pages' code files — written by the website build
 const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./reports.js','./manifest.json'].concat(PACKS);
 const CORE_SET=new Set(CORE.map(p=>new URL(p,self.location).pathname));
 // a new version is saved only when the page, the app code and every page file are from the same build (checked by their build mark)
@@ -9,7 +9,7 @@ self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.add
   .then(()=>BUILD==='dev'?null:Promise.all(['./index.html','./app.js'].concat(PACKS).map(u=>c.match(u).then(r=>r?r.text():''))).then(ts=>{
     if(ts.some(t=>t.indexOf('bm-build:'+BUILD)<0))return caches.delete(CACHE).then(()=>{throw new Error('mixed build — try again later');});})))
   .then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('buildmitr-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);if(e.request.method!=='GET')return;
   if(u.origin===location.origin){
@@ -20,9 +20,9 @@ self.addEventListener('fetch',e=>{
       e.respondWith(caches.open(CACHE).then(c=>c.match(nav?'./index.html':u.pathname,{ignoreSearch:true}).then(r=>r||fetch(new Request(e.request.url,{cache:'no-cache',credentials:'same-origin'})).then(n=>{if(n.ok){const k=n.clone();c.put(nav?'./index.html':u.pathname,k);}return n;}))).catch(()=>fetch(e.request)));
       return;}
     // other files of the site: the network first, the saved copy when offline
-    e.respondWith(fetch(new Request(e.request.url,{cache:'no-cache',credentials:'same-origin'})).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));}return r;}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))));return;}
+    e.respondWith(fetch(new Request(e.request.url,{cache:'no-cache',credentials:'same-origin'})).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));}return r;}).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('./index.html'):Response.error()))));return;}
   // libraries from cdnjs and fonts: use the saved copy first
-  if(/cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(u.host)){e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const c=n.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return n;})));}
+  if(/cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(u.host)){e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(!(n.ok||n.type==='opaque'))return n;const c=n.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return n;})));}
 });
 // tapping a BuildMitr notification opens (or brings forward) the app on the right page
 self.addEventListener('notificationclick',e=>{e.notification.close();const v=(e.notification.data&&e.notification.data.view)||'';

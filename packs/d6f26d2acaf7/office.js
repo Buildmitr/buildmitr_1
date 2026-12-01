@@ -1,4 +1,4 @@
-/* bm-build:41a438c47e0c */
+/* bm-build:d6f26d2acaf7 */
 /* BuildMitr page code: office */
 async function ntHash(n){const t=`${n.title||''}\n${n.body||''}\n${(n.file&&n.file.id)||''}\n${n.ver||1}`;
   try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(_){return wtHash(t);}}
@@ -14,7 +14,7 @@ function vNotices(){const adm=isAdmin()&&!S.viewAs;
   const L=(D.notices||[]).filter(n=>adm||ntForMe(n)).sort((a,b)=>(b.at||0)-(a.at||0));
   const pend=ntPending();
   const list=L.length?`<div class="box">${L.map(n=>{const ppl=ntPeople(n),signed=ppl.filter(p=>ntSigOf(n.id,p.account)).length,mine=ntSigOf(n.id);
-      return `<button type="button" class="nt-row" data-ntopen="${esc(n.id)}"><span class="nt-i">${ico('file-signature')}</span><span style="flex:1;min-width:0"><b>${esc(n.title)}</b>${n.ver>1?` <span class="code">v${n.ver}</span>`:''}<br><span class="code">${esc(fd(new Date(n.at).toISOString().slice(0,10)))} · ${esc(n.to==='all'||!n.to?'All staff':n.to.join(', '))}${n.active===false?' · Withdrawn':''}</span></span>
+      return `<button type="button" class="nt-row" data-ntopen="${esc(n.id)}"><span class="nt-i">${ico('file-signature')}</span><span style="flex:1;min-width:0"><b>${esc(n.title)}</b>${n.ver>1?` <span class="code">v${n.ver}</span>`:''}<br><span class="code">${esc(fdAt(n.at))} · ${esc(n.to==='all'||!n.to?'All staff':n.to.join(', '))}${n.active===false?' · Withdrawn':''}</span></span>
         ${adm?`<span class="pill ${signed===ppl.length&&ppl.length?'p-green':'p-amber'}">${signed}/${ppl.length} answered</span>`:mine?(mine.status==='declined'?`<span class="pill p-red">Declined</span>`:`<span class="pill p-green">Signed</span>`):n.by===ME.id?'':`<span class="pill p-amber">Please view & accept</span>`}</button>`;}).join('')}</div>`
     :`<div class="box hero-empty">${ico('file-signature')}<h2>No notices yet</h2><p>${adm?'Post a notice for your staff to read and accept — for example the work time and log-in recording notice.':'Notices from your company will appear here for you to read and accept.'}</p></div>`;
   return header('Notices',adm?`<button class="btn pri" id="ntNew">${ico('plus')}<span>New notice</span></button>`:'')+
@@ -23,7 +23,7 @@ function vNotices(){const adm=isAdmin()&&!S.viewAs;
 function ntOne(n,adm){const ppl=ntPeople(n),mine=ntSigOf(n.id),locked=(D.noticesign||[]).some(s=>s.notice===n.id);
   const att=n.file?`<div class="srow"><button type="button" class="btn pri" data-ntview="${esc(n.id)}">${ico('file-text')}<span>View notice (PDF)</span></button><span class="code">${esc(n.file.name)}</span>${NT.viewed&&NT.viewed[n.id]?`<span class="pill p-green">Viewed</span>`:''}</div>`:'';
   const text=`<div class="box"><div class="box-h">${ico('file-signature')}<h2>${esc(n.title)}</h2>${n.ver>1?`<span class="code">Version ${n.ver}</span>`:''}</div>${n.body?`<div class="nt-body">${esc(n.body).replace(/\n/g,'<br>')}</div>`:''}${att}
-    <div class="srow"><span class="code">Issued ${esc(fd(new Date(n.at).toISOString().slice(0,10)))} by ${esc(wtWho(n.by))} · ${esc(orgName())}</span></div></div>`;
+    <div class="srow"><span class="code">Issued ${esc(fdAt(n.at))} by ${esc(wtWho(n.by))} · ${esc(orgName())}</span></div></div>`;
   let sign='';
   if(mine&&mine.status==='declined')sign=`<div class="box"><div class="box-h">${ico('x')}<h2>You declined this notice</h2><span class="pill p-red">${esc(new Date(mine.srv0||mine.at).toLocaleString('en-IN'))}</span></div><div class="srow"><span class="code">Reason: ${esc(mine.reason||'—')}</span><button class="btn sm" data-ntpdf="${esc(mine.id)}">${ico('file-down')}<span>Copy (PDF)</span></button></div></div>`;
   else if(mine)sign=`<div class="box"><div class="box-h">${ico('check-check')}<h2>Accepted by you</h2><span class="pill p-green">${esc(new Date(mine.srv0||mine.at).toLocaleString('en-IN'))}</span></div><div class="srow">${mine.sig&&mine.sig.id?`<img src="/_blob/${esc(mine.sig.id)}" alt="Your signature" class="nt-sigimg">`:`<span class="pill p-green">${ico('check')} I have read and accept this notice</span>`}<span class="code">${esc(mine.typed||'')} · ${esc(mine.dev||'')}</span>
