@@ -1,5 +1,5 @@
 // BuildMitr offline support: keeps the app and its helper libraries on the phone
-const VER='buildmitr-v103',BUILD='d6f26d2acaf7';   // BUILD is written by the website build on every deploy
+const VER='buildmitr-v104',BUILD='d6f26d2acaf7';   // BUILD is written by the website build on every deploy
 const CACHE=VER+'-'+BUILD;
 const PACKS=["./packs/d6f26d2acaf7/admin.js", "./packs/d6f26d2acaf7/ai.js", "./packs/d6f26d2acaf7/cameras.js", "./packs/d6f26d2acaf7/chat.js", "./packs/d6f26d2acaf7/drawings.js", "./packs/d6f26d2acaf7/estimates.js", "./packs/d6f26d2acaf7/extras.js", "./packs/d6f26d2acaf7/forms.js", "./packs/d6f26d2acaf7/library.js", "./packs/d6f26d2acaf7/marketing.js", "./packs/d6f26d2acaf7/meetings.js", "./packs/d6f26d2acaf7/office.js", "./packs/d6f26d2acaf7/planning.js", "./packs/d6f26d2acaf7/reports.js"];   // the other pages' code files — written by the website build
 const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./reports.js','./manifest.json'].concat(PACKS);
