@@ -1,4 +1,4 @@
-/* bm-build:c143a181689a */
+/* bm-build:22cd78190282 */
 /* BuildMitr page code: chat */
 function tickState(m,key){
   const mem=threadMembers(m.project,m.grp).filter(x=>x.id!==m.from);
@@ -106,7 +106,7 @@ async function chatMarkSeen(){
   const me=myChatId();const lastAt=t.msgs[t.msgs.length-1].at;
   if(lastSeen(t.key,me)>=lastAt)return;
   if(S._seenBusy===t.key+lastAt)return;S._seenBusy=t.key+lastAt;
-  try{await db.doc('chatseen/'+safeId(t.key+'__'+me)).set({thread:t.key,who:me,last:Date.now()});}catch(_){}
+  try{await db.doc('chatseen/'+safeId(t.key+'__'+me)).set({thread:t.key,who:me,last:Math.max(Date.now(),+lastAt||0)});}catch(_){}
 }
 async function chatSend(){
   const t=myThreads().find(x=>x.key===S.chatThread);if(!t)return;

@@ -1,10 +1,10 @@
-/* bm-build:a576e5152641 */
+/* bm-build:22cd78190282 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='a576e5152641';
+const BM_BUILD='22cd78190282';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -1637,7 +1637,7 @@ function vProject(){
     <div class="srow" style="flex-wrap:wrap;gap:6px"><span class="code">Services</span>${PSERV.map(x=>(p.services||[]).includes(x)?`<button type="button" class="pill p-blue" ${ed_?`data-pserv="${esc(p.id)}|${esc(x)}"`:'disabled'}>${esc(x)}</button>`:ed_?`<button type="button" class="pill p-grey" data-pserv="${esc(p.id)}|${esc(x)}" style="opacity:.6">+ ${esc(x)}</button>`:'').join('')}</div></div>`+
   aribBox(p)+`<div class="box"><div class="siteloc">${ico('map-pin')}<div style="flex:1;min-width:180px"><b>${esc(p.prefix||'')}</b> ${esc(cname(p.client)!=='—'?'· '+cname(p.client):'')}<div class="code">${esc(p.address||'No address yet')}</div></div>${sl?mapButtons(sl,true):''}${S.cloud&&isAdmin()&&!p.shared?`<button class="btn sm" data-pshare="${esc(p.id)}">${ico('share-2')}Share with a company</button>`:''}${CANW&&!p.shared&&(isAdmin()||(canEditView('projects')&&p.by===ME.id))?`<button class="btn sm" data-edit="projects:${p.id}">${ico('pencil')}Edit project</button>`:''}</div></div>
   <div class="box tiles"><div class="tile"><b>${pc}%</b><span>Progress</span></div><div class="tile"><b>${ts.filter(t=>t.status!=='Completed').length}</b><span>Open tasks</span></div><div class="tile"><b>${by('issues').filter(i=>i.status!=='Resolved').length}</b><span>Open issues</span></div><div class="tile"><b>${fd(p.start)} → ${fd(p.end)}</b><span>Schedule</span></div></div>${p.shared?`<div class="note">${ico('share-2')}<span style="flex:1">Shared by <b data-notr>${esc(p.shared.name)}</b>. Your team works on its tasks, drawings, site updates and calendar here; payments, invoices and budget stay with ${esc(p.shared.name)}.</span>${isAdmin()?`<button type="button" class="btn sm" data-shstop="${esc(p.shared.id)}">Stop sharing</button>`:''}</div>`:''}${!p.start?`<div class="note warn">${ico('pause-circle')}<span><b>No project date — tasks paused.</b> This project's tasks and calendar work don't send alerts to anyone. Add a start date in <b>Edit project</b> to switch them on.</span></div>`:''}
-  <div class="box"><div class="siteloc" style="gap:8px"><button class="btn pri" data-go="dashboard">${ico('layout-dashboard')}Project dashboard</button><button class="btn" data-go="schedule">${ico('gantt-chart')}Activity schedule</button>${canView('documents')?`<button class="btn" data-go="drawlib">${ico('library')}Drawings library</button>`:''}<button class="btn" data-go="forms">${ico('clipboard-check')}Checklists & sheets${nf?` · ${nf}`:''}</button><button class="btn" data-go="reports">${ico('file-bar-chart')}Summary & export</button><button class="btn" data-go="cctv">${ico('cctv')}Cameras</button>${canView('invoices')&&!p.shared?`${CANW?`<button class="btn" data-dmnew="Quotation">${ico('file-text')}Quotation</button><button class="btn" data-dmnew="Tax invoice">${ico('receipt')}Invoice</button>`:''}<button class="btn ghost" data-go="docmaker">Quotations & invoices${by('invoices').length?` · ${by('invoices').length}`:''}</button>`:''}${canView('tasks')?(()=>{let n=ts.filter(t=>t.status!=='Completed').length;try{if(canView('calendar'))n+=calOpen(90,365).filter(x=>x.project===p.id).length;}catch(_){}return `<button class="btn" data-go="tasks" data-ptasks="${esc(p.id)}">${ico('list-checks')}Tasks${n?` · ${n} open`:''}</button>`;})():''}</div></div>`+projMeetBox(p);
+  <div class="box"><div class="siteloc" style="gap:8px"><button class="btn pri" data-go="dashboard">${ico('layout-dashboard')}Project dashboard</button><button class="btn" data-go="schedule">${ico('gantt-chart')}Activity schedule</button>${canView('documents')?`<button class="btn" data-go="drawlib">${ico('library')}Drawings library${(()=>{const k=dlNewIn(p.id).length;return k?` <span class="pill dl-new">${k} new</span>`:'';})()}</button>`:''}<button class="btn" data-go="forms">${ico('clipboard-check')}Checklists & sheets${nf?` · ${nf}`:''}</button><button class="btn" data-go="reports">${ico('file-bar-chart')}Summary & export</button><button class="btn" data-go="cctv">${ico('cctv')}Cameras</button>${canView('invoices')&&!p.shared?`${CANW?`<button class="btn" data-dmnew="Quotation">${ico('file-text')}Quotation</button><button class="btn" data-dmnew="Tax invoice">${ico('receipt')}Invoice</button>`:''}<button class="btn ghost" data-go="docmaker">Quotations & invoices${by('invoices').length?` · ${by('invoices').length}`:''}</button>`:''}${canView('tasks')?(()=>{let n=ts.filter(t=>t.status!=='Completed').length;try{if(canView('calendar'))n+=calOpen(90,365).filter(x=>x.project===p.id).length;}catch(_){}return `<button class="btn" data-go="tasks" data-ptasks="${esc(p.id)}">${ico('list-checks')}Tasks${n?` · ${n} open`:''}</button>`;})():''}</div></div>`+projMeetBox(p);
 }
 const fmtTs=ms=>ms?new Date(ms).toLocaleDateString(LOC(),{day:'numeric',month:'short'}):'—';
 
@@ -4396,6 +4396,7 @@ function fvPenDoc(fid){if(!A||S.demo||!S.ready||(typeof canEditView==='function'
 function fvPage(){const P=OPENF.pdf,b=document.getElementById('fvBody');if(!P||!b)return 1;const top=b.getBoundingClientRect().top;let best=1,bd=1e9;
   P.pages.forEach((p,i)=>{const c=p&&p.c;if(!c||!c.isConnected)return;const r=c.getBoundingClientRect(),dd=Math.abs(Math.max(r.top,top-r.height/2)-top)+(r.bottom<top?1e6:0);if(dd<bd){bd=dd;best=i+1;}});return best;}
 async function openFile(id,isImg,name,gal){
+  try{const dd=(D.documents||[]).find(d=>(d.files||[]).some(f=>f.id===id));if(dd)dlSeen(dd.id);}catch(_){}
   const L=document.getElementById('layer');const tok=Date.now()+Math.random();OPENF.t=tok;OPENF.cur=id;
   OPENF.gal=gal&&gal.length>1&&gal.includes(id)?gal:null;const gi=OPENF.gal?OPENF.gal.indexOf(id):-1,gn=OPENF.gal?OPENF.gal.length:0;
   if(OPENF.gal)name=`Photo ${gi+1} of ${gn}`;
@@ -4568,6 +4569,7 @@ bmDeepRec();window.addEventListener('hashchange',bmDeepRec);
 /* a member link (…#f=<id>) opens that file after sign-in */
 (function bmDeepFile(){const m=/#f=([\w-]{2,200})/.exec(location.hash||'');if(!m)return;let n=0;const t=setInterval(()=>{if(++n>240){clearInterval(t);return;}
   if(S.ready&&CLOUD.blob&&ME&&ME.id){clearInterval(t);try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}openFile(m[1],false,'');}},500);})();
+document.addEventListener('click',e=>{const a0=e.target.closest&&e.target.closest('a[href^="/_blob/"]');if(a0){const fid=a0.getAttribute('href').slice(7);try{const dd=(D.documents||[]).find(d=>(d.files||[]).some(f=>f.id===fid));if(dd&&dlIsNew(dd)){dlSeen(dd.id);setTimeout(()=>{if(!document.querySelector('.drawer'))render();},50);}}catch(_){}}},true);
 document.addEventListener('click',e=>{if(!e.target.closest||!CLOUD.blob)return;const a=e.target.closest('a[href]');if(!a||a.closest('.fv')||e.ctrlKey||e.metaKey||e.shiftKey)return;
   const id=fileIdOf(a.getAttribute('href'));if(!id)return;e.preventDefault();e.stopPropagation();
   const img=!!a.querySelector('img')||a.hasAttribute('data-img');
@@ -4827,6 +4829,21 @@ function dlItems(pid,disc){
 /* every drawing still missing for a project, all sections together — to chase, share or give as a task */
 /* → drawings: dlMissing */
 /* → drawings: vDlMissing */
+/* NEW drawings: a drawing (or a new revision) someone else uploaded shows NEW until this person opens it (kept on this device) */
+const DLSEEN_K=()=>'bm-dlseen-'+(ME&&ME.id||'');
+function dlSeenGet(){if(dlSeenGet.c&&dlSeenGet.k===DLSEEN_K())return dlSeenGet.c;let o=null;try{o=JSON.parse(localStorage.getItem(DLSEEN_K())||'null');}catch(_){}
+  if(!o||!o.base){o={base:Date.now()-3*864e5,s:{}};try{localStorage.setItem(DLSEEN_K(),JSON.stringify(o));}catch(_){}}if(!o.s||typeof o.s!=='object')o.s={};dlSeenGet.c=o;dlSeenGet.k=DLSEEN_K();return o;}
+try{addEventListener('storage',e=>{if(e.key&&e.key.indexOf('bm-dlseen-')===0){dlSeenGet.c=null;DLNEW.v=-1;}});}catch(_){}   // first time: the last 3 days' uploads count as new
+function dlIsNew(d){if(!d||!ME||!ME.id||S.demo||!isDrawing(d)||d.status==='Superseded'||String(d.upby||d.by||'')===String(ME.id)||!((d.files||[]).length||d.link))return false;
+  const o=dlSeenGet(),t=+d.at||0;return t>o.base&&t>(+o.s[d.id]||0);}
+function dlSeen(ids){dlSeenGet.c=null;const o=dlSeenGet(),now=Date.now();let ch=false;(Array.isArray(ids)?ids:[ids]).forEach(id=>{if(id&&!(o.s[id]>=now-1000)){o.s[id]=now;ch=true;}});if(!ch)return;
+  const ks=Object.keys(o.s);if(ks.length>800){const drop=ks.sort((a,b)=>o.s[a]-o.s[b]).slice(0,ks.length-800);o.base=Math.max(o.base,...drop.map(k=>+o.s[k]||0));drop.forEach(k=>delete o.s[k]);}   // forgotten marks: anything older stays seen
+  try{localStorage.setItem(DLSEEN_K(),JSON.stringify(o));}catch(_){}DLNEW.v=-1;DLNEW.n++;}
+/* new drawings per project, counted once per change (project cards and the library ask many times per screen) */
+const DLNEW={v:-1,m:null,n:0};
+function dlNewIn(pid,disc){const docs=D.documents||[];if(DLNEW.v!==docs.length+'|'+(dlSeenGet().base)+'|'+DLNEW.n||DLNEW.docs!==docs||Date.now()-(DLNEW.t||0)>800){DLNEW.t=Date.now();const m={};docs.forEach(d=>{if(dlIsNew(d)){(m[d.project]=m[d.project]||[]).push(d);}});DLNEW.m=m;DLNEW.docs=docs;DLNEW.v=docs.length+'|'+dlSeenGet().base+'|'+DLNEW.n;}
+  const L=DLNEW.m[pid]||[];return disc?L.filter(d=>d.disc===disc):L;}
+const dlNewPill=d=>dlIsNew(d)?` <span class="pill dl-new" title="Uploaded ${esc(fdAt(d.at))} by ${esc(nm(d.upby||d.by))} — opens as seen">${String(d.rev||'R0')!=='R0'?'NEW REV':'NEW'}</span>`:'';
 /* → drawings: vDrawLib */
 /* → drawings: dlFloorBox */
 document.addEventListener('click',e=>{const id=(e.target.closest&&(e.target.closest('button')||{}).id);if(id==='dlFlEdit'){DL.flEdit=true;render();}if(id==='dlFlCancel'){DL.flEdit=false;render();}},true);
@@ -4858,7 +4875,10 @@ async function dlFileTo0(pid,disc,key,up,extra){extra=extra||{};const prev=dlIte
   else{if(cur&&cur.status!=='Superseded')list.push(['documents',cur.id,{...recOf(cur),status:'Superseded'}]);
     const id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
     nid=id;list.push(['documents',id,{project:pid,disc,...extra,...(prev&&prev.cur&&prev.cur.grp?{grp:prev.cur.grp}:{}),dkey:key,title:key,cat:dlCat(disc),rev:'R'+revN,status:'For checking',appr:{s1:{by:ME.id,at:Date.now()}},files:up,fu:1,by:ME.id,at:Date.now()}]);}
-  const ok=await write(()=>dbBatch(list),`${key}: ${up.length} file${up.length>1?'s':''} uploaded (R${revN})`);render();return ok?{id:nid,rev:'R'+revN,files:up}:false;
+  const ok=await write(()=>dbBatch(list),`${key}: ${up.length} file${up.length>1?'s':''} uploaded (R${revN})`);
+  if(ok){try{for(const [c,t] of trTasksOf(pid,key,[nid]).filter(([c,t])=>t.id!==extra.task&&t.status==='Changes requested'&&isWho(t,ME.id)&&trCanWrite(c,t)))   // the corrected drawing went straight into the library: its "Update …" task is done (or goes for review)
+    await trPatch(c,t.id,{status:trGate(c,t,TR_DONE(c)),progress:100,doneFile:key,log:[...(t.log||[]),{k:'done',by:ME.id,at:Date.now(),t:`Uploaded the corrected drawing (R${revN})`,key,rev:'R'+revN}]});}catch(_){}}
+  render();return ok?{id:nid,rev:'R'+revN,files:up}:false;
 }
 /* ---------- share a file ---------- */
 /* → drawings: fileShareText */
@@ -5067,6 +5087,12 @@ function mkCopyL(d){return ((d&&d.rv)||[]).filter(x=>x.k==='mark'&&x.img&&x.img.
 
 /* the dialog for a stage / send back: who, comment, and a WhatsApp nudge to the next person */
 /* → drawings: apDialog */
+/* sent back: who corrects it (the person who uploaded it) and by when (the next working day) */
+function apBackWho(d){const u=d&&(d.upby||d.by);return u&&u!==ME.id&&D.team.some(t=>t.account===u&&t.status!=='Removed')?u:'';}
+function apBackTask(d){const L=trTasksOf(d.project,d.dkey||d.title,[d.id]).filter(([c,t])=>trCanWrite(c,t)),u=d.upby||d.by;
+  return L.find(([c,t])=>isWho(t,u)&&t.status!==TR_DONE(c))||L.find(([c,t])=>t.status!==TR_DONE(c))||(L.some(([c,t])=>isWho(t,u))?null:L[0])||null;}   // an open task of the person who uploaded it, else none (a new one is made)
+const apBackCanTask=()=>CANW0&&canEditView('dtasks');
+function apBackDue(){const x=dOf(today());x.setDate(x.getDate()+1);if(x.getDay()===0)x.setDate(x.getDate()+1);return isoD(x);}
 async function apSave(id,kind,st,txt,wa,rel){const d=D.documents.find(x=>x.id===id);if(!d)return;const now=Date.now(),t=`${d.dkey||d.title}${d.rev?' '+d.rev:''}`;
   const a={...(d.appr||{})},rv=[...(d.rv||[])];let status,up=[];
   if(kind==='back'){up=await sbaUpload('ap_'+id,d);if(up===null)return;status='Sent back';rv.push({k:'back',by:ME.id,at:now,t:txt,st:apStage(d),...(up.length?{files:up}:{})});Object.keys(a).forEach(k=>delete a[k]);}
@@ -5076,8 +5102,11 @@ async function apSave(id,kind,st,txt,wa,rel){const d=D.documents.find(x=>x.id===
   if(!ok)return;
   if(kind!=='back'&&st===3){const tk=trTasksOf(d.project,d.dkey||d.title,[d.id]).find(([c,x])=>x.status==='For review');   // approving the drawing approves the task that made it
     if(tk&&trCanWrite(tk[0],tk[1])&&!(isWho(tk[1],ME.id)&&!trCanReview(tk[1])))await trPatch(tk[0],tk[1].id,{status:TR_DONE(tk[0]),progress:100,log:[...(tk[1].log||[]),{k:'ok',by:ME.id,at:now,t:'Approved in the Drawings library',key:d.dkey||d.title,rev:d.rev||''}]});}
-  if(kind==='back'){const tk=trTasksOf(d.project,d.dkey||d.title,[d.id])[0];   // the task that made this drawing goes back to its person
-    if(tk&&trCanWrite(tk[0],tk[1]))await trPatch(tk[0],tk[1].id,{status:'Changes requested',progress:Math.min(+tk[1].progress||0,90),log:[...(tk[1].log||[]),{k:'back',by:ME.id,at:now,t:txt,files:up,who:tk[1].who,key:d.dkey||d.title,rev:d.rev||''}]});}
+  if(kind==='back'){const tk=apBackTask(d);   // the task that made this drawing goes back to its person
+    if(tk&&trCanWrite(tk[0],tk[1]))await trPatch(tk[0],tk[1].id,{status:'Changes requested',progress:Math.min(+tk[1].progress||0,90),...(tk[1].due&&tk[1].due>=today()?{}:{due:apBackDue()}),log:[...(tk[1].log||[]),{k:'back',by:ME.id,at:now,t:txt,files:up,who:tk[1].who,key:d.dkey||d.title,rev:d.rev||''}]});
+    else if(!tk&&apBackCanTask()){const who=apBackWho(d);   // no task yet: the person who uploaded it gets one, and it stays on their My day until the corrected drawing is uploaded
+      if(who){const key=d.dkey||d.title,tid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
+        await write(()=>db.doc('dtasks/'+tid).set({project:d.project,title:`Update ${key}`,...(d.disc?{disc:d.disc}:{}),who,by:ME.id,start:today(),due:apBackDue(),status:'Changes requested',progress:0,dkey:key,doneDisc:d.disc||'',files:up,notes:txt,log:[{k:'back',by:ME.id,at:now,t:txt,files:up,who,key,rev:d.rev||''}],at:now}),`Task given to ${pnm(who)} — on their My day until it is done`);}}}
   closeLayer();render();
   if(wa){const next=kind==='back'?'Please update and upload a new revision.':st===1?`Please check it (${apWho(2).filter(r=>r!=='Admin').join(' / ')}).`:st===2?'Ready for final approval by the senior architect.':'Approved — good for construction.';
     const msg=[`*${t}* — ${pname(d.project)}`,kind==='back'?`↩️ Sent back by ${ME.name||'me'}`:`✅ ${AP_STEPS[st-1].n} by ${ME.name||'me'} (stage ${st} of 3)`,txt?`“${txt}”`:'',next,'',...(d.files||[]).map(f=>`${f.name}: ${fileLink(f)}`),'',`— ${orgName()} (BuildMitr)`].filter((x,i,arr)=>x!==''||arr[i-1]!=='').join('\n');
@@ -5456,6 +5485,7 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-apgo]'))){const [id,st]=b.dataset.apgo.split('|');apDialog(id,'go',+st);return;}
   if((b=e.target.closest('[data-apback]'))){apDialog(b.dataset.apback,'back');return;}
   if((b=e.target.closest('[data-mkup]'))){mkOpen(b.dataset.mkup);return;}
+  if((b=e.target.closest('[data-dlseenall]'))){dlSeen(dlNewIn(b.dataset.dlseenall).map(d=>d.id));render();return;}
   if((b=e.target.closest('[data-mkre]'))){const [did,fid]=b.dataset.mkre.split('|');mkOpen(did,fid);return;}
   if((b=e.target.closest('[data-fvpen]'))){const fid=OPENF.cur,args=OPENF.args,pg=fvPage();mkOpen(b.dataset.fvpen,fid,null,{fv:args,page:pg});return;}
   if((b=e.target.closest('[data-mkpen]'))){mkPen();return;}
@@ -6441,7 +6471,7 @@ function aribRibbon(p,big){const A=aribSum(p),ed=big&&aribCan(p);
   const seg=x=>{const [lb,col]=ARIB_S[x.s];const sub=(x.lib&&x.lib.tot&&!x.set.s?`${x.lib.ok}/${x.lib.tot} approved`:lb)+(x.set.due&&x.s!=='done'?(x.late?' · late ':' · due ')+fd(x.set.due):'');
     return `<${ed?'button type="button"':'span'} class="arb-s arb-${col}${A.cur&&A.cur.k===x.k?' cur':''}${x.late?' late':''}" ${ed?`data-arib="${esc(p.id)}|${esc(x.k)}"`:''} title="${esc(x.n)} — ${esc(lb)}${x.lib&&x.lib.tot?` · ${x.lib.up} of ${x.lib.tot} uploaded, ${x.lib.ok} approved`:''}${x.set.note&&meRole()!=='Client'?' · '+esc(x.set.note):''}">
       ${x.s==='done'?ico('check'):x.s==='hold'?ico('pause'):x.s==='client'?ico('user'):''}<span class="arb-n">${esc(x.n)}</span>${big?`<small>${esc(sub)}</small>`:''}${x.s==='prog'&&x.pct?`<i class="arb-p" style="width:${x.pct}%"></i>`:''}</${ed?'button':'span'}>`;};
-  if(!big)return `<div class="arb arb-mini" aria-hidden="true">${A.L.map(seg).join('')}</div><div class="code arb-cap">${ico('pencil-ruler')} Design ${A.pct}%${A.cur?' · now: '+esc(A.cur.n):' · all done'}${A.hold?' · <b class="arb-hold">on hold</b>':''}${A.late?` · <b class="arb-hold">${A.late} late</b>`:''}</div>`;
+  if(!big)return `<div class="arb arb-mini" aria-hidden="true">${A.L.map(seg).join('')}</div><div class="code arb-cap">${ico('pencil-ruler')} Design ${A.pct}%${A.cur?' · now: '+esc(A.cur.n):' · all done'}${A.hold?' · <b class="arb-hold">on hold</b>':''}${A.late?` · <b class="arb-hold">${A.late} late</b>`:''}${(()=>{const k=dlNewIn(p.id).length;return k?` · <span class="pill dl-new">${k} new drawing${k>1?'s':''}</span>`:'';})()}</div>`;
   return `<div class="arb" aria-label="Design steps">${A.L.map(seg).join('')}</div>`;}
 function aribBox(p){const A=aribSum(p);return `<div class="box"><div class="box-h">${ico('pencil-ruler')}<h2>Design & drawings</h2><span class="pill p-${A.hold?'red':A.pct>=100?'green':'blue'}">${A.pct}%</span>${A.cur?`<span class="code">Now: ${esc(A.cur.n)}</span>`:''}${aribCan(p)?'<span class="code" style="margin-left:auto">Tap a step to update it</span>':''}</div>${aribRibbon(p,true)}
   <div class="arb-key">${Object.entries(ARIB_S).map(([k,[l,c]])=>`<span><i class="arb-dot arb-${c}"></i>${esc(l)}</span>`).join('')}<span class="code">Working drawings, Structure, MEP and Interiors fill in from the drawings library.</span></div></div>`;}
@@ -7081,11 +7111,14 @@ function actLog(c,id,prev,next){
     const add=(action,summary,to,project,col)=>db.collection('audit').add({at:Date.now(),by:ME.id,action,col:col||c,ref:id,summary:String(summary).slice(0,300),to:to||[],project:project||''});
     if(c==='documents'){
       const tk=next.task?((D[next.taskCol]||[]).find(x=>x.id===next.task)||{}).title:next.cal?((D.cal||[]).find(x=>x.id===next.cal)||{}).title:'';
-      if(!prev)return add('uploaded',`Drawing added: ${next.title||id}${next.rev?' '+next.rev:''}${tk?' — task done: '+tk:''}`,[],next.project);
+      const team=()=>(D.team||[]).filter(t=>t.account&&t.account!==ME.id&&t.status!=='Removed'&&!['Client','Site engineer','Supervisor','Storekeeper','Sub-contractor','Accountant','Marketing'].includes(t.role)&&((t.projects||[]).includes('all')||(t.projects||[]).includes(next.project))).map(t=>t.account).slice(0,40);   // the project's design team
+      if(!prev){if(!isDrawing(next)||!((next.files||[]).length||next.link))return add('uploaded',`Document added: ${next.title||id}`,[],next.project);
+        return add('uploaded',`${String(next.rev||'R0')!=='R0'?'New revision':'New drawing'}: ${next.title||id}${next.rev?' '+next.rev:''}${tk?' — task done: '+tk:''}`,team(),next.project);}
       const ch=DOC_FLDS.filter(k=>JSON.stringify(prev[k])!==JSON.stringify(next[k]));if(!ch.length)return;
       const what=(prev.rev!==next.rev||JSON.stringify(prev.revs)!==JSON.stringify(next.revs)||prev.file!==next.file||prev.url!==next.url)?`new revision${next.rev?' '+next.rev:''}`:prev.status!==next.status?(next.status||'status changed'):prev.rel!==next.rel?(next.rel?'released to client / site':'withdrawn'):'details changed';
       let toU=prev.status!==next.status&&['Sent back','Approved'].includes(next.status)&&next.by&&next.by!==ME.id?[next.by]:[];   // the person who drew it hears about it
       if(toU.length){try{const tl=trTasksOf(next.project,next.dkey||next.title,[id]),tk=next.status==='Approved'?tl.find(([,x])=>x.status==='For review'):tl[0];if(tk&&isWho(tk[1],next.by)&&trCanWrite(tk[0],tk[1]))toU=[];}catch(_){}}   // …unless their task's own message ("Corrections for you" / approved) already tells them
+      if(isDrawing(next)&&!(prev.files||[]).length&&(next.files||[]).length)toU=[...new Set([...toU,...team()])];   // a listed drawing gets its first file: the team hears about it
       return add('updated',`Drawing updated: ${next.title||id} — ${what}${tk&&prev.task!==next.task?' (task done: '+tk+')':''}`,toU,next.project);}
     if(c==='stdlib'){const ch=!prev||JSON.stringify(prev.files)!==JSON.stringify(next.files);if(!ch)return;const fo=(stdFolders().find(f=>f.id===next.folder)||{}).name||'';
       return add(prev?'updated':'uploaded',`Common library${fo?' › '+fo:''}: ${next.title}${prev?' — new version':' added'}`,[],'' ,'stdlib');}
@@ -7094,6 +7127,7 @@ function actLog(c,id,prev,next){
       if(ns==='Changes requested'&&(ns!==ps||(last&&last.k==='back'))&&whoAll(next).some(u=>u!==ME.id))return add('returned',`Corrections for you: “${tt}”${last&&last.t?' — '+String(last.t).slice(0,160):''}`,whoAll(next).filter(u=>u!==ME.id),next.project);
       if(ns!==ps&&ns===TR_DONE(c)&&ps==='For review'&&whoAll(next).some(u=>u!==ME.id))return add('approved',`Approved: “${tt}”`,whoAll(next).filter(u=>u!==ME.id),next.project);
       if(last&&last.k==='note'){const to=[...whoAll(next),next.by].filter((u,i,a)=>u&&u!==ME.id&&a.indexOf(u)===i);if(to.length)return add('comment',`${tt}: “${String(last.t||'file added').slice(0,160)}”`,to,next.project);}}
+    if(!prev&&TR_COLS.includes(c)&&next.status==='Changes requested'&&whoAll(next).some(u=>u!==ME.id)){const L=next.log||[],last=L[L.length-1];return add('returned',`Corrections for you: “${next.title||''}”${last&&last.t?' — '+String(last.t).slice(0,160):''}${next.due?' (due '+fd(next.due)+')':''}`,whoAll(next).filter(u=>u!==ME.id),next.project);}   // a drawing sent back with a new task
     if(c==='tasks'||c==='dtasks'){const nw=whoAll(next).filter(u=>!isWho(prev,u));if(!nw.length||calShown(next))return;
       return add('assigned',`${c==='dtasks'?'Design task':'Task'} given to ${nw.map(u=>pnm(u)).join(', ')}: ${next.title||''}${next.due?' (due '+fd(next.due)+')':''}`,nw,next.project);}
     if(c==='cal'){const nw=(next.who||[]).filter(u=>!(prev&&prev.who||[]).includes(u));if(!nw.length)return;
@@ -7985,7 +8019,7 @@ function stMorphTbl(ow,nw){const ot=ow.querySelector('.st-tbl'),nt=nw.querySelec
   const keep=new Set(want);[...ob.rows].forEach(tr=>{if(!keep.has(tr))tr.remove();});
   let cur=ob.firstElementChild;want.forEach(tr=>{if(tr===cur){cur=cur.nextElementSibling;return;}ob.insertBefore(tr,cur);});
   while(cur){const nx=cur.nextElementSibling;cur.remove();cur=nx;}}
-function render(){
+function render(){try{DLNEW.t=0;}catch(_){}
   document.documentElement.lang=LANG;
   if(S.chatTh)try{thRefresh();}catch(_){}
   if(S.cloud&&S.authStep){if(!LG.warm&&CLOUD.url){LG.warm=1;try{fetch(CLOUD.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'{"action":"ping"}'}).catch(()=>{});}catch(_){}}   // wakes the server while the person types

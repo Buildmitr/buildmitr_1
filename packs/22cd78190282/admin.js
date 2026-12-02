@@ -1,4 +1,4 @@
-/* bm-build:c143a181689a */
+/* bm-build:22cd78190282 */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -42,7 +42,7 @@ function vAdminPanel(){
   joinReqBox()+(ME.isOwner&&S.cloud&&!S.demo?digBox():'')+
   `<div class="box"><div class="box-h">${ico('users')}<h2>People & roles</h2><span class="code">Change a role here — their screens switch within seconds</span></div>
    ${ppl.length?ppl.map(t=>{const me=t.account&&t.account===ME.id;return `<div class="srow"><span style="flex:1;min-width:190px"><b data-notr>${esc(t.name||'—')}</b>${me?' <span class="pill p-green">You</span>':''}<br><span class="code" data-notr>${esc(t.email||'no email')}${t.phone?' · '+esc(t.phone):''}</span><br><span class="code">${esc(pname_(t))} · ${t.account?'signed in':'not signed in yet'}</span></span>
-     <select data-adrole="${esc(t.id)}" aria-label="Role" style="width:auto" ${me?'disabled':''}>${roles.map(r=>`<option ${r===t.role?'selected':''}>${esc(r)}</option>`).join('')}</select>
+     <select data-adrole="${esc(t.id)}" aria-label="Role" style="width:auto" ${me||(t.role==='Admin'&&curRole()!=='Admin')?'disabled':''}>${roles.map(r=>`<option ${r===t.role?'selected':''}>${esc(r)}</option>`).join('')}</select>
      <button class="btn sm" data-edit="team:${esc(t.id)}">${ico('pencil')}<span>Edit</span></button>${t.role!=='Admin'?`<button class="btn sm ghost" data-raperson="${esc(t.id)}">${ico('shield')}<span>Access</span></button>`:''}</div>`;}).join(''):`<div class="empty">No people yet. Share your invite link — new people create an account and you approve them here.</div>`}</div>`+
   `<div class="box"><div class="box-h">${ico('settings')}<h2>Admin tools</h2></div><div class="srow">
      <button class="btn" data-go="roleaccess">${ico('shield')}<span>Role access — what each role can see</span></button>
@@ -180,7 +180,7 @@ async function dlDelete(id){const d=D.documents.find(x=>x.id===id);if(!d)return;
     prev?`${d.rev||'Revision'} deleted — ${prev.rev||'the previous revision'} is current again`:'Drawing deleted');
   if(ok){audit('deleted','documents',id,`${d.dkey||d.title} ${d.rev||''}`);trashFiles(files);render();}}
 async function dlMarkDel(id,at){const d=D.documents.find(x=>x.id===id);if(!d)return;const x=(d.rv||[]).find(v=>String(v.at)===String(at));if(!x)return;
-  const ok=await write(()=>db.doc('documents/'+id).update({rv:(d.rv||[]).filter(v=>v!==x),rvDel:[String(x.at)]}),x.k==='mark'?'Mark-up removed':'Comment removed');if(ok){if(x.img)trashFiles([x.img.id]);render();}}
+  const ok=await write(()=>db.doc('documents/'+id).update({rv:(d.rv||[]).filter(v=>v!==x),rvDel:[String(x.at)]}),x.k==='mark'?'Mark-up removed':'Comment removed');if(ok)render();}
 async function feedLoad(reset){if(FEED.busy)return;FEED.busy=1;try{const j=await gasApi('feedGet',{reset:!!reset});FEED.tok=j.token||'';FEED.err='';if(reset)toast('New links made — the old ones no longer work.');}catch(e){FEED.err=/Unknown request/i.test(e.message||'')?'Needs the server update — deploy the new server version.':(e.message||'Could not make the links');}FEED.busy=0;render();}
 function upiDialog(id){
   const r=D.invoices.find(x=>x.id===id);if(!r)return;const u=upiLink(r),org=D.org.find(o=>o.id==='main')||{};

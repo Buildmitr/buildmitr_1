@@ -1,4 +1,4 @@
-/* bm-build:c143a181689a */
+/* bm-build:22cd78190282 */
 /* BuildMitr page code: office */
 async function ntHash(n){const t=`${n.title||''}\n${n.body||''}\n${(n.file&&n.file.id)||''}\n${n.ver||1}`;
   try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(_){return wtHash(t);}}
@@ -82,5 +82,6 @@ async function ntSave(f){const id=f.dataset.id,old=id?(D.notices||[]).find(x=>x.
   let file=old&&old.file||null;const fi=f.elements.file.files[0];if(!fi&&!file){toast('Upload the notice PDF');return;}if(fi&&!/pdf/i.test(fi.type||fi.name)){toast('Please upload a PDF');return;}
   if(fi){if(fi.size>10*1024*1024){toast('The file is larger than 10 MB');return;}toast('Uploading the document…');try{const r=await A.upload(fi,{type:fi.type});file={id:r.id,name:fi.name,type:fi.type||fileType(fi.name)};}catch(e){toast('Upload failed: '+(e.message||e));return;}}
   const d={title:f.elements.title.value.trim(),body:f.elements.body.value,to,file,ver:+f.dataset.ver||1,active:true,by:(old&&old.by)||ME.id,at:(old&&old.at)||Date.now()};d.hash=await ntHash(d);
-  const nid=id||('n'+Date.now().toString(36));const ok=await write(()=>db.doc('notices/'+nid).set(d),id?'Notice saved':'Notice posted');if(ok){closeLayer();NT.open=nid;render();}}
+  const nid=id||('n'+Date.now().toString(36));const pv=!id&&d.ver>1&&NT.prevVer&&(D.notices||[]).find(x=>x.id===NT.prevVer);   // a new version replaces the old one: only the newest is asked to be signed
+  const ok=await write(async()=>{await db.doc('notices/'+nid).set(d);if(pv&&pv.active!==false)await db.doc('notices/'+pv.id).update({active:false});},id?'Notice saved':'Notice posted');if(ok){NT.prevVer=null;closeLayer();NT.open=nid;render();}}
 PK.done("office");
