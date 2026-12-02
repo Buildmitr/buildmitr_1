@@ -1,12 +1,12 @@
-/* bm-build:54a9cd91d81c */
+/* bm-build:d1c4a62ffc19 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='54a9cd91d81c';
+const BM_BUILD='d1c4a62ffc19';
 const PK=(()=>{
-  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkPen","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkSaveSame","mkUndoSame","mkPen","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -577,7 +577,7 @@ let WRN=0;
 const MKT={};
 const nextDay=d=>{const x=new Date(String(d||today())+'T00:00:00');x.setDate(x.getDate()+1);return isoDate(x);};
 function wrRow(x,plan){x=x||{};const ts=[...new Set([...DPR_WTYPES,...(x.trade?[x.trade]:[])])],rk='w'+(++WRN),fk='wr:'+rk;
-  if(!plan)DRAFT.photos[fk]=[...wrPh(x)];
+  if(!plan){DRAFT.photos[fk]=[...wrPh(x)];if(DRAFT.id)PUP.jobs.filter(j=>j.tgt&&j.tgt.col===DRAFT.k&&j.tgt.id===DRAFT.id&&j.tgt.field==='items'&&j.tgt.work===x.work&&j.state!=='gone').forEach(j=>{if(!DRAFT.photos[fk].includes(j.jid)&&!DRAFT.photos[fk].includes(j.id)){DRAFT.photos[fk].push(j.id||j.jid);if(j.id&&DRAFT.fresh)DRAFT.fresh.add(j.id);}});}
   return `<div class="wr-row" data-rk="${rk}"><select data-w="trade" aria-label="Work type">${ts.map(t=>`<option ${t===(x.trade||'Civil')?'selected':''}>${esc(t)}</option>`).join('')}</select>
     <textarea data-w="work" rows="2" placeholder="${esc(plan?'What is planned for tomorrow':DPR_PH[x.trade]||'What was done today')}" aria-label="${plan?'Planned work':'Work done'}">${esc(x.work||'')}</textarea>
     <button type="button" class="btn sm ghost" data-wrdel aria-label="Remove">${ico('x')}</button>
@@ -1206,6 +1206,8 @@ function openForm(k,id,preset){
   DRAFT.k=k;DRAFT.id=id||null;DRAFT.fields=m.fields;DRAFT.photos={};DRAFT.files={};DRAFT.fresh=new Set();DRAFT.removed=[];
   if(k==='invoices'&&!r){preset={...(preset||{})};preset.no=preset.no||nextInvNo(preset.kind||'Tax invoice');preset.sac=preset.sac||orgVal('sac')||'995411';}
   const pv=r||preset||null;m.fields.filter(f=>f.t==='photos').forEach(f=>DRAFT.photos[f.k]=[...(pv&&pv[f.k])||[]]);
+  PUP.jobs.filter(j=>!j.tgt&&j.state!=='up').forEach(j=>{j.state='gone';pupGone(j);});   // photos picked in a form that was closed without saving
+  if(r)PUP.jobs.filter(j=>j.tgt&&j.tgt.col===k&&j.tgt.id===id&&j.state!=='gone'&&j.tgt.field!=='items').forEach(j=>{const f=j.tgt.field;if(DRAFT.photos[f]&&!DRAFT.photos[f].includes(j.jid)&&!DRAFT.photos[f].includes(j.id)){DRAFT.photos[f].push(j.id||j.jid);if(j.id&&DRAFT.fresh)DRAFT.fresh.add(j.id);}});
   m.fields.filter(f=>f.t==='files').forEach(f=>DRAFT.files[f.k]=[...(r&&r[f.k])||[]]);
   DRAFT.loc=(r&&r.loc)||(r&&r.maps&&parseLoc(r.maps))||null;
   if(!isP&&!D.projects.length&&m.fields.some(f=>f.t==='project'&&f.req)){toast('Create a project first.');S.view='projects';render();return;}
@@ -1225,32 +1227,85 @@ function openForm(k,id,preset){
 }
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.id||!t.closest||!t.closest('#entryForm'))return;const k=t.id.replace(/^f-/,'');
   document.querySelectorAll(`#entryForm [data-when="${CSS.escape(k)}"]`).forEach(l=>{l.hidden=t.value!==l.dataset.whenv;});});   // fields that show only for one choice (Material supplier → materials)
-function closeLayer(){if(MAP){MAP.remove();MAP=null;PIN=null;}document.getElementById('layer').innerHTML='';if(S.dirtyL){S.dirtyL=false;setTimeout(()=>{if(!document.querySelector('.drawer'))render();},0);}}
+function closeLayer(){if(MAP){MAP.remove();MAP=null;PIN=null;}document.getElementById('layer').innerHTML='';try{PUP.jobs.filter(j=>!j.tgt&&j.state==='wait').forEach(j=>{j.state='gone';pupGone(j);});pupBadge();}catch(_){}if(S.dirtyL){S.dirtyL=false;setTimeout(()=>{if(!document.querySelector('.drawer'))render();},0);}}
+/* ---- site photos: their own fast lane ----
+   A picked photo shows at once (from the phone itself) and goes up in the background, 4 at a time. The form can be saved straight
+   away: photos still on their way are added to the saved entry as soon as each one is up — also after the app is closed and opened
+   again (they wait on the phone until then). */
+const PUP={jobs:[],run:0,n:0,boot:false};
+const pupJob=jid=>PUP.jobs.find(j=>j.jid===jid);
+const pupPend=()=>PUP.jobs.filter(j=>j.tgt&&j.state!=='done'&&j.state!=='gone');
 async function addPhotos(files,fk){
   if(S.demo){toast('Exit the demo to upload photos.');return;}
   if(!A){toast('Photo upload needs Contributor access.');return;}
-  const jobs=[];
+  let added=0;
   for(const file of [...files]){
     const ext=(file.name.split('.').pop()||'').toLowerCase();
-    const type={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif'}[ext]||(/^image\/(jpeg|png|webp|gif)$/.test(file.type)?file.type:'');
+    const type={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',heic:'image/heic',heif:'image/heif'}[ext]||(/^image\/(jpeg|png|webp|gif|heic|heif)$/.test(file.type)?file.type:'');
     if(!type){toast(`${file.name}: use JPG or PNG photos.`);continue;}
-    if(file.size>20*1048576){toast(`${file.name} is over 20 MB.`);continue;}
-    jobs.push({file,type,done:false,id:null});
+    if(file.size>25*1048576){toast(`${file.name} is over 25 MB.`);continue;}
+    if(/heic|heif/.test(type)){const okH=await createImageBitmap(file).then(b=>{try{b.close();}catch(_){}return true;},()=>false);if(!okH){toast(`${file.name}: this phone cannot read HEIC photos. Set the camera to “Most compatible” (JPG), or share the photo as JPG.`);continue;}}
+    const jid='pend_'+Date.now().toString(36)+'_'+(++PUP.n);
+    const job={jid,file,type,url:URL.createObjectURL(file),state:'wait',id:null,tries:0,tgt:null,org:CLOUD.org||''};
+    PUP.jobs.push(job);if(!DRAFT.photos[fk])DRAFT.photos[fk]=[];DRAFT.photos[fk].push(jid);added++;
   }
-  if(!jobs.length)return;
-  /* up to 3 photos go up at the same time (each one takes a few seconds on the server); they are added in the order they were picked */
-  toast(jobs.length>1?`Uploading ${jobs.length} photos…`:'Uploading photo…');
-  let next=0,shown=0,added=0;
-  const place=()=>{while(shown<jobs.length&&jobs[shown].done){const j=jobs[shown++];if(!j.id)continue;
-      let key=fk;if(/^wr:/.test(fk)&&!document.querySelector(`[data-phlist="${CSS.escape(fk)}"]`)){key='photos';toast('That work line was removed — the photo went to “Other site photos”.');}
-      if(!DRAFT.photos[key]){toast('The form was closed before the photo finished uploading.');continue;}DRAFT.photos[key].push(j.id);DRAFT.fresh&&DRAFT.fresh.add(j.id);added++;flDraw();}};
-  const run=async()=>{while(next<jobs.length){const j=jobs[next++];
-      try{const r=await A.upload(j.file,{type:j.type});j.id=r.id;}
-      catch(e){toast({too_large:'Photo is too large.',quota_or_state:'Storage is full.',rate_limited:'Too many uploads. Wait a moment.'}[e&&e.code]||'Photo upload failed.');}
-      j.done=true;place();}};
-  await Promise.all([run(),run(),run()].slice(0,Math.min(3,jobs.length)));
-  if(added)toast(added>1?`${added} photos added`:'Photo added');
+  if(!added)return;flDraw();pupPump();
 }
+/* the upload itself: made smaller on the phone first, then sent with its small preview */
+const pupOpen=job=>!!document.getElementById('entryForm')&&Object.values(DRAFT.photos||{}).some(a=>a.includes(job.jid));   // its form is still open with it
+async function pupUp(job){if(!job.tgt&&!pupOpen(job)){job.state='gone';pupGone(job);return;}job.state='up';pupDraw(job.jid);
+  try{let f=job.file;if(!f.name)f=new File([f],job.name||'photo.jpg',{type:job.type});
+    const r=await A.upload(f,{type:/heic|heif/.test(job.type)?'image/jpeg':job.type});job.id=r.id;if(job.state==='gone'||(!job.tgt&&!pupOpen(job))){job.state='gone';pupForget(job);pupGone(job);return;}job.state='done';}
+  catch(e){job.tries++;job.err={too_large:'Photo is too large.',quota_or_state:'Storage is full.',rate_limited:'Too many uploads — trying again.'}[e&&e.code]||(navigator.onLine===false?'No internet — will try again.':'Upload failed — will try again.');
+    job.state=(job.tries>=4&&!job.tgt)||job.tries>=8||e&&['too_large','too_big','quota_or_state','bad','denied'].includes(e.code)||/larger than 10 MB/.test(e&&e.message||'')?'err':'wait';if(job.state==='wait')job.retryAt=Date.now()+Math.min(60000,3000*2**job.tries);
+    if(job.state==='err'&&job.tgt)toast(`A photo could not be uploaded (${job.err}) — tap the blue “photos” note to try again.`);}
+  pupDraw(job.jid);
+  if(job.state==='done'){pupPlace(job);if(job.tgt){pupKeep(job);await pupAttach(job);}}
+}
+function pupPump(){const ready=PUP.jobs.filter(j=>j.state==='wait'&&(!j.retryAt||j.retryAt<=Date.now()));
+  while(PUP.run<4&&ready.length){const j=ready.shift();PUP.run++;pupUp(j).finally(()=>{PUP.run--;pupPump();pupBadge();});}
+  const later=PUP.jobs.filter(j=>j.state==='wait'&&j.retryAt>Date.now());if(later.length&&!PUP.t){PUP.t=setTimeout(()=>{PUP.t=null;pupPump();},Math.max(1000,Math.min(...later.map(j=>j.retryAt))-Date.now()));}pupBadge();}
+try{window.addEventListener('online',()=>{PUP.jobs.forEach(j=>{if(j.state==='wait')j.retryAt=0;});pupPump();});}catch(_){}
+/* still in the open form: the placeholder becomes the real photo */
+function pupPlace(job){if(!job.id)return;let hit=false;Object.keys(DRAFT.photos||{}).forEach(k=>{const a=DRAFT.photos[k];const i=a.indexOf(job.jid);if(i>=0){a[i]=job.id;hit=true;}});
+  if(hit){DRAFT.fresh&&DRAFT.fresh.add(job.id);try{URL.revokeObjectURL(job.url);}catch(_){}job.url=null;flDraw();}
+  try{caches.open('bm-files').then(c=>{});}catch(_){}}
+/* the form was already saved: the photo is added to the saved entry */
+/* one record at a time, so two photos finishing together never overwrite each other */
+const PUPQ={};
+function pupAttach(job){const t=job.tgt;if(!t)return Promise.resolve();const k=t.col+'/'+t.id;return PUPQ[k]=(PUPQ[k]||Promise.resolve()).then(()=>pupAttach1(job)).catch(()=>{});}
+async function pupAttach1(job){const t=job.tgt;if(!t||job.state==='gone')return;
+  if(document.getElementById('entryForm')&&DRAFT.k===t.col&&DRAFT.id===t.id&&DRAFT.removedJ&&DRAFT.removedJ.has(job.jid)){job.state='gone';pupForget(job);pupGone(job);return;}
+  try{const r=CLOUD.url?await gasApi('addPhoto',{col:t.col,id:t.id,field:t.field,wi:t.wi,work:t.work||'',photo:job.id}):null;   // added on the server to the saved entry as it is now (other photos are never replaced)
+    const rec=(D[t.col]||[]).find(x=>x.id===t.id);if(rec&&r&&r.patch)Object.assign(rec,r.patch);
+    if(!CLOUD.url&&db){const x=(D[t.col]||[]).find(y=>y.id===t.id);if(x){const f=t.field==='items'?'photos':t.field;await db.doc(t.col+'/'+t.id).update({[f]:[...(x[f]||[]).filter(p=>p!==job.id),job.id]});}}
+    pupPlace(job);job.state='gone';pupForget(job);pupGone(job);try{db&&db.refreshNow&&db.refreshNow();}catch(_){}
+    const left=pupPend().length;if(!left)toast(job.tot>1?`All ${job.tot} photos added`:'Photo added');}
+  catch(e){if(e&&e.code==='missing'){job.state='gone';pupForget(job);pupGone(job);toast('A photo could not be added — its entry was deleted.');return;}
+    job.atr=(job.atr||0)+1;job.state='done';setTimeout(()=>pupAttach(job),Math.min(60000,5000*job.atr));}}
+function pupGone(job){try{job.url&&URL.revokeObjectURL(job.url);}catch(_){}job.url=null;job.file=null;PUP.jobs=PUP.jobs.filter(j=>j!==job);pupBadge();}
+/* waiting photos are kept on the phone (IndexedDB) until they are added to their entry */
+async function pupKeep(job){try{if(!job.file&&!job.id)return;await idbSet('pup:'+job.jid,{jid:job.jid,blob:job.id?null:job.file,type:job.type,name:(job.file&&job.file.name)||job.name||'photo.jpg',tgt:job.tgt,org:job.org,uid:ME&&ME.id,id:job.id||null,at:job.at||(job.at=Date.now())});}catch(_){}}
+async function pupForget(job){try{const d=await idbOpen();await new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete('pup:'+job.jid);t.oncomplete=ok;t.onerror=ok;t.onabort=ok;});}catch(_){}}
+async function pupResume(){if(PUP.boot||!A||S.demo)return;PUP.boot=true;try{const d=await idbOpen();const all=await new Promise(ok=>{const out=[],q=d.transaction('kv').objectStore('kv').openCursor();q.onsuccess=()=>{const c=q.result;if(!c){ok(out);return;}if(String(c.key).indexOf('pup:')===0)out.push(c.value);c.continue();};q.onerror=()=>ok(out);});
+  all.filter(v=>!v||!v.tgt||Date.now()-(v.at||0)>14*864e5).forEach(v=>pupForget({jid:v&&v.jid}));   // two weeks old: given up
+  const tabOk=v=>{try{const k='bm-pupclaim:'+v.jid,c=+localStorage.getItem(k)||0;if(Date.now()-c<120000)return false;localStorage.setItem(k,String(Date.now()));return true;}catch(_){return true;}};   // another open tab is already sending it
+  const mine=all.filter(v=>v&&v.tgt&&v.org===(CLOUD.org||'')&&v.uid===(ME&&ME.id)&&Date.now()-(v.at||0)<=14*864e5&&tabOk(v));if(!mine.length)return;
+  mine.forEach(v=>{if(PUP.jobs.some(j=>j.jid===v.jid))return;if(!v.id&&!v.blob){pupForget(v);return;}const job={jid:v.jid,file:v.blob,name:v.name,type:v.type,url:null,state:v.id?'done':'wait',id:v.id,tries:0,tgt:v.tgt,org:v.org,tot:mine.length,at:v.at};PUP.jobs.push(job);if(v.id)pupAttach(job);});
+  toast(`${mine.length} photo${mine.length>1?'s':''} from before still going up…`);pupPump();}catch(_){}}
+/* form saved while photos are still going up: tell each one where it belongs */
+function pupSaved(col,rid,body){const out=[];const tag=(jid,field,wi,work)=>{const j=pupJob(jid);if(!j||j.state==='gone')return;j.tgt={col,id:rid,field,wi,work};out.push(j);};
+  Object.keys(body).forEach(k=>{if(Array.isArray(body[k])&&k!=='items')body[k].forEach(x=>{if(typeof x==='string'&&x.indexOf('pend_')===0)tag(x,k);});});
+  (body.items||[]).forEach((it,wi)=>(it.photos||[]).forEach(x=>{if(typeof x==='string'&&x.indexOf('pend_')===0)tag(x,'items',wi,it.work);}));
+  out.forEach(j=>{j.tot=out.length;pupKeep(j);if(j.state==='done')pupAttach(j);else if(j.state==='err'){j.state='wait';j.tries=0;j.retryAt=0;}});if(out.length)pupPump();return out.length;}
+const pupStrip=v=>Array.isArray(v)?v.filter(x=>!(typeof x==='string'&&x.indexOf('pend_')===0)):v;
+function pupDraw(jid){const el=document.querySelector(`[data-pup="${CSS.escape(jid)}"]`);if(!el)return;const j=pupJob(jid);if(!j)return;el.classList.toggle('pup-err',j.state==='err');el.title=j.state==='err'?(j.err||'Upload failed')+' — tap ↻ to try again':j.err&&j.state==='wait'?j.err:'Uploading…';}
+function pupBadge(){const n=PUP.jobs.filter(j=>j.state!=='gone'&&j.state!=='err'&&(j.tgt?j.state!=='gone':j.state!=='done'&&pupOpen(j))).length,bad=PUP.jobs.filter(j=>j.state==='err'&&j.tgt).length;let b=document.getElementById('pupBadge');
+  if(!n&&!bad){if(b)b.remove();return;}if(!b){b=document.createElement('button');b.type='button';b.id='pupBadge';b.className='pup-badge';b.setAttribute('aria-live','polite');document.body.appendChild(b);}
+  const t=bad&&!n?`${bad} photo${bad>1?'s':''} not uploaded — tap to try again`:`${n} photo${n>1?'s':''} uploading`;if(b.dataset.t===t)return;b.dataset.t=t;b.classList.toggle('bad',!!bad&&!n);b.innerHTML=`${ico('upload')}<span>${t}</span>`;}
+document.addEventListener('click',e=>{if(!e.target.closest('#pupBadge'))return;PUP.jobs.filter(j=>j.state==='err'&&j.tgt).forEach(j=>{j.state='wait';j.tries=0;j.retryAt=0;});pupPump();});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pupretry]');if(!b)return;e.preventDefault();const j=pupJob(b.dataset.pupretry);if(j){j.state='wait';j.tries=0;j.retryAt=0;pupDraw(j.jid);pupPump();}});
+try{window.addEventListener('beforeunload',e=>{if(PUP.jobs.some(j=>!j.tgt&&(j.state==='wait'||j.state==='up')&&Object.values(DRAFT.photos||{}).some(a=>a.includes(j.jid)))){e.preventDefault();e.returnValue='';}});}catch(_){}
 
 async function addFiles(files,fk){
   if(S.demo){toast('Exit the demo to upload files.');return;}
@@ -2809,6 +2864,7 @@ async function cloudEnter(user,orgId,mems,pre0){
     if(loaded.size===COLS.length&&!S.ready){S.ready=true;S.authStep=null;S.view=homeView();cloudAfterLoad();AI.gemini=true;{const f=document.getElementById('aiFab');f.hidden=false;document.getElementById('aiFabIco').innerHTML=ico('sparkles');}render();}refresh();}));
 }
 async function cloudAfterLoad(){
+  try{setTimeout(pupResume,2500);}catch(_){}   // photos that were still going up when the app was closed
   try{shpLoad(true);}catch(_){}   // people of the other company in shared projects, ready before any task form opens
   /* make sure the signed-in person has a Team card linked to their login */
   const me=CLOUD.user;
@@ -2932,23 +2988,27 @@ function gasAssets(org){
 /* photos & files are PRIVATE: each one comes through the server only for a signed-in member who may see it.
    /_blob/<id> pictures load as private copies (small preview in lists, full size when opened); links open in the app viewer. */
 Object.assign(ICONS,{loader:ICONS.loader||'<path d="M21 12a9 9 0 1 1-6.219-8.56"/>'});
+Object.assign(ICONS,{lasso:'<path d="M7 22a5 5 0 0 1-2-4"/><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"/><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>',stamp:'<path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"/><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13"/>',ruler:'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>','square-dashed':'<path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/>','copy-plus':'<path d="M15 12h-6"/><path d="M12 9v6"/><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'});
 const BMF={u:{},q:[],run:0,name:{}};
 const BMF_PH='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 function bmFileUrl(id,thumb){const k=id+(thumb?'~t':'');if(BMF.u[k])return BMF.u[k];
   const pr=new Promise((ok,no)=>{BMF.q.push({id,thumb,ok,no});bmPump();}).then(r=>r.blob()).then(b=>URL.createObjectURL(b));
   pr.catch(()=>{delete BMF.u[k];});return BMF.u[k]=pr;}
-function bmPump(){while(BMF.run<(BMF.q.length&&BMF.q[0].thumb?8:4)&&BMF.q.length){const j=BMF.q.shift();BMF.run++;bmBlob(j.id,j.thumb).then(j.ok,j.no).finally(()=>{BMF.run--;bmPump();});}}
+function bmPump(){while(BMF.run<(BMF.q.length&&BMF.q[0].thumb?12:4)&&BMF.q.length){const j=BMF.q.shift();BMF.run++;bmBlob(j.id,j.thumb).then(j.ok,j.no).finally(()=>{BMF.run--;bmPump();});}}
 function fixBlobs(root){if(!CLOUD.blob||!root||root.nodeType!==1)return;
   const els=root.matches&&root.matches('img[src^="/_blob/"]')?[root]:[];els.push(...root.querySelectorAll('img[src^="/_blob/"]'));
   els.forEach(el=>{const id=el.getAttribute('src').slice(7);el.setAttribute('src',BMF_PH);el.dataset.bmf=id;el.classList.add('bmf-load');
     const thumb=!!el.closest('.thumbs:not(.big),.bub-ph,.ph-chip,.citem,.dpr-ph');
-    bmFileUrl(id,thumb).then(u=>{if(el.dataset.bmf===id){el.src=u;el.classList.remove('bmf-load');}}).catch(()=>{el.classList.remove('bmf-load');el.classList.add('bmf-err');el.title='Could not load this photo';});});}
+    if(thumb&&BMIO&&!BMF.u[id+'~t'])BMIO.observe(el);else bmShow(el,id,thumb);});}
+/* list photos load when they come near the screen (the ones you see first, not all at once) */
+function bmShow(el,id,thumb){bmFileUrl(id,thumb).then(u=>{if(el.dataset.bmf===id){el.src=u;el.classList.remove('bmf-load');}}).catch(()=>{el.classList.remove('bmf-load');el.classList.add('bmf-err');el.title='Could not load this photo';});}
+const BMIO=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;BMIO.unobserve(en.target);const el=en.target,id=el.dataset.bmf;if(id)bmShow(el,id,true);}),{rootMargin:'600px 0px'}):null;
 /* phone photos are made smaller before upload (max 2000 px) — faster to send and to open on site */
 /* phone photos are made smaller before upload: max 1600 px, good JPEG quality — sharp for reports and PDFs, quick to send */
-const BM_PH={max:1600,q:.8,thumb:480,tq:.7};
+const BM_PH={max:1600,q:.76,thumb:360,tq:.68};   // full photo ~200-350 KB, list preview ~15-25 KB
 const bmBmp=f=>createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f));   // keep the photo the right way up
 async function bmShrink(file){try{const png=/^image\/png$/.test(file.type||'');   // drawings and screenshots (PNG) stay as before: only very big ones are made smaller
-  if(!/^image\/(jpeg|png|webp)$/.test(file.type||'')||file.size<(png?1.2e6:450e3))return file;
+  if(!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type||'')||file.size<(png?1.2e6:350e3))return file;
   const bmp=await bmBmp(file);const k=Math.min(1,(png?2000:BM_PH.max)/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);try{bmp.close&&bmp.close();}catch(_){}
   const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',BM_PH.q));if(!b||b.size>=file.size)return file;
@@ -2983,7 +3043,7 @@ async function bmBlob1(id,thumb,key){
 const BMN={q:[],t:0,single:false};
 const b64Resp=j=>{const bin=atob(j.b64||'');const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Response(new Blob([u],{type:j.type||'application/octet-stream'}));};
 function bmThumbNet(id){if(BMN.single)return bmBlobNet(id,true);return new Promise((ok,no)=>{BMN.q.push({id,ok,no});clearTimeout(BMN.t);BMN.t=setTimeout(bmThumbGo,30);});}
-function bmThumbGo(){while(BMN.q.length){const grp=BMN.q.splice(0,8);
+function bmThumbGo(){while(BMN.q.length){const grp=BMN.q.splice(0,12);
   if(grp.length===1||BMN.single){grp.forEach(j=>bmBlobNet(j.id,true).then(j.ok,j.no));continue;}
   gasApi('files',{ids:grp.map(j=>j.id),thumb:1}).then(r=>{const by={};(r.files||[]).forEach(f=>{by[f.id]=f;});
     grp.forEach(j=>{const f=by[j.id];if(f&&!f.error&&f.b64){if(f.name)BMF.name[j.id]=f.name;j.ok(b64Resp(f));}else if(f&&(f.code==='denied'||f.code==='missing'))j.no(new Error(f.error||'Not found'));else bmBlobNet(j.id,true).then(j.ok,j.no);});})
@@ -5048,12 +5108,12 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
 /* ---------- pen markup ---------- */
 const dlMarkFile=d=>((d&&d.files)||[]).find(f=>/pdf|^image\/(jpe?g|png|webp)/.test(f.type||fileType(f.name)))||null;
 const dlMarkable=d=>!!dlMarkFile(d);
-const MK={opa:1,pencil:null,recent:[],doc:null,file:null,img:null,shapes:[],tool:'pen',color:'#e11d48',size:2,fs:'M',bg:false,zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:null,wr:null,drag:null,erasing:false};
+const MK={opa:1,pencil:null,recent:[],ms:[],xf:null,rot:0,cal:null,stamp:'APPROVED',saveMode:(()=>{try{return localStorage.getItem('bm-mksave')==='same'?'same':'copy';}catch(_){return 'copy';}})(),doc:null,file:null,img:null,shapes:[],tool:'pen',color:'#e11d48',size:2,fs:'M',bg:false,zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:null,wr:null,drag:null,erasing:false};
 const MK_COLORS=['#e11d48','#f97316','#facc15','#16a34a','#2563eb','#7c3aed','#111827','#ffffff'];
 const MK_FS={S:14,M:20,L:30,XL:44};
 const MK_TOOLS=[['sel','mouse-pointer-2','Select — tap a mark to move it, change its colour or delete it; tap text again to edit'],['pen','pen-tool','Pen'],['hl','highlighter','Highlighter'],['line','minus','Straight line'],['arrow','move-up-right','Arrow'],
   ['box','square','Box'],['ring','circle','Circle'],['cloud','cloud','Revision cloud'],['text','type','Text — tap where to write'],['callout','message-square-text','Note with arrow — drag from the spot to where the note goes'],
-  ['tick','check','Tick ✓'],['cross','x','Cross ✗'],['ask','circle-help','Question ?'],['erase','eraser','Eraser — tap or drag over marks to remove them'],['hand','hand','Move around the drawing']];
+  ['tick','check','Tick ✓'],['cross','x','Cross ✗'],['ask','circle-help','Question ?'],['erase','eraser','Eraser — tap or drag over marks to remove them'],['hand','hand','Move around the drawing'],['lasso','lasso','Lasso — draw round several marks to select them together, then move, scale, rotate, copy or delete them'],['stamp','stamp','Stamp — APPROVED, REVISE & RESUBMIT… with your name and the date'],['meas','ruler','Measure — real length of a line (set the scale once with a known dimension)'],['area','square-dashed','Area — real area of a rectangle']];
 const mkCanBack=d=>!!d&&d.status!=='Superseded'&&apStage(d)>=1&&apCan(Math.min(apStage(d)+1,3),d.project);
 async function loadPdfJs(){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',()=>window.pdfjsLib);
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
@@ -5070,10 +5130,14 @@ function mkWrap(x,t,max){const out=[];String(t||'').split('\n').forEach(par=>{le
     out.push(ln.replace(/\s+$/,''));ln=w.replace(/^\s+/,'');});
   while(ln&&x.measureText(ln).width>max){let k=ln.length;while(k>1&&x.measureText(ln.slice(0,k)).width>max)k--;out.push(ln.slice(0,k));ln=ln.slice(k);}   // a very long word is broken too
   out.push(ln);});return out;}
-function mkTxtLay(x,s){const u=mkU(),fs=(s.fs&&MK_FS[s.fs]?MK_FS[s.fs]:12+5*(s.w||2))*u;x.font=`600 ${fs}px system-ui,-apple-system,sans-serif`;const L=mkWrap(x,s.s,Math.max(fs*6,(MK.img?MK.img.width:2000)*.6));   // long lines wrap within 60% of the drawing's width
+function mkTxtLay(x,s){const u=mkU(),fs=(s.fs&&MK_FS[s.fs]?MK_FS[s.fs]:12+5*(s.w||2))*u*(s.k||1);x.font=`600 ${fs}px system-ui,-apple-system,sans-serif`;const L=mkWrap(x,s.s,Math.max(fs*6,(MK.img?Math.max(MK.img.width,MK.img.height):2000)*.6));   // long lines wrap within 60% of the drawing's width
   return {fs,L,w:Math.max(fs*.5,...L.map(l=>x.measureText(l).width)),h:L.length*fs*1.2,pad:fs*.35};}
 const mkTxtAt=s=>s.t==='callout'?s.b:s.a;
-function mkShape(x,s){const u=mkU();x.save();x.strokeStyle=s.c;x.fillStyle=s.c;x.lineWidth=(s.t==='hl'?7:1.6)*(s.w||2)*u;x.lineCap='round';x.lineJoin='round';x.globalAlpha=(s.t==='hl'?.35:1)*(s.o>0&&s.o<1?s.o:1);
+function mkShape(x,s){const u=mkU();x.save();if(s.rot&&MK_ROT.has(s.t)){const c=mkC(s);x.translate(c[0],c[1]);x.rotate(s.rot);x.translate(-c[0],-c[1]);}
+  x.strokeStyle=s.c;x.fillStyle=s.c;x.lineWidth=(s.t==='hl'?7:1.6)*(s.w||2)*u;x.lineCap='round';x.lineJoin='round';x.globalAlpha=(s.t==='hl'?.35:1)*(s.o>0&&s.o<1?s.o:1);
+  if(s.t==='lasso'){x.globalAlpha=1;x.strokeStyle='#2563eb';x.lineWidth=1.5*u;x.setLineDash([6*u,4*u]);x.beginPath();s.p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.stroke();x.restore();return;}
+  if(s.t==='stamp'){mkStampDraw(x,s);x.restore();return;}
+  if(s.t==='meas'||s.t==='area'){mkMeasDraw(x,s);x.restore();return;}
   const head=(x1,y1,x2,y2)=>{const an=Math.atan2(y2-y1,x2-x1),h=(10+4*(s.w||2))*u;x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-h*Math.cos(an-.45),y2-h*Math.sin(an-.45));x.lineTo(x2-h*Math.cos(an+.45),y2-h*Math.sin(an+.45));x.closePath();x.fill();};
   if(s.t==='pen'&&!(s.o>0&&s.o<1)&&s.p.length>1&&s.p.some(q=>q[2]>0)){const w0=x.lineWidth,bw=q=>Math.round((0.35+1.3*(q[2]||.5))*8)/8;   // a pencil stroke: thickness follows the pressure
     let i=1;while(i<s.p.length){const k=bw(s.p[i]);x.lineWidth=w0*k;x.beginPath();x.moveTo(s.p[i-1][0],s.p[i-1][1]);while(i<s.p.length&&bw(s.p[i])===k){x.lineTo(s.p[i][0],s.p[i][1]);i++;}x.stroke();}}
@@ -5087,7 +5151,7 @@ function mkShape(x,s){const u=mkU();x.save();x.strokeStyle=s.c;x.fillStyle=s.c;x
     for(let e=0;e<4;e++){const [ax,ay]=P[e],[bx,by]=P[e+1],len=Math.hypot(bx-ax,by-ay);if(len<1)continue;const n=Math.max(1,Math.round(len/(2*r0))),st=len/n,an=Math.atan2(by-ay,bx-ax);
       for(let k=0;k<n;k++){const cx=ax+(k+.5)*st*Math.cos(an),cy=ay+(k+.5)*st*Math.sin(an);x.arc(cx,cy,st/2,an+Math.PI,an,false);}}
     x.stroke();}
-  else if(s.t==='tick'||s.t==='cross'||s.t==='ask'){const z=(16+7*(s.w||2))*u,[px,py]=s.a;x.lineWidth=Math.max(3*u,z/7);x.beginPath();
+  else if(s.t==='tick'||s.t==='cross'||s.t==='ask'){const z=(16+7*(s.w||2))*u*(s.k||1),[px,py]=s.a;x.lineWidth=Math.max(3*u,z/7);x.beginPath();
     if(s.t==='tick'){x.moveTo(px-z*.5,py);x.lineTo(px-z*.12,py+z*.4);x.lineTo(px+z*.55,py-z*.45);x.stroke();}
     else if(s.t==='cross'){x.moveTo(px-z*.42,py-z*.42);x.lineTo(px+z*.42,py+z*.42);x.moveTo(px+z*.42,py-z*.42);x.lineTo(px-z*.42,py+z*.42);x.stroke();}
     else{x.lineWidth=Math.max(2*u,z/10);x.arc(px,py,z*.55,0,Math.PI*2);x.stroke();x.font=`700 ${z*.75}px system-ui,-apple-system,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('?',px,py+z*.04);}}
@@ -5101,32 +5165,123 @@ function mkShape(x,s){const u=mkU();x.save();x.strokeStyle=s.c;x.fillStyle=s.c;x
 /* the area a mark covers [x0,y0,x1,y1] (drawing pixels) */
 function mkBox(s){const cv=document.getElementById('mkCv');
   if(s.t==='pen'||s.t==='hl'){const xs=s.p.map(p=>p[0]),ys=s.p.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];}
-  if(s.t==='tick'||s.t==='cross'||s.t==='ask'){const z=(16+7*(s.w||2))*mkU()*.6;return [s.a[0]-z,s.a[1]-z,s.a[0]+z,s.a[1]+z];}
+  if(s.t==='tick'||s.t==='cross'||s.t==='ask'){const z=(16+7*(s.w||2))*mkU()*.6*(s.k||1);return [s.a[0]-z,s.a[1]-z,s.a[0]+z,s.a[1]+z];}
+  if(s.t==='stamp'){const m=mkStampLay(cv.getContext('2d'),s);return [s.a[0]-m.w/2,s.a[1]-m.h/2,s.a[0]+m.w/2,s.a[1]+m.h/2];}
+  if(s.t==='meas'){const g=10*mkU()*(s.k||1);return [Math.min(s.a[0],s.b[0])-g,Math.min(s.a[1],s.b[1])-g,Math.max(s.a[0],s.b[0])+g,Math.max(s.a[1],s.b[1])+g];}
+  if(s.t==='lasso'){const xs=s.p.map(p=>p[0]),ys=s.p.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];}
   if(s.t==='text'||s.t==='callout'){const m=mkTxtLay(cv.getContext('2d'),s),[tx,ty]=mkTxtAt(s),r=[tx-m.pad,ty-m.pad,tx+m.w+m.pad,ty+m.h+m.pad];
     return s.t==='callout'?[Math.min(r[0],s.a[0]),Math.min(r[1],s.a[1]),Math.max(r[2],s.a[0]),Math.max(r[3],s.a[1])]:r;}
   return [Math.min(s.a[0],s.b[0]),Math.min(s.a[1],s.b[1]),Math.max(s.a[0],s.b[0]),Math.max(s.a[1],s.b[1])];}
 const mkSeg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);};
 /* the top mark under a point (lines by their stroke, boxes by their outline, text / stamps by their area) */
-function mkHit(p){const tol=12*mkU()/Math.max(1,MK.zoom*.75);
-  for(let i=MK.shapes.length-1;i>=0;i--){const s=MK.shapes[i];
+function mkHit(p0){const tol=12*mkU()/Math.max(1,MK.zoom*.75);
+  for(let i=MK.shapes.length-1;i>=0;i--){const s=MK.shapes[i];const p=s.rot&&MK_ROT.has(s.t)?mkRotP(p0,mkC(s),-s.rot):p0;
+    if(s.t==='meas'){if(mkSeg(p,s.a,s.b)<tol*1.3)return i;continue;}
     if(s.t==='pen'||s.t==='hl'){const w=s.t==='hl'?tol*2:tol;for(let j=0;j<s.p.length;j++)if(mkSeg(p,s.p[j],s.p[Math.max(0,j-1)])<w)return i;continue;}
     if(s.t==='line'||s.t==='arrow'){if(mkSeg(p,s.a,s.b)<tol)return i;continue;}
     if(s.t==='callout'&&mkSeg(p,s.a,s.b)<tol)return i;
     const [x0,y0,x1,y1]=s.t==='callout'?(()=>{const m=mkTxtLay(document.getElementById('mkCv').getContext('2d'),s);return [s.b[0]-m.pad,s.b[1]-m.pad,s.b[0]+m.w+m.pad,s.b[1]+m.h+m.pad];})():mkBox(s);
     const inside=p[0]>=x0-tol&&p[0]<=x1+tol&&p[1]>=y0-tol&&p[1]<=y1+tol;if(!inside)continue;
     if(s.t==='ring'){const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=Math.max(1,(x1-x0)/2),ry=Math.max(1,(y1-y0)/2),q=Math.hypot((p[0]-cx)/rx,(p[1]-cy)/ry);if(Math.abs(q-1)*Math.min(rx,ry)<tol*1.5)return i;continue;}
+    if(s.t==='area'){if(Math.min(Math.abs(p[0]-x0),Math.abs(p[0]-x1),Math.abs(p[1]-y0),Math.abs(p[1]-y1))<tol*.8||Math.hypot(p[0]-(x0+x1)/2,p[1]-(y0+y1)/2)<tol*3)return i;continue;}
     if(s.t==='box'||s.t==='ring'||s.t==='cloud'){if(Math.min(Math.abs(p[0]-x0),Math.abs(p[0]-x1),Math.abs(p[1]-y0),Math.abs(p[1]-y1))<tol*.8)return i;continue;}
     return i;}
   return -1;}
 /* → drawings: mkMove */
+/* ---- scale & rotate marks (one or several), lasso, copy, stamps, measure, turn the drawing ---- */
+const MK_ROT=new Set(['box','ring','cloud','text','tick','cross','ask','stamp','area']);   // these turn round their middle; lines and strokes turn point by point
+const mkRotP=(q,c,a)=>{const s=Math.sin(a),co=Math.cos(a),dx=q[0]-c[0],dy=q[1]-c[1];return [c[0]+dx*co-dy*s,c[1]+dx*s+dy*co,...q.slice(2)];};
+function mkC(s){const b=mkBox(s);return [(b[0]+b[2])/2,(b[1]+b[3])/2];}
+function mkBB(s){const b=mkBox(s);if(!(s.rot&&MK_ROT.has(s.t)))return b;const c=[(b[0]+b[2])/2,(b[1]+b[3])/2],P=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(q=>mkRotP(q,c,s.rot));
+  return [Math.min(...P.map(q=>q[0])),Math.min(...P.map(q=>q[1])),Math.max(...P.map(q=>q[0])),Math.max(...P.map(q=>q[1]))];}
+const mkSelIdx=()=>MK.ms&&MK.ms.length?MK.ms.filter(i=>MK.shapes[i]):(MK.sel>=0&&MK.shapes[MK.sel]?[MK.sel]:[]);
+function mkGroupBB(idx){const B=idx.map(i=>mkBB(MK.shapes[i]));return [Math.min(...B.map(b=>b[0])),Math.min(...B.map(b=>b[1])),Math.max(...B.map(b=>b[2])),Math.max(...B.map(b=>b[3]))];}
+const mkPx=()=>{const cv=document.getElementById('mkCv'),w=cv&&cv.getBoundingClientRect().width;return w?cv.width/w:mkU();};   // drawing pixels per screen pixel
+const mkHR=()=>(matchMedia('(pointer:coarse)').matches?24:16)*mkPx();   // handles: about 48 px to tap on a phone, 32 px with a mouse
+function mkHandles(bb){const u=mkPx(),g=10*u,cv=document.getElementById('mkCv'),H=cv?cv.height:1e9,W=cv?cv.width:1e9,up=bb[1]-g-40*u>mkHR();
+  const ry=up?bb[1]-g-40*u:bb[3]+g+40*u;return {sc:[Math.min(bb[2]+g,W-mkHR()*.8),Math.min(bb[3]+g,H-mkHR()*.8)],ro:[(bb[0]+bb[2])/2,Math.min(ry,H-mkHR())],top:[(bb[0]+bb[2])/2,up?bb[1]-g:bb[3]+g]};}   // the turn handle goes below when there is no room above
+/* scale by f and turn by a (radians) round point c */
+/* → drawings: mkXf */
+function mkSelDraw(x){const idx=mkSelIdx();if(!idx.length||MK.view)return;const u=mkU(),z=Math.max(1,MK.zoom*.75),g=6*u/z;x.save();x.setLineDash([6*u/z,4*u/z]);x.lineWidth=1.5*u/z;x.strokeStyle='#2563eb';
+  if(idx.length===1){const s=MK.shapes[idx[0]],b=mkBox(s);if(s.rot&&MK_ROT.has(s.t)){const c=mkC(s);x.translate(c[0],c[1]);x.rotate(s.rot);x.translate(-c[0],-c[1]);}x.strokeRect(b[0]-g,b[1]-g,b[2]-b[0]+2*g,b[3]-b[1]+2*g);x.setTransform(1,0,0,1,0,0);}
+  else idx.forEach(i=>{const b=mkBB(MK.shapes[i]);x.strokeRect(b[0]-g/2,b[1]-g/2,b[2]-b[0]+g,b[3]-b[1]+g);});
+  if(MK.tool==='sel'){const bb=mkGroupBB(idx),H=mkHandles(bb),r=mkHR()*.42;x.setLineDash([]);   // drawn smaller than the area that takes the tap
+    if(idx.length>1){x.strokeRect(bb[0]-g,bb[1]-g,bb[2]-bb[0]+2*g,bb[3]-bb[1]+2*g);}
+    x.beginPath();x.moveTo(...H.top);x.lineTo(...H.ro);x.stroke();
+    x.fillStyle='#fff';x.lineWidth=2*u/z;x.beginPath();x.arc(H.ro[0],H.ro[1],r,0,Math.PI*2);x.fill();x.stroke();   // turn handle
+    x.fillStyle='#2563eb';x.beginPath();x.arc(H.ro[0],H.ro[1],r*.35,0,Math.PI*2);x.fill();
+    x.fillStyle='#fff';x.fillRect(H.sc[0]-r,H.sc[1]-r,2*r,2*r);x.strokeRect(H.sc[0]-r,H.sc[1]-r,2*r,2*r);   // size handle
+    x.beginPath();x.moveTo(H.sc[0]-r*.5,H.sc[1]-r*.5);x.lineTo(H.sc[0]+r*.5,H.sc[1]+r*.5);x.stroke();}
+  x.restore();}
+/* start a scale / turn / group move from the select tool; true when it started */
+/* → drawings: mkXfStart */
+/* → drawings: mkXfMove */
+function mkXfEnd(){const x=MK.xf;MK.xf=null;mkHint('');if(x&&x.moved){MK.hist.push(x.snap);if(MK.hist.length>150)MK.hist.shift();MK.redo=[];MK.okLeave=false;MK.noAuto=false;}mkTools();mkDraw();}
+function mkHint(t){let h=document.getElementById('mkHint');if(!h){const st=document.getElementById('mkStage');if(!st||!t)return;h=document.createElement('div');h.id='mkHint';h.className='mk-hint';st.parentElement.appendChild(h);}h.textContent=t;h.hidden=!t;}
+/* lasso: the marks whose middle is inside the loop */
+function mkInPoly(q,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>q[1])!==(b[1]>q[1])&&q[0]<(b[0]-a[0])*(q[1]-a[1])/((b[1]-a[1])||1e-9)+a[0])c=!c;}return c;}
+function mkLassoEnd(s){const ids=MK.shapes.map((x,i)=>i).filter(i=>{const b=mkBB(MK.shapes[i]);return mkInPoly([(b[0]+b[2])/2,(b[1]+b[3])/2],s.p);});
+  MK.tool='sel';if(ids.length===1){MK.sel=ids[0];MK.ms=[];}else{MK.sel=-1;MK.ms=ids;}
+  if(!ids.length)toast('Nothing inside — draw the loop round the marks');else toast(`${ids.length} mark${ids.length>1?'s':''} selected — drag inside to move, ◻ corner to resize, ○ top to turn`);mkTools();mkDraw();}
+/* → drawings: mkDup */
+/* stamps */
+const MK_STAMPS={'APPROVED':'#16a34a','REVISE & RESUBMIT':'#d97706','NOT APPROVED':'#dc2626','FOR INFORMATION':'#2563eb','CHECKED':'#7c3aed','VOID':'#6b7280'};
+function mkStampLay(x,s){const u=mkU()*(s.k||1),f1=22*u,f2=10*u;x.font=`800 ${f1}px system-ui,-apple-system,sans-serif`;const w1=x.measureText(s.s).width;x.font=`600 ${f2}px system-ui,-apple-system,sans-serif`;const w2=x.measureText(s.by+' · '+s.dt).width;
+  const pad=10*u;return {f1,f2,pad,w:Math.max(w1,w2)+2*pad,h:f1+f2+pad*2.4};}
+function mkStampDraw(x,s){const m=mkStampLay(x,s),u=mkU()*(s.k||1),[cx,cy]=s.a,x0=cx-m.w/2,y0=cy-m.h/2;x.globalAlpha=s.o>0&&s.o<1?s.o:.9;
+  x.fillStyle='rgba(255,255,255,.85)';x.fillRect(x0,y0,m.w,m.h);x.strokeStyle=s.c;x.lineWidth=3*u;x.strokeRect(x0,y0,m.w,m.h);x.lineWidth=1*u;x.strokeRect(x0+4*u,y0+4*u,m.w-8*u,m.h-8*u);
+  x.fillStyle=s.c;x.textAlign='center';x.textBaseline='top';x.font=`800 ${m.f1}px system-ui,-apple-system,sans-serif`;x.fillText(s.s,cx,y0+m.pad);
+  x.font=`600 ${m.f2}px system-ui,-apple-system,sans-serif`;x.fillText(s.by+' · '+s.dt,cx,y0+m.pad+m.f1+m.pad*.35);}
+/* measure: real lengths once a known dimension sets the scale (kept for this drawing page on this device) */
+const mkCalKey=()=>MK.doc?'bm-mkcal:'+MK.doc.id+':'+MK.page:'';
+/* → drawings: mkCalLoad */
+function mkCalSave(){try{localStorage.setItem(mkCalKey(),JSON.stringify(MK.cal));}catch(_){}}
+function mkParseLen(t){t=String(t||'').trim().toLowerCase().replace(/[’′]/g,"'").replace(/[”″]/g,'"').replace(/''/g,'"');let m;
+  if((m=t.match(/^(\d+(?:\.\d+)?)\s*(?:'|ft|feet)\s*-?\s*(?:(\d+(?:\.\d+)?)\s*(?:"|in|inch|inches)?)?$/))){if(+(m[2]||0)>=12)return null;return {v:(+m[1])*12+(+(m[2]||0)),u:'ft'};}   // 12'-6", 12 ft 6 in
+  if((m=t.match(/^(\d+(?:\.\d+)?)\s*(?:"|in|inch|inches)$/)))return {v:+m[1],u:'ft'};
+  if((m=t.match(/^(\d+(?:\.\d+)?)\s*(?:ft|feet)$/)))return {v:+m[1]*12,u:'ft'};
+  if((m=t.match(/^(\d+(?:\.\d+)?)\s*m$/)))return {v:+m[1]*1000,u:'mm'};
+  if((m=t.match(/^(\d+(?:\.\d+)?)\s*(?:mm)?$/)))return {v:+m[1],u:'mm'};return null;}
+function mkFmtLen(v,u){if(u==='ft'){let i=Math.round(v*2)/2,f=Math.floor(i/12),r=i-f*12;if(r>=12){f++;r-=12;}return `${f}'-${String(r).replace('.5','½')}"`;}return Math.round(v).toLocaleString('en-IN')+' mm';}
+function mkFmtArea(v2,u){return u==='ft'?(v2/144).toFixed(1)+' sq.ft':(v2/1e6).toFixed(2)+' m²';}
+function mkMeasLabel(s){const c=s.cal||MK.cal;if(!c)return '';if(s.t==='meas')return mkFmtLen(Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])*c.f,c.u);
+  const w=Math.abs(s.b[0]-s.a[0])*c.f,h=Math.abs(s.b[1]-s.a[1])*c.f;return mkFmtLen(w,c.u)+' × '+mkFmtLen(h,c.u)+' = '+mkFmtArea(w*h,c.u);}
+function mkMeasDraw(x,s){const u=mkU(),k=s.k||1,L=mkMeasLabel(s);x.lineWidth=1.6*(s.w||2)*u;
+  if(s.t==='area'){x.setLineDash([8*u,5*u]);x.strokeRect(s.a[0],s.a[1],s.b[0]-s.a[0],s.b[1]-s.a[1]);x.setLineDash([]);x.globalAlpha=.08;x.fillRect(s.a[0],s.a[1],s.b[0]-s.a[0],s.b[1]-s.a[1]);x.globalAlpha=1;
+    if(L)mkTag(x,L,(s.a[0]+s.b[0])/2,(s.a[1]+s.b[1])/2,0,s.c,u*k);return;}
+  const an=Math.atan2(s.b[1]-s.a[1],s.b[0]-s.a[0]),t=8*u*k,n=[-Math.sin(an)*t,Math.cos(an)*t];
+  x.beginPath();x.moveTo(s.a[0],s.a[1]);x.lineTo(s.b[0],s.b[1]);x.moveTo(s.a[0]-n[0],s.a[1]-n[1]);x.lineTo(s.a[0]+n[0],s.a[1]+n[1]);x.moveTo(s.b[0]-n[0],s.b[1]-n[1]);x.lineTo(s.b[0]+n[0],s.b[1]+n[1]);x.stroke();
+  let ta=an;if(ta>Math.PI/2)ta-=Math.PI;if(ta<-Math.PI/2)ta+=Math.PI;   // the length reads left to right / bottom to top
+  if(L)mkTag(x,L,(s.a[0]+s.b[0])/2-Math.sin(ta)*14*u*k,(s.a[1]+s.b[1])/2+Math.cos(ta)*-14*u*k,ta,s.c,u*k);}
+function mkTag(x,t,cx,cy,an,c,u){x.save();x.translate(cx,cy);x.rotate(an);x.font=`700 ${13*u}px system-ui,-apple-system,sans-serif`;const w=x.measureText(t).width+10*u,h=18*u;
+  x.fillStyle='rgba(255,255,255,.92)';x.fillRect(-w/2,-h/2,w,h);x.strokeStyle=c;x.lineWidth=1*u;x.strokeRect(-w/2,-h/2,w,h);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,0,1*u);x.restore();}
+function mkCalAsk(s){MK.calLine=s;const w=document.getElementById('mkCal');if(!w)return;w.hidden=false;const i=document.getElementById('mkCalT');i.value='';i.focus();mkFit();}
+function mkCalOk(){const i=document.getElementById('mkCalT'),v=mkParseLen(i&&i.value),s=MK.calLine;if(!s){mkCalClose();return;}
+  if(!v||!(v.v>0)){toast(`Write the real length, like 12'-6" or 3810 mm`);return;}const px=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]);if(px<3){mkCalClose();return;}
+  MK.cal={f:v.v/px,u:v.u};mkCalSave();mkPush();s.cal=MK.cal;MK.shapes.push(s);mkCalClose();mkTools();mkDraw();toast('Scale set — measure lines now show real lengths');}
+function mkCalClose(){MK.calLine=null;MK.calNext=false;const w=document.getElementById('mkCal');if(w)w.hidden=true;mkFit();}
+/* turn the whole drawing a quarter turn (marks turn with it) */
+/* → drawings: mkTurn */
+/* save on the same file: the marks are written into the drawing's own file (a PDF stays sharp); the old file stays in Drive and Undo puts it back */
+function mkSameWhy(){const d=MK.doc;if(!d||!MK.file||MK.ret)return 'no';if(REL_ROLES.includes(curRole()))return 'Your role can only save a marked-up copy';
+  if(d.status==='Approved'||(d.appr&&(d.appr.s2||d.appr.s3)))return 'This drawing is approved or being approved — mark it as a copy, or upload a new revision';
+  if(projShared(d.project)&&d.by!==ME.id&&d.upby!==ME.id)return 'This drawing belongs to the company that shared the project — save a copy';
+  if(MK.imgSmall)return 'This picture is very large — saving into it would make it smaller, so a copy is saved';
+  if(!(d.files||[]).some(f=>f.id===(MK.sameCur||(MK.sameBase||MK.file).id)))return 'no';return '';}
+const mkSameOk=()=>!mkSameWhy();
+const mkIsPdf=f=>/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name||'');
+/* → drawings: loadPdfLib */
+/* → drawings: mkRotCanvas */
+/* → drawings: mkSaveSame */
+/* → drawings: mkUndoSame */
 /* the pencil: on = markup tools shown; off = tools hidden (look, zoom and move only) and the marks save by themselves */
 /* → drawings: mkPen */
 function mkHB(){const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;}
 function mkDraw(){mkHB();const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const x=cv.getContext('2d');x.drawImage(MK.img,0,0);MK.shapes.forEach(s=>mkShape(x,s));if(MK.draw)mkShape(x,MK.draw);
-  const s=MK.shapes[MK.sel];if(s){const [x0,y0,x1,y1]=mkBox(s),u=mkU(),g=6*u;x.save();x.setLineDash([6*u,4*u]);x.lineWidth=1.5*u;x.strokeStyle='#2563eb';x.strokeRect(x0-g,y0-g,x1-x0+2*g,y1-y0+2*g);x.restore();}}
+  mkSelDraw(x);}
 function mkPush(){MK.okLeave=false;MK.okClose=false;MK.noAuto=false;MK.hist.push(JSON.stringify(MK.shapes));if(MK.hist.length>150)MK.hist.shift();MK.redo=[];}
-function mkUndo(){mkWrClose();if(!MK.hist.length)return;MK.redo.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.hist.pop());MK.sel=-1;mkTools();mkDraw();}
-function mkRedo(){mkWrClose();if(!MK.redo.length)return;MK.hist.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.redo.pop());MK.sel=-1;mkTools();mkDraw();}
+function mkUndo(){mkWrClose();if(!MK.hist.length)return;MK.redo.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.hist.pop());MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
+function mkRedo(){mkWrClose();if(!MK.redo.length)return;MK.hist.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.redo.pop());MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
 /* → drawings: mkDel */
 function mkPt(e){const cv=document.getElementById('mkCv'),r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
 /* the writing box: new text, a note with an arrow, or editing a text already on the drawing */
@@ -5143,20 +5298,22 @@ function mkWrOk(){const o=MK.wr,t=document.getElementById('mkWrT');if(!o||!t)ret
 function mkKeepIn(s){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const m=mkTxtLay(cv.getContext('2d'),s),o=mkTxtAt(s);
   o[0]=Math.max(m.pad,Math.min(o[0],MK.img.width-m.pad-m.w));o[1]=Math.max(m.pad,Math.min(o[1],MK.img.height-m.pad-m.h));}
 const mkIsTxt=s=>s&&(s.t==='text'||s.t==='callout');
-function mkPlace(T,p){if(T==='text'){mkWrOpen({a:p});return;}mkPush();MK.shapes.push({t:T,c:MK.color,w:MK.size,a:p});mkDraw();}
+function mkPlace(T,p){if(T==='text'){mkWrOpen({a:p});return;}mkPush();
+  MK.shapes.push(T==='stamp'?{t:'stamp',c:MK_STAMPS[MK.stamp]||'#16a34a',s:MK.stamp,by:String(nm(ME.id)||'').slice(0,40),dt:fd(today()),a:p}:{t:T,c:MK.color,w:MK.size,a:p});mkDraw();}
 document.addEventListener('pointerdown',e=>{if(e.target.id==='mkCv'&&MK.tool==='hand'&&e.pointerType!=='touch'){const st=document.getElementById('mkStage');MK.pan={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop};e.preventDefault();return;}
   if(e.target.id!=='mkCv'||MK.tool==='hand')return;e.preventDefault();const p=mkPt(e);
   if(MK.wr){mkWrOk();if(MK.tool==='text')return;}
   const T=MK.tool;
-  if(T==='text'||T==='tick'||T==='cross'||T==='ask'){if(e.pointerType==='touch'){MK.pend={T,p,id:e.pointerId};return;}mkPlace(T,p);return;}
+  if(T==='text'||T==='tick'||T==='cross'||T==='ask'||T==='stamp'){if(e.pointerType==='touch'){MK.pend={T,p,id:e.pointerId};return;}mkPlace(T,p);return;}
   if(T==='erase'){MK.erasing=true;MK.ersnap=JSON.stringify(MK.shapes);MK.erased=0;const i=mkHit(p);if(i>=0){MK.shapes.splice(i,1);MK.erased++;MK.sel=-1;mkDraw();}try{e.target.setPointerCapture(e.pointerId);}catch(_){}return;}
-  if(T==='sel'){const i=mkHit(p);if(i<0){MK.sel=-1;mkTools();mkDraw();return;}
+  if(T==='sel'){if(mkXfStart(p,e)){mkDraw();return;}const i=mkHit(p);MK.ms=[];if(i<0){MK.sel=-1;mkTools();mkDraw();return;}
     if(i===MK.sel&&mkIsTxt(MK.shapes[i])&&Date.now()-(MK.selAt||0)>250){MK.drag={i,last:p,snap:JSON.stringify(MK.shapes),moved:false,edit:true};}
     else{MK.sel=i;MK.selAt=Date.now();MK.drag={i,last:p,snap:JSON.stringify(MK.shapes),moved:false};mkTools();mkDraw();}
     try{e.target.setPointerCapture(e.pointerId);}catch(_){}return;}
   try{e.target.setPointerCapture(e.pointerId);}catch(_){}const pr=e.pointerType==='pen'&&e.pressure>0?[Math.round(e.pressure*100)/100]:[];
-  MK.draw=T==='pen'||T==='hl'?{t:T,c:MK.color,w:MK.size,...(MK.opa<1?{o:MK.opa}:{}),p:[[...p,...pr]]}:{t:T,c:MK.color,w:MK.size,...(MK.opa<1?{o:MK.opa}:{}),a:p,b:p};MK.drawPt=e.pointerType;MK.qsP=null;mkQsArm(p);mkDraw();});
+  MK.draw=T==='lasso'?{t:'lasso',p:[p]}:T==='pen'||T==='hl'?{t:T,c:MK.color,w:MK.size,...(MK.opa<1?{o:MK.opa}:{}),p:[[...p,...pr]]}:{t:T,c:MK.color,w:MK.size,...(MK.opa<1?{o:MK.opa}:{}),a:p,b:p};MK.drawPt=e.pointerType;MK.qsP=null;mkQsArm(p);mkDraw();});
 document.addEventListener('pointermove',e=>{if(MK.pan){const st=document.getElementById('mkStage');if(st){st.scrollLeft=MK.pan.l-(e.clientX-MK.pan.x);st.scrollTop=MK.pan.t-(e.clientY-MK.pan.y);}return;}
+  if(MK.xf){e.preventDefault();mkXfMove(mkPt(e));return;}
   if(e.target.id!=='mkCv')return;
   if(MK.erasing){e.preventDefault();const i=mkHit(mkPt(e));if(i>=0){MK.shapes.splice(i,1);MK.erased++;mkDraw();}return;}
   if(MK.drag){e.preventDefault();const p=mkPt(e),d=MK.drag,s=MK.shapes[d.i];if(!s)return;const dx=p[0]-d.last[0],dy=p[1]-d.last[1];if(!d.moved&&Math.hypot(dx,dy)<3*mkU())return;d.moved=true;d.last=p;mkMove(s,dx,dy);mkDraw();return;}
@@ -5209,31 +5366,45 @@ document.addEventListener('input',e=>{const t=e.target;if(!document.querySelecto
   if(t.id==='mkSzR'){MK.size=+t.value;if(s&&!mkIsTxt(s)&&s.w!==MK.size){if(!MK.slSnap){MK.slSnap=1;mkPush();}s.w=MK.size;mkDraw();}mkTools();}
   else if(t.id==='mkOpR'){MK.opa=Math.max(.1,Math.min(1,+t.value/100));if(s&&!mkIsTxt(s)){if(!MK.slSnap){MK.slSnap=1;mkPush();}if(MK.opa<1)s.o=MK.opa;else delete s.o;mkDraw();}}
   else if(t.id==='mkColPick'){MK.color=t.value;if(MK.wr){MK.wr.c=t.value;const ta=document.getElementById('mkWrT');if(ta)ta.style.color=t.value;mkTools();return;}if(s&&s.c!==MK.color){if(!MK.slSnap){MK.slSnap=1;mkPush();}s.c=MK.color;mkDraw();}mkTools();}});
-document.addEventListener('change',e=>{if(['mkSzR','mkOpR','mkColPick'].includes(e.target.id)){MK.slSnap=0;if(e.target.id==='mkColPick')mkRecent(e.target.value);if(e.target.id!=='mkColPick')try{e.target.blur();}catch(_){}}});
+document.addEventListener('change',e=>{if(e.target.id==='mkSaveMode'){MK.saveMode=e.target.value==='same'?'same':'copy';try{localStorage.setItem('bm-mksave',MK.saveMode);}catch(_){}
+  toast(MK.saveMode==='same'&&MK.autoRv?'This time a copy was already saved — marks keep saving to that copy until you close; next time they go into the drawing file':MK.saveMode==='same'?'Marks will be saved into the drawing file itself (the old file is kept in Drive)':MK.sameCur?'This time the marks are already in the drawing file — they keep saving there until you close':'Marks will be saved as a separate marked-up copy');try{e.target.blur();}catch(_){}return;}
+  if(['mkSzR','mkOpR','mkColPick'].includes(e.target.id)){MK.slSnap=0;if(e.target.id==='mkColPick')mkRecent(e.target.value);if(e.target.id!=='mkColPick')try{e.target.blur();}catch(_){}}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mkpencil]');if(!b)return;MK.pencil=!MK.pencil;mkSideSync();toast(MK.pencil?'Pencil only: fingers move and zoom':'Fingers draw too');});
 const mkEnd=()=>{clearTimeout(MK.qsT);
   if(MK.pan){MK.pan=null;return;}
+  if(MK.xf){mkXfEnd();return;}
   if(MK.erasing){MK.erasing=false;if(MK.erased){MK.hist.push(MK.ersnap);MK.redo=[];MK.okLeave=false;}mkTools();return;}
   if(MK.drag){const d=MK.drag;MK.drag=null;if(d.moved){MK.hist.push(d.snap);MK.redo=[];MK.okLeave=false;}else if(d.edit)mkWrOpen({i:d.i});mkDraw();return;}
   if(!MK.draw)return;const s=MK.draw;MK.draw=null;const big=s.p||Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])>3;
+  if(s.t==='lasso'){mkDraw();if(s.p.length>2)mkLassoEnd(s);return;}
+  if(s.t==='meas'){if(!big||Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])<8*mkU()){mkDraw();return;}if(MK.calNext||!MK.cal){mkDraw();mkCalAsk(s);return;}s.cal=MK.cal;}
+  if(s.t==='area'){if(!MK.cal){mkDraw();toast('Set the scale first: choose Measure, then draw a line along a dimension you know');return;}s.cal=MK.cal;}
   if(s.t==='callout'){if(Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])<12*mkU())s.b=[s.a[0]+40*mkU(),s.a[1]-30*mkU()];mkDraw();mkWrOpen({callout:true,a:s.a,b:s.b});return;}
   if(big){mkPush();MK.shapes.push(s);}mkDraw();};
 document.addEventListener('pointerup',mkEnd);document.addEventListener('pointercancel',mkEnd);
 document.addEventListener('keydown',e=>{if(!document.querySelector('.mk'))return;if(MK.view&&e.key!=='Escape')return;   // tools hidden: keys don't change the marks
+  if(e.target.id==='mkCalT'){if(e.key==='Enter'){e.preventDefault();mkCalOk();}else if(e.key==='Escape'){e.preventDefault();mkCalClose();mkDraw();}return;}
   if(e.target.id==='mkWrT'){if(e.key==='Escape'){e.preventDefault();mkWrClose();}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();mkWrOk();}return;}
   if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   const k=e.key.toLowerCase();
   if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?mkRedo():mkUndo();}
   else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();mkRedo();}
-  else if((e.key==='Delete'||e.key==='Backspace')&&MK.sel>=0){e.preventDefault();mkDel();}
-  else if(e.key==='Escape'&&MK.sel>=0){MK.sel=-1;mkTools();mkDraw();}});
+  else if((e.key==='Delete'||e.key==='Backspace')&&mkSelIdx().length){e.preventDefault();mkDel();}
+  else if((e.ctrlKey||e.metaKey)&&k==='d'&&mkSelIdx().length){e.preventDefault();mkDup();}
+  else if(e.key==='Escape'&&mkSelIdx().length){MK.sel=-1;MK.ms=[];mkTools();mkDraw();}});
 window.addEventListener('resize',()=>{if(document.getElementById('mkCv'))mkFit();});
 function mkTools(){const s=MK.shapes[MK.sel];try{mkSideSync();}catch(_){}
   document.querySelectorAll('[data-mktool]').forEach(b=>b.classList.toggle('pri',b.dataset.mktool===MK.tool));
   const c=s?s.c:MK.color,w=s&&s.w?s.w:MK.size;document.querySelectorAll('[data-mkcol]').forEach(b=>b.classList.toggle('on',b.dataset.mkcol===c));
   document.querySelectorAll('[data-mksz]').forEach(b=>b.classList.toggle('pri',+b.dataset.mksz===w));
   document.querySelectorAll('[data-mkfs]').forEach(b=>b.classList.toggle('pri',b.dataset.mkfs===MK.fs));
-  const del=document.querySelector('[data-mkdel]'),ed=document.querySelector('[data-mkedit]');if(del)del.hidden=!s;if(ed)ed.hidden=!mkIsTxt(s);
+  const idx=mkSelIdx(),del=document.querySelector('[data-mkdel]'),ed=document.querySelector('[data-mkedit]'),dup=document.querySelector('[data-mkdup]');if(del)del.hidden=!idx.length;if(dup)dup.hidden=!idx.length;if(ed)ed.hidden=!(idx.length===1&&mkIsTxt(s));
+  const sm=document.getElementById('mkSaveMode');if(sm){const ok=mkSameOk();sm.value=ok?MK.saveMode:'copy';sm.disabled=!ok;sm.title=ok?'':(mkSameWhy()==='no'?'This file can only get a marked-up copy':mkSameWhy());}
+  const op=document.getElementById('mkOpt');if(op){const T=MK.tool;let h='';
+    if(T==='stamp')h=Object.keys(MK_STAMPS).map(k=>`<button type="button" class="btn sm mk-stp ${MK.stamp===k?'on':''}" data-mkstamp="${esc(k)}" style="--c:${MK_STAMPS[k]}">${esc(k)}</button>`).join('');
+    else if(T==='meas'||T==='area')h=`<span class="code">${MK.cal?`Scale set (${MK.cal.u==='ft'?'feet & inches':'mm'})`:'Scale not set — draw a line along a dimension you know'}</span><button type="button" class="btn sm" data-mkcalset>${ico('ruler')}<span>${MK.cal?'Set scale again':'Set scale'}</span></button>`;
+    else if(T==='sel'&&idx.length)h=`<span class="code">${idx.length>1?idx.length+' selected · ':''}◻ size · ○ turn</span><button type="button" class="btn sm" data-mkrot90>${ico('rotate-cw')}<span>90°</span></button>`;
+    if(!h){const t=MK_TOOLS.find(x=>x[0]===T);h=`<span class="code">${esc(t?t[2]:'')}</span>`;}op.innerHTML=h;}   // the row keeps its height, so the drawing never jumps
   const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;mkFit();}
 const mkDirty=()=>!!MK.doc&&!MK.ret&&JSON.stringify(MK.shapes)!==MK.saved;
 const mkCanAuto=()=>!!(A&&!S.demo&&MK.doc&&MK.img&&!MK.ret&&!MK.noAuto);
@@ -5257,10 +5428,16 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-fvpen]'))){const fid=OPENF.cur,args=OPENF.args,pg=fvPage();mkOpen(b.dataset.fvpen,fid,null,{fv:args,page:pg});return;}
   if((b=e.target.closest('[data-mkpen]'))){mkPen();return;}
   if((b=e.target.closest('[data-mkx]'))){mkClose();return;}
-  if((b=e.target.closest('[data-mktool]'))){if(MK.wr)mkWrOk();MK.tool=b.dataset.mktool;if(MK.tool!=='sel'){MK.sel=-1;mkDraw();}mkTools();return;}
+  if((b=e.target.closest('[data-mktool]'))){if(MK.wr)mkWrOk();mkCalClose();MK.tool=b.dataset.mktool;if(MK.tool!=='sel'){MK.sel=-1;MK.ms=[];mkDraw();}mkTools();return;}
+  if((b=e.target.closest('[data-mkdup]'))){mkDup();return;}
+  if((b=e.target.closest('[data-mkturn]'))){mkTurn();return;}
+  if((b=e.target.closest('[data-mkrot90]'))){const idx=mkSelIdx();if(!idx.length)return;mkPush();const bb=mkGroupBB(idx),c=[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2];idx.forEach(i=>mkXf(MK.shapes[i],c,1,Math.PI/2));mkTools();mkDraw();return;}
+  if((b=e.target.closest('[data-mkstamp]'))){MK.stamp=b.dataset.mkstamp;mkTools();return;}
+  if((b=e.target.closest('[data-mkcalset]'))){MK.calNext=true;MK.tool='meas';mkTools();toast('Draw a line along a dimension you know (e.g. a room width), then type its real length');return;}
+  if((b=e.target.closest('[data-mkcal]'))){b.dataset.mkcal==='ok'?mkCalOk():(mkCalClose(),mkDraw());return;}
   if((b=e.target.closest('[data-mkcol]'))){MK.color=b.dataset.mkcol;const t=document.getElementById('mkWrT');
     if(t&&MK.wr){t.style.color=MK.color;MK.wr.c=MK.color;mkTools();t.focus();return;}   // while writing: applied on Place (Cancel keeps the old colour)
-    const s=MK.shapes[MK.sel];if(s&&s.c!==MK.color){mkPush();s.c=MK.color;mkDraw();}mkTools();return;}
+    const idx=mkSelIdx().filter(i=>MK.shapes[i].t!=='stamp'&&MK.shapes[i].c!==MK.color);if(idx.length){mkPush();idx.forEach(i=>MK.shapes[i].c=MK.color);mkDraw();}mkTools();return;}
   if((b=e.target.closest('[data-mksz]'))){MK.size=+b.dataset.mksz;const s=MK.shapes[MK.sel];if(s&&!mkIsTxt(s)&&s.w!==MK.size){mkPush();s.w=MK.size;mkDraw();}mkTools();return;}
   if((b=e.target.closest('[data-mkfs]'))){MK.fs=b.dataset.mkfs;mkTools();const t=document.getElementById('mkWrT');if(t)t.focus();return;}
   if((b=e.target.closest('[data-mkwr]'))){b.dataset.mkwr==='ok'?mkWrOk():mkWrClose();return;}
@@ -5268,7 +5445,7 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-mkredo]'))){mkRedo();return;}
   if((b=e.target.closest('[data-mkdel]'))){mkDel();return;}
   if((b=e.target.closest('[data-mkedit]'))){if(mkIsTxt(MK.shapes[MK.sel]))mkWrOpen({i:MK.sel});return;}
-  if((b=e.target.closest('[data-mkclear]'))){if(!MK.shapes.length)return;mkPush();MK.shapes=[];MK.sel=-1;mkWrClose();mkTools();mkDraw();toast('Cleared — Undo brings the marks back');return;}
+  if((b=e.target.closest('[data-mkclear]'))){if(!MK.shapes.length)return;mkPush();MK.shapes=[];MK.sel=-1;MK.ms=[];mkWrClose();mkTools();mkDraw();toast('Cleared — Undo brings the marks back');return;}
   if((b=e.target.closest('[data-mkz]'))){const st=document.getElementById('mkStage'),r=st&&st.getBoundingClientRect();const z=+b.dataset.mkz===0?1:MK.zoom*(+b.dataset.mkz>0?1.5:1/1.5);if(r)mkZoomTo(z,r.left+r.width/2,r.top+r.height/2);else{MK.zoom=Math.max(1,Math.min(8,z));mkFit();}return;}
   if((b=e.target.closest('[data-mkpg]'))){mkPage(MK.page+ +b.dataset.mkpg);return;}
 },true);
@@ -5680,14 +5857,17 @@ async function trashFiles(ids){ids=[...new Set((ids||[]).filter(Boolean))];if(!i
 /* ---- form: file and photo lists with ✕ ---- */
 function flChips(fk){return (DRAFT.files[fk]||[]).map((x,i)=>{const can=canDelFiles()||(DRAFT.fresh&&DRAFT.fresh.has(x.id));
   return `<span class="code fl-chip">${ico(fileIco(x))} <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(x.name)}</span>${can?`<button type="button" class="btn sm ghost" data-flrm="${esc(fk)}|${i}" aria-label="Remove ${esc(x.name)}" title="Remove">${ico('x')}</button>`:''}</span>`;}).join('');}
-function phChips(fk){return (DRAFT.photos[fk]||[]).map((pid,i)=>{const can=canDelFiles()||(DRAFT.fresh&&DRAFT.fresh.has(pid));
+function phChips(fk){return (DRAFT.photos[fk]||[]).map((pid,i)=>{const pj=String(pid).indexOf('pend_')===0?pupJob(pid):null;
+  if(pj)return `<span class="ph-chip pup${pj.state==='err'?' pup-err':''}" data-pup="${esc(pid)}" title="Uploading…"><img src="${esc(pj.url||BMF_PH)}" alt="" style="width:56px;height:56px;border-radius:6px;object-fit:cover"><i class="pup-spin" aria-hidden="true"></i><span class="sr-only">${pj.state==='err'?'Upload failed':'Uploading'}</span><button type="button" class="pup-retry" data-pupretry="${esc(pid)}" aria-label="Try the upload again">↻</button><button type="button" data-phrm="${esc(fk)}|${i}" aria-label="Remove photo" title="Remove">${ico('x')}</button></span>`;
+  const can=canDelFiles()||(DRAFT.fresh&&DRAFT.fresh.has(pid));
   return `<span class="ph-chip"><img src="/_blob/${esc(pid)}" alt="" style="width:56px;height:56px;border-radius:6px;object-fit:cover">${can?`<button type="button" data-phrm="${esc(fk)}|${i}" aria-label="Remove photo" title="Remove">${ico('x')}</button>`:''}</span>`;}).join('');}
 function flDraw(){document.querySelectorAll('[data-fllist]').forEach(l=>l.innerHTML=flChips(l.dataset.fllist));document.querySelectorAll('[data-phlist]').forEach(l=>l.innerHTML=phChips(l.dataset.phlist));}
 document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-flrm]'))){e.preventDefault();const [fk,i]=b.dataset.flrm.split('|');const x=(DRAFT.files[fk]||[])[+i];if(!x)return;
     DRAFT.files[fk].splice(+i,1);if(!(DRAFT.fresh&&DRAFT.fresh.has(x.id)))DRAFT.removed.push(x.id);else trashFiles([x.id]);flDraw();toast(`${x.name} removed — Save to confirm`);return;}
   if((b=e.target.closest('[data-phrm]'))){e.preventDefault();const [fk,i]=b.dataset.phrm.split('|');const pid=(DRAFT.photos[fk]||[])[+i];if(!pid)return;
-    DRAFT.photos[fk].splice(+i,1);if(!(DRAFT.fresh&&DRAFT.fresh.has(pid)))DRAFT.removed.push(pid);else trashFiles([pid]);flDraw();toast('Photo removed — Save to confirm');return;}
+    DRAFT.photos[fk].splice(+i,1);if(String(pid).indexOf('pend_')===0){(DRAFT.removedJ=DRAFT.removedJ||new Set()).add(pid);const j=pupJob(pid);if(j){const was=j.state;j.state='gone';pupForget(j);if(was!=='up')pupGone(j);}flDraw();pupBadge();toast('Photo removed');return;}
+    if(!(DRAFT.fresh&&DRAFT.fresh.has(pid)))DRAFT.removed.push(pid);else trashFiles([pid]);flDraw();toast('Photo removed — Save to confirm');return;}
   /* delete the whole record from its form */
   if((b=e.target.closest('[data-fdelrec]'))){e.preventDefault();const [k,id]=b.dataset.fdelrec.split(':');
     if(S.confirm!=='rec'+id){S.confirm='rec'+id;b.innerHTML=`${ico('trash-2')}<span>Tap again to delete</span>`;setTimeout(()=>{if(S.confirm==='rec'+id)S.confirm=null;},5000);return;}
@@ -8017,9 +8197,11 @@ document.addEventListener('submit',async e=>{
   if(k==='tasks'&&body.status==='Completed'){const miss=gateMissing({...body,id});if(miss.length){toast(`Can't mark Completed yet — first get these checklists approved: ${miss.join(', ')}. (Reports & export → Checklists & sheets)`);return;}}
   const tplPick=k==='projects'&&!id?body.tpl:null;if(k==='projects')delete body.tpl;
   let newId=null;
+  const pendBody=JSON.parse(JSON.stringify(body));let nPend=0;Object.keys(body).forEach(f=>{if(Array.isArray(body[f])&&f!=='items')body[f]=pupStrip(body[f]);});if(Array.isArray(body.items))body.items=body.items.map(it=>it&&it.photos?{...it,photos:pupStrip(it.photos)}:it);
   const ok=id?await write(()=>db.doc(k+'/'+id).update(body),'Saved')
     :await write(async()=>{const r=await db.collection(k).add({...body,by:ME.id,at:Date.now(),...(k==='projects'?{created:Date.now()}:{})});newId=r.id;if(DRAFT.ms){await db.doc('milestones/'+DRAFT.ms).update({inv:r.id});}if(k==='projects'&&DRAFT.lead){await db.doc('leads/'+DRAFT.lead).update({stage:'Won',project:r.id});}if(k==='projects'){S.proj=r.id;try{localStorage.setItem('bm-proj',r.id)}catch(_){}S.view='dashboard';}},k==='projects'?'Project created':'Saved');
-  if(ok){const rm=(DRAFT.removed||[]).slice();DRAFT.removed=[];if(rm.length)trashFiles(rm);audit(id?'edited':'created',k,id||newId,recLabel(k,body));closeLayer();render();
+  if(ok){nPend=pupSaved(k,id||newId,pendBody);if(nPend)setTimeout(()=>toast(`Saved — ${nPend} photo${nPend>1?'s are':' is'} still going up and will be added by themselves. You can keep working.`),400);
+    const rm=(DRAFT.removed||[]).slice();DRAFT.removed=[];if(rm.length)trashFiles(rm);audit(id?'edited':'created',k,id||newId,recLabel(k,body));closeLayer();render();
     if(tplPick&&tplPick!=='None'&&newId&&isAdmin())await (DTPL[tplPick]?seedDesign(newId,tplPick,body.start,body.value):seedProject(newId,tplPick,body.start,body.value));}
 });
 
