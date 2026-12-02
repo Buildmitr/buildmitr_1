@@ -1,4 +1,4 @@
-/* bm-build:d1c4a62ffc19 */
+/* bm-build:322f728011d1 */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
@@ -78,7 +78,7 @@ function vDrawLib(){
     return `${newG?`<div class="dl-grp">${esc(x.grp)}</div>`:''}${newF?`<div class="dl-fl">${flN}. ${esc(x.fl)}</div>`:''}<div class="dl-row ${x.has?'':'dl-miss'}${x.fl?' dl-sub':''}"><div class="dl-main"><div class="dl-t"><span class="dl-chk">${x.has?'✓':''}</span><b>${x.fl?`<span class="code">${flN}.${subN}</span> ${esc(x.sub)}`:esc(x.k)}</b>${c&&c.rev?` <span class="code">${esc(c.rev)}</span>`:''} <span class="pill ${apPill(st)}">${esc(st)}</span>${x.has?' '+relBadge(c):''}${x.has&&c.capp?` <span class="pill ${c.capp==='Approved'?'p-green':c.capp==='Waiting'?'':'p-amber'}" title="${esc(c.cnote||'')}">${c.capp==='Approved'?'Client approved':c.capp==='Waiting'?'Waiting for client':'Client asked for changes'}</span>${c.cnote&&c.capp!=='Waiting'?` <span class="code">“${esc(String(c.cnote).slice(0,140))}”</span>`:''}`:''}${x.all.length>1?` <details class="dl-revs"><summary class="code">${x.all.length} revisions</summary>${x.all.filter(o=>o.id!==(c&&c.id)).sort((a,b)=>(b.at||0)-(a.at||0)).map(o=>`<div class="dl-rev"><span class="code">${esc(o.rev||'—')} · ${esc(apStatus(o))}${o.at?' · '+esc(fdAt(o.at)):''}</span>${trFiles(o.files)}${safeUrl(o.link)?`<a class="code" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener noreferrer">link</a>`:''}</div>`).join('')}</details>`:''}</div>
       ${f.length||c&&c.link?`<div class="dl-files">${f.map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)}">${ico(fileIco(ff))}${esc(ff.name)}</a><button type="button" class="btn sm ghost" data-fshare="${esc(ff.id)}|${esc(ff.name)}|${esc(ff.type||'')}|${esc(x.k)}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button></span>`).join('')}${c&&safeUrl(c.link)?`<a class="btn sm ghost" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${ico('external-link')}Link</a>`:''}</div>`:''}
       ${c&&c.fu?`<div class="code">Uploaded ${fdAt(c.at)} by ${esc(nm(c.by))}</div>`:''}
-      ${x.has?apChips(c):''}${x.has?apLog(c,x.all):''}${x.all.length?trLibLine(pid,x):''}</div>
+      ${x.has?apChips(c):''}${x.has?mkCopies(c):''}${x.has?apLog(c,x.all):''}${x.all.length?trLibLine(pid,x):''}</div>
       <div class="dl-acts">${canUp?`<label class="btn sm pri" title="${x.has?'Uploads as the next revision — earlier revisions are kept':'Upload any file: drawings, PDFs, images, videos, models, Excel, Word, ZIP'}">${ico('upload')}<span>Upload${x.has?' <small style="opacity:.8;font-weight:500">new rev</small>':''}</span><input type="file" hidden multiple data-dlup="${esc(x.k)}"></label>`:''}
         ${x.has?`<button type="button" class="btn sm" data-dlshare="${esc(x.k)}">${ico('message-circle')}<span>Share</span></button>`:''}
         ${x.has?relBtn(c):''}${x.has&&!relHide()?apButtons(c,x.k):''}${x.has&&canUp&&qtCols().length?`<button type="button" class="btn sm" data-dlsend="${esc(c.id)}" title="Give this drawing to someone to update, with your corrections">${ico('send')}<span>Send to…</span></button>`:''}${dlDelBtn(c)}
@@ -145,10 +145,12 @@ function apButtons(d,key){if(!d||!((d.files||[]).length||d.link)||d.status==='Su
   if(st<3&&apCan(st+1,d.project))out.push(`<button type="button" class="btn sm ${st===2?'pri':''}" data-apgo="${esc(d.id)}|${st+1}">${ico(st===2?'check-check':'check')}<span>${esc(AP_STEPS[st].act)}</span></button>`);
   if(st>=1&&apCan(Math.min(st+1,3),d.project))out.push(`<button type="button" class="btn sm ghost" data-apback="${esc(d.id)}">${ico('corner-up-left')}<span>Send back</span></button>`);
   return out.join('');}
+function mkCopies(d){const L=((d&&d.rv)||[]).filter(x=>x.k==='mark'&&x.img&&x.img.id).sort((a,b)=>(b.at||0)-(a.at||0));if(!L.length)return '';
+  return `<div class="mk-copies"><span class="code">${ico('pencil')} Marked-up copies:</span>${L.slice(0,6).map(x=>`<a class="mk-cp" href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" data-fname="${esc(x.img.name)}" title="${esc(x.img.name)} — ${esc(nm(x.by))}, ${esc(fdAt(x.at))}">${esc((/ - (MK\d+)/.exec(x.img.name)||[])[1]||'Copy')}<small>${esc(String(nm(x.by)).split(' ')[0])} · ${esc(fd(new Date(x.at||Date.now()).toISOString().slice(0,10)))}</small></a>`).join('')}${L.length>6?`<span class="code">+${L.length-6} more below</span>`:''}</div>`;}
 function apLog(d,all){const L=[...((d&&d.rv)||[]),...(all||[]).filter(o=>d&&o.id!==d.id).flatMap(o=>(o.rv||[]).map(x=>({...x,_rev:o.rev||'earlier'})))].sort((a,b)=>(b.at||0)-(a.at||0));if(!L.length)return '';   // comments on earlier revisions stay visible
-  const one=x=>`<div class="ap-note ${x.k==='back'?'back':''}">${x.img?`<a href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" aria-label="${esc(x.img.name)}" class="ap-thumb"><img src="/_blob/${esc(x.img.id)}" alt="Marked-up drawing" loading="lazy"></a>`:''}
+  const one=x=>`<div class="ap-note ${x.k==='back'?'back':''}">${x.img?(/pdf/.test(x.img.type||'')?`<a href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" class="ap-thumb ap-pdf" data-fname="${esc(x.img.name)}">${ico('file-text')}<small>${esc(x.img.name)}</small></a>`:`<a href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" aria-label="${esc(x.img.name)}" class="ap-thumb"><img src="/_blob/${esc(x.img.id)}" alt="Marked-up drawing" loading="lazy"></a>`):''}
     <div><b>${esc(nm(x.by))}</b> <span class="code">${esc(x.k==='back'?'sent it back':x.k==='mark'?'marked it up':x.k==='go'?AP_STEPS[(x.st||1)-1].n.toLowerCase():'commented')} · ${esc(fdAt(x.at))}${x._rev?' · on '+esc(x._rev):''}</span>${x.t?`<div>${esc(x.t)}</div>`:''}${trFiles(x.files)}
-    ${canDelFiles()&&!x._rev?`<button type="button" class="btn sm ghost warn" data-rvdel="${esc(d.id)}|${esc(x.at)}">${ico('trash-2')}<span>Remove</span></button>`:''}${x.img?`<button type="button" class="btn sm ghost" data-fshare="${esc(x.img.id)}|${esc(x.img.name)}|image/jpeg|${esc(x.img.name)}">${ico('share-2')}<span>Share</span></button>`:''}</div></div>`;
+    ${canDelFiles()&&!x._rev?`<button type="button" class="btn sm ghost warn" data-rvdel="${esc(d.id)}|${esc(x.at)}">${ico('trash-2')}<span>Remove</span></button>`:''}${x.img?`<button type="button" class="btn sm ghost" data-fshare="${esc(x.img.id)}|${esc(x.img.name)}|${esc(x.img.type||'image/jpeg')}|${esc(x.img.name)}">${ico('share-2')}<span>Share</span></button>`:''}</div></div>`;
   return `<details class="ap-log" ${L[0].k==='back'&&d.status==='Sent back'?'open':''}><summary>${ico('message-square')} ${L.length} comment${L.length>1?'s':''} & markup${L[0].t?` — <i>${esc(String(L[0].t).slice(0,60))}</i>`:''}</summary>${L.map(one).join('')}</details>`;}
 function apDialog(id,kind,st,o){const d=D.documents.find(x=>x.id===id);if(!d)return;const t=`${d.dkey||d.title}${d.rev?' '+d.rev:''}`;if(kind==='back')sbaState('ap_'+id,!(o&&o.keep));
   const head=kind==='back'?'Send back for changes':AP_STEPS[st-1].act;
@@ -168,13 +170,13 @@ function sbaAdd(k,fl){const st=sbaState(k);let n=0;
 function sbaKeep(k){const st=sbaState(k),b=document.getElementById('sba_'+k),f=b&&b.closest('form');if(!f)return;const E=f.elements;
   st.form={t:E.t?E.t.value:'',who:E.who?E.who.value:undefined,due:E.due?E.due.value:undefined,doc:E.doc?E.doc.checked:undefined,wa:E.wa?E.wa.checked:undefined};}
 function sbaReopen(ret){const [w,a,b]=String(ret||'').split('|');if(w==='ap')apDialog(a,'back',0,{keep:true});else if(w==='tr')trOpen(a,b,'back',{keep:true});else if(w==='sd')trSendForm(a,{keep:true});}
-async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset();o=o||{};const d=D.documents.find(x=>x.id===id);const f=fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
+async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset();o=o||{};try{OPENF.t=0;}catch(_){}const d=D.documents.find(x=>x.id===id);const f=fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
   if(!d||!f){toast('Upload a PDF or image print of this drawing to mark it up — DWG files cannot be drawn on in a phone or browser.');return;}
-  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false});
+  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null});
   if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';
   const back=!ret&&mkCanBack(d);
   document.getElementById('layer').innerHTML=`<div class="mk" role="dialog" aria-label="Mark up drawing">
-   <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="${ret?'Back to the form':'Close'}">${ico(ret?'chevron-left':'x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>${ret?'':`<button type="button" class="btn sm mk-pen on" data-mkpen aria-pressed="true" aria-label="Markup tools on — tap to hide them (marks save by themselves)" title="Hide the tools — marks save by themselves">${ico('pencil')}</button>`}
+   <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="${ret?'Back to the form':'Close'}">${ico(ret?'chevron-left':'x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>${ret?'':`<button type="button" class="btn sm mk-pen on" data-mkpen aria-pressed="true" title="Finished marking — your marks save by themselves">${ico('check')}<span>Done</span></button>`}
     <span class="mk-pg" hidden><button type="button" class="btn sm ghost" data-mkpg="-1" aria-label="Previous page">${ico('chevron-left')}</button><span id="mkPg">1/1</span><button type="button" class="btn sm ghost" data-mkpg="1" aria-label="Next page">${ico('chevron-right')}</button></span>
     <button type="button" class="btn sm ghost" data-mkz="-1" aria-label="Zoom out">${ico('zoom-out')}</button><button type="button" class="btn sm ghost mk-zl" data-mkz="0" aria-label="Fit the drawing" title="Fit (pinch in quickly)">100%</button><button type="button" class="btn sm ghost" data-mkz="1" aria-label="Zoom in">${ico('zoom-in')}</button><button type="button" class="btn sm ghost" data-mkturn aria-label="Turn the drawing a quarter turn" title="Turn the drawing 90°">${ico('rotate-cw')}</button></div>
    <div class="mk-mid"><div class="mk-side" aria-label="Brush">
@@ -194,10 +196,10 @@ async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset(
     <span class="mk-sep"></span>${[1,2,3,5].map(s=>`<button type="button" class="btn sm mk-sz" data-mksz="${s}" aria-label="Line ${s}"><i style="height:${s+1}px"></i></button>`).join('')}
     <span class="mk-sep"></span><button type="button" class="btn sm" data-mkundo aria-label="Undo" title="Undo (Ctrl+Z)">${ico('undo-2')}</button><button type="button" class="btn sm" data-mkredo aria-label="Redo" title="Redo (Ctrl+Y)">${ico('redo-2')}</button>
     <button type="button" class="btn sm" data-mkedit aria-label="Edit text" title="Edit the selected text" hidden>${ico('type')}</button><button type="button" class="btn sm" data-mkdup aria-label="Copy the selected marks" title="Copy (duplicate) the selected marks" hidden>${ico('copy-plus')}</button><button type="button" class="btn sm warn" data-mkdel aria-label="Delete the selected mark" title="Delete the selected mark" hidden>${ico('trash-2')}</button>
-    <button type="button" class="btn sm ghost" data-mkclear>Clear</button>${ret?'':`<label class="mk-svm" title="Where your marks are saved"><span class="code">Save:</span><select id="mkSaveMode" aria-label="Save the marks as"><option value="copy">a copy</option><option value="same">on the same file</option></select></label>`}</div>
-   <form class="mk-foot" id="mkForm"><textarea name="t" rows="1" maxlength="1500" placeholder="${back?'Comment / what needs to change (optional)':'Comment (optional)'}" aria-label="Comment"></textarea>
+    <button type="button" class="btn sm ghost" data-mkclear>Clear</button></div>
+   <form class="mk-foot" id="mkForm">${ret?'':`<label class="mk-svm" title="Where your marks are saved"><span class="code">Save as</span><select id="mkSaveMode" aria-label="Save the marks as"><option value="copy">Copy</option><option value="same">Same file</option></select></label>`}<textarea name="t" rows="1" maxlength="1500" placeholder="${back?'Comment / what needs to change (optional)':'Comment (optional)'}" aria-label="Comment"></textarea>
     ${ret?`<button class="btn pri" name="go" value="att">${ico('paperclip')}<span>Attach & go back</span></button>`
-      :`<button class="btn ${back?'':'pri'}" name="go" value="save">${ico('save')}<span>Save</span></button><button class="btn" name="go" value="share">${ico('share-2')}<span>Share</span></button>${back?`<button class="btn warn" name="go" value="back">${ico('corner-up-left')}<span>Save & send back</span></button>`:''}`}</form></div>`;
+      :`<button class="btn ${back?'':'pri'}" name="go" value="save" aria-label="Save" title="Save">${ico('save')}<span>Save</span></button><button class="btn" name="go" value="share" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>${back?`<button class="btn warn" name="go" value="back" aria-label="Save and send back" title="Save & send back">${ico('corner-up-left')}<span>Save & send back</span></button>`:''}`}</form></div>`;
   mkTools();
   try{const r=await bmBlob(f.id);const blob=await r.blob();
     if(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name)){await loadPdfJs();MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;MK.pages=MK.pdf.numPages;await mkPage(Math.max(1,Math.min(MK.pages,o.page||1)));}
@@ -206,7 +208,9 @@ async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset(
 function mkImage(blob){return new Promise((ok,no)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,3000/Math.max(im.width,im.height));MK.imgSmall=k<1;c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c);};im.onerror=()=>no(new Error('not a picture'));im.src=u;});}
 async function mkPage(n){if(!MK.pdf)return;if(MK.img&&mkDirty()&&mkCanAuto()){if(!(await mkAuto()))return;}
   if(MK.img&&!MK.ret&&!mkDirty()){MK.shapes=[];}
-  if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast('Marks on this page are not saved — Save first, or tap again to leave them');return;}mkWrClose();mkCalClose();MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;MK.ms=[];MK.xf=null;MK.rot=0;MK.autoRv=null;MK.saved='[]';
+  if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast('Marks on this page are not saved — Save first, or tap again to leave them');return;}const keepRv=MK.copyCur&&MK.autoRv&&MK.autoRv.img&&MK.autoRv.img.id===MK.copyCur.id?MK.autoRv:null;   // one marked-up copy for all pages of this sitting
+  mkWrClose();mkCalClose();MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;MK.ms=[];MK.xf=null;MK.rot=0;MK.autoRv=null;MK.saved='[]';
+  if(keepRv){MK.autoRv=keepRv;MK.copyBase=MK.copyCur;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(MK.copyCur.id)).blob()).arrayBuffer())}).promise;}catch(_){}}
   if(MK.sameCur){const nf=(((D.documents||[]).find(x=>x.id===MK.doc.id)||MK.doc).files||[]).find(f=>f.id===MK.sameCur);if(nf){MK.sameBase=nf;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(nf.id)).blob()).arrayBuffer())}).promise;}catch(_){}}MK.sameCur=null;}mkCalLoad();mkHB();   // marks already written into the file show on every page
   const pg=await MK.pdf.getPage(MK.page),v0=pg.getViewport({scale:1}),k=Math.min(4,2600/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
   const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
@@ -242,6 +246,19 @@ function mkTurn(){if(!MK.img)return;if(MK.wr)mkWrOk();mkCalClose();if(MK.xf)mkXf
 async function loadPdfLib(){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',()=>window.PDFLib);}
 function mkRotCanvas(src,deg){deg=((deg%360)+360)%360;if(!deg)return src;const c=document.createElement('canvas'),q=deg===90||deg===270;c.width=q?src.height:src.width;c.height=q?src.width:src.height;const x=c.getContext('2d');
   x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(src,-src.width/2,-src.height/2);return c;}
+function mkCopyName(d,ext,prev){const L=(d.rv||[]).filter(x=>x.k==='mark'&&(!prev||String(x.at)!==String(prev.at)));const n=Math.max(L.length,...L.map(x=>+((/ - MK(\d+)/.exec((x.img&&x.img.name)||'')||[])[1]||0)))+1;
+  return `${String(d.dkey||d.title||'Drawing').replace(/[\\\/:*?"<>|]/g,'-')}${d.rev?' '+String(d.rev).replace(/[\\\/:*?"<>|]/g,'-'):''} - MK${n} (${fd(today())})${MK.pages>1&&ext==='jpg'?' p'+MK.page:''}.${ext}`;}
+async function mkSaveCopyPdf(d,auto){const base=MK.copyBase||MK.file,prev=MK.autoRv,snap=JSON.stringify(MK.shapes);
+  const ov=document.createElement('canvas');ov.width=MK.img.width;ov.height=MK.img.height;const ox=ov.getContext('2d');MK.shapes.forEach(s=>mkShape(ox,s));
+  toast(auto?'Saving your marks…':'Saving the marked-up copy…');await loadPdfLib();const src=await (await bmBlob(base.id)).arrayBuffer();const doc=await PDFLib.PDFDocument.load(src,{ignoreEncryption:true});const pg=doc.getPage(MK.page-1);
+  const tot=((pg.getRotation().angle||0)+(MK.rot||0)*90)%360,un=mkRotCanvas(ov,360-tot);const png=await new Promise(ok=>un.toBlob(ok,'image/png'));const im=await doc.embedPng(await png.arrayBuffer());
+  const cb=pg.getCropBox();pg.drawImage(im,{x:cb.x,y:cb.y,width:cb.width,height:cb.height});const blob=new Blob([await doc.save()],{type:'application/pdf'});
+  d=(D.documents||[]).find(x=>x.id===d.id)||d;const name=mkCopyName(d,'pdf',prev);
+  const r=await A.upload(new File([blob],name,{type:'application/pdf'}),{type:'application/pdf'});const img={id:r.id,name,type:'application/pdf'};
+  const ent={k:'mark',by:ME.id,at:Date.now(),t:'',img,st:apStage(d)},rv=[...(d.rv||[]).filter(x=>!prev||String(x.at)!==String(prev.at)),ent];
+  const ok=await write(()=>db.doc('documents/'+d.id).update(prev?{rv,rvDel:[String(prev.at)]}:{rv}),auto?null:'Marked-up copy saved');if(!ok)return false;
+  const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec)rec.rv=rv;d.rv=rv;if(MK.doc&&MK.doc.id===d.id)MK.doc.rv=rv;BMF.name[img.id]=name;
+  MK.autoRv=ent;MK.copyCur=img;MK.saved=snap;if(auto)toastAct('Marks saved — '+name,'Undo',()=>mkUndoSave(d.id,ent,prev));return ent;}
 async function mkSaveSame(d,auto){const base=MK.sameBase||MK.file,cur=MK.sameCur?((d.files||[]).find(f=>f.id===MK.sameCur)||null):base,snap=JSON.stringify(MK.shapes);
   const ov=document.createElement('canvas');ov.width=MK.img.width;ov.height=MK.img.height;const ox=ov.getContext('2d');MK.shapes.forEach(s=>mkShape(ox,s));
   let blob,type=base.type||fileType(base.name);toast(auto?'Saving your marks into the drawing…':'Saving into the drawing…');
@@ -269,7 +286,7 @@ async function mkPen(on){const m=document.querySelector('.mk');if(!m||MK.ret||MK
     if(MK.fv){MK.shapes=[];mkLeave();return;}   // opened from the file viewer: back to it
     MK.view=true;MK.tool0=MK.tool;MK.tool='hand';MK.sel=-1;}
   else{MK.view=false;MK.tool=MK.tool0&&MK.tool0!=='hand'?MK.tool0:'pen';}
-  m.classList.toggle('mk-view',MK.view);const b=document.querySelector('[data-mkpen]');if(b){b.classList.toggle('on',!MK.view);b.setAttribute('aria-pressed',MK.view?'false':'true');b.setAttribute('aria-label',MK.view?'Markup tools off — tap to mark up':'Markup tools on — tap to hide them (marks save by themselves)');}
+  m.classList.toggle('mk-view',MK.view);const b=document.querySelector('[data-mkpen]');if(b){b.classList.toggle('on',!MK.view);b.setAttribute('aria-pressed',MK.view?'false':'true');b.innerHTML=MK.view?`${ico('pencil')}<span>Mark up</span>`:`${ico('check')}<span>Done</span>`;b.title=MK.view?'Show the markup tools':'Finished marking — your marks save by themselves';}
   mkTools();mkDraw();}
 function mkDel(){const idx=mkSelIdx();if(!idx.length)return;mkPush();MK.shapes=MK.shapes.filter((_,i)=>!idx.includes(i));MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
 function mkQsArm(p){if(MK.qsP&&Math.hypot(p[0]-MK.qsP[0],p[1]-MK.qsP[1])<2*mkU())return;MK.qsP=p;clearTimeout(MK.qsT);const d=MK.draw;if(!d||d.qs||!(d.t==='pen'||d.t==='hl')||d.p.length<4)return;
@@ -287,7 +304,8 @@ function mkGestStart(){if(MK.xf&&MK.xf.pt==='touch'){MK.shapes=JSON.parse(MK.xf.
   if(MK.drag){if(MK.drag.moved)MK.shapes=JSON.parse(MK.drag.snap);MK.drag=null;mkDraw();}}
 function mkRecent(c){if(!c||MK_COLORS.includes(c))return;MK.recent=[c,...MK.recent.filter(x=>x!==c)].slice(0,4);const r=document.getElementById('mkRecent');if(r)r.innerHTML=MK.recent.map(x=>`<button type="button" class="mk-col" data-mkcol="${esc(x)}" style="background:${esc(x)}" aria-label="Colour ${esc(x)}"></button>`).join('');}
 async function mkAuto(){if(MK.wr)mkWrOk();if(!mkDirty())return true;if(!mkCanAuto())return false;const cv=document.getElementById('mkCv');if(!cv||MK.saving)return false;
-  MK.saving=true;const sel=MK.sel,ms=MK.ms;MK.sel=-1;MK.ms=[];mkDraw();try{if(!MK.shapes.length)return await mkUnsave();if(MK.saveMode==='same'&&mkSameOk()&&!MK.autoRv){if(await mkSaveSame(MK.doc,true))return true;if(MK.sameCur)return false;toast('Could not save into the drawing — saving a marked-up copy instead');}return await mkSave2(MK.doc,cv,'auto','');}
+  MK.saving=true;const sel=MK.sel,ms=MK.ms;MK.sel=-1;MK.ms=[];mkDraw();try{if(!MK.shapes.length)return await mkUnsave();if(MK.saveMode==='same'&&mkSameOk()&&!MK.autoRv){if(await mkSaveSame(MK.doc,true))return true;if(MK.sameCur)return false;toast('Could not save into the drawing — saving a marked-up copy instead');}
+  if(MK.pdf&&!MK.ret&&!MK.sameCur)return !!(await mkSaveCopyPdf(MK.doc,true));return await mkSave2(MK.doc,cv,'auto','');}
   catch(e){toast('Could not save: '+(e.message||e));return false;}finally{MK.saving=false;MK.sel=sel;MK.ms=ms;mkDraw();}}
 async function mkUnsave(){const d=MK.doc;
   if(MK.sameCur){const base=MK.sameBase||MK.file,files=(d.files||[]).map(f=>f.id===MK.sameCur?base:f),fp=(d.fprev||[]).filter((x,i,a)=>!(i===a.length-1&&x.id===MK.fpAdd));const ok=await write(()=>db.doc('documents/'+d.id).update({files,fprev:fp}),null);   // every mark taken off: the drawing file goes back as it was
@@ -300,6 +318,10 @@ async function mkSave(go,txt){const d=MK.doc,cv=document.getElementById('mkCv');
   if(go==='share'&&!txt&&MK.saveMode==='same'&&mkSameOk()&&!MK.autoRv&&(MK.shapes.length||MK.sameCur)){if(!A){toast('Saving needs Contributor access.');return;}MK.saving=true;MK.sel=-1;MK.ms=[];mkDraw();let ok=true;   // share the drawing with the marks written in, no extra copy
     try{if(mkDirty())ok=await mkSaveSame(d,false);}catch(e){ok=false;toast('Could not save: '+(e.message||e));}finally{MK.saving=false;}if(!ok)return;
     const cf=((D.documents||[]).find(x=>x.id===d.id)||d).files.find(f=>f.id===MK.sameCur);mkGReset();MK.shapes=[];MK.fv=null;mkLeave();if(cf)shareFiles([cf],(d.dkey||d.title||'Drawing')+(d.rev?' '+d.rev:''));return;}
+  if((go==='save'||go==='share')&&!MK.shapes.length&&MK.autoRv&&mkDirty()){MK.saving=true;try{await mkUnsave();}finally{MK.saving=false;}mkGReset();toast('No marks — the marked-up copy was taken off');mkLeave();return;}
+  if((go==='save'||go==='share')&&MK.pdf&&!MK.sameCur&&!(MK.saveMode==='same'&&mkSameOk())&&(MK.shapes.length||MK.autoRv)){if(!A){toast('Saving needs Contributor access.');return;}MK.saving=true;MK.sel=-1;MK.ms=[];mkDraw();let ent=MK.autoRv;
+    try{if(mkDirty()||!ent||txt){ent=await mkSaveCopyPdf(d,false);if(ent&&txt){const dd=(D.documents||[]).find(x=>x.id===d.id)||d;const rv=(dd.rv||[]).map(x=>x===ent||String(x.at)===String(ent.at)?{...x,t:txt}:x);await write(()=>db.doc('documents/'+d.id).update({rv}),null);dd.rv=rv;}}}catch(e){ent=null;toast('Could not save: '+(e.message||e));}finally{MK.saving=false;}
+    if(!ent)return;mkGReset();MK.shapes=[];if(go==='share'){MK.fv=null;mkLeave();shareFiles([ent.img],ent.img.name.replace(/\.pdf$/,''));}else mkLeave();return;}
   if(go==='save'&&!txt&&MK.saveMode==='same'&&mkSameOk()&&MK.shapes.length){if(!A){toast('Saving needs Contributor access.');return;}MK.saving=true;const sel=MK.sel;MK.sel=-1;MK.ms=[];mkDraw();let ok=false;
     try{ok=await mkSaveSame(d,false);}catch(e){toast('Could not save: '+(e.message||e));}finally{MK.saving=false;}if(ok){mkGReset();MK.shapes=[];mkLeave();}else{MK.sel=sel;mkDraw();}return;}
   if(!MK.shapes.length&&!txt){toast('Draw or write something on the drawing first');return;}
@@ -309,7 +331,7 @@ async function mkSave2(d,cv,go,txt){
   const sel=MK.sel;MK.sel=-1;mkDraw();
   const auto=go==='auto',prev=MK.autoRv,snap=JSON.stringify(MK.shapes);
   const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));const n=((d.rv||[]).filter(x=>x.k==='mark'&&(!prev||String(x.at)!==String(prev.at))).length)+1;
-  const name=`${(d.dkey||d.title||'Drawing').replace(/[\\\/:*?"<>|]/g,'-')}${d.rev?' '+d.rev:''} markup ${n}${MK.pages>1?' p'+MK.page:''}.jpg`;
+  const name=mkCopyName(d,'jpg',prev);void n;
   const btns=document.querySelectorAll('#mkForm button');btns.forEach(b=>b.disabled=true);toast(auto?'Saving your marks…':'Saving the marked-up drawing…');
   try{const r=await A.upload(new File([blob],name,{type:'image/jpeg'}),{type:'image/jpeg'});const img={id:r.id,name,type:'image/jpeg'};
     const ent={k:'mark',by:ME.id,at:Date.now(),t:txt,img,st:apStage(d)};
@@ -328,6 +350,7 @@ async function mkSave2(d,cv,go,txt){
 async function mkUndoSave(did,ent,prev){const d=(D.documents||[]).find(x=>x.id===did);if(!d)return;
   const rv=[...(d.rv||[]).filter(x=>String(x.at)!==String(ent.at)),...(prev&&!(d.rv||[]).some(x=>String(x.at)===String(prev.at))?[prev]:[])];
   const ok=await write(()=>db.doc('documents/'+d.id).update({rv,rvDel:[String(ent.at)]}),'Save undone — the marks are not saved');if(!ok)return;d.rv=rv;
+  if(MK.copyCur&&ent.img&&MK.copyCur.id===ent.img.id)MK.copyCur=prev&&prev.img||null;
   if(MK.doc&&MK.doc.id===did&&MK.autoRv&&String(MK.autoRv.at)===String(ent.at)){MK.doc.rv=rv;MK.autoRv=prev||null;MK.saved=prev?'__prev__':'[]';MK.noAuto=true;}   // not saved again by itself until something new is drawn
   if(!document.querySelector('.mk'))render();}
 function mkLeave(){mkGReset();const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
