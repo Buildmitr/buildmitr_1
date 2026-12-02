@@ -1,12 +1,12 @@
-/* bm-build:c143a181689a */
+/* bm-build:a576e5152641 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='c143a181689a';
+const BM_BUILD='a576e5152641';
 const PK=(()=>{
-  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","mkCopyL","mkCopyFiles","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -447,7 +447,7 @@ function localDb(){
   const emit=c=>(ls[c]||[]).forEach(f=>f(snap(c)));
   const docRef=(c,id)=>({get:async()=>{const r=store[c].find(x=>x.id===id);return {id,exists:!!r,data:()=>r?(({id,...rest})=>rest)(r):undefined};},
     set:async o=>{const i=store[c].findIndex(x=>x.id===id);const v={id,...o};if(i>=0)store[c][i]=v;else store[c].push(v);save();emit(c);},
-    update:async o=>{const r=store[c].find(x=>x.id===id);if(!r)throw {code:'invalid_argument'};Object.assign(r,o);save();emit(c);},
+    update:async o=>{const r=store[c].find(x=>x.id===id);if(!r)throw {code:'missing'};Object.assign(r,o);save();emit(c);},
     delete:async()=>{store[c]=store[c].filter(x=>x.id!==id);save();emit(c);}});
   return {
     doc:path=>{const[c,id]=path.split('/');return docRef(c,id);},
@@ -475,6 +475,7 @@ async function write(fn,ok){
   try{await fn();if(ok)toast(ok);return true;}
   catch(e){
     if(e&&e.code==='invalid_argument'){CANW=CANW0=false;toast('You can view but not change data. Ask the admin for Contributor access.');render();}
+    else if(e&&e.code==='missing'){toast('This entry was removed by someone else — nothing was changed.');render();}
     else if(e&&e.code==='quota_exceeded')toast('Storage is full. Remove old entries first.');
     else toast('Could not save. Check your connection and try again.');
     return false;
@@ -567,7 +568,8 @@ const dprItems=r=>{const a=(Array.isArray(r&&r.items)?r.items:[]).filter(x=>x&&(
   [['Civil','civil'],['Electrical','electrical'],['Plumbing','plumbing']].forEach(([t,k])=>{if(r&&r[k]&&String(r[k]).trim())a.push({trade:t,work:String(r[k]),photos:[]});});return a;};
 const dprPlan=r=>{const a=(Array.isArray(r&&r.planItems)?r.planItems:[]).filter(x=>x&&(typeof x.work==='string'||typeof x.work==='number')&&String(x.work).trim()).map(x=>({trade:String(x.trade||'Other'),work:String(x.work)}));
   if(!a.length&&r&&r.plan&&String(r.plan).trim())a.push({trade:'Other',work:String(r.plan)});return a;};
-const dprPhotos=r=>[...dprItems(r).flatMap(x=>x.photos),...(Array.isArray(r&&r.photos)?r.photos:[])];
+const dprPhotos=r=>[...new Set([...dprItems(r).flatMap(x=>x.photos||[]),...(Array.isArray(r&&r.photos)?r.photos:[])])];
+const dprPhotosShow=r=>dprPhotos(r).filter(id=>typeof id==='string'&&!/^pend_/.test(id));
 /* the latest report of this project before the date that has a plan — its plan becomes the starting point of the next report */
 const prevPlan=(pid,date)=>{if(!pid||!date||D.dpr.some(d=>d.project===pid&&d.date===date))return null;
   const p=D.dpr.filter(d=>d.project===pid&&d.date&&String(d.date)<String(date)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];
@@ -737,11 +739,11 @@ function vDashboard(){
     quotes:()=>qtBox(),review:()=>trReviewBox(),flow:()=>wfBox(),
     cal:()=>`${canView('calendar')?`<div class="m-hide">${calBox('dash')}</div>${mCalLink()}`:''}`,
     lists:()=>{const L={dpr:()=>`<div class="box"><div class="box-h">${ico('notebook-pen')}<h2>Latest daily reports</h2>${CANW?`<button class="btn sm pri" data-quick="dprauto">${ico('sparkles')}Build today's report</button>`:''}</div>
-      ${dprs.length?dprs.map(r=>`<div style="padding:12px 16px;border-bottom:1px solid var(--line)"><div class="code">${fd(r.date)} · ${esc(pname(r.project))} · ${esc(nm(r.by))}</div><div style="overflow-wrap:anywhere;white-space:pre-line">${esc(dprWork(r).slice(0,300))}</div>${(r.photos||[]).length?`<div class="thumbs" style="display:flex;gap:4px;margin-top:6px">${r.photos.map((id,i)=>i>3?`<a hidden data-img href="/_blob/${esc(id)}"></a>`:`<a href="/_blob/${esc(id)}" target="_blank" rel="noopener"><img src="/_blob/${esc(id)}" alt="" loading="lazy" style="width:48px;height:48px;border-radius:6px;object-fit:cover"></a>`).join('')}${r.photos.length>4?`<span class="code" style="align-self:center">+${r.photos.length-4}</span>`:''}</div>`:''}</div>`).join(''):`<div class="empty">No daily reports yet.</div>`}</div>`,
+      ${dprs.length?dprs.map(r=>`<div style="padding:12px 16px;border-bottom:1px solid var(--line)"><div class="code">${fd(r.date)} · ${esc(pname(r.project))} · ${esc(nm(r.by))}</div><div style="overflow-wrap:anywhere;white-space:pre-line">${esc(dprWork(r).slice(0,300))}</div>${dprPhotosShow(r).length?`<div class="thumbs" style="display:flex;gap:4px;margin-top:6px">${dprPhotosShow(r).map((id,i)=>i>3?`<a hidden data-img href="/_blob/${esc(id)}"></a>`:`<a href="/_blob/${esc(id)}" target="_blank" rel="noopener"><img src="/_blob/${esc(id)}" alt="" loading="lazy" style="width:48px;height:48px;border-radius:6px;object-fit:cover"></a>`).join('')}${dprPhotosShow(r).length>4?`<span class="code" style="align-self:center">+${dprPhotosShow(r).length-4}</span>`:''}</div>`:''}</div>`).join(''):`<div class="empty">No daily reports yet.</div>`}</div>`,
     issues:()=>`<div class="box"><div class="box-h">${ico('alert-triangle')}<h2>Open issues</h2></div>
-      ${openI.length?`<div class="tbl-wrap"><table><tbody>${openI.slice(0,8).map(i=>`<tr><td><b>${esc(i.title)}</b><div class="code">${esc(pname(i.project))}</div></td><td>${cell(MOD.issues.fields[2],i)}</td><td>${fd(i.due)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No open issues.</div>`}</div>`,
+      ${openI.length?`<div class="tbl-wrap"><table><tbody>${openI.slice(0,8).map(i=>`<tr><td><b>${esc(i.title)}</b><div class="code">${esc(pname(i.project))}</div></td><td>${cell(MOD.issues.fields.find(f=>f.k==='severity')||MOD.issues.fields[2],i)}</td><td>${fd(i.due)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No open issues.</div>`}</div>`,
     tasks:()=>`<div class="box m-hide"><div class="box-h">${ico('list-checks')}<h2>Tasks due soon</h2></div>
-      ${openT.length?`<div class="tbl-wrap"><table><tbody>${openT.sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,8).map(x=>`<tr><td><b>${esc(x.title)}</b><div class="code">${esc(whoTxt(x)||'—')}</div></td><td>${cell(MOD.tasks.fields[5],x)}</td><td style="${x.due&&x.due<t?'color:var(--red-ink)':''}">${fd(x.due)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No open tasks.</div>`}</div>`,
+      ${openT.length?`<div class="tbl-wrap"><table><tbody>${openT.sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,8).map(x=>`<tr><td><b>${esc(x.title)}</b><div class="code">${esc(whoTxt(x)||'—')}</div></td><td>${cell(MOD.tasks.fields.find(f=>f.k==='status')||MOD.tasks.fields[5],x)}</td><td style="${x.due&&x.due<t?'color:var(--red-ink)':''}">${fd(x.due)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No open tasks.</div>`}</div>`,
     req:()=>`<div class="box"><div class="box-h">${ico('arrow-left-right')}<h2>Pending material requests</h2></div>
       ${pend.length?`<div class="tbl-wrap"><table><tbody>${pend.slice(0,8).map(r=>`<tr><td><b>${esc(r.material)}</b><div class="code">${esc(pname(r.project))}</div></td><td class="num">${num(r.qty)} ${esc(r.unit||'')}</td><td>${fd(r.needBy)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No pending requests.</div>`}</div>`};const ks=homeOrder('list',Object.keys(L));return ks.length?`<div class="grid2">${ks.map(k=>L[k]()).join('')}</div>`:'';}};
   return header(label('dashboard'),isAdmin()?`<button type="button" class="btn pri" data-shareupd>${ico('message-circle')}<span>Today's update</span></button>`:'')+(typeof gsBox==='function'?gsBox():'')+`${S.stale?`<div class="note">${ico('wifi-off')}<span>Can't reach the server right now — figures may be out of date.</span></div>`:''}`+homeOrder('sec',Object.keys(SEC)).map(k=>SEC[k]()).join('');
@@ -1173,7 +1175,7 @@ function fieldInput(f,v){
       return `<div id="${id}" class="checks" data-matsup>${SUP_MATS.map(m=>`<label><input type="checkbox" value="${esc(m)}" ${lc.includes(m.toLowerCase())?'checked':''}>${esc(trW(m))}</label>`).join('')}</div>
         <input id="${id}-o" maxlength="300" placeholder="Other materials, separated by commas (e.g. Granite, UPVC windows)" aria-label="Other materials" value="${esc(other.join(', '))}">`;}
     case 'tplmulti':return `<div id="${id}" class="checks">${CHECKLISTS.map(t=>`<label><input type="checkbox" value="${t.id}" ${(v||[]).includes(t.id)?'checked':''}>${esc(t.title.replace(/^Checklist for /,''))}</label>`).join('')}</div>`;
-    case 'task':{const ts=D.tasks.filter(t=>projOK(t.project)&&(S.proj==='all'||t.project===S.proj)).sort((a,b)=>(a.start||'').localeCompare(b.start||''));return sel(ts.map(t=>[t.id,`${S.proj==='all'?(proj(t.project)||{}).prefix+' · ':''}${t.wbs?t.wbs+' ':''}${t.title}`]),v);}
+    case 'task':{const ts=D.tasks.filter(t=>projOK(t.project)&&(S.proj==='all'||t.project===S.proj)).sort((a,b)=>(a.start||'').localeCompare(b.start||''));return sel(ts.map(t=>[t.id,`${S.proj==='all'?(((proj(t.project)||{}).prefix||(proj(t.project)||{}).name||'')+' · '):''}${t.wbs?t.wbs+' ':''}${t.title}`]),v);}
     case 'location':{const L=DRAFT.loc;
       return `<div class="locbox">
         ${S.web?`<div class="loc-tools"><input id="locSearch" placeholder="Search place, area or landmark" aria-label="Search place"><button type="button" class="btn sm" id="locFind">${ico('search')}Find</button><button type="button" class="btn sm" id="locMe">${ico('locate-fixed')}My location</button></div>
@@ -1283,7 +1285,8 @@ async function pupAttach1(job){const t=job.tgt;if(!t||job.state==='gone')return;
     pupPlace(job);job.state='gone';pupForget(job);pupGone(job);try{db&&db.refreshNow&&db.refreshNow();}catch(_){}
     const left=pupPend().length;if(!left)toast(job.tot>1?`All ${job.tot} photos added`:'Photo added');}
   catch(e){if(e&&e.code==='missing'){job.state='gone';pupForget(job);pupGone(job);toast('A photo could not be added — its entry was deleted.');return;}
-    job.atr=(job.atr||0)+1;job.state='done';setTimeout(()=>pupAttach(job),Math.min(60000,5000*job.atr));}}
+    if(e&&(e.code==='denied'||e.code==='bad'||e.code==='no_access')){job.state='gone';pupForget(job);pupGone(job);toast('A photo could not be added: '+(e.message||'not allowed'));return;}   // retrying would never work
+    job.atr=(job.atr||0)+1;job.state='done';if(job.atr===6)toast('A photo is still waiting to be added — it keeps trying while the app is open.');setTimeout(()=>pupAttach(job),Math.min(60000,5000*job.atr));}}
 function pupGone(job){try{job.url&&URL.revokeObjectURL(job.url);}catch(_){}job.url=null;job.file=null;PUP.jobs=PUP.jobs.filter(j=>j!==job);pupBadge();}
 /* waiting photos are kept on the phone (IndexedDB) until they are added to their entry */
 async function pupKeep(job){try{if(!job.file&&!job.id)return;await idbSet('pup:'+job.jid,{jid:job.jid,blob:job.id?null:job.file,type:job.type,name:(job.file&&job.file.name)||job.name||'photo.jpg',tgt:job.tgt,org:job.org,uid:ME&&ME.id,id:job.id||null,at:job.at||(job.at=Date.now())});}catch(_){}}
@@ -1388,9 +1391,9 @@ const whoPicked=(box,name)=>[...(box||document).querySelectorAll(`input[name="${
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='whoPickForm')return;e.preventDefault();
   const ids=String(f.dataset.ids||'').split(',').filter(Boolean),pick=whoPicked(f,'whoc'),mode=ids.length===1?'set':((f.querySelector('input[name="whomode"]:checked')||{}).value||'add');
   if(mode==='add'&&!pick.length){toast('Tick at least one person, or choose Replace to unassign.');return;}
-  const out=ids.map(id=>TS().find(x=>x.id===id)).filter(Boolean).map(x=>[TC(),x.id,{...recOf(x),...whoSet(mode==='add'?[...whoAll(x),...pick]:pick)}]);
+  const out=ids.map(id=>TS().find(x=>x.id===id)).filter(Boolean).map(x=>[TC(),x.id,whoSet(mode==='add'?[...whoAll(x),...pick]:pick)]);   // only who it is given to (other people's recent changes stay)
   const nmL=pick.map(u=>pnm(u)).join(', ');
-  if(await write(()=>dbBatch(out),pick.length?`${out.length>1?out.length+' activities':'Activity'} ${mode==='add'&&out.length>1?'also ':''}assigned to ${nmL}`:`${out.length>1?out.length+' activities':'Activity'} unassigned`)){S.stSel=new Set();document.getElementById('layer').innerHTML='';render();}},true);
+  if(await write(()=>dbMerge(out),pick.length?`${out.length>1?out.length+' activities':'Activity'} ${mode==='add'&&out.length>1?'also ':''}assigned to ${nmL}`:`${out.length>1?out.length+' activities':'Activity'} unassigned`)){S.stSel=new Set();document.getElementById('layer').innerHTML='';render();}},true);
 function vSchedule(){const DS=S.view==='designsched',VK=DS?'designsched':'schedule';try{shpLoad();}catch(_){}
   const wbsKey=w=>String(w||'').split(/[.\-]/).map(x=>String(x).padStart(5,'0')).join('.');
   let ts=TS().filter(t=>inProj(t)&&(t.start||t.due)).map(t=>({...t,s:t.start||t.due,e:t.due||t.start})).sort((a,b)=>(a.wbs&&b.wbs&&a.project===b.project)?wbsKey(a.wbs).localeCompare(wbsKey(b.wbs)):a.s.localeCompare(b.s));
@@ -1710,7 +1713,7 @@ function vClient(){
     const pc=ts.length?Math.round(ts.reduce((s,x)=>s+(x.status==='Completed'?100:+x.progress||0),0)/ts.length):0;
     const now=ts.filter(x=>x.status==='In progress'),next=ts.filter(x=>x.status==='Not started').slice(0,3);
     const dprs=by('dpr').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,4);
-    const photos=dprs.flatMap(d=>(d.photos||[]).map(id=>({id,date:d.date}))).slice(0,8);
+    const photos=dprs.flatMap(d=>dprPhotos(d).filter(id=>typeof id==='string'&&!/^pend_/.test(id)).map(id=>({id,date:d.date}))).slice(0,8);
     const docs=cliDocs(by('documents'));
     const ms=by('milestones');const inv=by('invoices').filter(i=>i.kind==='Tax invoice'||i.kind==='RA bill');
     const cos=by('changes').filter(c=>c.status==='Requested');
@@ -1820,7 +1823,7 @@ function computeAlerts(){
   (D.dtasks||[]).filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&isWho(x,ME.id)).forEach(x=>add('high',`Design task late: ${x.title} (due ${fd(x.due)})`,canView('designsched')?'designsched':'myday',x.project,x.due,x.who));
   D.tasks.filter(x=>x.status!=='Completed'&&n(x.progress)>=100&&gateMissing(x).length).forEach(x=>add('med',`${x.title}: waiting for approved ${gateMissing(x).join(', ')}`,'forms',x.project));
   D.issues.filter(x=>x.status!=='Resolved'&&(x.severity==='High'||(x.due&&x.due<t))).forEach(x=>add('high',`${x.kind||'Issue'}: ${x.title}${x.due&&x.due<t?' — overdue':''}`,'issues',x.project,x.due,x.who));
-  D.leads.filter(l=>l.follow&&l.follow<=t&&!['Won','Lost'].includes(l.stage)).forEach(l=>add('med',`Follow up lead: ${l.name} (${l.phone})`,'leads','',l.follow,l.who));
+  D.leads.filter(l=>l.follow&&l.follow<=t&&!['Won','Lost'].includes(l.stage)).forEach(l=>add('med',`Follow up lead: ${l.name}${l.phone?' ('+l.phone+')':''}`,'leads','',l.follow,l.who));
   stock().filter(s=>s.received>0&&s.store<=s.received*0.1).forEach(s=>add('med',`Low stock: ${s.material} — ${num(s.store)} ${s.unit} left`,'inventory',s.project));
   if(isAdmin())pendingJoins().forEach(r=>A_.push({sev:'high',txt:`Login code sent to a new person: ${r.name||r.email}${r.role?' — '+r.role:''} (${r.email}${r.phone?', '+r.phone:''})`,view:'team'}));
   D.requests.filter(r=>r.status==='Pending').forEach(r=>add('med',`Material request pending: ${r.material} ${num(r.qty)} ${r.unit||''}${r.needBy?` by ${fd(r.needBy)}`:''}`,'requests',r.project,r.needBy));
@@ -1920,7 +1923,7 @@ function nextInvNo(kind){
 
 /* ================= Change history (audit log) ================= */
 function audit(action,col,id,summary){
-  if(S.demo||!db)return;
+  if(S.demo||!db||curRole()==='Client')return;
   try{db.collection('audit').add({at:Date.now(),by:ME.id,action,col,ref:id||'',summary:String(summary||'').slice(0,300)});}catch(_){}
 }
 /* → extras: vAudit */
@@ -2261,7 +2264,7 @@ function raValP(t,k){const po=personOv(t&&t.id);if(po&&po[k])return po[k];return
 function raOverride(role){const o=D.roleaccess.find(x=>x.id===ROLE_KEY(role));return o&&o.v?o.v:null;}
 function raDefaultEdit(role,k){
   if(k==='projects')return ['Architect','Senior architect','Accountant'].includes(role);   // who may add projects (the admin and project manager always can)
-  if(role==='Client')return k==='changes';
+  if(role==='Client')return false;   // a client approves or rejects a change order with its buttons; no add / edit forms
   if(['Architect','Structural engineer','Draftsman','Senior architect'].includes(role))return ['documents','issues','changes','forms','dtasks','designsched','calendar'].includes(k)||(k==='projects'&&['Architect','Senior architect'].includes(role));
   return true;
 }
@@ -2350,7 +2353,7 @@ async function raSetPerson(pid,changes){
   Object.entries(changes).forEach(([k,v])=>{if(k[0]==='$'){if(v===null)delete cur[k];else cur[k]=v;return;}if(v===raVal(t.crole&&croleBase(t.crole)===t.role?t.crole:t.role,k))delete cur[k];else cur[k]=v;});
   const ok=Object.keys(cur).length?await write(()=>db.doc('roleaccess/'+PKEY(pid)).set({person:pid,role:t.role,name:t.name,v:cur,srv:1,by:ME.id,at:Date.now()}),'Access updated for '+(t.name||'this person'))
     :await write(()=>db.doc('roleaccess/'+PKEY(pid)).delete(),(t.name||'This person')+' now follows the '+t.role+' role');
-  if(ok)audit('edited','roleaccess',PKEY(pid),`${t.name}: ${Object.entries(changes).map(([k,v])=>`${label(k)} → ${{h:'hidden',v:'view only',e:'add & edit'}[v]}`).join(', ').slice(0,300)}`);
+  if(ok)audit('edited','roleaccess',PKEY(pid),`${t.name}: ${Object.entries(changes).map(([k,v])=>`${k[0]==='$'?({$money:'Money',$own:'Only own work'}[k]||k):label(k)} → ${k[0]==='$'?(v===null?'standard':v?'on':'off'):({h:'hidden',v:'view only',e:'add & edit'}[v]||'standard')}`).join(', ').slice(0,300)}`);
 }
 /* the standard access (no admin changes): base role defaults; a company role starts from its base role's current access */
 function raStd(role,k){const b=croleBase(role);if(b)return raVal(b,k);const def=ROLE_VIEWS[role];if(def===V_ALL)return 'e';if(!(def||[]).includes(k))return 'h';return raEditable(k)&&raDefaultEdit(role,k)?'e':'v';}
@@ -2412,6 +2415,7 @@ function myChatId(){
   const t=curPerson();if(t)return t.id;
   const r=curRole();
   if(S.viewAs){const x=D.team.find(m=>m.role===r);return x?x.id:'owner';}
+  const me=!S.viewAs&&ME.id?D.team.find(m=>m.account&&m.account===ME.id):null;if(me)return me.id;   // a project manager chats as themselves, not as the admin
   const own=D.team.find(m=>m.role==='Admin'&&m.account&&m.account===ME.id)||D.team.find(m=>m.role==='Admin');
   return own?own.id:'owner';
 }
@@ -2892,7 +2896,7 @@ function gasDb(org,pre){
   const newId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
   /* Saving is instant: a change shows at once and goes into an outbox that is sent in order in the background.
      The outbox is kept on the device, so nothing is lost if the network drops or the app is closed; it is sent when back online. */
-  const OK='bm-c-out:'+org;let out=(()=>{const o=bmGet(OK);return Array.isArray(o)?o:[];})(),flushing=false,resync=false;
+  const OK='bm-c-out:'+org+':'+(((typeof CLOUD!=='undefined'&&CLOUD.user)||{}).id||'');let out=(()=>{let o=bmGet(OK);if(!Array.isArray(o)||!o.length){const o0=bmGet('bm-c-out:'+org);if(Array.isArray(o0)&&o0.length){o=o0;try{localStorage.removeItem('bm-c-out:'+org);}catch(_){}}}return Array.isArray(o)?o:[];})(),flushing=false,resync=false;
   const saveOut=()=>{bmSet(OK,out);pend=out.length;saveChip(out.length?(navigator.onLine===false?'offline':'saving'):'');};
   const opIds=o=>o.a==='putMany'||o.a==='delMany'||o.a==='mergeMany'?o.args.items.map(([c,id])=>c+'|'+id):[o.args.col+'|'+o.args.id];
   const pendingIds=()=>new Set(out.flatMap(opIds));
@@ -2926,40 +2930,41 @@ function gasDb(org,pre){
       try{const j=await gasApi(o.a,o.args);out.shift();saveOut();if(j&&j.failed){resync=true;toast(j.failed+' change'+(j.failed>1?'s':'')+' could not be saved — showing the latest from the server.');}}
       catch(e){if(o.a==='mergeMany'&&/Unknown request/i.test(e.message||'')){out.splice(0,1,...o.args.items.map(([col,id,patch])=>({a:'merge',args:{col,id,patch}})));saveOut();continue;}
         if(e.code==='net'){flushing=false;saveChip('offline');setTimeout(flush,navigator.onLine===false?15000:5000);return;}
+        if(e.code==='auth'){flushing=false;saveChip('offline');return;}   // login expired: kept, sent after signing in again
         out.shift();saveOut();resync=true;
         if(e.code==='denied')deniedToast(e.message);
         else if(e.code!=='auth'&&e.code!=='no_access')toast('A change could not be saved: '+(e.message||'server error'));}}
     flushing=false;saveChip('');pmOff=false;pmFails=0;   // next time, group again
-    if(resync){resync=false;try{const j=await gasApi('load');fill(j.rows);cursor=(j.now||Date.now())-3000;saveCache();COLS.forEach(emit);}catch(_){}}};
+    if(resync){resync=false;try{const j=await gasApi('load');fill(j.rows);cursor=(j.now||Date.now())-15000;saveCache();COLS.forEach(emit);}catch(_){}}};
   const send=(a,args)=>{out.push({a,args});saveOut();setTimeout(flush,0);return Promise.resolve();};
   try{window.addEventListener('online',()=>flush());window.addEventListener('beforeunload',ev=>{if(out.length){ev.preventDefault();ev.returnValue='';}});}catch(_){}
   let shsig=null;   // which projects other companies share with us: when it changes, everything is loaded again
   const poll=async()=>{if(polling||!ready)return;polling=true;
     try{const j=await gasApi('since',{ts:cursor,ph:PPLH});
-      if(j.shsig!==undefined&&shsig!==null&&j.shsig!==shsig){const k=await gasApi('load');fill(k.rows);shsig=k.shsig!==undefined?k.shsig:null;cursor=(k.now||Date.now())-3000;saveCache();COLS.forEach(emit);polling=false;return;}
+      if(j.shsig!==undefined&&shsig!==null&&j.shsig!==shsig){const k=await gasApi('load');fill(k.rows);shsig=k.shsig!==undefined?k.shsig:null;cursor=(k.now||Date.now())-15000;saveCache();COLS.forEach(emit);polling=false;return;}
       if(j.shsig!==undefined)shsig=j.shsig;
       const pi=pendingIds();try{if(window.bmIncoming&&(j.rows||[]).length)window.bmIncoming(j.rows.filter(([c,id])=>!pi.has(c+'|'+id)).map(([c,id,s])=>{const o=(store[c]||[]).find(x=>x.id===id);return [c,id,parse(s),o?o.data:null];}));}catch(_){}
       (j.rows||[]).forEach(([c,id,s])=>{if(COLS.includes(c)&&!pi.has(c+'|'+id))put(c,id,parse(s));});(j.gone||[]).forEach(([c,id])=>{if(!pi.has(c+'|'+id))drop(c,id);});
-      cursor=Math.max(cursor,(j.now||Date.now())-3000);if((j.rows||[]).length||(j.gone||[]).length)saveCache();}catch(_){}
+      cursor=Math.max(cursor,(j.now||Date.now())-15000);if((j.rows||[]).length||(j.gone||[]).length)saveCache();}catch(_){}
     polling=false;};
   const tick=()=>{const hidden=document.visibilityState==='hidden';setTimeout(async()=>{await poll();tick();},hidden?30000:(S.view==='messages'?4000:8000));};
   try{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll();});}catch(_){}
   let cached=pre?null:bmGet(CK);
   setTimeout(()=>{try{pplLoad();if(Object.keys(P).length<2)gasApi('people',{}).catch(()=>{});}catch(_){}},1500);   // names of the company's people (for "added by")
-  if(pre){fill(pre.rows);if(pre.people)try{pplSet(pre.people);}catch(_){}if(pre.shsig!==undefined)shsig=pre.shsig;cursor=(pre.now||Date.now())-3000;ready=true;saveCache();setTimeout(tick,0);}
-  if(out.length)setTimeout(flush,800);       // came with the sign-in request
-  else if(cached&&cached.rows){fill(cached.rows);cursor=cached.cursor||0;ready=true;}                         // last visit's copy: shown at once
-  else if(!pre&&!out.length)idbGet(CK).then(c=>{if(c&&c.rows&&!ready){cached=c;fill(c.rows);cursor=c.cursor||0;ready=true;COLS.forEach(k=>(ls[k]||[]).forEach(f=>f(snap(k))));}}).catch(()=>{});   // a big copy kept in IndexedDB: shown as soon as it is read (unless the server answered first)
+  if(pre){fill(pre.rows);if(pre.people)try{pplSet(pre.people);}catch(_){}if(pre.shsig!==undefined)shsig=pre.shsig;cursor=(pre.now||Date.now())-15000;ready=true;saveCache();setTimeout(tick,0);}
+  if(out.length)setTimeout(flush,800);       // unsent changes: sent first; the saved copy is still shown below
+  if(pre){}else if(cached&&cached.rows){fill(cached.rows);cursor=cached.cursor||0;ready=true;}                         // last visit's copy: shown at once
+  else idbGet(CK).then(c=>{if(c&&c.rows&&!ready){cached=c;fill(c.rows);cursor=c.cursor||0;ready=true;COLS.forEach(k=>(ls[k]||[]).forEach(f=>f(snap(k))));}}).catch(()=>{});   // a big copy kept in IndexedDB: shown as soon as it is read (unless the server answered first)
   (async()=>{if(pre)return;
     for(let k=0;k<3;k++){try{const j=await gasApi('load');
-        fill(j.rows);if(j.shsig!==undefined)shsig=j.shsig;cursor=(j.now||Date.now())-3000;ready=true;saveCache();break;}
+        fill(j.rows);if(j.shsig!==undefined)shsig=j.shsig;cursor=(j.now||Date.now())-15000;ready=true;saveCache();break;}
       catch(e){if(e.code==='auth'||e.code==='no_access'){bmClearCache();if(!cached){lgSet(e.code==='auth'?'email':'loading',e.message);if(e.code==='auth')cloudForget();}return;}
-        if(k===2){if(!cached)lgSet('loading','Could not load your data: '+e.message);else{toast('Showing saved data — could not reach the server.');tick();}return;}await new Promise(r=>setTimeout(r,1500));}}
+        if(k===2){if(!cached&&!ready)lgSet('loading','Could not load your data: '+e.message);else{COLS.forEach(c=>(ls[c]||[]).forEach(f=>f(snap(c))));toast('Showing saved data — could not reach the server.');tick();}return;}await new Promise(r=>setTimeout(r,1500));}}
     COLS.forEach(c=>(ls[c]||[]).forEach(f=>f(snap(c))));tick();})();
   const docRef=(c,id)=>({
     get:async()=>{const r=(store[c]||[]).find(x=>x.id===id);return {id,exists:!!r,data:()=>r?r.data:undefined};},
     set:async o=>{try{NTF.mine[c+'|'+id]=Date.now();}catch(_){}try{const pv=(store[c]||[]).find(x=>x.id===id);actLog(c,id,pv?pv.data:null,o);}catch(_){}put(c,id,o);saveCache();await send('put',{col:c,id,data:o});},
-    update:async o=>{try{NTF.mine[c+'|'+id]=Date.now();}catch(_){}const prev=(store[c]||[]).find(x=>x.id===id);if(!prev)throw {code:'invalid_argument'};try{actLog(c,id,prev.data,{...prev.data,...o});}catch(_){}put(c,id,{...prev.data,...o});saveCache();await send('merge',{col:c,id,patch:o});},
+    update:async o=>{try{NTF.mine[c+'|'+id]=Date.now();}catch(_){}const prev=(store[c]||[]).find(x=>x.id===id);if(!prev)throw {code:'missing'};try{actLog(c,id,prev.data,{...prev.data,...o});}catch(_){}put(c,id,{...prev.data,...o});saveCache();await send('merge',{col:c,id,patch:o});},
     delete:async()=>{drop(c,id);saveCache();await send('del',{col:c,id});}});
   return {
     doc:path=>{const i=path.indexOf('/');return docRef(path.slice(0,i),path.slice(i+1));},
@@ -2967,7 +2972,7 @@ function gasDb(org,pre){
       add:async o=>{const id=newId();await docRef(c,id).set(o);return {id};},
       onSnapshot:next=>{(ls[c]=ls[c]||[]).push(next);if(ready)setTimeout(()=>next(snap(c)),0);return()=>{};}}),
     refreshNow:poll,
-    reloadAll:async()=>{const k=await gasApi('load');fill(k.rows);if(k.shsig!==undefined)shsig=k.shsig;cursor=(k.now||Date.now())-3000;saveCache();COLS.forEach(emit);},
+    reloadAll:async()=>{const k=await gasApi('load');fill(k.rows);if(k.shsig!==undefined)shsig=k.shsig;cursor=(k.now||Date.now())-15000;saveCache();COLS.forEach(emit);},
     /* many entries in one request (e.g. a whole work schedule) */
     batch:async list=>{list.forEach(([c,id,d])=>{try{NTF.mine[c+'|'+id]=Date.now();}catch(_){}try{const pv=(store[c]||[]).find(x=>x.id===id);actLog(c,id,pv?pv.data:null,d);}catch(_){}put(c,id,d);});saveCache();for(let i=0;i<list.length;i+=300)await send('putMany',{items:list.slice(i,i+300)});},
     /* a few fields of many entries (only what changed is sent, so other people's recent changes to those entries are kept) */
@@ -3062,7 +3067,7 @@ function pendingJoins(){const em=new Set(D.team.filter(t=>t.status!=='Removed').
 function joinReqBox(){
   if(!isAdmin())return '';const L=pendingJoins();if(!L.length)return '';
   return `<div class="box"><div class="box-h">${ico('user-plus')}<h2>New account requests</h2><span class="pill p-amber">${L.length}</span></div>
-    ${L.map(r=>`<div class="srow"><span style="flex:1;min-width:180px"><b data-notr>${esc(r.name||'—')}</b><br><span class="code" data-notr>${esc(r.email)}${r.phone?' · '+esc(r.phone):''}</span><br>${r.role?`<span class="pill p-blue">Asked to join as: ${esc(r.role)}</span><br>`:''}<span class="code">Asked ${fd(new Date(r.at||Date.now()).toISOString().slice(0,10))}</span></span>
+    ${L.map(r=>`<div class="srow"><span style="flex:1;min-width:180px"><b data-notr>${esc(r.name||'—')}</b><br><span class="code" data-notr>${esc(r.email)}${r.phone?' · '+esc(r.phone):''}</span><br>${r.role?`<span class="pill p-blue">Asked to join as: ${esc(r.role)}</span><br>`:''}<span class="code">Asked ${fdAt(r.at||Date.now())}</span></span>
       ${r.phone?`<a class="btn sm ghost" href="tel:${esc(String(r.phone).replace(/\s/g,''))}">${ico('phone')}<span>Call</span></a>`:''}
       <button class="btn sm pri" data-jrok="${esc(r.id)}">${ico('check')}<span>Approve & choose role</span></button><button class="btn sm warn" data-jrno="${esc(r.id)}">${ico('x')}<span>Reject</span></button></div>`).join('')}
     <div class="srow"><span class="code">These people created an account from your invite link. Tap <b>Approve & choose role</b>, pick their role and projects and save — they can then sign in with their own password. Reject if you don't know them. Change anyone's role or projects later on this Team page.</span></div></div>`;
@@ -3128,7 +3133,7 @@ const GUESS={bmid:/^(buildmitr|bm) ?id/i,status:/^status/i,notes:/^(notes?|remar
 function loadSheetJS(){if(window.XLSX)return Promise.resolve();return new Promise((ok,bad)=>{const j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';j.onload=ok;j.onerror=bad;document.head.appendChild(j);});}
 function isoDate(v){
   if(v==null||v==='')return '';
-  if(v instanceof Date&&!isNaN(v)){const day=Math.round((v.getTime()-v.getTimezoneOffset()*6e4)/864e5);return new Date(day*864e5).toISOString().slice(0,10);}
+  if(v instanceof Date&&!isNaN(v)){const w=new Date(v.getTime()+3e4);return `${w.getFullYear()}-${String(w.getMonth()+1).padStart(2,'0')}-${String(w.getDate()).padStart(2,'0')}`;}   // the local calendar day (spreadsheet dates can be a few seconds before midnight)
   if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10);}
   let t=String(v).trim().replace(/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*[ ,]*/i,'').replace(/[T ].*$/,m=>/^T/.test(m)?'':m);
   let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
@@ -3199,9 +3204,9 @@ const AI_TOOLS=[
            tasksOpen:ts.filter(x=>x.status!=='Completed').length,tasksLate:ts.filter(x=>x.status!=='Completed'&&x.due&&x.due<t).map(x=>x.title),
            avgProgress:ts.length?Math.round(ts.reduce((s,x)=>s+(x.status==='Completed'?100:+x.progress||0),0)/ts.length):0,
            openIssues:by('issues').filter(x=>x.status!=='Resolved').map(x=>x.title),
-           ...(canMoney()?{received:pay.filter(x=>x.dir==='Received from client').reduce((s,x)=>s+(+x.amount||0),0)}:{}),paidOut:pay.filter(x=>x.dir!=='Received from client').reduce((s,x)=>s+(+x.amount||0),0),
+           ...(canMoney()?{received:pay.filter(x=>x.dir==='Received from client').reduce((s,x)=>s+(+x.amount||0),0),paidOut:pay.filter(x=>x.dir!=='Received from client').reduce((s,x)=>s+(+x.amount||0),0)}:{}),
            ...(canMoney()?{}:{_note:'money hidden for this role'}),invoiceDue:canMoney()&&by('invoices').filter(x=>(x.kind==='Tax invoice'||x.kind==='RA bill')&&x.status!=='Paid').reduce((s,x)=>s+invTotal(x)-(+x.got||0),0),
-           boqValue:by('boq').reduce((s,x)=>s+(+x.qty||0)*(+x.rate||0),0),workersToday:by('attendance').filter(a=>a.date===t&&a.status!=='Absent').length+by('vlabour').filter(v=>v.date===t).reduce((s,v)=>s+(+v.count||0),0),
+           ...(canMoney()?{boqValue:by('boq').reduce((s,x)=>s+(+x.qty||0)*(+x.rate||0),0)}:{}),workersToday:by('attendance').filter(a=>a.date===t&&a.status!=='Absent').length+by('vlabour').filter(v=>v.date===t).reduce((s,v)=>s+(+v.count||0),0),
            lowStock:stock().filter(s=>s.project===p.id&&s.store<=0&&s.received>0).map(s=>s.material),pendingRequests:by('requests').filter(r=>r.status==='Pending').map(r=>`${r.material} ${r.qty} ${r.unit||''}`)};})};}},
   {name:'list_fields',description:'Return the fields of a collection (key, label, type, required, allowed options). Call before create_record if unsure which fields exist.',
    inputSchema:{type:'object',properties:{collection:{type:'string',enum:AI_COLS}},required:['collection']},
@@ -3229,7 +3234,7 @@ const AI_TOOLS=[
      return {saved:true,id,collection:c,record:readable(c,{id,...body})};}},
   {name:'export_data',description:'Prepare a CSV (Excel) export of a collection, or of computed reports inventory/wages/balances, optionally for one project. Shows a Download button to the user; tell them to tap it.',
    inputSchema:{type:'object',properties:{what:{type:'string',enum:[...AI_COLS.filter(c=>c!=='projects'),'inventory','wages','balances']},project:{type:'string'},month:{type:'string',description:'YYYY-MM for wages'}},required:['what']},
-   execute:i=>{const w=String(i.what);const pid=i.project?findByName(PJ(),i.project,'project'):'all';if(i.month)S.month=String(i.month);
+   execute:i=>{const w=String(i.what);const vw={inventory:'inventory',wages:'wages',balances:'balances'}[w]||w;if(!canView(vw)||(['wages','balances','payments','invoices','budget'].includes(w)&&!canMoney()))throw new Error('This person does not have access to that data.');const pid=i.project?findByName(PJ(),i.project,'project'):'all';if(i.month)S.month=String(i.month);
      aiCard(`${ico('download')} Export ready: <b>${esc(w)}</b>${pid!=='all'?' · '+esc(pname(pid)):''}`,`<button class="btn sm pri" data-aiexport="${esc(w)}|${pid}">Download CSV</button>`);return 'Download button shown to the user.';}},
   {name:'open_screen',description:'Open a screen of the app for the user (e.g. dashboard, schedule, wages, balances, invoices, team), optionally switching to one project.',
    inputSchema:{type:'object',properties:{screen:{type:'string',enum:['dashboard','projects','inventory','reports','settings','wages','balances','budgetva','schedule',...Object.keys(MOD)]},project:{type:'string'}},required:['screen']},
@@ -3307,7 +3312,7 @@ async function idbGet(k){try{const d=await idbOpen();return await new Promise(ok
 async function idbSet(k,v){try{const d=await idbOpen();await new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok(true);t.onerror=()=>ok(false);t.onabort=()=>ok(false);});return true;}catch(_){return false;}}
 async function idbClear(prefix){try{const d=await idbOpen();await new Promise(ok=>{const t=d.transaction('kv','readwrite'),st=t.objectStore('kv'),q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;if(!prefix||String(c.key).indexOf(prefix)===0)c.delete();c.continue();};t.oncomplete=()=>ok();t.onerror=()=>ok();t.onabort=()=>ok();});}catch(_){}}
 function bmSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(_){try{localStorage.removeItem(k);}catch(__){}return false;}}
-function bmClearCache(){try{window.__bmNoCache=1;}catch(_){}try{Object.keys(localStorage).filter(k=>k.indexOf('bm-c-')===0).forEach(k=>localStorage.removeItem(k));}catch(_){}try{idbClear('bm-c-');}catch(_){}}
+function bmClearCache(){try{window.__bmNoCache=1;}catch(_){}try{Object.keys(localStorage).filter(k=>k.indexOf('bm-c-')===0&&k.indexOf('bm-c-out:')!==0).forEach(k=>localStorage.removeItem(k));}catch(_){}try{idbClear('bm-c-');}catch(_){}}
 const isSuperAdmin=()=>!!(CLOUD.mem&&CLOUD.mem.super);
 
 /* ---- share sheet: one place for WhatsApp, Telegram, email, SMS, phone share, copy, PDF and text file ---- */
@@ -3784,7 +3789,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset||{};if(!t.clo
 },true);
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset||{};if(S.view!=='planner')return;
   if(t.id==='pl-type'){plSetType(t.value);render();return;}
-  if(t.id==='pl-pid'){PL.pid=t.value;const p=proj(t.value);if(p){if(p.ptype&&PTYPES.includes(p.ptype))plSetType(p.ptype);const est=p.estimate||{};plFromEst(est);if(est.floors&&est.floors.length)PL.floors=est.floors.map(f=>({n:f.n,a:String(f.a)}));if(p.start)PL.start=p.start;}render();return;}
+  if(t.id==='pl-pid'){const p0=proj(t.value);if(p0&&p0.plan&&typeof p0.plan==='object'){plOpen(t.value);return;}PL.pid=t.value;PL.custom=undefined;PL.ed={};const p=proj(t.value);if(p){if(p.ptype&&PTYPES.includes(p.ptype))plSetType(p.ptype);const est=p.estimate||{};plFromEst(est);if(est.floors&&est.floors.length)PL.floors=est.floors.map(f=>({n:f.n,a:String(f.a)}));if(p.start)PL.start=p.start;}render();return;}
   if(t.id==='pl-start'){PL.start=t.value;render();return;}if(t.id==='pl-city'){PL.city=+t.value;render();return;}
   if(t.id==='pl-sun'){PL.sun=t.checked;render();return;}if(t.id==='pl-ms'){PL.ms=t.checked;return;}
   if(t.id==='pl-hol'||d.plf!==undefined||d.plt!==undefined||d.plc!==undefined){render();return;}
@@ -3837,10 +3842,10 @@ const dsSecs=()=>{const l=orgMain().dsSecs;return Array.isArray(l)&&l.length?l:(
 const secOf=t=>{const d=String(t.disc||'');return d==='3D & elevation'?'3D views':(d||'Other');};
 const inr2=x=>'₹'+(+x||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fdLong=s=>s?new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'';
-function inWords(v){v=Math.round(+v||0);if(!v)return 'Zero';
+function inWords(v){if((+v||0)<0)return 'Minus '+inWords(-v);const tot=Math.round((+v||0)*100),ps=tot%100;v=Math.floor(tot/100);if(!v&&!ps)return 'Zero';
   const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
   const two=x=>x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:''),three=x=>(x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');
-  const p=[[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand']];let out=[];for(const [d,nm_] of p){if(v>=d){out.push(three(Math.floor(v/d))+' '+nm_);v%=d;}}if(v)out.push(three(v));return out.join(' ');}
+  const p=[[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand']];let out=[];for(const [d,nm_] of p){if(v>=d){out.push((d===1e7&&v>=1e10?inWords(Math.floor(v/d)):three(Math.floor(v/d)))+' '+nm_);v%=d;}}if(v)out.push(three(v));return (out.join(' ')||'Zero')+(ps?' and '+two(ps)+' Paise':'');}
 function docNextNo(kind){
   const q=docIsQ(kind),y=new Date().getFullYear(),pre=q?'QT':(orgVal('invPrefix')||'INV');
   const same=D.invoices.filter(r=>docIsQ(r.kind)===q&&String(r.no||'').includes(String(y)));
@@ -4268,7 +4273,7 @@ async function stReorder(sibIds,newIds,msg){   // sibIds: rows of one level in t
   document.addEventListener('contextmenu',e=>{if((drag||lp)&&e.target.closest&&e.target.closest('.st-tbl')){e.preventDefault();lpStop();}},true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag)finish(false);});}
 /* copy ticked rows (also as text for Excel), paste them below the last ticked row */
-const stCopyFields=r=>{const {id:_i,comments:_c,log:_l,at:_a,by:_b,calId:_k,calTid:_t,doneFile:_d,mergedInto:_m,mergedAt:_ma,mergedBy:_mb,dk:_dk,plk:_pk,...rest}=r;return rest;};
+const stCopyFields=r=>{const {id:_i,comments:_c,log:_l,at:_a,by:_b,calId:_k,calTid:_t,doneFile:_d,mergedInto:_m,mergedAt:_ma,mergedBy:_mb,dk:_dk,plk:_pk,source:_src,...rest}=r;return rest;};
 /* → planning: stCopy */
 /* → planning: stPaste */
 /* merge ticked rows into the first one: names joined, earliest start, latest finish, everyone assigned, notes and comments kept.
@@ -4322,7 +4327,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
       if(b.dataset.stins){const st=t.due?addD(t.due,1):today();row={project:t.project,wbs:ins.w,title:'New activity',start:st,due:addD(st,4),progress:0,status:'Not started',pred:wbsOf(t),by:ME.id,at:Date.now(),...(t.disc?{disc:t.disc}:{}),...(t.forOrg?{forOrg:t.forOrg}:{})};msg='Row added below — type its name';}
       else{row={...stCopyFields(t),wbs:ins.w,title:(t.title||'Activity')+' (copy)',progress:0,status:'Not started',by:ME.id,at:Date.now()};msg='Row copied below — change what you need';}}
     if(await write(async()=>{await dbMerge(out);await dbBatch([[TC(),id,row]]);},msg)){render();let k=0;const go=()=>{const x=document.querySelector(`.st-tbl [data-st="${id}:title"]`);if(!x){if(++k<40)setTimeout(go,50);return;}x.scrollIntoView({block:'center'});x.focus();try{x.select();}catch(_){}};setTimeout(go,30);}return;}   // the new row shows a moment later
-  if(b.id==='stRenum'){const rows=[...document.querySelectorAll('[data-st$=":wbs"]')].map(x=>x.dataset.st.split(':')[0]);const by={};
+  if(b.id==='stRenum'){const rows=[...new Set([...document.querySelectorAll('[data-st$=":wbs"]')].map(x=>x.dataset.st.split(':')[0]))];const by={};
+    if(S.proj==='all'){toast('Choose one project at the top first — each project is numbered on its own.');return;}
+    if(rows.length!==TS().filter(t=>t.project===S.proj).length){toast('Some activities are hidden by a filter — show all activities, then Renumber.');return;}
     const list=rows.map((id,i)=>{const t=TS().find(x=>x.id===id);by[t.wbs||'']=String(i+1);return [t,String(i+1)];});
     const out=list.map(([t,w])=>[TC(),t.id,{...recOf(t),wbs:w,pred:String(t.pred||'').split(/\s*,\s*/).filter(Boolean).map(p=>by[p]||p).join(', ')}]);
     if(await write(()=>dbBatch(out),`Renumbered 1 to ${out.length}`))render();return;}
@@ -4384,7 +4391,8 @@ function fileIdOf(href){const m=String(href||'').match(/drive\.google\.com\/file
 const appLink=id=>location.origin+location.pathname+'#f='+encodeURIComponent(id);
 /* the pencil in the file viewer: the drawing this file belongs to, if it can be marked up here */
 function fvPenDoc(fid){if(!A||S.demo||!S.ready||(typeof canEditView==='function'&&!canEditView('documents')))return null;
-  return (D.documents||[]).find(d=>d.status!=='Superseded'&&(d.files||[]).some(f=>f.id===fid&&/pdf|^image\/(jpe?g|png|webp)/.test(f.type||fileType(f.name))))||null;}
+  return (D.documents||[]).find(d=>d.status!=='Superseded'&&(d.files||[]).some(f=>f.id===fid&&/pdf|^image\/(jpe?g|png|webp)/.test(f.type||fileType(f.name))))
+    ||(D.documents||[]).find(d=>d.status!=='Superseded'&&mkCopyL(d).some(x=>x.img.id===fid&&/pdf|^image\/(jpe?g|png|webp)/.test(x.img.type||fileType(x.img.name))))||null;}
 function fvPage(){const P=OPENF.pdf,b=document.getElementById('fvBody');if(!P||!b)return 1;const top=b.getBoundingClientRect().top;let best=1,bd=1e9;
   P.pages.forEach((p,i)=>{const c=p&&p.c;if(!c||!c.isConnected)return;const r=c.getBoundingClientRect(),dd=Math.abs(Math.max(r.top,top-r.height/2)-top)+(r.bottom<top?1e6:0);if(dd<bd){bd=dd;best=i+1;}});return best;}
 async function openFile(id,isImg,name,gal){
@@ -4840,7 +4848,9 @@ async function dlUploadTo0(pid,disc,key,files,extra){
   if(big){toast(`${big.name} is over 10 MB — nothing was uploaded. Save it as PDF, zip it, or put it on Drive and add the link.`);return false;}
   for(const file of [...files]){const type=fileType(file.name)||file.type||'application/octet-stream';
     toast(`Uploading ${file.name}…`);try{const r=await A.upload(file,{type});up.push({id:r.id,name:file.name,type});}catch(e){toast(`${file.name}: ${e.message||'upload failed'} — nothing was filed, please try again`);return false;}}
-  if(!up.length)return false;extra=extra||{};
+  if(!up.length)return false;return dlFileTo0(pid,disc,key,up,extra);}
+/* file already-uploaded files as the next revision of a drawing (the current one becomes Superseded) */
+async function dlFileTo0(pid,disc,key,up,extra){extra=extra||{};const prev=dlItems(pid,disc).find(x=>x.k===key);
   const cur=prev&&prev.cur;const revN=prev?prev.all.filter(d=>(d.files||[]).length||d.link).length:0;
   const list=[];
   let nid='';
@@ -4866,7 +4876,6 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;
     openForm(c,null,c==='dtasks'?{project:pid,title:`Prepare ${k}`,disc:['Architecture','3D views','Structure','MEP','Interiors'].includes(disc)?disc:'Architecture',status:'Not started'}:{project:pid,title:`Prepare ${k}`,status:'Not started'});return;}}
   {const b=e.target.closest('[data-dlshare]');if(b){const x=dlItems(S.proj,DL.disc).find(y=>y.k===b.dataset.dlshare);if(x&&x.cur)shareFiles(x.cur.files||[],`${x.k}${x.cur.rev?' '+x.cur.rev:''}`);return;}}
   {const b=e.target.closest('[data-dlshareall]');if(b){const fs=dlItems(S.proj,DL.disc).filter(x=>x.has&&x.cur&&(!DL.grp||x.grp===DL.grp)).flatMap(x=>x.cur.files||[]);if(fs.length)shareFiles(fs,`${DL.grp||DL.disc} ${DL.disc==='3D views'?'views':'drawings'}`);return;}}
-  {const b=e.target.closest('[data-dlok]');if(b){const d=D.documents.find(x=>x.id===b.dataset.dlok);if(d)write(()=>db.doc('documents/'+d.id).update({status:'Approved'}),'Approved').then(()=>render());return;}}
 },true);
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.dlup){const fs=t.files;dlUpload(t.dataset.dlup,fs);t.value='';}},true);
 document.addEventListener('submit',e=>{if(e.target.id!=='dlAdd')return;e.preventDefault();const v=(e.target.elements.t.value||'').trim();if(!v)return;
@@ -5048,7 +5057,9 @@ const apPill=st=>st==='Approved'?'p-green':st==='Pending'?'p-grey':st==='Sent ba
 /* → drawings: apChips */
 /* → drawings: apButtons */
 /* the marked-up copies of a drawing, right under it (newest first) */
-/* → drawings: mkCopyL */
+/* may this person replace or remove this marked-up copy? (the server allows: admin / project manager, or the one who made it, within a day) */
+/* → drawings: mkCopyMine */
+function mkCopyL(d){return ((d&&d.rv)||[]).filter(x=>x.k==='mark'&&x.img&&x.img.id).sort((a,b)=>(b.at||0)-(a.at||0));}
 /* marked-up copies sit in the drawing's own file list, right after the drawing, under their full name (drawing + revision + MK no. + date) */
 /* → drawings: mkCopyFiles */
 /* comments, send-backs and marked-up copies of one drawing */
@@ -5268,7 +5279,7 @@ function mkCalClose(){MK.calLine=null;MK.calNext=false;const w=document.getEleme
 /* turn the whole drawing a quarter turn (marks turn with it) */
 /* → drawings: mkTurn */
 /* save on the same file: the marks are written into the drawing's own file (a PDF stays sharp); the old file stays in Drive and Undo puts it back */
-function mkSameWhy(){const d=MK.doc;if(!d||!MK.file||MK.ret)return 'no';if(REL_ROLES.includes(curRole()))return 'Your role can only save a marked-up copy';
+function mkSameWhy(){const d=MK.doc;if(!d||!MK.file||MK.ret)return 'no';if(MK.reCopy)return 'You are editing a marked-up copy — the marks are saved into the copy';if(REL_ROLES.includes(curRole()))return 'Your role can only save a marked-up copy';
   if(d.status==='Approved'||(d.appr&&(d.appr.s2||d.appr.s3)))return 'This drawing is approved or being approved — mark it as a copy, or upload a new revision';
   if(projShared(d.project)&&d.by!==ME.id&&d.upby!==ME.id)return 'This drawing belongs to the company that shared the project — save a copy';
   if(MK.imgSmall)return 'This picture is very large — saving into it would make it smaller, so a copy is saved';
@@ -5445,6 +5456,7 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-apgo]'))){const [id,st]=b.dataset.apgo.split('|');apDialog(id,'go',+st);return;}
   if((b=e.target.closest('[data-apback]'))){apDialog(b.dataset.apback,'back');return;}
   if((b=e.target.closest('[data-mkup]'))){mkOpen(b.dataset.mkup);return;}
+  if((b=e.target.closest('[data-mkre]'))){const [did,fid]=b.dataset.mkre.split('|');mkOpen(did,fid);return;}
   if((b=e.target.closest('[data-fvpen]'))){const fid=OPENF.cur,args=OPENF.args,pg=fvPage();mkOpen(b.dataset.fvpen,fid,null,{fv:args,page:pg});return;}
   if((b=e.target.closest('[data-mkpen]'))){mkPen();return;}
   if((b=e.target.closest('[data-mkx]'))){mkClose();return;}
@@ -5835,7 +5847,7 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if(id==='ntBack'){NT.open='';render();return;}
   if(id==='ntNew'){ntForm(null);return;}
   if(id==='ntEdit'){e.preventDefault();e.stopPropagation();ntForm((D.notices||[]).find(x=>x.id===NT.open));return;}
-  if(id==='ntNewVer'){const n=(D.notices||[]).find(x=>x.id===e.target.closest('button').dataset.id);if(n)ntForm({title:n.title,body:n.body,file:n.file,to:n.to,ver:(n.ver||1)+1});return;}
+  if(id==='ntNewVer'){const n=(D.notices||[]).find(x=>x.id===e.target.closest('button').dataset.id);if(n){NT.prevVer=n.id;ntForm({title:n.title,body:n.body,file:n.file,to:n.to,ver:(n.ver||1)+1});}return;}
   if(id==='ntWithdraw'){const nid=e.target.closest('button').dataset.id,n=(D.notices||[]).find(x=>x.id===nid);if(n)write(()=>db.doc('notices/'+nid).update({active:n.active===false}),n.active===false?'Notice re-issued':'Notice withdrawn').then(()=>render());return;}
   if(id==='ntDecl'){const x=document.getElementById('ntDeclBox');x.hidden=!x.hidden;if(!x.hidden)x.querySelector('textarea').focus();return;}
   if(id==='ntPadClear'){const c=document.getElementById('ntPad');c.getContext('2d').clearRect(0,0,c.width,c.height);PAD.ink=false;return;}
@@ -5901,7 +5913,7 @@ async function delRecord(k,id){const r=(D[k]||[]).find(x=>x.id===id);if(!r)retur
 /* → admin: dlCanDel */
 /* → admin: dlDelBtn */
 /* → admin: dlDelete */
-/* → admin: dlMarkDel */
+/* → admin: dlMarkDel */   // the file itself stays in Drive
 document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-dldel]'))){const id=b.dataset.dldel;if(S.confirm!=='dl'+id){S.confirm='dl'+id;b.innerHTML=`${ico('trash-2')}<span>Tap again to delete</span>`;setTimeout(()=>{if(S.confirm==='dl'+id){S.confirm=null;render();}},5000);return;}
     S.confirm=null;dlDelete(id);return;}
@@ -5984,7 +5996,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 {const _ca=computeAlerts;computeAlerts=function(){const a=_ca.apply(this,arguments);try{const bl=myNPrefs().bell;if(!bl||bl==='all'||!Array.isArray(a))return a;return a.filter(x=>x.sev==='high'||(bl==='mine'&&((x.who&&x.who===ME.id)||/^Assign someone/.test(x.txt||''))));}catch(_){return a;}};}
 /* ---- Team (admin): invite code and sign out everywhere ---- */
 function teamAuthBtns(r){if(!S.cloud||S.demo||WT.srv!==true||!isAdmin()||!CANW||!r.email||r.account===ME.id||r.role==='Admin'&&!ME.isOwner)return '';
-  return `${r.account&&isAdmin()?`<button class="btn sm ghost" data-tdev="${esc(r.id)}" title="Devices and sign-ins">${ico('monitor')}</button>`:''}${r.account?`<button class="btn sm ghost" data-tout="${esc(r.id)}" title="Sign out of all devices">${ico('log-out')}</button>`:''}`;}
+  return `${r.account&&isAdmin()?`<button class="btn sm ghost" data-tdev="${esc(r.id)}" title="Devices and sign-ins">${ico('monitor')}</button>`:''}${r.account?`<button class="btn sm ghost" data-tout="${esc(r.id)}" title="Sign out of all devices">${ico('log-out')}</button>`:`<button class="btn sm ghost" data-tinv="${esc(r.id)}" title="Invite code — for someone who cannot get the email code">${ico('key-round')}</button>`}`;}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-tdev]');if(!b)return;e.preventDefault();const r=D.team.find(x=>x.id===b.dataset.tdev);if(!r)return;let j;
   try{j=await gasApi('devicesOf',{email:r.email});}catch(x){toast(x.message);return;}
   const f=t=>t?new Date(+t).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'—';
@@ -6144,10 +6156,10 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
   if(t.dataset.dssect){DSG.sect[t.dataset.dssect]=t.checked;dsDraw();}});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#dsGen,#dsSave');if(!b)return;
   if(b.id==='dsGen'){dsOpen();return;}
-  const rows=dsBuild(),pid=DSG.pid,old=D.dtasks.filter(t=>t.project===pid),now=Date.now(),list=[],used=new Set();
+  const rows=dsBuild(),pid=DSG.pid,old=D.dtasks.filter(t=>t.project===pid&&(t.dk||/^BuildMitr design schedule/.test(t.source||''))),now=Date.now(),list=[],used=new Set();   // only tasks this generator made — hand-made tasks are never changed or removed
   const nid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
   const started=t=>(t.status&&t.status!=='Not started')||(+t.progress||0)>0;
-  rows.forEach(r=>{const ex=old.find(t=>!used.has(t.id)&&(t.dk===r.key||t.title===r.title));const rec={project:pid,dk:r.key,wbs:r.wbs,title:r.title,disc:r.disc,start:r.start,due:r.due,pred:r.pred,source:'BuildMitr design schedule ('+DSG.type+')'};
+  rows.forEach(r=>{const ex=old.find(t=>!used.has(t.id)&&t.dk===r.key)||old.find(t=>!used.has(t.id)&&!t.dk&&t.title===r.title);const rec={project:pid,dk:r.key,wbs:r.wbs,title:r.title,disc:r.disc,start:r.start,due:r.due,pred:r.pred,source:'BuildMitr design schedule ('+DSG.type+')'};
     if(ex){used.add(ex.id);const done=ex.status==='Completed';list.push(['dtasks',ex.id,{...recOf(ex),...rec,...(done?{start:ex.start,due:ex.due}:{}),upd:now}]);}
     else list.push(['dtasks',nid(),{...rec,progress:0,status:'Not started',by:ME.id,at:now}]);});
   const del=old.filter(t=>!used.has(t.id)&&!started(t));
@@ -7188,7 +7200,7 @@ function qtBox(){const cols=qtCols();if(!S.ready||!cols.length||curRole()==='Cli
     </div></form></div>`;}
 document.addEventListener('change',async e=>{const t=e.target;if(!t.dataset||!t.dataset.qtchk)return;const [c,id,i]=t.dataset.qtchk.split('|'),x=(D[c]||[]).find(r=>r.id===id);if(!x)return;
   const chk=(x.chk||[]).map((k,j)=>j===+i?{...k,done:t.checked}:k),dn=chk.filter(k=>k.done).length,pr=Math.round(dn/chk.length*100);
-  await write(()=>db.doc(c+'/'+id).update({chk,progress:pr,...(pr===100?{status:'Completed'}:x.status==='Not started'?{status:'In progress'}:{})}),pr===100?'All done ✓':null);render();});
+  await write(()=>db.doc(c+'/'+id).update({chk,progress:pr,...(pr===100?{status:'Completed'}:(x.status==='Not started'||x.status==='Completed')?{status:'In progress'}:{})}),pr===100?'All done ✓':null);render();});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#qtMore');if(!b)return;QT.more=!QT.more;const m=document.querySelector('.qt-more');if(m)m.hidden=!QT.more;b.textContent=QT.more?'Less':'More';b.setAttribute('aria-expanded',QT.more);});
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='qtForm')return;e.preventDefault();
   const g=k=>(f.elements[k]?String(f.elements[k].value||'').trim():''),cols=qtCols();
@@ -7327,9 +7339,9 @@ document.addEventListener('submit',async e=>{const f=e.target;
 document.addEventListener('change',e=>{if(e.target.id==='stdPj')stdPjDisc();});
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='stdPjForm')return;e.preventDefault();const x=(D.stdlib||[]).find(r=>r.id===f.dataset.id);if(!x)return;
   const pid=f.elements.pid.value,disc=f.elements.disc.value,key=f.elements.key.value.trim()||x.title;
-  const id=`d${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}`;
-  const ok=await write(()=>db.doc('documents/'+id).set({project:pid,disc,dkey:key,title:key,cat:dlCat(disc),rev:x.rev||'R0',status:'For checking',files:x.files||[],std:x.id,fu:1,at:Date.now(),by:ME.id,appr:{s1:{by:ME.id,at:Date.now()}},rv:[]}),`Copied to ${pname(pid)} — ${disc}`);
-  if(ok)closeLayer();});
+  if(!(x.files||[]).length){toast('This library item has no file to copy.');return;}
+  const ok=await dlFileTo0(pid,disc,key,x.files,{std:x.id});   // like an upload: the next revision, the earlier one superseded
+  if(ok){toast(`Copied to ${pname(pid)} — ${disc} (${ok.rev})`);closeLayer();}});
 
 /* Settings: calendar work → tasks on/off, and removing the tasks it already made */
 function ctBox(){const on=calTasksOn(),all=[...(D.tasks||[]).map(t=>['tasks',t]),...(D.dtasks||[]).map(t=>['dtasks',t])].filter(([,t])=>t.calId);
@@ -7378,7 +7390,7 @@ async function trTick(c,id,on,box){const t=trRec(c,id);if(!t)return;const now=Da
     if(!ok&&box)box.checked=true;}
   render();}
 document.addEventListener('change',e=>{const i=e.target;if(i&&i.dataset&&i.dataset.trtick){const [c,id]=i.dataset.trtick.split('|');trTick(c,id,i.checked,i);}},true);
-const trGate=(c,t,st)=>t&&st===TR_DONE(c)&&t.status!==st&&t.who===ME.id&&!actBoss()&&trNeeds(t)?'For review':st;
+const trGate=(c,t,st)=>t&&st===TR_DONE(c)&&t.status!==st&&isWho(t,ME.id)&&!actBoss()&&trNeeds(t)?'For review':st;
 const trRel=()=>['Client','Site engineer','Supervisor'].includes(curRole());
 const trWhen=at=>{if(!at)return '';const d=new Date(at);return fd(new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10))+' '+d.toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'});};
 const trPill=s=>s==='For review'?'p-amber':s==='Changes requested'?'p-red':s==='Completed'||s==='Resolved'?'p-green':'p-grey';
@@ -7436,7 +7448,7 @@ function trOpen(c,id,mode,o){const t=trRec(c,id);if(!t){toast('This task is no l
     <label>What needs to change (required)<textarea name="t" rows="3" required maxlength="1500" placeholder="e.g. Staircase width 1.2 m, dimension the toilet, update the door schedule"></textarea></label>
     ${sbaBox(sk,doc,'tr|'+c+'|'+id,CANW&&canEditView('documents'))}
     <div class="e2form" style="padding:0"><label>Give it to<select name="who">${ppl.map(p=>`<option value="${esc(p.account)}" ${p.account===t.who?'selected':''}>${esc(p.name)}${p.account===t.who?' (did this)':''}</option>`).join('')}</select></label>
-    <label>New due date<input type="date" name="due" value="${esc(t.due&&t.due>=today()?t.due:new Date(Date.now()+2*864e5).toISOString().slice(0,10))}"></label></div>
+    <label>New due date<input type="date" name="due" value="${esc(t.due&&t.due>=today()?t.due:isoD(new Date(Date.now()+2*864e5)))}"></label></div>
     ${doc&&CANW&&canEditView('documents')&&doc.status!=='Sent back'&&apCan(Math.min(Math.max(apStage(doc),1)+1,3),doc.project)?`<label class="pl-chk"><input type="checkbox" name="doc" checked> Also mark the drawing <b>${esc(doc.dkey||doc.title)}${doc.rev?' '+esc(doc.rev):''}</b> as “Sent back” in the library</label>`:''}
     <div class="srow" style="padding:0;border:0"><button class="btn warn">${ico('corner-up-left')}<span>${done?'Reopen & send':'Send back'}</span></button><button type="button" class="btn ghost" data-tropen="${c}|${esc(id)}">Cancel</button></div></form>`;
   const noteF=`<form id="trNoteForm" class="tr-f" data-c="${c}" data-id="${esc(id)}"><label>Comment${wk?' / question':''}<textarea name="t" rows="2" maxlength="1500" placeholder="${wk?'e.g. Done the plan, need the door sizes':'e.g. Also check the lintel levels'}"></textarea></label>
@@ -7515,7 +7527,7 @@ function trSendForm(docId,o){const d=(D.documents||[]).find(x=>x.id===docId);if(
     <label>Person<select name="who" required><option value="">Choose…</option>${ppl.map(p=>`<option value="${esc(p.account)}" ${p.account===def?'selected':''}>${esc(p.name)} — ${esc(p.role||'')}</option>`).join('')}</select></label>
     <label>What to do (required)<textarea name="t" rows="3" required maxlength="1500">${esc(`Please update ${key} as per the attached corrections and upload the new revision.`)}</textarea></label>
     ${sbaBox('sd_'+docId,d,'sd|'+docId,CANW&&canEditView('documents'))}
-    <label>Due date<input type="date" name="due" value="${new Date(Date.now()+2*864e5).toISOString().slice(0,10)}"></label>
+    <label>Due date<input type="date" name="due" value="${isoD(new Date(Date.now()+2*864e5))}"></label>
     <div class="code" id="trSendHow">${last?`Reopens the task “${esc(last[1].title)}” (${esc(last[1].status||'')}, with ${esc(pnm(last[1].who))})${trIsDone(last[0],last[1])?` if you pick ${esc(pnm(last[1].who))}; anyone else gets a new task`:' — for whoever you pick'}.`:'A new task is made for this drawing.'} They see it in My day, the bell and as a notification, and finish it with <b>Upload corrected file</b> — it becomes the next revision.</div>
     <div class="srow" style="padding:0;border:0"><button class="btn pri">${ico('send')}<span>Send</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div></div>`;sbaRestore('sd_'+docId);}
 async function trSend(f){const d=(D.documents||[]).find(x=>x.id===f.dataset.doc);if(!d)return;const key=d.dkey||d.title,who=f.elements.who.value,txt=f.elements.t.value.trim(),due=f.elements.due.value;
@@ -7528,7 +7540,7 @@ async function trSend(f){const d=(D.documents||[]).find(x=>x.id===f.dataset.doc)
   else{const c=['dtasks','tasks'].find(k=>CANW0&&canEditView(k));if(!c){toast('You cannot give tasks. Ask the admin.');btn.disabled=false;return;}
     const id=(crypto.randomUUID?crypto.randomUUID():now.toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
     const disc=c==='dtasks'&&MOD.dtasks.fields.find(x=>x.k==='disc').o.includes(d.disc)?d.disc:'';NTF.mine[c+'|'+id]=now;
-    ok=await write(()=>db.doc(c+'/'+id).set({project:d.project,title:`Update ${key}`,...(disc?{disc}:{}),who,by:ME.id,start:today(),...(due?{due}:{}),status:'Changes requested',progress:0,dkey:key,doneDisc:d.disc||'',files:up,notes:txt,log:[ent]}),`Sent to ${pnm(who)} — new task`);}
+    ok=await write(()=>db.doc(c+'/'+id).set({project:d.project,title:`Update ${key}`,...(disc?{disc}:{}),who,by:ME.id,start:today(),...(due?{due}:{}),status:'Changes requested',progress:0,dkey:key,doneDisc:d.disc||'',files:up,notes:txt,log:[ent],at:now}),`Sent to ${pnm(who)} — new task`);}
   if(ok){delete SBA['sd_'+d.id];closeLayer();render();}else btn.disabled=false;}
 /* a line on a library row: who has this drawing now */
 function trLibLine(pid,x){const t=trTasksOf(pid,x.k,x.all.map(d=>d.id)).find(([c,t])=>!trIsDone(c,t));if(!t)return '';
@@ -7783,7 +7795,7 @@ function vSitePay(){const mine=D.payments.filter(p=>p.by===ME.id&&p.src==='site'
   ${Object.keys(byK).length?`<div class="box"><div class="box-h">${ico('bar-chart-3')}<h2>This month by type</h2></div>${Object.entries(byK).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="srow"><span style="flex:1">${esc(k)}</span><b>${inr(v)}</b></div>`).join('')}</div>`:''}
   <div class="box">${mine.length?Object.entries(days).map(([d,xs])=>`<div class="al-g">${esc(d===t?'Today':fd(d))}<span class="code">${inr(sum(xs))}</span></div>${xs.map(p=>`<div class="al-row"><span class="al-ic">${ico((SP_KINDS.find(k=>k[0]===spKindOf(p))||['','receipt'])[1])}</span><div class="al-tx"><div><b>${inr(+p.amount||0)}</b> · ${esc(spKindOf(p))} · ${esc(spTo(p))}</div><div class="code">${esc(pname(p.project))} · ${esc(p.mode||'')}${p.note?' · '+esc(p.note):''}</div>${(p.photos||[]).length?`<div class="thumbs tr-thumbs">${p.photos.slice(0,2).map(id=>`<a href="/_blob/${esc(id)}" target="_blank" rel="noopener"><img src="/_blob/${esc(id)}" alt="Bill" loading="lazy"></a>`).join('')}</div>`:''}</div>${spCan()?`<button type="button" class="btn sm ghost" data-spedit="${esc(p.id)}">Edit</button>`:''}</div>`).join('')}`).join('')
     :`<div class="hero-empty">${ico('wallet')}<h2>No payments entered yet</h2><p>Record every payment made at site — labour wages, contractors, material, transport, machine hire. Add a photo of the bill.</p>${spCan()?`<button type="button" class="btn pri" data-spnew>${ico('plus')}<span>Record payment</span></button>`:''}</div>`}</div>`;}
-function spWhoField(kind,p){const pid=(document.getElementById('spP')||{}).value||(p&&p.project)||'';
+function spWhoField(kind,p,pid0){const pid=(document.getElementById('spP')||{}).value||pid0||(p&&p.project)||'';
   if(kind==='Labour wages'){const ls=D.labour.filter(l=>!pid||!l.project||l.project===pid).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
     return `<label>Paid to (worker)<select name="who"><option value="">Choose worker…</option>${ls.map(l=>`<option value="L:${esc(l.id)}" ${p&&p.lab===l.id?'selected':''}>${esc(l.name)}${l.trade?' · '+esc(l.trade):''}</option>`).join('')}<option value="other" ${p&&!p.lab&&p.party?'selected':''}>Someone else (type name)</option></select></label>`;}
   if(kind==='Other expense'||kind==='Transport'&&!D.vendors.length)return '';
@@ -7797,7 +7809,7 @@ function spForm(id){const p=id?D.payments.find(x=>x.id===id):null;if(id&&(!p||p.
    <form id="spForm" class="pane-b tr-f" data-id="${esc(id||'')}" style="display:grid;gap:12px">
     <div class="e2form" style="padding:0"><label>Project<select name="project" id="spP" required>${pid?'':'<option value="">Choose…</option>'}${ps.map(x=>`<option value="${esc(x.id)}" ${x.id===pid?'selected':''}>${esc(pname(x.id))}</option>`).join('')}</select></label><label>Date<input type="date" name="date" required value="${esc(p?p.date:today())}" max="${today()}"></label></div>
     <div><div class="md-g">What was it for?</div><div class="sp-kinds">${SP_KINDS.map(([k,i])=>`<button type="button" class="sp-k ${SP.kind===k?'on':''}" data-spk="${k}" aria-pressed="${SP.kind===k}">${ico(i)}<span>${k}</span></button>`).join('')}</div></div>
-    <div id="spWho">${SP.kind?spWhoField(SP.kind,p):''}</div>
+    <div id="spWho">${SP.kind?spWhoField(SP.kind,p,pid):''}</div>
     <label id="spOther" style="${showOther||SP.kind==='Other expense'||(SP.kind==='Transport'&&!D.vendors.length)?'':'display:none'}">${SP.kind==='Other expense'?'Paid to / for what':'Name'}<input name="party" maxlength="120" value="${esc(p&&!p.vendor&&!p.lab?p.party||'':'')}" placeholder="e.g. Tea & snacks, Auto charges, Ramesh (helper)"></label>
     <label>Amount (₹)<input name="amount" type="number" inputmode="decimal" min="1" step="any" required class="sp-amt" value="${esc(p?p.amount:'')}" placeholder="0"></label>
     <div><div class="md-g">Paid by</div><div class="sp-modes">${['Cash','UPI','Bank transfer','Cheque'].map(m=>`<button type="button" class="chip ${SP.mode===m?'on':''}" data-spm="${m}" aria-pressed="${SP.mode===m}">${m}</button>`).join('')}</div></div>
@@ -8027,7 +8039,7 @@ document.addEventListener('click',e=>{
   {const f=e.target.closest('[data-aiform]');if(f){const x=(AI.forms||{})[f.dataset.aiform];if(x){aiOpen(false);openForm(x.c,null,x.pre);}return;}}
   {const q=e.target.closest('[data-aiq]');if(q){aiAsk(q.dataset.aiq);return;}}
   {const u=e.target.closest('[data-aiundo]');if(u){const[c,id]=u.dataset.aiundo.split(':');write(()=>db.doc(c+'/'+id).delete(),'Removed').then(ok=>{if(ok){u.closest('.ai-card').innerHTML='Undone — the entry was removed.';AI.turns.push({role:'user',content:`(I tapped Undo: the ${c} record ${id} was deleted.)`},{role:'assistant',content:'Noted, that entry was removed.'});}});return;}}
-  {const x=e.target.closest('[data-aiexport]');if(x){const[w,pid]=x.dataset.aiexport.split('|');const keep=S.proj;S.proj=pid;exportCsv(w).finally(()=>{S.proj=keep;});return;}}
+  {const x=e.target.closest('[data-aiexport]');if(x){const[w,pid]=x.dataset.aiexport.split('|');if(!canView(w)||(['wages','balances','payments','invoices','budget'].includes(w)&&!canMoney())){toast('You do not have access to that data.');return;}const keep=S.proj;S.proj=pid;exportCsv(w).finally(()=>{S.proj=keep;});return;}}
   const el=e.target.closest('button,.drawer');if(!el)return;
   if(el.id==='burger'){setCollapsed(!COLLAPSED);return;}
   if(el.dataset.grp){const g=el.dataset.grp;
@@ -8120,7 +8132,7 @@ document.addEventListener('click',e=>{
   if(d.viewas!==undefined){S.viewAsPerson=null;S.viewAs=d.viewas||null;S.viewAsCrole=d.viewcrole||'';S.view=homeView();render();scrollTo(0,0);return;}
   if(d.coapp){const[id,st]=d.coapp.split(':');if(S.confirm!=='co'+d.coapp){S.confirm='co'+d.coapp;const c0=D.changes.find(x=>x.id===id)||{};toast(`Tap ${st==='Approved'?'Approve':'Reject'} again to confirm${c0.amount?' ('+inr(c0.amount)+')':''}.`);return;}S.confirm=null;write(()=>db.doc('changes/'+id).update({status:st,clientAt:Date.now(),clientBy:ME.id}),st==='Approved'?'Change approved — thank you':'Change rejected').then(ok=>{if(ok)audit(st.toLowerCase(),'changes',id,'By client');});return;}
   if(d.attmark){ATT.marks[d.attmark]=ATT.marks[d.attmark]===d.v?'':d.v;render();return;}
-  if(d.attallset!==undefined){Object.keys(ATT.marks).forEach(k=>ATT.marks[k]=d.attallset);render();return;}
+  if(d.attallset!==undefined){Object.keys(ATT.marks).filter(k=>!ATT.shown||ATT.shown.has(k)).forEach(k=>ATT.marks[k]=d.attallset);render();return;}
   if(d.attall){S.attAll=!S.attAll;render();return;}
   if(el.id==='attSave'){saveAttBulk();return;}
   if(el.id==='bkXlsx'){backupXlsx();return;}
@@ -8148,7 +8160,7 @@ document.addEventListener('click',e=>{
   if(d.cflag){const f=D.cflags.find(c=>c.id===d.cflag);write(()=>db.doc('cflags/'+d.cflag).set({ok:!(f&&f.ok),by:ME.id,at:Date.now()}),f&&f.ok?'Marked internal only':'Marked OK for public use');return;}
   if(el.id==='estDoc'){estDoc();return;}
   if(el.id==='estSave'){const c=estCalc();const l=D.leads.find(x=>x.id===EST.lead);if(!l)return;write(()=>db.doc('leads/'+l.id).update({budget:Math.round(c.total),estimate:{pkg:c.p.name,area:c.area,floors:EST.floors,total:Math.round(c.total),date:today()}}),'Estimate saved to '+l.name).then(ok=>{if(ok)audit('edited','leads',l.id,`Estimate ${inr(c.total)} (${c.p.name})`);});return;}
-  if(el.id==='estQuote'){const c=estCalc();const l=D.leads.find(x=>x.id===EST.lead)||{};const cl=D.clients.find(x=>x.phone&&waNum(x.phone)===waNum(l.phone));openForm('invoices',null,{kind:'Quotation',client:cl?cl.id:'',date:today(),desc:`Construction of ${EST.floors} house, ${num(c.area)} sq.ft — ${c.p.name} package${l.name?' for '+l.name:''}`,amount:Math.round(c.sub),gst:EST.gst?'GST 18%':'',status:'Unpaid'});return;}
+  if(el.id==='estQuote'){const c=estCalc();const l=D.leads.find(x=>x.id===EST.lead)||{};const cl=D.clients.find(x=>x.phone&&waNum(x.phone)===waNum(l.phone));openForm('invoices',null,{kind:'Quotation',client:cl?cl.id:'',date:today(),desc:`Construction of ${EST.floors} house, ${num(c.area)} sq.ft — ${c.p.name} package${l.name?' for '+l.name:''}`,amount:Math.round(c.sub),gst:EST.gst?'GST 18%':'No GST',status:'Sent'});return;}
   if(el.id==='limpGo'){runLeadImport();return;}
   if(d.doc){const[k,id]=d.doc.split(':');if(k==='portfolio'){portfolioDoc(id);return;}if(k==='invoices'){docOpen(id);return;}downloadDoc(k,id);return;}
 });

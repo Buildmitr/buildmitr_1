@@ -1,4 +1,4 @@
-/* bm-build:322f728011d1 */
+/* bm-build:a576e5152641 */
 /* BuildMitr page code: planning */
 function whoPickOpen(ids){ids=ids.filter(id=>TS().some(t=>t.id===id));if(!ids.length)return;const one=ids.length===1,t=one?TS().find(x=>x.id===ids[0]):null;{const ps=new Set(ids.map(id=>(TS().find(x=>x.id===id)||{}).project));S._whoPid=ps.size===1?[...ps][0]:null;}setTimeout(()=>{S._whoPid=null;},0);   // other company's people only when all ticked rows are in one shared project
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="whoPickForm" data-ids="${esc(ids.join(','))}">
@@ -302,7 +302,8 @@ async function plSave(){
   const del=gone.filter(t=>!started(t)),keepOff=gone.filter(started);
   keepOff.forEach(t=>{const {id:_x,...keep}=t;recs.push(['tasks',t.id,{...keep,plk:'',source:(t.source||'')+' — removed from the plan (work had started)',upd:now}]);});
   /* payment stages made by the planner: replaced, except ones already invoiced */
-  const oldIds=new Set(old.map(t=>t.id)),oldMs=D.milestones.filter(m=>m.project===p.id&&(m.plm||oldIds.has(m.task)));
+  const oldIds=new Set(old.map(t=>t.id)),oldMs=D.milestones.filter(m=>m.project===p.id&&(m.plm||(!m.inv&&oldIds.has(m.task)&&/^(Booking \/ agreement|Foundation & footings|Plinth beam|.+ roof slab|Brickwork \/ blockwork|Plastering|Flooring & tiling|Doors, windows, electrical & plumbing|Painting & handover)$/.test(m.stage||''))));   // only the stages the planner made — stages added by hand stay
+  const delIds=new Set(del.map(t=>t.id));D.milestones.filter(m=>m.project===p.id&&!m.inv&&m.task&&delIds.has(m.task)&&!(m.plm&&document.getElementById('pl-ms')&&document.getElementById('pl-ms').checked)).forEach(m=>recs.push(['milestones',m.id,{...recOf(m),task:'',due:m.due||c.start}]));   // a stage whose activity is removed keeps a date instead
   const msDel=[],msKeep=new Set();
   if(document.getElementById('pl-ms')&&document.getElementById('pl-ms').checked){
     oldMs.forEach(m=>{if(m.inv)msKeep.add(m.stage);else msDel.push(m.id);});
@@ -312,7 +313,7 @@ async function plSave(){
       ['Brickwork / blockwork',10,lastOf('bw')],['Plastering',10,k('epl')||lastOf('ipl')],['Flooring & tiling',10,lastOf('fl')],['Doors, windows, electrical & plumbing',10,k('fit')],['Painting & handover',10,k('clean')]];
     const tot=ms.reduce((s,m)=>s+m[1],0);ms.forEach(m=>m[3]=+(m[1]*100/tot).toFixed(1));if(ms.length){const used=ms.slice(0,-1).reduce((s,m)=>s+m[3],0);ms[ms.length-1][3]=+(100-used).toFixed(1);}   // stages always add up to exactly 100%
     ms.filter(([st])=>!msKeep.has(st)).forEach(([st,pc,key,pct])=>recs.push(['milestones',nid(),{project:p.id,stage:st,pct,plm:1,...(key?{task:ids[key]}:{due:c.start}),by:ME.id,at:now}]));}
-  const plan=JSON.parse(JSON.stringify({ptype:PL.ptype,start:PL.start,months:PL.months,city:PL.city,sun:PL.sun,floors:PL.floors,rooms:PL.rooms,toilets:PL.toilets,kitchens:PL.kitchens,lifts:PL.lifts,scope:PL.scope,hol:PL.hol,ed:PL.ed,ms:!!(document.getElementById('pl-ms')||{}).checked,at:now}));
+  const plan=JSON.parse(JSON.stringify({ptype:PL.ptype,start:PL.start,months:PL.months,city:PL.city,sun:PL.sun,floors:PL.floors,rooms:PL.rooms,toilets:PL.toilets,kitchens:PL.kitchens,lifts:PL.lifts,scope:PL.scope,hol:PL.hol,ed:PL.ed,custom:plCus(),ms:!!(document.getElementById('pl-ms')||{}).checked,at:now}));
   const msg=old.length?`Activity schedule updated: ${upd} changed${add?`, ${add} added`:''}${del.length?`, ${del.length} removed`:''}${keepOff.length?` (${keepOff.length} already started kept)`:''} · ${fd(c.start)} → ${fd(c.end)}`
     :`Schedule saved: ${on.length} activities, ${fd(c.start)} → ${fd(c.end)}`;
   const ok=await write(async()=>{await dbBatch(recs);for(const t of del)await db.doc('tasks/'+t.id).delete();for(const id of msDel)await db.doc('milestones/'+id).delete();
@@ -324,6 +325,7 @@ function plFromEst(est){const hd=(est.heads||[]).filter(h=>h.amt).map(h=>h.hd).j
 function plOpen(pid,o){
   PL.pid=pid||PL.pid;const p=proj(PL.pid),est=(p&&p.estimate)||{};
   const sv=!o&&p&&p.plan&&typeof p.plan==='object'?JSON.parse(JSON.stringify(p.plan)):null;
+  if(!o)PL.custom=sv&&Array.isArray(sv.custom)?sv.custom:undefined;   // own items belong to this project
   if(o){Object.assign(PL,o);}else if(sv){const {at:_a,ms,...rest}=sv;Object.assign(PL,{scope:{},ed:{},hol:''},rest);PL.ms=ms;}else if(est.floors&&est.floors.length){plFromEst(est);PL.floors=est.floors.map(f=>({n:f.n,a:String(f.a)}));PL.lifts=(est.heads||[]).some(h=>h.hd==='Lift'&&h.amt)?'1':'0';}
   if(!o){const pt=(sv&&sv.ptype)||(p&&p.ptype);PL.ptype=PTYPES.includes(pt)?pt:'Residential house';if(!sv)plSetType(PL.ptype);}
   if(p&&p.start&&!PL.start)PL.start=p.start;if(!sv)PL.ed={};S.view='planner';render();scrollTo(0,0);

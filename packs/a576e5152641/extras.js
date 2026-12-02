@@ -1,4 +1,4 @@
-/* bm-build:322f728011d1 */
+/* bm-build:a576e5152641 */
 /* BuildMitr page code: extras */
 function waLink(k,r){return 'https://wa.me/?text='+encodeURIComponent(waText(k,r));}
 async function convertLead(id){
@@ -19,8 +19,11 @@ async function findPlace(){
 function vAttBulk(){
   const ps=PJ();if(!ps.length)return header(label('attbulk'))+`<div class="box empty">Create a project first.</div>`;
   ATT.pid=S.proj!=='all'&&projOK(S.proj)?S.proj:(ATT.pid&&projOK(ATT.pid)?ATT.pid:ps[0].id);ATT.date=ATT.date||today();
+  if(ATT.k!==ATT.pid+'|'+ATT.date){ATT.k=ATT.pid+'|'+ATT.date;ATT.marks={};ATT.ot={};}   // marks belong to one project and day
+  ATT.shown=null;
   const workers=D.labour.filter(l=>l.project===ATT.pid||!l.project).concat(S.attAll?D.labour.filter(l=>l.project&&l.project!==ATT.pid):[]);
   const ex=D.attendance.filter(a=>a.project===ATT.pid&&a.date===ATT.date);
+  ATT.shown=new Set(workers.map(w=>w.id));
   workers.forEach(w=>{const e=ex.find(a=>a.labour===w.id);if(!(w.id in ATT.marks)){ATT.marks[w.id]=e?e.status:'';ATT.ot[w.id]=e&&e.ot?e.ot:'';}});
   const cnt=s=>workers.filter(w=>ATT.marks[w.id]===s).length;
   const pay=workers.reduce((s,w)=>s+(ATT.marks[w.id]==='Present'?1:ATT.marks[w.id]==='Half day'?.5:0)*n(w.wage)+n(ATT.ot[w.id])*n(w.wage)/8,0);
@@ -39,7 +42,8 @@ function vAttBulk(){
 async function saveAttBulk(){
   if(S.demo){toast('Exit the demo to save real attendance.');return;}
   const ex=D.attendance.filter(a=>a.project===ATT.pid&&a.date===ATT.date);let c=0;
-  for(const [wid,st] of Object.entries(ATT.marks)){
+  if(ATT.k!==ATT.pid+'|'+ATT.date){toast('The project or day changed — check the marks and save again.');render();return;}
+  for(const [wid,st] of Object.entries(ATT.marks)){if(ATT.shown&&!ATT.shown.has(wid))continue;   // only the workers on screen
     const e=ex.find(a=>a.labour===wid);const ot=n(ATT.ot[wid]);
     if(!st&&!e)continue;
     const ok=e?(st?await write(()=>db.doc('attendance/'+e.id).update({status:st,ot})):await write(()=>db.doc('attendance/'+e.id).delete()))
@@ -60,7 +64,7 @@ function vAudit(){
     <select data-audf="audAct" aria-label="Action" style="width:auto">${opt('','All actions',S.audAct||'')}${acts.map(x=>opt(x,x,S.audAct)).join('')}</select>
     <select data-audf="audD" aria-label="Period" style="width:auto">${[['','Any time'],['1','Last 24 hours'],['7','Last 7 days'],['30','Last 30 days']].map(([v,l])=>opt(v,l,S.audD||'')).join('')}</select>
     <span class="code" style="margin-left:auto;align-self:center">${fl.length>rows.length?`Showing ${rows.length} of ${fl.length}`:`${rows.length} change${rows.length===1?'':'s'}`}</span></div>
-  ${rows.length?`<div class="tbl-wrap"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Section</th><th>Details</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="code">${new Date(r.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(nm(r.by))}</td><td><span class="pill ${r.action==='deleted'?'p-red':r.action==='approved'?'p-green':r.action==='created'?'p-blue':'p-grey'}">${esc(r.action)}</span></td><td>${esc(MOD[r.col]?MOD[r.col].label:r.col)}</td><td>${esc(r.summary)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No changes recorded yet. Every add, edit, delete, approval and access change will appear here.</div>'}</div>
+  ${rows.length?`<div class="tbl-wrap"><table class="aud-tbl"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Section</th><th>Details</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="code">${new Date(r.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(nm(r.by))}</td><td><span class="pill ${r.action==='deleted'?'p-red':r.action==='approved'?'p-green':r.action==='created'?'p-blue':'p-grey'}">${esc(r.action)}</span></td><td>${esc(MOD[r.col]?MOD[r.col].label:({roleaccess:'Role access',team:'Team',org:'Settings',members:'Team',stdlib:'Common library',notices:'Notices',noticesign:'Notices',cal:'Calendar',leave:'Leave',attlog:'Sign-ins',chats:'Messages',audit:'Change history'}[r.col]||r.col))}</td><td>${esc(r.summary)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No changes recorded yet. Every add, edit, delete, approval and access change will appear here.</div>'}</div>
   <div class="code">Only the admin and editors can see this history.</div>`;
 }
 PK.done("extras");

@@ -1,4 +1,4 @@
-/* bm-build:322f728011d1 */
+/* bm-build:a576e5152641 */
 /* BuildMitr page code: estimates */
 function estModeBtns(){return `<div class="seg">${[['detail','Detailed template'],['quick','Quick (package rate)']].map(([k,l])=>`<button type="button" class="btn sm ${(EST.mode||'detail')===k?'pri':''}" data-estmode="${k}">${l}</button>`).join('')}</div>`;}
 function vEstDetailed(){
@@ -180,6 +180,7 @@ async function docSave(){
   const rest=d.mode==='upload'?{...rest0,stages:[]}:(({up,mode,...r})=>({...r,up:null,mode:''}))(rest0);   // a made-here document keeps no uploaded file
   const body={kind,no,date,project:project||'',client:client||'',gst,got:n(got)||'',status,amount:t.sub,desc:(d.items||[]).filter(x=>x.d).map(x=>x.d).join('\n')||(d.mode==='upload'?((d.up||{}).name||d.kind):d.title),tpl:rest,by:ME.id,at:Date.now()};
   body.file=d.mode==='upload'&&d.up?d.up.id:'';   // the ready file is kept with the record (cleared if it is made here again)
+  if(DM.id){delete body.by;delete body.at;body.upd=Date.now();body.updBy=ME.id;}   // an edit keeps who made it and when
   const ok=await write(async()=>{if(DM.id)await db.doc('invoices/'+DM.id).update(body);else{const ref=await db.collection('invoices').add(body);DM.id=ref.id;}},`${kind} ${no} saved`);
   if(ok)render();return ok;
 }
@@ -206,7 +207,7 @@ function vDocMaker(){
    <div class="box-h"><h2>${q?'Amounts (optional)':'Items'}</h2><span class="code" id="dmTot"></span></div>
    <div class="tbl-wrap"><table><thead><tr><th>Description</th><th class="num">Amount (₹)</th><th></th></tr></thead><tbody>${(d.items||[]).map((x,i)=>`<tr><td><textarea data-dmid="${i}" rows="1" style="width:100%;min-width:200px" placeholder="e.g. Stage 2 payment (Final plan & 3D with execution drawings)">${esc(x.d)}</textarea></td><td class="num"><input data-dmia="${i}" value="${esc(x.amt)}" inputmode="decimal" style="width:120px;text-align:right"></td><td style="width:44px"><button type="button" class="btn sm ghost" data-dmrm="items:${i}" aria-label="Remove item">${ico('x')}</button></td></tr>`).join('')}</tbody></table></div>
    <div class="srow"><button type="button" class="btn sm" data-dmadd="items">${ico('plus')}<span>Add item</span></button>
-     ${!q&&stageOpts.length?`<select id="dm-stage"><option value="">Bill a payment stage from the quotation…</option>${stageOpts.map(o=>`<option value="${o.r.id}:${o.i}">Stage ${o.i+1} — ${esc(o.s[0])} (${o.s[1]}%${o.amt?' = '+inr(o.amt):''})</option>`).join('')}</select>`:''}
+     ${!q&&stageOpts.length?`<select id="dm-stage"><option value="">Bill a payment stage from the quotation…</option>${stageOpts.map(o=>`<option value="${esc(o.r.id)}:${o.i}">Stage ${o.i+1} — ${esc(o.s[0])} (${esc(o.s[1])}%${o.amt?' = '+inr(o.amt):''})</option>`).join('')}</select>`:''}
      <label class="code">GST<select data-dm="gst">${['No GST','GST 18%','GST 12%','GST 5%'].map(g=>`<option ${d.gst===g?'selected':''}>${g}</option>`).join('')}</select></label>
      ${!q?`<label class="code">Received so far (₹)<input data-dm="got" value="${esc(d.got)}" inputmode="decimal" style="width:120px"></label>`:''}</div>
    ${q?`<div class="box-h"><h2>Scope of services</h2><label class="code" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="dm-np" ${d.newPage?'checked':''} style="width:auto">Scope & payment on new pages</label></div>
@@ -269,7 +270,7 @@ async function docUpShow(){const d=DM&&DM.d,u=d&&d.up;const t=d&&docTotals(d),s=
     box.outerHTML=`<iframe class="dm-upprev" title="${esc(u.name)}" src="${url}"></iframe><div class="code" style="text-align:center;padding:6px">PDF not showing on this phone? Use Download.</div>`;}catch(e){box.textContent='Could not open the preview — use Download.';}}
 async function docUpBlob(){const u=DM.d.up;if(!u)throw new Error('Upload the file first.');const r=await bmBlob(u.id,false);const b=await r.blob();return new File([b],u.name||'document',{type:u.type||b.type||'application/octet-stream'});}
 async function docUpFile(file){
-  if(!file)return;if(!A||!CANW){toast('Uploading needs permission to add entries.');return;}if(file.size>(/^image\//.test(file.type||'')?30:10)*1048576){toast('The file is over 10 MB.');return;}
+  if(!file)return;if(!A||!CANW){toast('Uploading needs permission to add entries.');return;}{const lim=/^image\//.test(file.type||'')?30:10;if(file.size>lim*1048576){toast(`The file is over ${lim} MB.`);return;}}
   const ty=file.type||fileType(file.name)||'application/octet-stream';
   toast('Uploading…');try{const r=await A.upload(file,{type:ty});DM.d.up={id:r.id,name:file.name||'document',type:ty,size:file.size};
     if(!DM.d.no||DM.d.no===docNextNo(DM.d.kind)){const base=String(file.name||'').replace(/\.[^.]+$/,'');const m=/(?:^|[^A-Za-z])((?:QT|INV|PI|RA)[\s\-_#:]?\d[\w\-\/]*)/i.exec(base);   // e.g. QT-77, INV_2026_14

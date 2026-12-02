@@ -1,4 +1,4 @@
-/* bm-build:322f728011d1 */
+/* bm-build:a576e5152641 */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
@@ -46,7 +46,7 @@ async function dleSave(how){const pid=S.proj;
     L.push({k,l,groups:gs});}
   /* renamed drawings keep their uploads */
   const mig=[];L.forEach(t=>t.groups.forEach(g=>g.items.forEach(i=>{if(i.o&&i.o!==i.n){const ob=i.o.replace(/s$/,''),nb=i.n.replace(/s$/,'');
-    D.documents.filter(d=>d.disc===t.k&&(how!=='proj'||d.project===pid)).forEach(d=>{const k=d.dkey||d.title;let nk=null;if(k===i.o)nk=i.n;else if(String(k).startsWith(ob+' — '))nk=nb+String(k).slice(ob.length);
+    D.documents.filter(d=>d.disc===t.k&&(how!=='proj'?!(proj(d.project)&&proj(d.project).drawLib)||d.project===pid:d.project===pid)).forEach(d=>{const k=d.dkey||d.title;let nk=null;if(k===i.o)nk=i.n;else if(String(k).startsWith(ob+' — '))nk=nb+String(k).slice(ob.length);
       if(nk)mig.push(['documents',d.id,{...recOf(d),dkey:nk,title:d.title===k?nk:d.title}]);});}delete i.o;})));
   const list=[...mig];
   if(how==='proj')list.push(['projects',pid,{...recOf(proj(pid)),drawLib:L}]);
@@ -76,9 +76,9 @@ function vDrawLib(){
     const newG=G&&!DL.grp&&(i===0||items[i-1].grp!==x.grp),newF=x.fl&&(newG||i===0||items[i-1].fl!==x.fl);
     if(newG||(x.fl&&i&&!items[i-1].fl))flN=0;if(newF){flN++;subN=0;}if(x.fl)subN++;
     return `${newG?`<div class="dl-grp">${esc(x.grp)}</div>`:''}${newF?`<div class="dl-fl">${flN}. ${esc(x.fl)}</div>`:''}<div class="dl-row ${x.has?'':'dl-miss'}${x.fl?' dl-sub':''}"><div class="dl-main"><div class="dl-t"><span class="dl-chk">${x.has?'✓':''}</span><b>${x.fl?`<span class="code">${flN}.${subN}</span> ${esc(x.sub)}`:esc(x.k)}</b>${c&&c.rev?` <span class="code">${esc(c.rev)}</span>`:''} <span class="pill ${apPill(st)}">${esc(st)}</span>${x.has?' '+relBadge(c):''}${x.has&&c.capp?` <span class="pill ${c.capp==='Approved'?'p-green':c.capp==='Waiting'?'':'p-amber'}" title="${esc(c.cnote||'')}">${c.capp==='Approved'?'Client approved':c.capp==='Waiting'?'Waiting for client':'Client asked for changes'}</span>${c.cnote&&c.capp!=='Waiting'?` <span class="code">“${esc(String(c.cnote).slice(0,140))}”</span>`:''}`:''}${x.all.length>1?` <details class="dl-revs"><summary class="code">${x.all.length} revisions</summary>${x.all.filter(o=>o.id!==(c&&c.id)).sort((a,b)=>(b.at||0)-(a.at||0)).map(o=>`<div class="dl-rev"><span class="code">${esc(o.rev||'—')} · ${esc(apStatus(o))}${o.at?' · '+esc(fdAt(o.at)):''}</span>${trFiles(o.files)}${safeUrl(o.link)?`<a class="code" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener noreferrer">link</a>`:''}</div>`).join('')}</details>`:''}</div>
-      ${f.length||c&&c.link?`<div class="dl-files">${f.map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)}">${ico(fileIco(ff))}${esc(ff.name)}</a><button type="button" class="btn sm ghost" data-fshare="${esc(ff.id)}|${esc(ff.name)}|${esc(ff.type||'')}|${esc(x.k)}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button></span>`).join('')}${c&&safeUrl(c.link)?`<a class="btn sm ghost" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${ico('external-link')}Link</a>`:''}</div>`:''}
+      ${f.length||c&&c.link||x.has&&mkCopyL(c).length?`<div class="dl-files">${f.map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)}">${ico(fileIco(ff))}${esc(ff.name)}</a><button type="button" class="btn sm ghost" data-fshare="${esc(ff.id)}|${esc(ff.name)}|${esc(ff.type||'')}|${esc(x.k)}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button></span>`).join('')}${c&&safeUrl(c.link)?`<a class="btn sm ghost" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${ico('external-link')}Link</a>`:''}${x.has?mkCopyFiles(c,x.k):''}</div>`:''}
       ${c&&c.fu?`<div class="code">Uploaded ${fdAt(c.at)} by ${esc(nm(c.by))}</div>`:''}
-      ${x.has?apChips(c):''}${x.has?mkCopies(c):''}${x.has?apLog(c,x.all):''}${x.all.length?trLibLine(pid,x):''}</div>
+      ${x.has?apChips(c):''}${x.has?apLog(c,x.all):''}${x.all.length?trLibLine(pid,x):''}</div>
       <div class="dl-acts">${canUp?`<label class="btn sm pri" title="${x.has?'Uploads as the next revision — earlier revisions are kept':'Upload any file: drawings, PDFs, images, videos, models, Excel, Word, ZIP'}">${ico('upload')}<span>Upload${x.has?' <small style="opacity:.8;font-weight:500">new rev</small>':''}</span><input type="file" hidden multiple data-dlup="${esc(x.k)}"></label>`:''}
         ${x.has?`<button type="button" class="btn sm" data-dlshare="${esc(x.k)}">${ico('message-circle')}<span>Share</span></button>`:''}
         ${x.has?relBtn(c):''}${x.has&&!relHide()?apButtons(c,x.k):''}${x.has&&canUp&&qtCols().length?`<button type="button" class="btn sm" data-dlsend="${esc(c.id)}" title="Give this drawing to someone to update, with your corrections">${ico('send')}<span>Send to…</span></button>`:''}${dlDelBtn(c)}
@@ -145,8 +145,9 @@ function apButtons(d,key){if(!d||!((d.files||[]).length||d.link)||d.status==='Su
   if(st<3&&apCan(st+1,d.project))out.push(`<button type="button" class="btn sm ${st===2?'pri':''}" data-apgo="${esc(d.id)}|${st+1}">${ico(st===2?'check-check':'check')}<span>${esc(AP_STEPS[st].act)}</span></button>`);
   if(st>=1&&apCan(Math.min(st+1,3),d.project))out.push(`<button type="button" class="btn sm ghost" data-apback="${esc(d.id)}">${ico('corner-up-left')}<span>Send back</span></button>`);
   return out.join('');}
-function mkCopies(d){const L=((d&&d.rv)||[]).filter(x=>x.k==='mark'&&x.img&&x.img.id).sort((a,b)=>(b.at||0)-(a.at||0));if(!L.length)return '';
-  return `<div class="mk-copies"><span class="code">${ico('pencil')} Marked-up copies:</span>${L.slice(0,6).map(x=>`<a class="mk-cp" href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" data-fname="${esc(x.img.name)}" title="${esc(x.img.name)} — ${esc(nm(x.by))}, ${esc(fdAt(x.at))}">${esc((/ - (MK\d+)/.exec(x.img.name)||[])[1]||'Copy')}<small>${esc(String(nm(x.by)).split(' ')[0])} · ${esc(fd(new Date(x.at||Date.now()).toISOString().slice(0,10)))}</small></a>`).join('')}${L.length>6?`<span class="code">+${L.length-6} more below</span>`:''}</div>`;}
+function mkCopyMine(x){return !!(x&&CANW&&!S.viewAs&&!S.demo&&(['Admin','Project manager'].includes(curRole())||String(x.by)===String(ME.id)&&Date.now()-(+x.sat||+x.at||0)<864e5));}
+function mkCopyFiles(d,k){const L=mkCopyL(d);if(!L.length)return '';
+  return `<div class="dl-mks">${L.slice(0,8).map(x=>`<span class="dl-f dl-mk"><a href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" data-fname="${esc(x.img.name)}" title="Marked-up copy by ${esc(nm(x.by))}, ${esc(fdAt(x.at))}">${ico('pencil')}<span>${esc(x.img.name)}</span></a>${canEditView('documents')&&CANW&&!S.demo&&/pdf|^image\/(jpe?g|png|webp)/.test(x.img.type||fileType(x.img.name))?`<button type="button" class="btn sm ghost" data-mkre="${esc(d.id)}|${esc(x.img.id)}" title="Draw on this copy again">${ico('pencil')}<span>Edit again</span></button>`:''}${mkCopyMine(x)?`<button type="button" class="btn sm ghost warn" data-rvdel="${esc(d.id)}|${esc(x.at)}" title="Remove this marked-up copy">${ico('trash-2')}<span>Remove</span></button>`:''}<button type="button" class="btn sm ghost" data-fshare="${esc(x.img.id)}|${esc(x.img.name)}|${esc(x.img.type||(/\.pdf$/i.test(x.img.name)?'application/pdf':/\.png$/i.test(x.img.name)?'image/png':'image/jpeg'))}|${esc(k||x.img.name)}" aria-label="Share ${esc(x.img.name)}">${ico('share-2')}</button></span>`).join('')}${L.length>8?`<span class="code">+${L.length-8} older copies in the comments below</span>`:''}</div>`;}
 function apLog(d,all){const L=[...((d&&d.rv)||[]),...(all||[]).filter(o=>d&&o.id!==d.id).flatMap(o=>(o.rv||[]).map(x=>({...x,_rev:o.rev||'earlier'})))].sort((a,b)=>(b.at||0)-(a.at||0));if(!L.length)return '';   // comments on earlier revisions stay visible
   const one=x=>`<div class="ap-note ${x.k==='back'?'back':''}">${x.img?(/pdf/.test(x.img.type||'')?`<a href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" class="ap-thumb ap-pdf" data-fname="${esc(x.img.name)}">${ico('file-text')}<small>${esc(x.img.name)}</small></a>`:`<a href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" aria-label="${esc(x.img.name)}" class="ap-thumb"><img src="/_blob/${esc(x.img.id)}" alt="Marked-up drawing" loading="lazy"></a>`):''}
     <div><b>${esc(nm(x.by))}</b> <span class="code">${esc(x.k==='back'?'sent it back':x.k==='mark'?'marked it up':x.k==='go'?AP_STEPS[(x.st||1)-1].n.toLowerCase():'commented')} · ${esc(fdAt(x.at))}${x._rev?' · on '+esc(x._rev):''}</span>${x.t?`<div>${esc(x.t)}</div>`:''}${trFiles(x.files)}
@@ -170,9 +171,11 @@ function sbaAdd(k,fl){const st=sbaState(k);let n=0;
 function sbaKeep(k){const st=sbaState(k),b=document.getElementById('sba_'+k),f=b&&b.closest('form');if(!f)return;const E=f.elements;
   st.form={t:E.t?E.t.value:'',who:E.who?E.who.value:undefined,due:E.due?E.due.value:undefined,doc:E.doc?E.doc.checked:undefined,wa:E.wa?E.wa.checked:undefined};}
 function sbaReopen(ret){const [w,a,b]=String(ret||'').split('|');if(w==='ap')apDialog(a,'back',0,{keep:true});else if(w==='tr')trOpen(a,b,'back',{keep:true});else if(w==='sd')trSendForm(a,{keep:true});}
-async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset();o=o||{};try{OPENF.t=0;}catch(_){}const d=D.documents.find(x=>x.id===id);const f=fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
+async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset();o=o||{};try{OPENF.t=0;}catch(_){}const d=D.documents.find(x=>x.id===id);let f=fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
+  const reCp=!f&&fileId&&d?mkCopyL(d).find(x=>x.img.id===fileId):null;if(reCp){if(!/pdf|^image\/(jpe?g|png|webp)/.test(reCp.img.type||fileType(reCp.img.name))){toast('This copy cannot be drawn on');return;}f={id:reCp.img.id,name:reCp.img.name,type:reCp.img.type||fileType(reCp.img.name)};}   // editing a marked-up copy again
   if(!d||!f){toast('Upload a PDF or image print of this drawing to mark it up — DWG files cannot be drawn on in a phone or browser.');return;}
-  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null});
+  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null,base:null,baseImg:null,baseKey:'',quiet:false,reCopy:null,reName:''});
+  if(reCp){const mine=mkCopyMine(reCp);MK.reCopy=reCp;MK.copyBase=f;MK.copyCur=mine?f:null;MK.autoRv=mine?reCp:null;MK.reName=mine?reCp.img.name:'';}   // own copy (or admin / PM): saved back into the same copy; otherwise a new copy
   if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';
   const back=!ret&&mkCanBack(d);
   document.getElementById('layer').innerHTML=`<div class="mk" role="dialog" aria-label="Mark up drawing">
@@ -209,7 +212,7 @@ function mkImage(blob){return new Promise((ok,no)=>{const u=URL.createObjectURL(
 async function mkPage(n){if(!MK.pdf)return;if(MK.img&&mkDirty()&&mkCanAuto()){if(!(await mkAuto()))return;}
   if(MK.img&&!MK.ret&&!mkDirty()){MK.shapes=[];}
   if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast('Marks on this page are not saved — Save first, or tap again to leave them');return;}const keepRv=MK.copyCur&&MK.autoRv&&MK.autoRv.img&&MK.autoRv.img.id===MK.copyCur.id?MK.autoRv:null;   // one marked-up copy for all pages of this sitting
-  mkWrClose();mkCalClose();MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;MK.ms=[];MK.xf=null;MK.rot=0;MK.autoRv=null;MK.saved='[]';
+  mkWrClose();mkCalClose();MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;MK.ms=[];MK.xf=null;MK.rot=0;MK.autoRv=null;MK.saved='[]';mkHB();
   if(keepRv){MK.autoRv=keepRv;MK.copyBase=MK.copyCur;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(MK.copyCur.id)).blob()).arrayBuffer())}).promise;}catch(_){}}
   if(MK.sameCur){const nf=(((D.documents||[]).find(x=>x.id===MK.doc.id)||MK.doc).files||[]).find(f=>f.id===MK.sameCur);if(nf){MK.sameBase=nf;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(nf.id)).blob()).arrayBuffer())}).promise;}catch(_){}}MK.sameCur=null;}mkCalLoad();mkHB();   // marks already written into the file show on every page
   const pg=await MK.pdf.getPage(MK.page),v0=pg.getViewport({scale:1}),k=Math.min(4,2600/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
@@ -253,7 +256,7 @@ async function mkSaveCopyPdf(d,auto){const base=MK.copyBase||MK.file,prev=MK.aut
   toast(auto?'Saving your marks…':'Saving the marked-up copy…');await loadPdfLib();const src=await (await bmBlob(base.id)).arrayBuffer();const doc=await PDFLib.PDFDocument.load(src,{ignoreEncryption:true});const pg=doc.getPage(MK.page-1);
   const tot=((pg.getRotation().angle||0)+(MK.rot||0)*90)%360,un=mkRotCanvas(ov,360-tot);const png=await new Promise(ok=>un.toBlob(ok,'image/png'));const im=await doc.embedPng(await png.arrayBuffer());
   const cb=pg.getCropBox();pg.drawImage(im,{x:cb.x,y:cb.y,width:cb.width,height:cb.height});const blob=new Blob([await doc.save()],{type:'application/pdf'});
-  d=(D.documents||[]).find(x=>x.id===d.id)||d;const name=mkCopyName(d,'pdf',prev);
+  d=(D.documents||[]).find(x=>x.id===d.id)||d;const name=MK.reName&&prev?MK.reName:mkCopyName(d,'pdf',prev);
   const r=await A.upload(new File([blob],name,{type:'application/pdf'}),{type:'application/pdf'});const img={id:r.id,name,type:'application/pdf'};
   const ent={k:'mark',by:ME.id,at:Date.now(),t:'',img,st:apStage(d)},rv=[...(d.rv||[]).filter(x=>!prev||String(x.at)!==String(prev.at)),ent];
   const ok=await write(()=>db.doc('documents/'+d.id).update(prev?{rv,rvDel:[String(prev.at)]}:{rv}),auto?null:'Marked-up copy saved');if(!ok)return false;
@@ -286,8 +289,9 @@ async function mkPen(on){const m=document.querySelector('.mk');if(!m||MK.ret||MK
     if(MK.fv){MK.shapes=[];mkLeave();return;}   // opened from the file viewer: back to it
     MK.view=true;MK.tool0=MK.tool;MK.tool='hand';MK.sel=-1;}
   else{MK.view=false;MK.tool=MK.tool0&&MK.tool0!=='hand'?MK.tool0:'pen';}
-  m.classList.toggle('mk-view',MK.view);const b=document.querySelector('[data-mkpen]');if(b){b.classList.toggle('on',!MK.view);b.setAttribute('aria-pressed',MK.view?'false':'true');b.innerHTML=MK.view?`${ico('pencil')}<span>Mark up</span>`:`${ico('check')}<span>Done</span>`;b.title=MK.view?'Show the markup tools':'Finished marking — your marks save by themselves';}
+  MK.quiet=false;m.classList.toggle('mk-view',MK.view);const b=document.querySelector('[data-mkpen]');if(b){b.classList.toggle('on',!MK.view);b.setAttribute('aria-pressed',MK.view?'false':'true');b.innerHTML=MK.view?`${ico('pencil')}<span>Mark up</span>`:`${ico('check')}<span>Done</span>`;b.title=MK.view?'Show the markup tools':'Finished marking — your marks save by themselves';}
   mkTools();mkDraw();}
+function mkDrawSoon(){if(MK.raf)return;MK.raf=requestAnimationFrame(()=>{MK.raf=0;mkDraw();});}
 function mkDel(){const idx=mkSelIdx();if(!idx.length)return;mkPush();MK.shapes=MK.shapes.filter((_,i)=>!idx.includes(i));MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
 function mkQsArm(p){if(MK.qsP&&Math.hypot(p[0]-MK.qsP[0],p[1]-MK.qsP[1])<2*mkU())return;MK.qsP=p;clearTimeout(MK.qsT);const d=MK.draw;if(!d||d.qs||!(d.t==='pen'||d.t==='hl')||d.p.length<4)return;
   MK.qsT=setTimeout(()=>{const s=MK.draw;if(!s||s!==d||s.qs)return;const P=s.p,f=P[0],l=P[P.length-1];
@@ -331,7 +335,7 @@ async function mkSave2(d,cv,go,txt){
   const sel=MK.sel;MK.sel=-1;mkDraw();
   const auto=go==='auto',prev=MK.autoRv,snap=JSON.stringify(MK.shapes);
   const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));const n=((d.rv||[]).filter(x=>x.k==='mark'&&(!prev||String(x.at)!==String(prev.at))).length)+1;
-  const name=mkCopyName(d,'jpg',prev);void n;
+  const name=MK.reName&&prev&&/\.jpe?g$/i.test(MK.reName)?MK.reName:mkCopyName(d,'jpg',prev);void n;
   const btns=document.querySelectorAll('#mkForm button');btns.forEach(b=>b.disabled=true);toast(auto?'Saving your marks…':'Saving the marked-up drawing…');
   try{const r=await A.upload(new File([blob],name,{type:'image/jpeg'}),{type:'image/jpeg'});const img={id:r.id,name,type:'image/jpeg'};
     const ent={k:'mark',by:ME.id,at:Date.now(),t:txt,img,st:apStage(d)};
@@ -353,7 +357,7 @@ async function mkUndoSave(did,ent,prev){const d=(D.documents||[]).find(x=>x.id==
   if(MK.copyCur&&ent.img&&MK.copyCur.id===ent.img.id)MK.copyCur=prev&&prev.img||null;
   if(MK.doc&&MK.doc.id===did&&MK.autoRv&&String(MK.autoRv.at)===String(ent.at)){MK.doc.rv=rv;MK.autoRv=prev||null;MK.saved=prev?'__prev__':'[]';MK.noAuto=true;}   // not saved again by itself until something new is drawn
   if(!document.querySelector('.mk'))render();}
-function mkLeave(){mkGReset();const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
+function mkLeave(){mkGReset();MK.base=null;MK.baseImg=null;MK.baseKey='';if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
 async function mkClose(){if(MK.penBusy||MK.saving){toast('Saving your marks…');return;}
   if(!MK.ret&&mkDirty()&&mkCanAuto()){if(MK.closing)return;MK.closing=true;try{const ok=await mkAuto();if(ok){MK.shapes=[];mkGReset();closeLayer();MK.fv=null;render();return;}}finally{MK.closing=false;}}
   if(!MK.ret&&!mkDirty()){mkGReset();MK.shapes=[];MK.fv=null;closeLayer();return;}
