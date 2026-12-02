@@ -4,7 +4,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 
 <script src="config.js"></script>
-<meta name="bm-build" content="bm-build:d1c4a62ffc19"></head><body>
+<meta name="bm-build" content="bm-build:a79f65987f53"></head><body>
 <title>BuildMitr</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -489,6 +489,14 @@ body.scrolled .bar .psw{flex:none}body.scrolled .bar .psw select{padding:5px 8px
 .mk-cal input{width:150px;padding:6px 8px;border-radius:6px;border:1px solid #4b5563;background:#fff;color:#111}.mk-stp{border:2px solid var(--c)!important;color:var(--c)!important;background:#fff!important;font-weight:800;font-size:11px}.mk-stp.on{background:var(--c)!important;color:#fff!important}
 .mk-svm{display:inline-flex;align-items:center;gap:4px;margin-left:6px}.mk-svm select{padding:4px 6px;border-radius:6px;background:#1f2937;color:#fff;border:1px solid #4b5563}
 .mk-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#2563eb;color:#fff;padding:4px 10px;border-radius:12px;font-weight:700;pointer-events:none;z-index:2}
+@media (max-width:700px),(max-height:760px) and (pointer:coarse){.mk .mk-row1,.mk .mk-row2{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important;scrollbar-width:none;padding:4px 8px}.mk .mk-row1::-webkit-scrollbar,.mk .mk-row2::-webkit-scrollbar{display:none}
+  .mk .mk-row1>*,.mk .mk-row2>*{flex:none}.mk-opt{min-height:32px;padding:3px 8px}.mk-opt .code{font-size:12px}
+  .mk-foot{flex-wrap:nowrap!important;align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}.mk-foot textarea{flex:1;min-width:60px;height:38px;min-height:38px}.mk-foot .btn span{display:none}.mk-foot .btn{padding:8px 10px;flex:none}
+  .mk-svm .code{display:none}.mk-svm select{max-width:104px;font-size:13px}}
+@media (max-width:480px){.mk-bar [data-mkz="-1"],.mk-bar [data-mkz="1"]{display:none}.mk-bar{gap:4px}}@media (max-width:400px){.mk-bar .mk-zl{display:none}}   /* phones: pinch to zoom; the bar keeps Done, pages, fit and turn */
+.mk-pen span{margin-left:4px;font-weight:700}.fv-pen{display:inline-flex;align-items:center;gap:4px}.fv-pen .fv-pen-l{font-weight:600}@media (max-width:420px){.fv-pen .fv-pen-l{display:none}}
+.sba-pdf{display:grid;place-items:center;width:48px;height:48px;border-radius:6px;background:var(--line)}.mk-copies{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.mk-cp{display:inline-flex;flex-direction:column;padding:4px 10px;border:1px solid var(--line);border-radius:8px;font-weight:700;font-size:13px;color:var(--ink);text-decoration:none;background:var(--card,#fff)}.mk-cp small{font-weight:500;font-size:11px;color:var(--muted,#6b7280)}
+.ap-pdf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center;font-size:10px;width:110px;word-break:break-word}
 .mk.mk-view .mk-opt,.mk.mk-view .mk-cal,.mk.mk-view .mk-side,.mk.mk-view .mk-tools,.mk.mk-view .mk-foot,.mk.mk-view .mk-wr{display:none!important}.mk-pen{margin-left:6px}.mk-pen.on{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
 .toast.toast-act{display:flex;align-items:center;gap:12px;pointer-events:none;z-index:60;top:calc(64px + env(safe-area-inset-top,0px))}.toast-act .t-act{pointer-events:auto;background:none;border:0;color:#93c5fd;font:inherit;font-weight:700;cursor:pointer;padding:4px 6px;text-transform:uppercase;letter-spacing:.03em}
 .mk{position:fixed;inset:0;z-index:40;background:#1f2937;display:flex;flex-direction:column;color:#fff;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
