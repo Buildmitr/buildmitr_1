@@ -1,0 +1,393 @@
+/* bm-build:30c162a7d7a5 */
+/* BuildMitr page code: drawings */
+function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
+  return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
+    :`<span class="pill p-grey" title="Clients and site engineers can't see it until the admin releases it">${ico('eye-off')} Not released</span>`;}
+function relBtn(d){if(!d||!relCan()||!isDrawing(d)||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
+  if(d.rel)return `<button type="button" class="btn sm ghost" data-dlrel="${esc(d.id)}|0" title="Hide from clients and site engineers">${ico('eye-off')}<span>Withdraw</span></button>`;
+  return apStage(d)>=3?`<button type="button" class="btn sm pri" data-dlrel="${esc(d.id)}|1">${ico('send')}<span>Release to site & client</span></button>`:'';}
+async function relSet(ids,on){const list=ids.map(id=>D.documents.find(x=>x.id===id)).filter(Boolean).map(d=>{const o={...recOf(d)};if(on)o.rel={by:ME.id,at:Date.now()};else delete o.rel;return ['documents',d.id,o];});
+  if(!list.length)return;await write(()=>dbBatch(list),on?`${list.length>1?list.length+' drawings':'Drawing'} released to site engineers & clients`:'Withdrawn — clients and site engineers no longer see it');render();}
+function dleOpen(){DLE.L=JSON.parse(JSON.stringify(dlLib(S.proj))).map(t=>({...t,groups:t.groups.map(g=>({...g,items:g.items.map(i=>({...i,o:i.o||i.n}))}))}));
+  DLE.t=Math.max(0,DLE.L.findIndex(t=>t.k===DL.disc));DLE.own=!!(proj(S.proj)||{}).drawLib;dleDraw();}
+function dleDraw(){const L=DLE.L,T=L[DLE.t];
+  const up=(a,i,dir)=>`<button type="button" class="btn sm ghost" data-dlemv="${a}|${i}|${dir}" aria-label="Move ${dir<0?'up':'down'}">${dir<0?'↑':'↓'}</button>`;
+  const grp=(G,gi)=>`<div class="dle-grp"><div class="dle-ghead">${ico('folder-open')}<input type="text" value="${esc(G.g)}" data-dleg="${gi}" placeholder="${T.groups.length>1?'Sub-folder name':'Sub-folder name (optional)'}" aria-label="Sub-folder name">
+      ${up('g',gi,-1)}${up('g',gi,1)}<button type="button" class="btn sm ghost warn" data-dledelg="${gi}" aria-label="Remove sub-folder">${ico('trash-2')}</button></div>
+    ${G.items.map((it,ii)=>`<div class="dle-row"><input type="text" value="${esc(it.n)}" data-dlei="${gi}|${ii}" aria-label="Drawing name">
+      <label class="pl-chk"><input type="checkbox" data-dlepf="${gi}|${ii}" ${dlPf(DLE.L&&DLE.L[DLE.t]?DLE.L[DLE.t].k:'',it)?'checked':''}> Each floor</label>
+      ${up('i',gi+':'+ii,-1)}${up('i',gi+':'+ii,1)}<button type="button" class="btn sm ghost warn" data-dledeli="${gi}|${ii}" aria-label="Remove ${esc(it.n)}">${ico('trash-2')}</button></div>`).join('')}
+    <button type="button" class="btn sm" data-dleaddi="${gi}">${ico('plus')}<span>Add drawing</span></button></div>`;
+  document.getElementById('layer').innerHTML=`<div class="drawer qa-drawer"><div class="pane"><div class="pane-h"><h2>Edit drawings list</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+   <div class="pane-b" id="dleBody">
+    <div class="code" style="margin-bottom:8px">Folders are the tabs; sub-folders make the drop-down. Tick “Each floor” to list a drawing once per floor.</div>
+    <div class="dle-tabs">${L.map((t,i)=>`<button type="button" class="btn sm ${i===DLE.t?'pri':''}" data-dlet="${i}">${esc(t.l||t.k)}</button>`).join('')}<button type="button" class="btn sm ghost" data-dleaddt>${ico('plus')}<span>Folder</span></button></div>
+    ${T?`<div class="dle-ghead"><label class="code" style="min-width:90px">Folder name</label><input type="text" value="${esc(T.l||T.k)}" data-dletl aria-label="Folder name">
+      <button type="button" class="btn sm ghost" data-dlemvt="-1" aria-label="Move folder left">←</button><button type="button" class="btn sm ghost" data-dlemvt="1" aria-label="Move folder right">→</button>
+      <button type="button" class="btn sm ghost warn" data-dledelt>${ico('trash-2')}<span>Remove folder</span></button></div>
+    ${T.groups.map(grp).join('')}
+    <button type="button" class="btn sm" data-dleaddg>${ico('folder-plus')}<span>Add sub-folder</span></button>`:''}
+   </div>
+   <div class="pane-f srow dle-foot" style="flex-wrap:wrap;gap:8px">
+    <button type="button" class="btn pri" data-dlesave="all">${ico('check')}<span>Save for all projects</span></button>
+    <button type="button" class="btn" data-dlesave="proj">${ico('check')}<span>Only for ${esc(pname(S.proj))}</span></button>
+    ${DLE.own?`<button type="button" class="btn ghost" data-dlesave="unproj">Use company list for this project</button>`:''}
+    <button type="button" class="btn ghost" data-dlesave="reset">Back to standard list</button>
+    <button type="button" class="btn ghost" data-close>Cancel</button></div></div></div>`;}
+async function dleSave(how){const pid=S.proj;
+  if(how==='reset'||how==='unproj'){const list=[];if(how==='reset')list.push(['org','drawlib',{tabs:null}]);if(proj(pid)&&proj(pid).drawLib)list.push(['projects',pid,{...recOf(proj(pid)),drawLib:null}]);
+    if(await write(()=>dbBatch(list),how==='reset'?'Back to the standard drawings list':'This project now uses the company list')){closeLayer();render();}return;}
+  const L=[],seen=new Set();
+  for(const t of DLE.L){const l=String(t.l||t.k).trim();if(!l){toast('A folder needs a name');return;}if(seen.has(l.toLowerCase())){toast(`Two folders are called “${l}”`);return;}seen.add(l.toLowerCase());
+    const k=t.nw?l:t.k;const gs=[],gseen=new Set();
+    for(const g of t.groups){const gn=String(g.g||'').trim();if(gn&&gseen.has(gn.toLowerCase())){toast(`Two sub-folders in “${l}” are called “${gn}”`);return;}gseen.add(gn.toLowerCase());
+      const items=g.items.map(i=>({n:String(i.n||'').trim(),pf:!!i.pf,...(i.pfOff?{pfOff:true}:{}),o:i.o})).filter(i=>i.n);gs.push({g:gn,items});}
+    if(gs.length>1&&gs.some(g=>!g.g)){toast(`Name every sub-folder in “${l}”`);return;}
+    L.push({k,l,groups:gs});}
+  /* renamed drawings keep their uploads */
+  const mig=[];L.forEach(t=>t.groups.forEach(g=>g.items.forEach(i=>{if(i.o&&i.o!==i.n){const ob=i.o.replace(/s$/,''),nb=i.n.replace(/s$/,'');
+    D.documents.filter(d=>d.disc===t.k&&(how!=='proj'?!(proj(d.project)&&proj(d.project).drawLib)||d.project===pid:d.project===pid)).forEach(d=>{const k=d.dkey||d.title;let nk=null;if(k===i.o)nk=i.n;else if(String(k).startsWith(ob+' — '))nk=nb+String(k).slice(ob.length);
+      if(nk)mig.push(['documents',d.id,{...recOf(d),dkey:nk,title:d.title===k?nk:d.title}]);});}delete i.o;})));
+  const list=[...mig];
+  if(how==='proj')list.push(['projects',pid,{...recOf(proj(pid)),drawLib:L}]);
+  else{list.push(['org','drawlib',{tabs:L}]);if(proj(pid)&&proj(pid).drawLib)list.push(['projects',pid,{...recOf(proj(pid)),drawLib:null}]);}
+  if(await write(()=>dbBatch(list),how==='proj'?`Drawings list saved for ${pname(pid)}`:'Drawings list saved for all projects')){DLE.L=null;closeLayer();render();}}
+function dlMissing(pid){return dlLib(pid).map(T=>({T,items:dlItems(pid,T.k).filter(x=>!x.has)})).filter(g=>g.items.length);}
+function vDlMissing(pid){const gs=dlMissing(pid),tot=gs.reduce((a,g)=>a+g.items.length,0),all=dlLib(pid).reduce((a,T)=>a+dlItems(pid,T.k).length,0);
+  const canT=CANW&&(canEditView('dtasks')||canEditView('tasks'));
+  const txt=`*Drawings still missing — ${pname(pid)}* (${tot} of ${all})\n`+gs.map(g=>`\n*${g.T.l||g.T.k}*\n`+g.items.map(x=>'☐ '+x.k).join('\n')).join('\n');
+  return header('Missing drawings',`<button class="btn" data-dlmiss="0">${ico('arrow-left')}Drawings library</button>${tot?`<button type="button" class="btn" data-sharesum="${esc(txt)}" data-sharettl="Missing drawings ${esc(pname(pid))}">${ico('share-2')}<span>Share list</span></button>`:''}`)+
+  `<div class="box"><div class="dl-prog"><div class="prog"><i style="width:${all?Math.round((all-tot)/all*100):0}%"></i></div><span class="code">${all-tot} of ${all} drawings uploaded · <b>${tot} missing</b></span></div>
+   ${gs.length?gs.map(g=>`<div class="al-g">${esc(g.T.l||g.T.k)}<span class="code">${g.items.length} missing</span></div>${g.items.map(x=>{const tk=[...(D.dtasks||[]),...(D.tasks||[])].find(t=>t.project===pid&&!['Completed'].includes(t.status)&&(t.title===`Prepare ${x.k}`||t.doneFile===x.k));
+     return `<div class="al-row"><span class="al-ic">${ico('file-text')}</span><div class="al-tx"><div>${esc(x.k)}</div><div class="code">${x.grp&&x.grp!=='General'?esc(x.grp)+' · ':''}${tk?`Task: ${esc(pnm(tk.who))} · ${esc(tk.status||'Not started')}${tk.due?' · due '+esc(fd(tk.due)):''}`:'No one is working on it'}</div></div>
+       <button type="button" class="btn sm" data-dlmissgo="${esc(g.T.k)}">Open</button>${canT&&!tk?`<button type="button" class="btn sm pri" data-dlmtask="${esc(g.T.k)}|${esc(x.k)}">${ico('plus')}<span>Give as task</span></button>`:''}</div>`;}).join('')}`).join('')
+   :`<div class="hero-empty">${ico('check')}<h2>Nothing missing</h2><p>Every drawing in the list for this project has been uploaded.</p></div>`}</div>`;}
+function vDrawLib(){
+  const pid=S.proj!=='all'?S.proj:'';if(pid&&DL.miss)return vDlMissing(pid);
+  if(!pid)return header('Drawings library')+`<div class="box hero-empty">${ico('library')}<h2>Choose a project</h2><p>Pick a project at the top to see its Architecture, Structure, MEP, 3D views and Interior drawings.</p></div>`;
+  const LIB=dlLib(pid);if(!LIB.some(t=>t.k===DL.disc)){DL.disc=LIB[0].k;DL.grp='';}
+  const tabs=LIB.map(T=>{const d=T.k,it=dlItems(pid,d);const n=it.filter(x=>x.has).length;return `<button type="button" class="btn ${DL.disc===d?'pri':''}" data-dldisc="${esc(d)}">${esc(T.l||d)}${dlHasDrop(T)?' ▾':''} <span class="pill ${n===it.length?'p-green':'p-grey'}">${n}/${it.length}</span>${(()=>{const k=dlNewIn(pid,d).length;return k?` <span class="pill dl-new">${k} new</span>`:'';})()}</button>`;}).join('');
+  const TT=LIB.find(t=>t.k===DL.disc),G=dlHasDrop(TT),grps=G?[...TT.groups.map(x=>x.g||'General'),...(dlItems(pid,DL.disc).some(x=>x.grp==='Other')?['Other']:[])]:[];
+  if(!grps.includes(DL.grp))DL.grp='';
+  const allItems=dlItems(pid,DL.disc),items=DL.grp?allItems.filter(x=>x.grp===DL.grp):allItems,n=items.filter(x=>x.has).length,canUp=CANW&&canEditView('documents')&&!['Site engineer','Supervisor','Client'].includes(curRole());
+  const grpSel=G?`<div class="srow" style="padding-top:0"><label class="code" for="dlGrp">${DL.disc==='3D views'?'Show 3D views of':DL.disc==='Interiors'?'Show interior drawings for':'Sub-folder'}</label><select id="dlGrp" data-dlgrp style="max-width:320px">${['',...grps].map(g=>{const it=g?allItems.filter(x=>x.grp===g):allItems;return `<option value="${esc(g)}" ${DL.grp===g?'selected':''}>${g?esc(g):'All'} (${it.filter(x=>x.has).length}/${it.length})</option>`;}).join('')}</select></div>`:'';
+  let flN=0,subN=0;
+  const rows=items.map((x,i)=>{const c=x.cur,f=(c&&c.files)||[],st=!x.has?'Pending':apStatus(c);
+    const newG=G&&!DL.grp&&(i===0||items[i-1].grp!==x.grp),newF=x.fl&&(newG||i===0||items[i-1].fl!==x.fl);
+    if(newG||(x.fl&&i&&!items[i-1].fl))flN=0;if(newF){flN++;subN=0;}if(x.fl)subN++;
+    return `${newG?`<div class="dl-grp">${esc(x.grp)}</div>`:''}${newF?`<div class="dl-fl">${flN}. ${esc(x.fl)}</div>`:''}<div class="dl-row ${x.has?'':'dl-miss'}${x.fl?' dl-sub':''}"><div class="dl-main"><div class="dl-t"><span class="dl-chk">${x.has?'✓':''}</span><b>${x.fl?`<span class="code">${flN}.${subN}</span> ${esc(x.sub)}`:esc(x.k)}</b>${c&&c.rev?` <span class="code">${esc(c.rev)}</span>`:''}${x.has?dlNewPill(c):''} <span class="pill ${apPill(st)}">${esc(st)}</span>${x.has?' '+relBadge(c):''}${x.has&&c.capp?` <span class="pill ${c.capp==='Approved'?'p-green':c.capp==='Waiting'?'':'p-amber'}" title="${esc(c.cnote||'')}">${c.capp==='Approved'?'Client approved':c.capp==='Waiting'?'Waiting for client':'Client asked for changes'}</span>${c.cnote&&c.capp!=='Waiting'?` <span class="code">“${esc(String(c.cnote).slice(0,140))}”</span>`:''}`:''}${x.all.length>1?` <details class="dl-revs"><summary class="code">${x.all.length} revisions</summary>${x.all.filter(o=>o.id!==(c&&c.id)).sort((a,b)=>(b.at||0)-(a.at||0)).map(o=>`<div class="dl-rev"><span class="code">${esc(o.rev||'—')} · ${esc(apStatus(o))}${o.at?' · '+esc(fdAt(o.at)):''}</span>${trFiles(o.files)}${safeUrl(o.link)?`<a class="code" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener noreferrer">link</a>`:''}</div>`).join('')}</details>`:''}</div>
+      ${f.length||c&&c.link||x.has&&mkCopyL(c).length?`<div class="dl-files">${f.map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)}">${ico(fileIco(ff))}${esc(ff.name)}</a><button type="button" class="btn sm ghost" data-fshare="${esc(ff.id)}|${esc(ff.name)}|${esc(ff.type||'')}|${esc(x.k)}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button></span>`).join('')}${c&&safeUrl(c.link)?`<a class="btn sm ghost" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${ico('external-link')}Link</a>`:''}${x.has?mkCopyFiles(c,x.k):''}</div>`:''}
+      ${c&&c.fu?`<div class="code">Uploaded ${fdAt(c.at)} by ${esc(nm(c.by))}</div>`:''}
+      ${x.has?apChips(c):''}${x.has?apLog(c,x.all):''}${x.all.length?trLibLine(pid,x):''}</div>
+      <div class="dl-acts">${canUp?`<label class="btn sm pri" title="${x.has?'Uploads as the next revision — earlier revisions are kept':'Upload any file: drawings, PDFs, images, videos, models, Excel, Word, ZIP'}">${ico('upload')}<span>Upload${x.has?' <small style="opacity:.8;font-weight:500">new rev</small>':''}</span><input type="file" hidden multiple data-dlup="${esc(x.k)}"></label>`:''}
+        ${x.has?`<button type="button" class="btn sm" data-dlshare="${esc(x.k)}">${ico('message-circle')}<span>Share</span></button>`:''}
+        ${x.has?relBtn(c):''}${x.has&&!relHide()?apButtons(c,x.k):''}${x.has&&canUp&&qtCols().length?`<button type="button" class="btn sm" data-dlsend="${esc(c.id)}" title="Give this drawing to someone to update, with your corrections">${ico('send')}<span>Send to…</span></button>`:''}${dlDelBtn(c)}
+        ${c&&canUp?`<button type="button" class="btn sm ghost" data-edit="documents:${esc(c.id)}" aria-label="Edit">${ico('pencil')}</button>`:''}</div></div>`;}).join('');
+  const nMiss=dlMissing(pid).reduce((a,g)=>a+g.items.length,0);
+  return header('Drawings library',`${dlNewIn(pid).length?`<button type="button" class="btn" data-dlseenall="${esc(pid)}">${ico('check')}<span>Mark ${dlNewIn(pid).length} new as seen</span></button>`:''}<button type="button" class="btn ${nMiss?'warn':''}" data-dlmiss="1">${ico('alert-triangle')}<span>Missing drawings · ${nMiss}</span></button>`+(canView('designsched')?`<button class="btn" data-go="designsched">${ico('pen-tool')}Design schedule</button>`:canView('schedule')?`<button class="btn" data-go="schedule">${ico('gantt-chart')}Construction schedule</button>`:''))+
+   dlFloorBox(pid)+`<div class="box">${relCan()?`<div class="dl-edit-row"><button type="button" class="btn sm" data-dledit>${ico('pencil')}<span>Edit list</span></button></div>`:''}<div class="srow">${tabs}</div>${grpSel}
+    <div class="dl-prog"><div class="prog"><i style="width:${items.length?Math.round(n/items.length*100):0}%"></i></div><span class="code">${n} of ${items.length} ${esc(DL.grp||(TT&&TT.l)||DL.disc)} ${DL.disc==='3D views'?'views':'drawings'} uploaded</span>
+      ${relCan()&&items.some(x=>x.has&&x.cur&&!x.cur.rel&&apStage(x.cur)>=3&&x.cur.status!=='Superseded')?`<button type="button" class="btn sm pri" data-dlrelall>${ico('send')}<span>Release all approved</span></button>`:''}${n?`<button type="button" class="btn sm" data-dlshareall>${ico('share-2')}<span>Share all ${esc(DL.grp||(TT&&TT.l)||DL.disc)}</span></button>`:''}</div>
+    <div class="dl-list">${rows}</div>
+    ${canUp?`<form id="dlAdd" class="srow"><input name="t" placeholder="${DL.disc==='3D views'?'Add another 3D view, e.g. Balcony 3D':DL.disc==='Interiors'?'Add another interior drawing, e.g. Bar unit details':`Add another ${esc((TT&&TT.l)||DL.disc)} drawing${DL.disc==='Architecture'||DL.disc==='Structure'?', e.g. Lift shaft details':''}`}" style="flex:1;min-width:200px"><button class="btn sm">${ico('plus')}<span>Add to list</span></button></form>`:''}
+    <div class="code" style="padding:0 16px 14px">${DL.disc==='3D views'?'Renders (JPG, PNG, PDF), walkthrough videos (MP4) and 3D model files (SketchUp, Revit, GLB, OBJ, ZIP) — up to 10 MB each. For a bigger walkthrough video, put it on Drive or YouTube and add the link with ✎.':'Any file — DWG, PDF, images, videos, 3D models, Excel, Word, ZIP… up to 10 MB each. Upload again any time for the next revision.'} A new upload becomes the next revision (R0, R1…), the older one is kept as Superseded.<br>
+      Approval: ① Drafted (draftsman uploads) → ② Checked (architect / project manager) → ③ Approved (senior architect) → the admin taps <b>Release to site & client</b>; only then can clients and site engineers see it. Upload a PDF or image print with the DWG to use <b>Mark up</b> (pen, arrows, boxes, text).</div></div>`;
+}
+function dlFloorBox(pid){
+  const fl=dlFloors(pid),p=proj(pid)||{},ed=CANW&&canEditView('projects');const above=fl.filter(f=>!/cellar|stilt/i.test(f)).length;
+  return `<div class="box dl-floors"><div class="srow">${ico('building-2')}<span><b>Floors:</b> ${fl.map(esc).join(' · ')}</span>
+    ${ed?`<button type="button" class="btn sm" id="dlFlEdit">${ico('pencil')}<span>${Array.isArray(p.floors)&&p.floors.length?'Change floors':'Set floors'}</span></button>`:''}</div>
+    ${DL.flEdit?`<form id="dlFlForm" class="e2form">
+      <label>Floors above ground (incl. ground)<input name="n" type="number" min="1" max="30" value="${above||1}" required></label>
+      <label class="pl-chk" style="align-self:end"><input type="checkbox" name="cellar" ${fl.includes('Cellar')?'checked':''}>Cellar</label>
+      <label class="pl-chk" style="align-self:end"><input type="checkbox" name="stilt" ${fl.includes('Stilt floor')?'checked':''}>Stilt floor</label>
+      <label class="wide">Or type the floor names (comma separated)<input name="names" value="${esc(fl.join(', '))}" placeholder="Cellar, Ground floor, First floor, Second floor"></label>
+      <div class="srow" style="grid-column:1/-1;padding:0;border:0"><button class="btn pri">${ico('check')}<span>Save floors</span></button><button type="button" class="btn ghost" id="dlFlCancel">Cancel</button>
+      <span class="code">Floor plans, ceiling, flooring, shuttering, slab, beam, electrical, lighting, plumbing, drainage and AC drawings are listed once per floor.</span></div></form>`:''}</div>`;
+}
+async function dlUpload(key,files){return dlUploadTo(S.proj,DL.disc,key,files);}
+function fileShareText(files,title){const p=S.proj!=='all'?pname(S.proj):'';
+  return [`*${title}*${p?' — '+p:''}`,...files.map(f=>`${f.name}: ${f.link||fileLink(f)}`),'',`— ${orgName()} (BuildMitr)`].join('\n');}
+function shareFiles(files,title){
+  files=files.map(f=>({...f,link:fileLink(f)}));const text=fileShareText(files,title);
+  document.getElementById('layer').innerHTML=`<div class="drawer"><div class="pane" style="height:auto;max-height:100%;margin-top:auto"><div class="pane-h"><h2>Share ${esc(title)}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+   <div class="pane-b"><div class="code" style="margin-bottom:10px">${files.map(f=>esc(f.name)).join(', ')}</div>
+    <div class="sh-grid">
+     <button type="button" class="btn pri" data-fsto="file">${ico('share-2')}<span>Send the file${files.length>1?'s':''}</span></button>
+     <button type="button" class="btn" data-fsto="wa">${ico('message-circle')}<span>WhatsApp</span></button>
+     <button type="button" class="btn" data-fsto="mail">${ico('mail')}<span>Email</span></button>
+     <button type="button" class="btn" data-fsto="copy">${ico('copy')}<span>Copy member link${files.length>1?'s':''}</span></button>
+     <button type="button" class="btn" data-fsto="tg">${ico('send')}<span>Telegram</span></button>
+     <button type="button" class="btn" data-fsto="dl">${ico('file-down')}<span>Download</span></button>
+     ${relCan()&&CLOUD.blob?`<button type="button" class="btn ghost warn" data-fsto="pub">${ico('globe')}<span>Public link${files.length>1?'s':''}</span></button>`:''}</div>
+    <p class="code" style="margin-top:10px">Files are private. <b>Send the file</b> attaches the file itself (WhatsApp, email…) — use it for people outside BuildMitr. Links open only for BuildMitr members after they sign in.${relCan()&&CLOUD.blob?' <b>Public link</b> lets anyone with the link open that file.':''}</p></div></div></div>`;
+  SHF={files,title,text};
+}
+async function shareFilesTo(k){
+  const {files,title,text}=SHF||{};if(!files)return;
+  if(k==='pub'){if(!SHF.sure){SHF.sure=1;const b=document.querySelector('[data-fsto="pub"] span');if(b)b.textContent='Tap again: anyone with the link can open it';return;}
+    try{toast('Making a public link…');const out=[];for(const f of files){const j=await gasApi('pubFile',{id:f.id});out.push({...f,pub:j.url});}
+      const t=fileShareText(out,title).replace(/\*/g,'');try{await navigator.clipboard.writeText(t);toast('Public link copied — paste it anywhere');}catch(_){prompt('Copy the public link',t);}SHF.files=out;SHF.text=fileShareText(out,title);}catch(e){toast(e.message||'Could not make a public link');}return;}
+  if(k==='wa'&&navigator.canShare&&/Android|iPhone|iPad/i.test(navigator.userAgent)&&!files.some(f=>f.pub)){return shareFilesTo('file');}
+  if(k==='wa'){const w=window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');if(w)try{w.opener=null;}catch(_){}}
+  else if(k==='tg'){const w=window.open('https://t.me/share/url?url='+encodeURIComponent(files[0].link)+'&text='+encodeURIComponent(text),'_blank');if(w)try{w.opener=null;}catch(_){}}
+  else if(k==='mail')location.href='mailto:?subject='+encodeURIComponent(`${title}${S.proj!=='all'?' — '+pname(S.proj):''}`)+'&body='+encodeURIComponent(text.replace(/\*/g,''));
+  else if(k==='copy'){try{await navigator.clipboard.writeText(text.replace(/\*/g,''));toast('Copied — paste it anywhere');}catch(_){toast('Could not copy');}}
+  else if(k==='dl'){try{for(const f of files){const b=await (await bmBlob(f.id)).blob();await saveFile(f.name||BMF.name[f.id]||'file',b);}}catch(e){toast(e.message||'Could not download');}}
+  else if(k==='file'){try{toast('Preparing the file…');const fs=[];for(const f of files){const r=await bmBlob(f.id);const b=await r.blob();fs.push(new File([b],f.name,{type:f.type||b.type||'application/octet-stream'}));}
+      if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs,title,text:text.replace(/\*/g,'')});}
+      else{for(const f of fs)await saveFile(f.name,f);toast('Saved — attach it in WhatsApp or email');}}catch(e){if(e&&e.name!=='AbortError')toast(e.message||'Could not share the file');}}
+}
+function apChips(d){const st=apStage(d),a=(d&&d.appr)||{};
+  return `<span class="ap-chips" aria-label="Approval stage ${st} of 3">${AP_STEPS.map((s,i)=>{const x=a['s'+(i+1)],done=st>i;
+    return `<span class="ap-chip ${done?'on':''} ${st===i&&d&&d.status!=='Sent back'?'next':''}" title="${esc(s.n)}${x?` — ${esc(nm(x.by))}, ${esc(fdAt(x.at))}`:` — ${esc(s.who)}`}"><b>${i+1}</b>${esc(s.n)}${x&&done?`<small>${esc(String(nm(x.by)).split(' ')[0])}</small>`:''}</span>`;}).join('<i class="ap-ln"></i>')}</span>`;}
+function apButtons(d,key){if(!d||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';const st=apStage(d),out=[];
+  if(st<3&&apCan(st+1,d.project))out.push(`<button type="button" class="btn sm ${st===2?'pri':''}" data-apgo="${esc(d.id)}|${st+1}">${ico(st===2?'check-check':'check')}<span>${esc(AP_STEPS[st].act)}</span></button>`);
+  if(st>=1&&apCan(Math.min(st+1,3),d.project))out.push(`<button type="button" class="btn sm ghost" data-apback="${esc(d.id)}">${ico('corner-up-left')}<span>Send back</span></button>`);
+  return out.join('');}
+function mkCopyMine(x){return !!(x&&CANW&&!S.viewAs&&!S.demo&&(['Admin','Project manager'].includes(curRole())||String(x.by)===String(ME.id)&&Date.now()-(+x.sat||+x.at||0)<864e5));}
+function mkCopyFiles(d,k){const L=mkCopyL(d);if(!L.length)return '';
+  return `<div class="dl-mks">${L.slice(0,8).map(x=>`<span class="dl-f dl-mk"><a href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" data-fname="${esc(x.img.name)}" title="Marked-up copy by ${esc(nm(x.by))}, ${esc(fdAt(x.at))}">${ico('pencil')}<span>${esc(x.img.name)}</span></a>${canEditView('documents')&&CANW&&!S.demo&&/pdf|^image\/(jpe?g|png|webp)/.test(x.img.type||fileType(x.img.name))?`<button type="button" class="btn sm ghost" data-mkre="${esc(d.id)}|${esc(x.img.id)}" title="Draw on this copy again">${ico('pencil')}<span>Edit again</span></button>`:''}${mkCopyMine(x)?`<button type="button" class="btn sm ghost warn" data-rvdel="${esc(d.id)}|${esc(x.at)}" title="Remove this marked-up copy">${ico('trash-2')}<span>Remove</span></button>`:''}<button type="button" class="btn sm ghost" data-fshare="${esc(x.img.id)}|${esc(x.img.name)}|${esc(x.img.type||(/\.pdf$/i.test(x.img.name)?'application/pdf':/\.png$/i.test(x.img.name)?'image/png':'image/jpeg'))}|${esc(k||x.img.name)}" aria-label="Share ${esc(x.img.name)}">${ico('share-2')}</button></span>`).join('')}${L.length>8?`<span class="code">+${L.length-8} older copies in the comments below</span>`:''}</div>`;}
+function apLog(d,all){const L=[...((d&&d.rv)||[]),...(all||[]).filter(o=>d&&o.id!==d.id).flatMap(o=>(o.rv||[]).map(x=>({...x,_rev:o.rev||'earlier'})))].sort((a,b)=>(b.at||0)-(a.at||0));if(!L.length)return '';   // comments on earlier revisions stay visible
+  const one=x=>`<div class="ap-note ${x.k==='back'?'back':''}">${x.img?(/pdf/.test(x.img.type||'')?`<a href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" class="ap-thumb ap-pdf" data-fname="${esc(x.img.name)}">${ico('file-text')}<small>${esc(x.img.name)}</small></a>`:`<a href="/_blob/${esc(x.img.id)}" target="_blank" rel="noopener" aria-label="${esc(x.img.name)}" class="ap-thumb"><img src="/_blob/${esc(x.img.id)}" alt="Marked-up drawing" loading="lazy"></a>`):''}
+    <div><b>${esc(nm(x.by))}</b> <span class="code">${esc(x.k==='back'?'sent it back':x.k==='mark'?'marked it up':x.k==='go'?AP_STEPS[(x.st||1)-1].n.toLowerCase():'commented')} · ${esc(fdAt(x.at))}${x._rev?' · on '+esc(x._rev):''}</span>${x.t?`<div>${esc(x.t)}</div>`:''}${trFiles(x.files)}
+    ${canDelFiles()&&!x._rev?`<button type="button" class="btn sm ghost warn" data-rvdel="${esc(d.id)}|${esc(x.at)}">${ico('trash-2')}<span>Remove</span></button>`:''}${x.img?`<button type="button" class="btn sm ghost" data-fshare="${esc(x.img.id)}|${esc(x.img.name)}|${esc(x.img.type||'image/jpeg')}|${esc(x.img.name)}">${ico('share-2')}<span>Share</span></button>`:''}</div></div>`;
+  return `<details class="ap-log" ${L[0].k==='back'&&d.status==='Sent back'?'open':''}><summary>${ico('message-square')} ${L.length} comment${L.length>1?'s':''} & markup${L[0].t?` — <i>${esc(String(L[0].t).slice(0,60))}</i>`:''}</summary>${L.map(one).join('')}</details>`;}
+function apDialog(id,kind,st,o){const d=D.documents.find(x=>x.id===id);if(!d)return;const t=`${d.dkey||d.title}${d.rev?' '+d.rev:''}`;if(kind==='back')sbaState('ap_'+id,!(o&&o.keep));
+  const head=kind==='back'?'Send back for changes':AP_STEPS[st-1].act;
+  document.getElementById('layer').innerHTML=`<div class="drawer qa-drawer"><div class="pane" style="height:auto;max-height:100%"><div class="pane-h"><h2>${esc(head)}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+   <form id="apForm" class="pane-b" data-id="${esc(id)}" data-kind="${kind}" data-st="${st||0}"><div class="code" style="margin-bottom:8px">${esc(t)} · ${esc(pname(d.project))}</div>
+    ${apChips(d)}
+    <label style="display:block;margin-top:12px">${kind==='back'?'What needs to change (required)':'Comment (optional)'}<textarea name="t" rows="3" ${kind==='back'?'required':''} placeholder="${kind==='back'?'e.g. Staircase width 1.2 m, update the door schedule':'e.g. Checked dimensions and grid lines'}"></textarea></label>
+    ${kind==='back'?`${sbaBox('ap_'+id,d,'ap|'+id,true)}${apBackBox(d)}`:''}
+    ${kind!=='back'&&st===3&&relCan()&&isDrawing(d)?`<label class="pl-chk" style="margin-top:8px"><input type="checkbox" name="rel" checked> Also release to site engineers & clients</label>`:''}
+    <label class="pl-chk" style="margin-top:8px"><input type="checkbox" name="wa" checked> Tell the team on WhatsApp</label>
+    <div class="srow" style="padding:12px 0 0;border:0"><button class="btn ${kind==='back'?'warn':'pri'}">${ico(kind==='back'?'corner-up-left':'check')}<span>${esc(head)}</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div></div>`;
+  if(kind==='back')sbaRestore('ap_'+id);setTimeout(()=>{const ta=document.querySelector('#apForm textarea');if(ta)ta.focus();},50);}
+function apBackWho(d){const u=d&&(d.upby||d.by);return u&&u!==ME.id&&D.team.some(t=>t.account===u&&t.status!=='Removed')?u:'';}
+function apBackBox(d){const tk=apBackFind(d,''),canT=CANW0&&['dtasks','tasks'].some(k=>canEditView(k));   // who corrects it: always chosen here, so the task never goes to the wrong person (or nobody) silently
+  if(!tk&&!canT&&!apBackFind(d,apBackWho(d)))return `<input type="hidden" name="who" value="-"><div class="code" style="margin-top:6px">You cannot give tasks, so the drawing is only marked “Sent back”. Ask the admin to give the correction task.</div>`;
+  const inP=p=>p.role==='Admin'||(p.projects||[]).includes('all')||(p.projects||[]).includes(d.project);
+  const ppl=schPeople().filter(p=>p.account!==ME.id),a=ppl.filter(inP),b=ppl.filter(p=>!inP(p));const def=(tk&&tk[1].who!==ME.id&&tk[1].who)||apBackWho(d)||'';const due=tk&&tk[1].due&&tk[1].due>today()?tk[1].due:apBackDue();
+  const opt=p=>`<option value="${esc(p.account)}" ${p.account===def?'selected':''}>${esc(p.name)} — ${esc(p.role||'')}</option>`;
+  return `<label style="display:block;margin-top:10px">Who corrects it<select name="who" required><option value="">Choose the person…</option>${b.length?`<optgroup label="On this project">${a.map(opt).join('')}</optgroup><optgroup label="Other team (not on this project)">${b.map(opt).join('')}</optgroup>`:a.map(opt).join('')}<option value="-">No one — only mark it sent back</option></select></label>
+    <label style="display:block;margin-top:8px">Correct by<input type="date" name="due" min="${esc(today())}" value="${esc(due)}"></label>
+    <div class="code" style="margin-top:6px">${tk?`The open task “${esc(tk[1].title)}” goes to the person you pick`:`The person you pick gets the task “Update ${esc(d.dkey||d.title)}” (or their earlier task for it reopens)`} — it stays on their My day every day until the corrected drawing is uploaded.</div>`;}
+function sbaAdd(k,fl){const st=sbaState(k);let n=0;
+  for(const f of fl){if(f.size>10*1048576){toast(`${f.name} is over 10 MB — not added. Zip it, or put it on Google Drive and paste the link in the note.`);continue;}
+    if(st.files.some(x=>x.name===f.name&&x.size===f.size))continue;st.files.push(f);n++;}
+  const L=document.getElementById('sbaL_'+k);if(L)L.innerHTML=sbaList(k);if(n)toast(`${n} file${n>1?'s':''} added — ${st.files.length} attached`);}
+function sbaKeep(k){const st=sbaState(k),b=document.getElementById('sba_'+k),f=b&&b.closest('form');if(!f)return;const E=f.elements;
+  st.form={t:E.t?E.t.value:'',who:E.who?E.who.value:undefined,due:E.due?E.due.value:undefined,doc:E.doc?E.doc.checked:undefined,wa:E.wa?E.wa.checked:undefined};}
+function sbaReopen(ret){const [w,a,b]=String(ret||'').split('|');if(w==='ap')apDialog(a,'back',0,{keep:true});else if(w==='tr')trOpen(a,b,'back',{keep:true});else if(w==='sd')trSendForm(a,{keep:true});}
+async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset();o=o||{};try{OPENF.t=0;}catch(_){}const d=D.documents.find(x=>x.id===id);let f=fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
+  const reCp=!f&&fileId&&d?mkCopyL(d).find(x=>x.img.id===fileId):null;if(reCp){if(!/pdf|^image\/(jpe?g|png|webp)/.test(reCp.img.type||fileType(reCp.img.name))){toast('This copy cannot be drawn on');return;}f={id:reCp.img.id,name:reCp.img.name,type:reCp.img.type||fileType(reCp.img.name)};}   // editing a marked-up copy again
+  if(!d||!f){toast('Upload a PDF or image print of this drawing to mark it up — DWG files cannot be drawn on in a phone or browser.');return;}
+  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null,base:null,baseImg:null,baseKey:'',quiet:false,reCopy:null,reName:''});
+  if(reCp){const mine=mkCopyMine(reCp);MK.reCopy=reCp;MK.copyBase=f;MK.copyCur=mine?f:null;MK.autoRv=mine?reCp:null;MK.reName=mine?reCp.img.name:'';}   // own copy (or admin / PM): saved back into the same copy; otherwise a new copy
+  if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';
+  const back=!ret&&mkCanBack(d);
+  document.getElementById('layer').innerHTML=`<div class="mk" role="dialog" aria-label="Mark up drawing">
+   <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="${ret?'Back to the form':'Close'}">${ico(ret?'chevron-left':'x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>${ret?'':`<button type="button" class="btn sm mk-pen on" data-mkpen aria-pressed="true" title="Finished marking — your marks save by themselves">${ico('check')}<span>Done</span></button>`}
+    <span class="mk-pg" hidden><button type="button" class="btn sm ghost" data-mkpg="-1" aria-label="Previous page">${ico('chevron-left')}</button><span id="mkPg">1/1</span><button type="button" class="btn sm ghost" data-mkpg="1" aria-label="Next page">${ico('chevron-right')}</button></span>
+    <button type="button" class="btn sm ghost" data-mkz="-1" aria-label="Zoom out">${ico('zoom-out')}</button><button type="button" class="btn sm ghost mk-zl" data-mkz="0" aria-label="Fit the drawing" title="Fit (pinch in quickly)">100%</button><button type="button" class="btn sm ghost" data-mkz="1" aria-label="Zoom in">${ico('zoom-in')}</button><button type="button" class="btn sm ghost" data-mkturn aria-label="Turn the drawing a quarter turn" title="Turn the drawing 90°">${ico('rotate-cw')}</button></div>
+   <div class="mk-mid"><div class="mk-side" aria-label="Brush">
+     <span class="mk-sl-l">Size</span><input type="range" class="mk-vsl" id="mkSzR" min="1" max="12" step="0.5" value="${MK.size}" aria-label="Line thickness" orient="vertical">
+     <span class="mk-sl-l">Opacity</span><input type="range" class="mk-vsl" id="mkOpR" min="10" max="100" step="5" value="${Math.round(MK.opa*100)}" aria-label="Opacity" orient="vertical">
+     <button type="button" class="btn sm ghost mk-pcl" data-mkpencil aria-pressed="${MK.pencil?'true':'false'}" title="Pencil only: draw with Apple Pencil / stylus, fingers move and zoom">✍</button></div>
+    <div class="mk-stage" id="mkStage"><div class="mk-load">Opening ${esc(f.name)}…</div><canvas id="mkCv" hidden></canvas></div></div>
+   <div class="mk-wr" id="mkWr" hidden><textarea id="mkWrT" rows="3" maxlength="600" placeholder="Write here — Enter starts a new line" aria-label="Text on the drawing"></textarea>
+    <div class="mk-wr-o"><span class="code">Size</span>${Object.keys(MK_FS).map(s=>`<button type="button" class="btn sm mk-fs" data-mkfs="${s}">${s}</button>`).join('')}
+     <label class="mk-bgchk"><input type="checkbox" id="mkWrBg"> Box behind</label><span style="flex:1"></span>
+     <button type="button" class="btn sm ghost" data-mkwr="x">Cancel</button><button type="button" class="btn sm pri" data-mkwr="ok">${ico('check')}<span>Place</span></button></div></div>
+   <div class="mk-cal" id="mkCal" hidden><span class="code">Real length of this line:</span><input id="mkCalT" placeholder="e.g. 12'-6&quot; or 3810 mm" aria-label="Real length of the line" maxlength="20" autocomplete="off">
+    <button type="button" class="btn sm ghost" data-mkcal="x">Cancel</button><button type="button" class="btn sm pri" data-mkcal="ok">${ico('check')}<span>Set scale</span></button></div>
+   <div class="mk-opt" id="mkOpt"></div>
+   <div class="mk-tools mk-row1">${MK_TOOLS.map(([k,i,l])=>`<button type="button" class="btn sm mk-tool" data-mktool="${k}" aria-label="${esc(l)}" title="${esc(l)}">${ico(i)}</button>`).join('')}</div>
+   <div class="mk-tools mk-row2">${MK_COLORS.map(c=>`<button type="button" class="mk-col" data-mkcol="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}<span id="mkRecent">${MK.recent.filter(c=>!MK_COLORS.includes(c)).map(c=>`<button type="button" class="mk-col" data-mkcol="${esc(c)}" style="background:${esc(c)}" aria-label="Colour ${esc(c)}"></button>`).join('')}</span><label class="mk-col mk-colpick" title="Any colour" aria-label="Pick any colour"><input type="color" id="mkColPick" value="${MK.color}"></label>
+    <span class="mk-sep"></span>${[1,2,3,5].map(s=>`<button type="button" class="btn sm mk-sz" data-mksz="${s}" aria-label="Line ${s}"><i style="height:${s+1}px"></i></button>`).join('')}
+    <span class="mk-sep"></span><button type="button" class="btn sm" data-mkundo aria-label="Undo" title="Undo (Ctrl+Z)">${ico('undo-2')}</button><button type="button" class="btn sm" data-mkredo aria-label="Redo" title="Redo (Ctrl+Y)">${ico('redo-2')}</button>
+    <button type="button" class="btn sm" data-mkedit aria-label="Edit text" title="Edit the selected text" hidden>${ico('type')}</button><button type="button" class="btn sm" data-mkdup aria-label="Copy the selected marks" title="Copy (duplicate) the selected marks" hidden>${ico('copy-plus')}</button><button type="button" class="btn sm warn" data-mkdel aria-label="Delete the selected mark" title="Delete the selected mark" hidden>${ico('trash-2')}</button>
+    <button type="button" class="btn sm ghost" data-mkclear>Clear</button></div>
+   <form class="mk-foot" id="mkForm">${ret?'':`<label class="mk-svm" title="Where your marks are saved"><span class="code">Save as</span><select id="mkSaveMode" aria-label="Save the marks as"><option value="copy">Copy</option><option value="same">Same file</option></select></label>`}<textarea name="t" rows="1" maxlength="1500" placeholder="${back?'Comment / what needs to change (optional)':'Comment (optional)'}" aria-label="Comment"></textarea>
+    ${ret?`<button class="btn pri" name="go" value="att">${ico('paperclip')}<span>Attach & go back</span></button>`
+      :`<button class="btn ${back?'':'pri'}" name="go" value="save" aria-label="Save" title="Save">${ico('save')}<span>Save</span></button><button class="btn" name="go" value="share" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>${back?`<button class="btn warn" name="go" value="back" aria-label="Save and send back" title="Save & send back">${ico('corner-up-left')}<span>Save & send back</span></button>`:''}`}</form></div>`;
+  mkTools();
+  try{const r=await bmBlob(f.id);const blob=await r.blob();
+    if(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name)){await loadPdfJs();MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;MK.pages=MK.pdf.numPages;await mkPage(Math.max(1,Math.min(MK.pages,o.page||1)));}
+    else{MK.img=await mkImage(blob);mkCalLoad();mkReady();}}
+  catch(e){const s=document.querySelector('#mkStage .mk-load');if(s)s.textContent='Could not open the drawing: '+(e.message||e);}}
+function mkImage(blob){return new Promise((ok,no)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,3000/Math.max(im.width,im.height));MK.imgSmall=k<1;c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c);};im.onerror=()=>no(new Error('not a picture'));im.src=u;});}
+async function mkPage(n){if(!MK.pdf)return;if(MK.img&&mkDirty()&&mkCanAuto()){if(!(await mkAuto()))return;}
+  if(MK.img&&!MK.ret&&!mkDirty()){MK.shapes=[];}
+  if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast('Marks on this page are not saved — Save first, or tap again to leave them');return;}const keepRv=MK.copyCur&&MK.autoRv&&MK.autoRv.img&&MK.autoRv.img.id===MK.copyCur.id?MK.autoRv:null;   // one marked-up copy for all pages of this sitting
+  mkWrClose();mkCalClose();MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;MK.ms=[];MK.xf=null;MK.rot=0;MK.autoRv=null;MK.saved='[]';mkHB();
+  if(keepRv){MK.autoRv=keepRv;MK.copyBase=MK.copyCur;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(MK.copyCur.id)).blob()).arrayBuffer())}).promise;}catch(_){}}
+  if(MK.sameCur){const nf=(((D.documents||[]).find(x=>x.id===MK.doc.id)||MK.doc).files||[]).find(f=>f.id===MK.sameCur);if(nf){MK.sameBase=nf;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(nf.id)).blob()).arrayBuffer())}).promise;}catch(_){}}MK.sameCur=null;}mkCalLoad();mkHB();   // marks already written into the file show on every page
+  const pg=await MK.pdf.getPage(MK.page),v0=pg.getViewport({scale:1}),k=Math.min(4,2600/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
+  const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  await pg.render({canvasContext:x,viewport:v}).promise;MK.img=c;mkReady();}
+function mkReady(){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;MK.okLeave=false;cv.width=MK.img.width;cv.height=MK.img.height;cv.hidden=false;
+  const l=document.querySelector('#mkStage .mk-load');if(l)l.remove();const pg=document.querySelector('.mk-pg');if(pg){pg.hidden=MK.pages<2;document.getElementById('mkPg').textContent=MK.page+'/'+MK.pages;}
+  mkFit();mkDraw();}
+function mkMove(s,dx,dy){const m=q=>[q[0]+dx,q[1]+dy,...q.slice(2)];if(s.p)s.p=s.p.map(m);if(s.a)s.a=m(s.a);if(s.b)s.b=m(s.b);}
+function mkXf(s,c,f,a){const T=q=>{const r=mkRotP(q,c,a);return [c[0]+(r[0]-c[0])*f,c[1]+(r[1]-c[1])*f,...q.slice(2)];};
+  if(s.t==='pen'||s.t==='hl'){s.p=s.p.map(T);return;}
+  if(s.t==='line'||s.t==='arrow'||s.t==='meas'||s.t==='callout'){s.a=T(s.a);s.b=T(s.b);if(s.t==='callout'||s.t==='meas')s.k=(s.k||1)*f;return;}
+  const c0=mkC(s),c1=T(c0);
+  if(s.t==='box'||s.t==='ring'||s.t==='cloud'||s.t==='area'){const hx=(s.b[0]-s.a[0])/2*f,hy=(s.b[1]-s.a[1])/2*f;s.a=[c1[0]-hx,c1[1]-hy];s.b=[c1[0]+hx,c1[1]+hy];}
+  else{s.k=(s.k||1)*f;if(s.t==='text'){const m=mkTxtLay(document.getElementById('mkCv').getContext('2d'),s);s.a=[c1[0]-m.w/2,c1[1]-m.h/2];}else s.a=[c1[0],c1[1]];}
+  if(a){s.rot=((s.rot||0)+a)%(2*Math.PI);if(Math.abs(s.rot)<1e-6)delete s.rot;}}
+function mkXfStart(p,e){const idx=mkSelIdx();if(!idx.length)return false;const bb=mkGroupBB(idx),H=mkHandles(bb),r=mkHR(),c=[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2];
+  const mode=Math.hypot(p[0]-H.ro[0],p[1]-H.ro[1])<r?'rot':Math.hypot(p[0]-H.sc[0],p[1]-H.sc[1])<r?'scale':(idx.length>1&&p[0]>=bb[0]&&p[0]<=bb[2]&&p[1]>=bb[1]&&p[1]<=bb[3])?'move':null;
+  if(!mode)return false;MK.xf={mode,c,p0:p,last:p,snap:JSON.stringify(MK.shapes),idx,moved:false,pt:e.pointerType};try{e.target.setPointerCapture(e.pointerId);}catch(_){}return true;}
+function mkXfMove(p){const x=MK.xf;if(!x)return;const all=JSON.parse(x.snap);
+  if(x.mode==='move'){const dx=p[0]-x.p0[0],dy=p[1]-x.p0[1];if(!x.moved&&Math.hypot(dx,dy)<3*mkU())return;x.idx.forEach(i=>mkMove(all[i],dx,dy));}
+  else if(x.mode==='scale'){const d0=Math.max(1,Math.hypot(x.p0[0]-x.c[0],x.p0[1]-x.c[1])),f=Math.max(.1,Math.min(20,Math.hypot(p[0]-x.c[0],p[1]-x.c[1])/d0));x.f=f;x.idx.forEach(i=>mkXf(all[i],x.c,f,0));}
+  else{let a=Math.atan2(p[1]-x.c[1],p[0]-x.c[0])-Math.atan2(x.p0[1]-x.c[1],x.p0[0]-x.c[0]);const st=Math.PI/12,n=Math.round(a/st);if(Math.abs(a-n*st)<Math.PI/45)a=n*st;x.a=a;x.idx.forEach(i=>mkXf(all[i],x.c,1,a));}   // snaps to 15° steps
+  x.moved=true;MK.shapes=all;mkDraw();
+  if(x.mode!=='move'){const t=x.mode==='scale'?Math.round((x.f||1)*100)+'%':Math.round(((x.a||0)*180/Math.PI+360)%360)+'°';mkHint(t);}}
+function mkDup(){const idx=mkSelIdx();if(!idx.length)return;mkPush();const g=24*mkU(),n0=MK.shapes.length;idx.forEach(i=>{const c=JSON.parse(JSON.stringify(MK.shapes[i]));mkMove(c,g,g);MK.shapes.push(c);});
+  const nw=idx.map((_,k)=>n0+k);if(nw.length===1){MK.sel=nw[0];MK.ms=[];}else{MK.sel=-1;MK.ms=nw;}MK.tool='sel';mkTools();mkDraw();toast('Copied');}
+function mkCalLoad(){MK.cal=null;try{const v=JSON.parse(localStorage.getItem(mkCalKey())||'null');if(v&&v.f>0&&(v.u==='ft'||v.u==='mm'))MK.cal=v;}catch(_){}}
+function mkTurn(){if(!MK.img)return;if(MK.wr)mkWrOk();mkCalClose();if(MK.xf)mkXfEnd();const W=MK.img.width,H=MK.img.height,c=document.createElement('canvas');c.width=H;c.height=W;const x=c.getContext('2d');x.translate(H,0);x.rotate(Math.PI/2);x.drawImage(MK.img,0,0);MK.img=c;
+  const fx=s=>{mkXf(s,[W/2,H/2],1,Math.PI/2);mkMove(s,H/2-W/2,W/2-H/2);if(s.t==='box'||s.t==='ring'||s.t==='cloud'||s.t==='area'){/* a quarter turn keeps the box square to the page */const c0=mkC(s),hx=Math.abs(s.b[0]-s.a[0])/2,hy=Math.abs(s.b[1]-s.a[1])/2;s.a=[c0[0]-hy,c0[1]-hx];s.b=[c0[0]+hy,c0[1]+hx];s.rot=((s.rot||0)-Math.PI/2)%(2*Math.PI);if(Math.abs(s.rot)<1e-6)delete s.rot;}};
+  const mapJ=j=>{const a=JSON.parse(j);a.forEach(fx);return JSON.stringify(a);};
+  MK.shapes.forEach(fx);MK.hist=MK.hist.map(mapJ);MK.redo=MK.redo.map(mapJ);if(MK.saved&&MK.saved.startsWith('['))MK.saved=mapJ(MK.saved);
+  MK.rot=((MK.rot||0)+1)%4;const cv=document.getElementById('mkCv');if(cv){cv.width=MK.img.width;cv.height=MK.img.height;}mkFit();mkDraw();}
+async function loadPdfLib(){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',()=>window.PDFLib);}
+function mkRotCanvas(src,deg){deg=((deg%360)+360)%360;if(!deg)return src;const c=document.createElement('canvas'),q=deg===90||deg===270;c.width=q?src.height:src.width;c.height=q?src.width:src.height;const x=c.getContext('2d');
+  x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(src,-src.width/2,-src.height/2);return c;}
+function mkCopyName(d,ext,prev){const L=(d.rv||[]).filter(x=>x.k==='mark'&&(!prev||String(x.at)!==String(prev.at)));const n=Math.max(L.length,...L.map(x=>+((/ - MK(\d+)/.exec((x.img&&x.img.name)||'')||[])[1]||0)))+1;
+  return `${String(d.dkey||d.title||'Drawing').replace(/[\\\/:*?"<>|]/g,'-')}${d.rev?' '+String(d.rev).replace(/[\\\/:*?"<>|]/g,'-'):''} - MK${n} (${fd(today())})${MK.pages>1&&ext==='jpg'?' p'+MK.page:''}.${ext}`;}
+async function mkSaveCopyPdf(d,auto){const base=MK.copyBase||MK.file,prev=MK.autoRv,snap=JSON.stringify(MK.shapes);
+  const ov=document.createElement('canvas');ov.width=MK.img.width;ov.height=MK.img.height;const ox=ov.getContext('2d');MK.shapes.forEach(s=>mkShape(ox,s));
+  toast(auto?'Saving your marks…':'Saving the marked-up copy…');await loadPdfLib();const src=await (await bmBlob(base.id)).arrayBuffer();const doc=await PDFLib.PDFDocument.load(src,{ignoreEncryption:true});const pg=doc.getPage(MK.page-1);
+  const tot=((pg.getRotation().angle||0)+(MK.rot||0)*90)%360,un=mkRotCanvas(ov,360-tot);const png=await new Promise(ok=>un.toBlob(ok,'image/png'));const im=await doc.embedPng(await png.arrayBuffer());
+  const cb=pg.getCropBox();pg.drawImage(im,{x:cb.x,y:cb.y,width:cb.width,height:cb.height});const blob=new Blob([await doc.save()],{type:'application/pdf'});
+  d=(D.documents||[]).find(x=>x.id===d.id)||d;const name=MK.reName&&prev?MK.reName:mkCopyName(d,'pdf',prev);
+  const r=await A.upload(new File([blob],name,{type:'application/pdf'}),{type:'application/pdf'});const img={id:r.id,name,type:'application/pdf'};
+  const ent={k:'mark',by:ME.id,at:Date.now(),t:'',img,st:apStage(d)},rv=[...(d.rv||[]).filter(x=>!prev||String(x.at)!==String(prev.at)),ent];
+  const ok=await write(()=>db.doc('documents/'+d.id).update(prev?{rv,rvDel:[String(prev.at)]}:{rv}),auto?null:'Marked-up copy saved');if(!ok)return false;
+  const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec)rec.rv=rv;d.rv=rv;if(MK.doc&&MK.doc.id===d.id)MK.doc.rv=rv;BMF.name[img.id]=name;
+  MK.autoRv=ent;MK.copyCur=img;MK.saved=snap;if(auto)toastAct('Marks saved — '+name,'Undo',()=>mkUndoSave(d.id,ent,prev));return ent;}
+async function mkSaveSame(d,auto){const base=MK.sameBase||MK.file,cur=MK.sameCur?((d.files||[]).find(f=>f.id===MK.sameCur)||null):base,snap=JSON.stringify(MK.shapes);
+  const ov=document.createElement('canvas');ov.width=MK.img.width;ov.height=MK.img.height;const ox=ov.getContext('2d');MK.shapes.forEach(s=>mkShape(ox,s));
+  let blob,type=base.type||fileType(base.name);toast(auto?'Saving your marks into the drawing…':'Saving into the drawing…');
+  if(mkIsPdf(base)){await loadPdfLib();const src=await (await bmBlob(base.id)).arrayBuffer();const doc=await PDFLib.PDFDocument.load(src,{ignoreEncryption:true});const pg=doc.getPage(MK.page-1);
+    const tot=((pg.getRotation().angle||0)+(MK.rot||0)*90)%360,un=mkRotCanvas(ov,360-tot);const png=await new Promise(ok=>un.toBlob(ok,'image/png'));const im=await doc.embedPng(await png.arrayBuffer());
+    const cb=pg.getCropBox();pg.drawImage(im,{x:cb.x,y:cb.y,width:cb.width,height:cb.height});blob=new Blob([await doc.save()],{type:'application/pdf'});type='application/pdf';}
+  else{const full=document.createElement('canvas');full.width=MK.img.width;full.height=MK.img.height;const fx=full.getContext('2d');fx.drawImage(MK.img,0,0);fx.drawImage(ov,0,0);
+    const un=mkRotCanvas(full,360-(MK.rot||0)*90);const png=/png/.test(type);blob=await new Promise(ok=>un.toBlob(ok,png?'image/png':'image/jpeg',.92));type=png?'image/png':'image/jpeg';}
+  const nm=type==='image/jpeg'&&!/\.jpe?g$/i.test(base.name)?base.name.replace(/\.[a-z0-9]{2,5}$/i,'')+'.jpg':base.name;
+  const r=await A.upload(new File([blob],nm,{type}),{type});const nf={id:r.id,name:nm,type};d=(D.documents||[]).find(x=>x.id===d.id)||d;   // the latest copy of the record
+  const repl=cur?cur.id:base.id,files=(d.files||[]).map(f=>f.id===repl?nf:f);
+  const fprev=MK.sameCur?(d.fprev||[]):[...(d.fprev||[]),{id:base.id,name:base.name,at:Date.now(),by:ME.id}].slice(-30);   // the drawing as it was before the marks (kept in Drive)
+  const ok=await write(()=>db.doc('documents/'+d.id).update({files,fprev}),auto?null:'Marks saved into the drawing');if(!ok)return false;
+  const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec){rec.files=files;rec.fprev=fprev;}d.files=files;d.fprev=fprev;BMF.name[nf.id]=nf.name;if(MK.doc&&MK.doc.id===d.id){MK.doc.files=files;MK.doc.fprev=fprev;}MK.fpAdd=!MK.sameCur?base.id:MK.fpAdd;
+  const was=cur&&cur.id!==base.id?cur:null;MK.sameCur=nf.id;MK.saved=snap;if(MK.fv)MK.fv[0]=nf.id;try{audit('edited','documents',d.id,'Marks saved into the drawing file');}catch(_){}
+  if(auto)toastAct('Marks saved into the drawing','Undo',()=>mkUndoSame(d.id,nf,was||base));return true;}
+async function mkUndoSame(did,nf,back){const d=(D.documents||[]).find(x=>x.id===did);if(!d)return;if(!(d.files||[]).some(f=>f.id===nf.id)){toast('Nothing to undo — the drawing has been saved again since');return;}const files=(d.files||[]).map(f=>f.id===nf.id?back:f);
+  const ok=await write(()=>db.doc('documents/'+d.id).update({files}),'Save undone — the drawing file is as before');if(!ok)return;d.files=files;
+  if(MK.doc&&MK.doc.id===did&&MK.sameCur===nf.id){MK.doc.files=files;MK.sameCur=back.id===(MK.sameBase||MK.file).id?null:back.id;MK.saved='__undone__';MK.noAuto=true;if(MK.fv)MK.fv[0]=back.id;}
+  if(!document.querySelector('.mk')){const fv=document.querySelector('.drawer.fv');if(fv&&OPENF.cur===nf.id)openFile(back.id,false,back.name);else render();}}
+async function mkPen(on){const m=document.querySelector('.mk');if(!m||MK.ret||MK.penBusy)return;on=on===undefined?MK.view:on;
+  if(!on){MK.penBusy=true;try{if(MK.wr)mkWrOk();if(mkDirty()&&mkCanAuto()&&!(await mkAuto()))return;}finally{MK.penBusy=false;}
+    if(mkDirty()&&!MK.noAuto){toast('Marks could not be saved here — Save, or Clear them first');return;}
+    if(mkDirty()&&MK.fv){if(!MK.okPen){MK.okPen=true;toast('These marks are not saved (you undid the save) — tap the pencil again to leave without them');setTimeout(()=>MK.okPen=false,4000);return;}MK.okPen=false;}
+    if(MK.fv){MK.shapes=[];mkLeave();return;}   // opened from the file viewer: back to it
+    MK.view=true;MK.tool0=MK.tool;MK.tool='hand';MK.sel=-1;}
+  else{MK.view=false;MK.tool=MK.tool0&&MK.tool0!=='hand'?MK.tool0:'pen';}
+  MK.quiet=false;m.classList.toggle('mk-view',MK.view);const b=document.querySelector('[data-mkpen]');if(b){b.classList.toggle('on',!MK.view);b.setAttribute('aria-pressed',MK.view?'false':'true');b.innerHTML=MK.view?`${ico('pencil')}<span>Mark up</span>`:`${ico('check')}<span>Done</span>`;b.title=MK.view?'Show the markup tools':'Finished marking — your marks save by themselves';}
+  mkTools();mkDraw();}
+function mkDrawSoon(){if(MK.raf)return;MK.raf=requestAnimationFrame(()=>{MK.raf=0;mkDraw();});}
+function mkDel(){const idx=mkSelIdx();if(!idx.length)return;mkPush();MK.shapes=MK.shapes.filter((_,i)=>!idx.includes(i));MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
+function mkQsArm(p){if(MK.qsP&&Math.hypot(p[0]-MK.qsP[0],p[1]-MK.qsP[1])<2*mkU())return;MK.qsP=p;clearTimeout(MK.qsT);const d=MK.draw;if(!d||d.qs||!(d.t==='pen'||d.t==='hl')||d.p.length<4)return;
+  MK.qsT=setTimeout(()=>{const s=MK.draw;if(!s||s!==d||s.qs)return;const P=s.p,f=P[0],l=P[P.length-1];
+    const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),diag=Math.hypot(x1-x0,y1-y0);
+    if(diag<20*mkU())return;const o=s.o?{o:s.o}:{};
+    if(Math.hypot(l[0]-f[0],l[1]-f[1])<diag*.2)MK.draw={t:'ring',c:s.c,w:s.w,...o,a:[x0,y0],b:[x1,y1],qs:1};   // closed shape → circle / oval
+    else MK.draw=s.t==='hl'?{t:'hl',c:s.c,w:s.w,...o,p:[[f[0],f[1]],[l[0],l[1]]],qs:1}:{t:'line',c:s.c,w:s.w,...o,a:[f[0],f[1]],b:[l[0],l[1]],qs:1};               // open stroke → straight line
+    mkDraw();try{navigator.vibrate&&navigator.vibrate(10);}catch(_){}},600);}
+function mkGReset(){MKG.pts.clear();MKG.ign.clear();MKG.g=null;MKG.pen=0;MKG.pIgn.clear();MK.pend=null;clearTimeout(MK.qsT);}
+function mkGestStart(){if(MK.xf&&MK.xf.pt==='touch'){MK.shapes=JSON.parse(MK.xf.snap);MK.xf=null;mkHint('');}const P=[...MKG.pts.values()];const m=[(P[0].x+P[1].x)/2,(P[0].y+P[1].y)/2],st=document.getElementById('mkStage');
+  MKG.g={d0:Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y)||1,m0:m,mL:m,z0:MK.zoom,t0:Date.now(),n:MKG.pts.size,moved:false};
+  MK.pend=null;if(MK.draw&&MK.drawPt==='touch'){MK.draw=null;clearTimeout(MK.qsT);mkDraw();}                                  // the first finger's start of a line is dropped
+  if(MK.erasing&&MK.ersnap){MK.shapes=JSON.parse(MK.ersnap);MK.erasing=false;mkDraw();}
+  if(MK.drag){if(MK.drag.moved)MK.shapes=JSON.parse(MK.drag.snap);MK.drag=null;mkDraw();}}
+function mkRecent(c){if(!c||MK_COLORS.includes(c))return;MK.recent=[c,...MK.recent.filter(x=>x!==c)].slice(0,4);const r=document.getElementById('mkRecent');if(r)r.innerHTML=MK.recent.map(x=>`<button type="button" class="mk-col" data-mkcol="${esc(x)}" style="background:${esc(x)}" aria-label="Colour ${esc(x)}"></button>`).join('');}
+async function mkAuto(){if(MK.wr)mkWrOk();if(!mkDirty())return true;if(!mkCanAuto())return false;const cv=document.getElementById('mkCv');if(!cv||MK.saving)return false;
+  MK.saving=true;const sel=MK.sel,ms=MK.ms;MK.sel=-1;MK.ms=[];mkDraw();try{if(!MK.shapes.length)return await mkUnsave();if(MK.saveMode==='same'&&mkSameOk()&&!MK.autoRv){if(await mkSaveSame(MK.doc,true))return true;if(MK.sameCur)return false;toast('Could not save into the drawing — saving a marked-up copy instead');}
+  if(MK.pdf&&!MK.ret&&!MK.sameCur)return !!(await mkSaveCopyPdf(MK.doc,true));return await mkSave2(MK.doc,cv,'auto','');}
+  catch(e){toast('Could not save: '+(e.message||e));return false;}finally{MK.saving=false;MK.sel=sel;MK.ms=ms;mkDraw();}}
+async function mkUnsave(){const d=MK.doc;
+  if(MK.sameCur){const base=MK.sameBase||MK.file,files=(d.files||[]).map(f=>f.id===MK.sameCur?base:f),fp=(d.fprev||[]).filter((x,i,a)=>!(i===a.length-1&&x.id===MK.fpAdd));const ok=await write(()=>db.doc('documents/'+d.id).update({files,fprev:fp}),null);   // every mark taken off: the drawing file goes back as it was
+    if(ok){d.files=files;d.fprev=fp;const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec){rec.files=files;rec.fprev=fp;}if(MK.fv)MK.fv[0]=base.id;MK.sameCur=null;MK.saved='[]';}return ok;}
+  const old=MK.autoRv;if(!old){MK.saved='[]';return true;}   // every mark taken off again: this sitting's saved copy is taken off the drawing too
+  const rv=(d.rv||[]).filter(x=>String(x.at)!==String(old.at));const ok=await write(()=>db.doc('documents/'+d.id).update({rv,rvDel:[String(old.at)]}),null);
+  if(ok){const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec)rec.rv=rv;d.rv=rv;MK.autoRv=null;MK.saved='[]';}return ok;}
+async function mkSave(go,txt){const d=MK.doc,cv=document.getElementById('mkCv');if(!d||!cv||!MK.img||MK.saving)return;if(MK.wr)mkWrOk();
+  if(go==='save'&&!txt&&(MK.autoRv||MK.sameCur)&&!mkDirty()){mkGReset();MK.shapes=[];toast('Marked-up drawing saved');mkLeave();return;}   // already saved by itself
+  if(go==='share'&&!txt&&MK.saveMode==='same'&&mkSameOk()&&!MK.autoRv&&(MK.shapes.length||MK.sameCur)){if(!A){toast('Saving needs Contributor access.');return;}MK.saving=true;MK.sel=-1;MK.ms=[];mkDraw();let ok=true;   // share the drawing with the marks written in, no extra copy
+    try{if(mkDirty())ok=await mkSaveSame(d,false);}catch(e){ok=false;toast('Could not save: '+(e.message||e));}finally{MK.saving=false;}if(!ok)return;
+    const cf=((D.documents||[]).find(x=>x.id===d.id)||d).files.find(f=>f.id===MK.sameCur);mkGReset();MK.shapes=[];MK.fv=null;mkLeave();if(cf)shareFiles([cf],(d.dkey||d.title||'Drawing')+(d.rev?' '+d.rev:''));return;}
+  if((go==='save'||go==='share')&&!MK.shapes.length&&MK.autoRv&&mkDirty()){MK.saving=true;try{await mkUnsave();}finally{MK.saving=false;}mkGReset();toast('No marks — the marked-up copy was taken off');mkLeave();return;}
+  if((go==='save'||go==='share')&&MK.pdf&&!MK.sameCur&&!(MK.saveMode==='same'&&mkSameOk())&&(MK.shapes.length||MK.autoRv)){if(!A){toast('Saving needs Contributor access.');return;}MK.saving=true;MK.sel=-1;MK.ms=[];mkDraw();let ent=MK.autoRv;
+    try{if(mkDirty()||!ent||txt){ent=await mkSaveCopyPdf(d,false);if(ent&&txt){const dd=(D.documents||[]).find(x=>x.id===d.id)||d;const rv=(dd.rv||[]).map(x=>x===ent||String(x.at)===String(ent.at)?{...x,t:txt}:x);await write(()=>db.doc('documents/'+d.id).update({rv}),null);dd.rv=rv;}}}catch(e){ent=null;toast('Could not save: '+(e.message||e));}finally{MK.saving=false;}
+    if(!ent)return;mkGReset();MK.shapes=[];if(go==='share'){MK.fv=null;mkLeave();shareFiles([ent.img],ent.img.name.replace(/\.pdf$/,''));}else mkLeave();return;}
+  if(go==='save'&&!txt&&MK.saveMode==='same'&&mkSameOk()&&MK.shapes.length){if(!A){toast('Saving needs Contributor access.');return;}MK.saving=true;const sel=MK.sel;MK.sel=-1;MK.ms=[];mkDraw();let ok=false;
+    try{ok=await mkSaveSame(d,false);}catch(e){toast('Could not save: '+(e.message||e));}finally{MK.saving=false;}if(ok){mkGReset();MK.shapes=[];mkLeave();}else{MK.sel=sel;mkDraw();}return;}
+  if(!MK.shapes.length&&!txt){toast('Draw or write something on the drawing first');return;}
+  if(!A){toast('Saving needs Contributor access.');return;}
+  MK.saving=true;document.querySelectorAll('#mkForm button').forEach(b=>b.disabled=true);try{return await mkSave2(d,cv,go,txt);}finally{MK.saving=false;}}
+async function mkSave2(d,cv,go,txt){
+  const sel=MK.sel;MK.sel=-1;mkDraw();
+  const auto=go==='auto',prev=MK.autoRv,snap=JSON.stringify(MK.shapes);
+  const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));const n=((d.rv||[]).filter(x=>x.k==='mark'&&(!prev||String(x.at)!==String(prev.at))).length)+1;
+  const name=MK.reName&&prev&&/\.jpe?g$/i.test(MK.reName)?MK.reName:mkCopyName(d,'jpg',prev);void n;
+  const btns=document.querySelectorAll('#mkForm button');btns.forEach(b=>b.disabled=true);toast(auto?'Saving your marks…':'Saving the marked-up drawing…');
+  try{const r=await A.upload(new File([blob],name,{type:'image/jpeg'}),{type:'image/jpeg'});const img={id:r.id,name,type:'image/jpeg'};
+    const ent={k:'mark',by:ME.id,at:Date.now(),t:txt,img,st:apStage(d)};
+    const rv=[...(d.rv||[]).filter(x=>!prev||String(x.at)!==String(prev.at)),ent];
+    const ok=await write(()=>db.doc('documents/'+d.id).update(prev?{rv,rvDel:[String(prev.at)]}:{rv}),auto?null:go==='att'?'Marked-up drawing attached':go==='back'?null:'Marked-up drawing saved');
+    btns.forEach(b=>b.disabled=false);
+    if(!ok){MK.sel=sel;mkDraw();return false;}
+    const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec)rec.rv=rv;d.rv=rv;   // seen at once (the send-back form lists it)
+    if(auto){MK.autoRv=ent;MK.saved=snap;MK.sel=sel;mkDraw();
+      toastAct('Marks saved','Undo',()=>mkUndoSave(d.id,ent,prev));return true;}
+    const ret=MK.ret;MK.shapes=[];MK.ret=null;MK.autoRv=null;MK.saved='[]';mkGReset();
+    if(go==='att'&&ret){const st=sbaState(ret.k);st.marks[img.id]=true;if(txt){st.form=st.form||{};if(!String(st.form.t||'').trim())st.form.t=txt;}sbaReopen(ret.ret);return;}
+    if(go==='back'){const k='ap_'+d.id;const st=sbaState(k,true);st.marks[img.id]=true;st.form={t:txt};apDialog(d.id,'back',0,{keep:true});return;}
+    if(go==='share'){MK.fv=null;mkLeave();shareFiles([img],name.replace(/\.jpg$/,''));}else mkLeave();}   // sharing opens the share sheet, not the viewer
+  catch(e){btns.forEach(b=>b.disabled=false);toast('Could not save: '+(e.message||e));return false;}}
+async function mkUndoSave(did,ent,prev){const d=(D.documents||[]).find(x=>x.id===did);if(!d)return;
+  const rv=[...(d.rv||[]).filter(x=>String(x.at)!==String(ent.at)),...(prev&&!(d.rv||[]).some(x=>String(x.at)===String(prev.at))?[prev]:[])];
+  const ok=await write(()=>db.doc('documents/'+d.id).update({rv,rvDel:[String(ent.at)]}),'Save undone — the marks are not saved');if(!ok)return;d.rv=rv;
+  if(MK.copyCur&&ent.img&&MK.copyCur.id===ent.img.id)MK.copyCur=prev&&prev.img||null;
+  if(MK.doc&&MK.doc.id===did&&MK.autoRv&&String(MK.autoRv.at)===String(ent.at)){MK.doc.rv=rv;MK.autoRv=prev||null;MK.saved=prev?'__prev__':'[]';MK.noAuto=true;}   // not saved again by itself until something new is drawn
+  if(!document.querySelector('.mk'))render();}
+function mkLeave(){mkGReset();MK.base=null;MK.baseImg=null;MK.baseKey='';if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
+async function mkClose(){if(MK.penBusy||MK.saving){toast('Saving your marks…');return;}
+  if(!MK.ret&&mkDirty()&&mkCanAuto()){if(MK.closing)return;MK.closing=true;try{const ok=await mkAuto();if(ok){MK.shapes=[];mkGReset();closeLayer();MK.fv=null;render();return;}}finally{MK.closing=false;}}
+  if(!MK.ret&&!mkDirty()){mkGReset();MK.shapes=[];MK.fv=null;closeLayer();return;}
+  if(MK.shapes.length&&!MK.okClose){MK.okClose=true;toast(`Marks not saved — tap ${MK.ret?'←':'✕'} again to ${MK.ret?'go back':'close'} without saving`);setTimeout(()=>MK.okClose=false,4000);return;}
+  mkGReset();MK.okClose=false;MK.shapes=[];const ret=MK.ret;MK.ret=null;if(ret)sbaReopen(ret.ret);else closeLayer();}
+function finForm(src,id,date,pick){
+  const t=src==='cal'?(D.cal||[]).find(x=>x.id===id):(D[src]||[]).find(x=>x.id===id);if(!t)return;
+  const pid=t.project||pick||'';   // work with no project: the person picks the project here (never the one that happens to be selected)
+  const tabs=pid?dlLib(pid):[];const dd=t.doneDisc||t.disc;const disc0=dd&&tabs.some(x=>x.k===dd)?dd:(src==='tasks'?'Structure':'Architecture');const dk=t.doneFile||t.dkey||'';const back=t.status==='Changes requested'?trLast(t,'back'):null;
+  const items=d=>pid?dlItems(pid,d).map(x=>x.k):[];
+  document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="finForm" data-src="${src}" data-id="${esc(id)}" data-date="${esc(date||'')}" data-pid="${esc(pid)}"><div class="pane-h"><h2>Finish: ${esc(t.title)}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+  <div class="pane-b" style="display:grid;gap:12px">
+    ${back?`<div class="note warn">${ico('corner-up-left')}<span><b>Corrections from ${esc(pnm(back.by))}:</b> ${esc(back.t||'')}${trFiles(back.files)}</span></div>`:''}
+    ${t.project?'':`<label>Project (this work has none — choose where the file goes)<select id="finProj"><option value="">Choose…</option>${PJ().map(p=>`<option value="${esc(p.id)}" ${p.id===pid?'selected':''}>${esc(pname(p.id))}</option>`).join('')}</select></label>`}
+    ${pid?`<p class="code">The file goes into the Drawings library of ${esc(pname(pid))}${dk?' as the next revision of '+esc(dk):''}. ${src!=='cal'&&trNeeds(t)?`It then goes to ${esc(pnm(t.by))} for review.`:'The task is marked done and the admin is told.'}</p>
+    <label>Library folder<select name="disc" id="finDisc">${tabs.map(x=>`<option value="${esc(x.k)}" ${x.k===disc0?'selected':''}>${esc(x.l||x.k)}</option>`).join('')}</select></label>
+    <label>Drawing<select name="key" id="finKey"><option value="__new">+ New drawing (name below)</option>${items(disc0).map(k=>`<option ${(dk?k===dk:k.toLowerCase()===String(t.title).toLowerCase())?'selected':''}>${esc(k)}</option>`).join('')}</select></label>
+    <label id="finNewL">New drawing name<input name="newk" maxlength="120" value="${esc(String(t.title).replace(/\s*\((every|daily).*\)$/i,''))}"></label>`:`<p class="note">Choose the project above, or just tick the work done.</p>`}
+    <label>Files (drawing, PDF, image, model…)<input type="file" name="files" multiple ${pid?'required':''}></label>
+    <label>Note (optional)<textarea name="note" rows="2" maxlength="500"></textarea></label>
+  </div><div class="pane-f"><button class="btn pri" ${pid?'':'disabled'}>${ico('upload')}<span>Upload & mark done</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;
+  finNew();}
+function finNew(){const k=document.getElementById('finKey'),l=document.getElementById('finNewL');if(k&&l)l.hidden=k.value!=='__new';}
+PK.done("drawings");

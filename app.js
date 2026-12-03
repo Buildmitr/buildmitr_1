@@ -1,10 +1,10 @@
-/* bm-build:ad04ee44c439 */
+/* bm-build:30c162a7d7a5 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='ad04ee44c439';
+const BM_BUILD='30c162a7d7a5';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -1812,17 +1812,17 @@ function raiseInvoice(mid){
 /* a project whose date was removed (no start date) is paused: none of its tasks or calendar work raise alerts */
 const projLive=pid=>{if(!pid)return true;const p=proj(pid);return !p||!!p.start;};
 function computeAlerts(){
-  const t=today(),A_=[];const add=(sev,txt,view,pid,d,who)=>{if(canView(view)&&(!pid||projOK(pid)))A_.push({sev,txt,view,pid,d:d||'',who:who||''});};
+  const t=today(),A_=[];const add=(sev,txt,view,pid,d,who,ref)=>{if(canView(view)&&(!pid||projOK(pid)))A_.push({sev,txt,view,pid,d:d||'',who:who||'',ref:ref||''});};
   const bossA=isAdmin()||curRole()==='Project manager';
   try{if(S.cloud&&curRole()!=='Client'){shpLoad();if(SHP.d&&(SHP.d.list||[]).length&&bossA){const me=SHP.d.me;[['tasks','schedule'],['dtasks','designsched']].forEach(([c,v])=>(D[c]||[]).filter(x=>x.forOrg===me&&!whoAll(x).length&&x.status!=='Completed').forEach(x=>{const sh=shpOf(x.project)[0];if(!sh||sh.owner===me)return;   // only tasks the other company gave to us
       add('med',`Assign someone: “${x.title}” — ${orgNm(sh.owner)} gave it to your company`,canView(v)?v:'myday',x.project,x.start||'');}));}}}catch(_){}
   try{if(isAdmin()&&S.cloud){if(!SHR.data)setTimeout(()=>shrLoad(),0);((SHR.data||{}).invites||[]).forEach(x=>A_.push({sev:'med',txt:`${x.from} wants to share project ${x.name} with you — accept on Projects`,view:'projects',pid:'',d:'',who:''}));}}catch(_){}
   // a task made from Calendar work alerts only while that work is still on the calendar; tasks of a project with no date never alert
   const calLive=x=>{if(!projLive(x.project))return false;if(!x.calId)return true;return calShown(x)||!!x.coTask||!!(x.forOrg&&x.forOrg===(CLOUD&&CLOUD.org));};   // the other company's calendar work: they only have the task
-  D.tasks.filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&(bossA||isWho(x,ME.id))).forEach(x=>add('high',`Task late: ${x.title} (due ${fd(x.due)})${x.who&&bossA?' — '+pnm(x.who):''}`,canView('tasks')?'tasks':'myday',x.project,x.due,x.who));
-  (D.dtasks||[]).filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&isWho(x,ME.id)).forEach(x=>add('high',`Design task late: ${x.title} (due ${fd(x.due)})`,canView('designsched')?'designsched':'myday',x.project,x.due,x.who));
+  D.tasks.filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&(bossA||isWho(x,ME.id))).forEach(x=>add('high',`Task late: ${x.title} (due ${fd(x.due)})${x.who&&bossA?' — '+pnm(x.who):''}`,canView('tasks')?'tasks':'myday',x.project,x.due,x.who,'tasks|'+x.id));
+  (D.dtasks||[]).filter(x=>x.status!=='Completed'&&x.status!=='For review'&&x.due&&x.due<t&&calLive(x)&&isWho(x,ME.id)).forEach(x=>add('high',`Design task late: ${x.title} (due ${fd(x.due)})`,canView('designsched')?'designsched':'myday',x.project,x.due,x.who,'dtasks|'+x.id));
   D.tasks.filter(x=>x.status!=='Completed'&&n(x.progress)>=100&&gateMissing(x).length).forEach(x=>add('med',`${x.title}: waiting for approved ${gateMissing(x).join(', ')}`,'forms',x.project));
-  D.issues.filter(x=>x.status!=='Resolved'&&(x.severity==='High'||(x.due&&x.due<t))).forEach(x=>add('high',`${x.kind||'Issue'}: ${x.title}${x.due&&x.due<t?' — overdue':''}`,'issues',x.project,x.due,x.who));
+  D.issues.filter(x=>x.status!=='Resolved'&&(x.severity==='High'||(x.due&&x.due<t))).forEach(x=>add('high',`${x.kind||'Issue'}: ${x.title}${x.due&&x.due<t?' — overdue':''}`,'issues',x.project,x.due,x.who,'issues|'+x.id));
   D.leads.filter(l=>l.follow&&l.follow<=t&&!['Won','Lost'].includes(l.stage)).forEach(l=>add('med',`Follow up lead: ${l.name}${l.phone?' ('+l.phone+')':''}`,'leads','',l.follow,l.who));
   stock().filter(s=>s.received>0&&s.store<=s.received*0.1).forEach(s=>add('med',`Low stock: ${s.material} — ${num(s.store)} ${s.unit} left`,'inventory',s.project));
   if(isAdmin())pendingJoins().forEach(r=>A_.push({sev:'high',txt:`Login code sent to a new person: ${r.name||r.email}${r.role?' — '+r.role:''} (${r.email}${r.phone?', '+r.phone:''})`,view:'team'}));
@@ -1837,21 +1837,30 @@ function computeAlerts(){
   const o={high:0,med:1,low:2};return A_.sort((a,b)=>o[a.sev]-o[b.sev]);
 }
 /* ================= Alerts: two tabs (Needs action / Updates), type chips, search, sort ================= */
-const AL={tab:'act',cat:'',sort:'urgent',q:'',unread:false,snap:0};
+const AL={tab:'act',cat:'',sort:'urgent',q:'',unread:false,snap:0,sel:new Set(),vis:[]};
+/* alerts you tick and clear (or mark done) are hidden for you on every device — kept in your own profile, nothing else is removed */
+const alHash=s=>{let h=5381;s=String(s);for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36);};
+const alKey=a=>'a'+alHash(a.ref?a.ref+'|'+(a.d||''):(a.view||'')+'|'+(a.pid||'')+'|'+a.txt);   // a task / issue alert keeps its key while its text changes
+const alKeyU=a=>'u'+a.at+'_'+(a.by||'');
+const alCanSel=()=>!!(CANW0&&!S.viewAs&&curRole()!=='Client');
+const alHid=()=>{try{const m=(D.members||[]).find(x=>x.id===ME.id);return (m&&m.alHide&&typeof m.alHide==='object')?m.alHide:{};}catch(_){return {};}};
+async function alHide(keys,done){if(!keys.length)return true;const now=Date.now(),cut=now-45*864e5,h={};Object.entries(alHid()).forEach(([k,v])=>{if((+(v&&v.at||v)||0)>cut)h[k]=v;});
+  keys.forEach(k=>{h[k]={at:now,...(done?{done:1}:{})};});const ks=Object.keys(h).sort((a,b)=>(+(h[b].at||h[b])||0)-(+(h[a].at||h[a])||0)).slice(0,150),out={};ks.forEach(k=>out[k]=h[k]);
+  return await write(()=>db.doc('members/'+ME.id).update({alHide:out}),null);}
 const AL_CAT={tasks:'Tasks',designsched:'Tasks',myday:'Tasks',issues:'Site',inventory:'Site',requests:'Site',cctv:'Site',forms:'Approvals',documents:'Approvals',changes:'Approvals',invoices:'Money',milestones:'Money',reports:'Money',leads:'Sales',team:'Team'};
 const AL_ICO={Tasks:'list-checks',Site:'hard-hat',Approvals:'clipboard-check',Money:'indian-rupee',Sales:'target',Team:'users',Reviews:'eye',Drawings:'pencil-ruler',Assigned:'calendar-check',Other:'bell'};
 const alUpdCat=a=>['review','returned','approved','comment'].includes(a.action)?'Reviews':['uploaded','updated'].includes(a.action)?'Drawings':['assigned','scheduled'].includes(a.action)?'Assigned':'Other';
 const alAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':m<2880?'yesterday':fdAt(t);};
 function alItems(){const t=today();
-  const act=computeAlerts().filter(a=>S.proj==='all'||!a.pid||a.pid===S.proj).map((a,i)=>({k:'a'+i,sev:a.sev,txt:a.txt,pid:a.pid||'',cat:AL_CAT[a.view]||'Other',when:a.d||'',who:a.who||'',
+  const act=computeAlerts().filter(a=>S.proj==='all'||!a.pid||a.pid===S.proj).map((a,i)=>({k:alKey(a),ref:a.ref||'',sev:a.sev,txt:a.txt,pid:a.pid||'',cat:AL_CAT[a.view]||'Other',when:a.d||'',who:a.who||'',
     meta:a.d?(a.d<t?'Since '+fd(a.d):fd(a.d)):'',btn:`<button class="btn sm" data-alertgo="${a.view}|${a.pid||''}">Open</button>`}));
   const go=a=>a.col==='stdlib'?'stdlib':a.col==='documents'?'documents':a.col==='dtasks'?'designsched':a.col==='tasks'?'tasks':a.col==='cal'?'calendar':'dashboard';
-  const upd=bellActs().filter(a=>S.proj==='all'||!a.project||a.project===S.proj).map(a=>({k:'u'+a.at,sev:a.action==='returned'?'high':a.action==='review'?'med':'low',txt:a.summary,pid:a.project||'',cat:alUpdCat(a),at:a.at,isNew:a.at>AL.snap,who:a.by||'',
+  const upd=bellActs().filter(a=>S.proj==='all'||!a.project||a.project===S.proj).map(a=>({k:alKeyU(a),ref:a.col&&a.ref?a.col+'|'+a.ref:'',sev:a.action==='returned'?'high':a.action==='review'?'med':'low',txt:a.summary,pid:a.project||'',cat:alUpdCat(a),at:a.at,isNew:a.at>AL.snap,who:a.by||'',
     meta:pnm(a.by)+' · '+alAgo(a.at),btn:TR_COLS.includes(a.col)&&a.ref&&trRec(a.col,a.ref)?`<button class="btn sm" data-tropen="${a.col}|${esc(a.ref)}">Open</button>`:canView(go(a))?`<button class="btn sm" data-alertgo="${go(a)}|${esc(a.project||'')}">Open</button>`:''}));
   return {act,upd};}
-function alRow(x){return `<div class="al-row sev-${x.sev} ${x.isNew?'new':''}">${x.isNew?'<i class="bell-dot" aria-label="New"></i>':''}<span class="al-ic">${ico(AL_ICO[x.cat]||'bell')}</span>
+function alRow(x){AL.vis.push(x.k);const can=alCanSel();return `<div class="al-row sev-${x.sev} ${x.isNew?'new':''} ${can&&AL.sel.has(x.k)?'sel':''}">${can?`<input type="checkbox" class="al-ck" data-alsel="${esc(x.k)}" ${AL.sel.has(x.k)?'checked':''} aria-label="Select">`:''}${x.isNew?'<i class="bell-dot" aria-label="New"></i>':''}<span class="al-ic">${ico(AL_ICO[x.cat]||'bell')}</span>
   <div class="al-tx"><div>${esc(x.txt)}</div><div class="code">${x.cat}${x.pid?' · '+esc(pname(x.pid)):''}${x.meta?' · '+esc(x.meta):''}</div></div>${x.btn}</div>`;}
-function vAlerts(){
+function vAlerts(){AL.vis=[];
   const {act,upd}=alItems(),tab=AL.tab==='upd'?'upd':'act',all=tab==='act'?act:upd,nNew=upd.filter(x=>x.isNew).length;
   const q=(AL.q||'').trim().toLowerCase();
   const base=all.filter(x=>(!AL.unread||tab!=='upd'||x.isNew)&&(!q||(x.txt+' '+pname(x.pid)+' '+x.meta+' '+(x.who?pnm(x.who)+' '+teamRole(x.who):'')).toLowerCase().includes(q)));
@@ -1886,7 +1895,7 @@ function vAlerts(){
     <label class="al-q">${ico('search')}<input type="search" id="alQ" placeholder="Search alerts, people, projects" value="${esc(AL.q||'')}" aria-label="Search alerts"></label>
     <label class="al-s">Sort <select id="alSort" aria-label="Sort by">${sorts.map(([v,l])=>`<option value="${v}" ${sort===v?'selected':''}>${l}</option>`).join('')}</select></label>
     ${tab==='upd'?`<label class="al-u"><input type="checkbox" id="alUnread" ${AL.unread?'checked':''}> New only</label><button type="button" class="btn sm ghost" data-alread>${ico('check')}Mark all read</button>`:''}
-  </div>
+  </div>${xs.length&&alCanSel()?`<div class="al-selbar"><label class="al-u"><input type="checkbox" data-alselall ${xs.length&&xs.every(x=>AL.sel.has(x.k))?'checked':''}> Select all (${xs.length})</label>${AL.sel.size?`<span class="code">${AL.sel.size} selected</span><button type="button" class="btn sm pri" data-aldone>${ico('check')}<span>Mark done</span></button><button type="button" class="btn sm" data-alclear>${ico('trash-2')}<span>Clear</span></button><button type="button" class="btn sm ghost" data-alnone>Cancel</button>`:'<span class="code">Tick alerts to mark them done or clear them</span>'}</div>`:''}
   ${cats.length>1?`<div class="al-chips"><button type="button" class="chip ${!cat?'on':''}" data-alcat="">All · ${base.length}</button>${cats.sort().map(c=>`<button type="button" class="chip ${cat===c?'on':''}" data-alcat="${c}">${ico(AL_ICO[c]||'bell')}${c} · ${base.filter(x=>x.cat===c).length}</button>`).join('')}</div>`:''}
   ${groups.length?groups.map(([g,a])=>`<div class="al-g">${esc(g)}<span class="code">${a.length}</span></div>${a.map(alRow).join('')}`).join(''):''}</div>
   ${groups.length?'':empty}
@@ -2877,7 +2886,7 @@ async function cloudAfterLoad(){
   const t=D.team.find(x=>x.account===me.id)||D.team.find(x=>(x.email||'').toLowerCase()===me.email.toLowerCase());
   try{if(t&&t.account!==me.id&&ME.isOwner)await db.doc('team/'+t.id).update({account:me.id,status:'Active'});
     else if(!t&&ME.isOwner)await db.collection('team').add({name:ME.name,email:me.email,phone:'',role:'Admin',access:'Full access',projects:['all'],account:me.id,status:'Active',by:me.id,at:Date.now()});
-    await db.doc('members/'+me.id).set({joined:Date.now(),email:me.email});}catch(_){}
+    try{await db.doc('members/'+me.id).update({email:me.email});}catch(_){await db.doc('members/'+me.id).set({joined:Date.now(),email:me.email});}}catch(_){}   // update: keeps what else is in your profile (cleared alerts…)
 }
 function cloudForget(){CLOUD.token='';bmClearCache();try{caches.delete('bm-files');}catch(_){}try{localStorage.removeItem('bm-token');localStorage.removeItem('bm-org');}catch(_){}}
 async function cloudSignOut(){cloudForget();try{await idbClear('bm-c-');}catch(_){}location.reload();}
@@ -3020,7 +3029,7 @@ async function bmShrink(file){try{const png=/^image\/png$/.test(file.type||''); 
   const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',BM_PH.q));if(!b||b.size>=file.size)return file;
   return new File([b],String(file.name||'photo').replace(/\.(png|webp|jpe?g)$/i,'')+'.jpg',{type:'image/jpeg'});}catch(_){return file;}}
 /* the small preview shown in lists (about 30–50 KB) */
-async function bmThumbOf(blob){try{if(!/^image\/(jpeg|png|webp|gif)$/.test(blob.type||'')||blob.size<120e3)return null;const bmp=await bmBmp(blob);const k=Math.min(1,BM_PH.thumb/Math.max(bmp.width,bmp.height));
+async function bmThumbOf(blob,force){try{if(!/^image\/(jpeg|png|webp|gif)$/.test(blob.type||'')||(!force&&blob.size<120e3))return null;const bmp=await bmBmp(blob);const k=Math.min(1,BM_PH.thumb/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);try{bmp.close&&bmp.close();}catch(_){}
   return await new Promise(ok=>c.toBlob(ok,'image/jpeg',BM_PH.tq));}catch(_){return null;}}
 const bmB64=blob=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]||'');fr.onerror=()=>no(new Error('Could not read the file.'));fr.readAsDataURL(blob);});
@@ -3029,8 +3038,8 @@ async function bmKeepLocal(id,blob,thumb){try{const c=await caches.open('bm-file
   if(thumb)await c.put('/f/'+id+'?t',new Response(thumb,{headers:{'Content-Type':'image/jpeg'}}));}catch(_){}}
 /* an older photo that has no small preview yet: this device makes one and sends it, so lists load quickly for everyone */
 const BMT={q:[],run:false,done:new Set(),n:0};
-function bmThumbBackfill(id,blob){let boss=false;try{boss=isAdmin()||curRole()==='Project manager';}catch(_){}if(!boss||!CLOUD.blob||S.demo||BMT.done.has(id)||BMT.n>=40||!/^image\//.test(blob.type||''))return;BMT.done.add(id);BMT.n++;BMT.q.push([id,blob]);if(!BMT.run)bmThumbPump();}
-async function bmThumbPump(){BMT.run=true;while(BMT.q.length){const [id,blob]=BMT.q.shift();try{const t=await bmThumbOf(blob);if(t&&t.size<300e3){await gasApi('thumbSet',{id,t64:await bmB64(t)});try{const c=await caches.open('bm-files');await c.put('/f/'+id+'?t',new Response(t,{headers:{'Content-Type':'image/jpeg'}}));}catch(_){}}}catch(e){if(/Unknown request/i.test(e&&e.message||'')){BMT.q.length=0;BMT.n=99;}}
+function bmThumbBackfill(id,blob){if(!CLOUD.blob||S.demo||BMT.done.has(id)||BMT.n>=150||!/^image\//.test(blob.type||''))return;BMT.done.add(id);BMT.n++;BMT.q.push([id,blob]);if(!BMT.run)bmThumbPump();}
+async function bmThumbPump(){BMT.run=true;while(BMT.q.length){const [id,blob,small]=BMT.q.shift();try{const t=small||await bmThumbOf(blob);if(t&&t.size<300e3){await gasApi('thumbSet',{id,t64:await bmB64(t)});try{const c=await caches.open('bm-files');await c.put('/f/'+id+'?t',new Response(t,{headers:{'Content-Type':'image/jpeg'}}));}catch(_){}}}catch(e){if(/Unknown request/i.test(e&&e.message||'')){BMT.q.length=0;BMT.n=99;}}
     await new Promise(r=>setTimeout(r,800));}BMT.run=false;}
 try{new MutationObserver(ms=>{if(!CLOUD.blob)return;for(const m of ms)for(const n of m.addedNodes)fixBlobs(n);}).observe(document.body,{childList:true,subtree:true});}catch(_){}
 /* the PDF report reads photo bytes: ask the server for them (Drive pictures cannot be read directly by the page) */
@@ -3047,17 +3056,19 @@ async function bmBlob1(id,thumb,key){
   const r=thumb?await bmThumbNet(id):await bmBlobNet(id,thumb);try{if(cache)await cache.put(key,r.clone());}catch(_){}return r;
 }
 const BMN={q:[],t:0,single:false};
+/* Drive's own preview is a big PNG (300–500 KB): make the small JPEG here, show and keep that, and send it to the server so everyone gets the small one next time */
+async function bmDrvSmall(id,blob){try{const t=await bmThumbOf(blob,true);if(!t||t.size>=blob.size)return blob;if(!BMT.done.has(id)&&CLOUD.blob&&!S.demo&&BMT.n<150){BMT.done.add(id);BMT.n++;BMT.q.push([id,blob,t]);if(!BMT.run)bmThumbPump();}return t;}catch(_){return blob;}}
 const b64Resp=j=>{const bin=atob(j.b64||'');const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Response(new Blob([u],{type:j.type||'application/octet-stream'}));};
 function bmThumbNet(id){if(BMN.single)return bmBlobNet(id,true);return new Promise((ok,no)=>{BMN.q.push({id,ok,no});clearTimeout(BMN.t);BMN.t=setTimeout(bmThumbGo,30);});}
-function bmThumbGo(){while(BMN.q.length){const grp=BMN.q.splice(0,12);
+function bmThumbGo(){while(BMN.q.length){const grp=BMN.q.splice(0,8);   // the server sends 8 at a time
   if(grp.length===1||BMN.single){grp.forEach(j=>bmBlobNet(j.id,true).then(j.ok,j.no));continue;}
   gasApi('files',{ids:grp.map(j=>j.id),thumb:1}).then(r=>{const by={};(r.files||[]).forEach(f=>{by[f.id]=f;});
-    grp.forEach(j=>{const f=by[j.id];if(f&&!f.error&&f.b64){if(f.name)BMF.name[j.id]=f.name;j.ok(b64Resp(f));}else if(f&&(f.code==='denied'||f.code==='missing'))j.no(new Error(f.error||'Not found'));else bmBlobNet(j.id,true).then(j.ok,j.no);});})
+    grp.forEach(j=>{const f=by[j.id];if(f&&!f.error&&f.b64){if(f.name)BMF.name[j.id]=f.name;const r=b64Resp(f);if(f.drv)r.blob().then(b=>bmDrvSmall(j.id,b)).then(b=>j.ok(new Response(b)),j.no);else j.ok(r);}else if(f&&(f.code==='denied'||f.code==='missing'))j.no(new Error(f.error||'Not found'));else bmBlobNet(j.id,true).then(j.ok,j.no);});})
    .catch(e=>{if(/Unknown request/i.test(e.message||''))BMN.single=true;grp.forEach(j=>bmBlobNet(j.id,true).then(j.ok,j.no));});}}
 async function bmBlobNet(id,thumb){
   const j=await gasApi('file',thumb?{id,thumb:1}:{id});if(j.name)BMF.name[id]=j.name;const ty=j.type||'application/octet-stream';let bl;
   try{bl=await (await fetch('data:'+ty+';base64,'+j.b64)).blob();if(bl.type!==ty)bl=new Blob([bl],{type:ty});}   // the browser decodes it (much quicker for big drawings)
-  catch(_){const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);bl=new Blob([u],{type:ty});}if(thumb&&!j.thumb)bmThumbBackfill(id,bl);
+  catch(_){const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);bl=new Blob([u],{type:ty});}if(thumb&&!j.thumb)bmThumbBackfill(id,bl);if(thumb&&j.drv)bl=await bmDrvSmall(id,bl);
   return new Response(bl);
 }
 
@@ -4402,7 +4413,7 @@ async function openFile(id,isImg,name,gal){
   if(OPENF.gal)name=`Photo ${gi+1} of ${gn}`;
   const nav=OPENF.gal?`<button type="button" class="fv-nav fv-prev" data-fvgo="-1" aria-label="Previous photo" ${gi===0?'disabled':''}>${ico('chevron-left')}</button><button type="button" class="fv-nav fv-next" data-fvgo="1" aria-label="Next photo" ${gi===gn-1?'disabled':''}>${ico('chevron-right')}</button><span class="fv-count">${gi+1} / ${gn}</span>`:'';
   OPENF.args=[id,isImg,name,gal];const pd=fvPenDoc(id);
-  const shell=(body,extra='')=>`<div class="drawer fv"><div class="pane fv-pane"><div class="pane-h"><h2 style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name||(isImg?'Photo':'File'))}</h2>${extra}${pd?`<button type="button" class="btn ghost fv-pen" data-fvpen="${esc(pd.id)}" aria-pressed="false" title="Mark up this drawing — marks save by themselves">${ico('pencil')}<span class="fv-pen-l">Mark up</span></button>`:''}
+  const shell=(body,extra='')=>`<div class="drawer fv"><div class="pane fv-pane"><div class="pane-h"><h2 style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name||(isImg?'Photo':'File'))}</h2>${extra}${pd?`<button type="button" class="btn ghost fv-pen" data-fvpen="${esc(pd.id)}" aria-pressed="false" title="Mark up this drawing — marks save by themselves">${ico('pencil')}<span class="fv-pen-l">Mark up</span></button>`:''}${isImg&&!pd&&pmkOk(id)?`<button type="button" class="btn ghost fv-pen" data-pmk="${esc(id)}" title="Mark what to correct on this photo and give it to someone">${ico('pencil')}<span class="fv-pen-l">Correction</span></button>`:''}
     <button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div><div class="pane-b" id="fvBody" style="padding:8px">${body}</div></div></div>`;
   OPENF.z=1;OPENF.r=0;OPENF.pdf=null;   // every file opens fitted to the screen, upright
   const pdfName=/\.pdf$/i.test(name||BMF.name[id]||'');if(pdfName)loadPdfJs().catch(()=>{});   // the PDF viewer loads while the file downloads
@@ -4434,6 +4445,92 @@ async function openFile(id,isImg,name,gal){
    catch(e){const box=document.getElementById('fvPdf');if(box)box.innerHTML=`<div class="fv-msg">Could not show the PDF here — use Download.</div>`;}}
 }
 const OPENF={};
+/* ================= Correction on a site photo (daily reports, chat, tasks…) =================
+   Mark the photo (pen, arrow, ring, text), write what to correct, then give it as a task to the person who fixes it
+   (on their My day and Calendar, they get a notification; when they tick it done, you get "please check"), post it in the chat, or both. */
+const PMK={id:'',img:null,sh:[],tool:'pen',col:'#e11d48',cur:null,pid:'',src:null,busy:false};
+function pmkSrc(fid){const q='"'+fid+'"';for(const c of ['dpr','issues','tasks','dtasks','forms']){const r=(D[c]||[]).find(x=>{try{return x&&JSON.stringify(x).includes(q);}catch(_){return false;}});if(r)return {col:c,r};}   // anywhere in the record (work rows of a daily report too)
+  const m=(D.chats||[]).find(x=>Array.isArray(x.photos)&&x.photos.some(p=>(typeof p==='string'?p:p&&p.id)===fid));return m?{col:'chats',r:m}:null;}
+function pmkOk(fid){if(!A||S.demo||S.viewAs||!S.ready||!CANW0||REL_ROLES.includes(curRole()))return false;if(fvPenDoc(fid))return false;   // drawings have their own mark-up
+  return ['tasks','dtasks'].some(k=>canEditView(k))||canView('messages');}
+function pmkPeople(pid){return D.team.filter(t=>t.account&&t.status!=='Removed'&&t.role!=='Client'&&(t.role==='Admin'||!pid||(t.projects||[]).includes('all')||(t.projects||[]).includes(pid)));}
+async function pmkOpen(fid){if(PMK.busy)return;try{OPENF.t=0;}catch(_){}try{PMK.img&&PMK.img.close&&PMK.img.close();}catch(_){}PMK.img=null;PMK.tid='';const L=document.getElementById('layer');let blob;
+  try{blob=await (await bmBlob(fid)).blob();}catch(e){toast(e.message||'Could not open the photo');return;}
+  let img;try{img=await createImageBitmap(blob,{imageOrientation:'from-image'});}catch(_){try{img=await createImageBitmap(blob);}catch(e){toast('This photo cannot be marked here');return;}}
+  const src=pmkSrc(fid),pid=(src&&src.r.project&&src.r.project!=='_co'?src.r.project:'')||(S.proj!=='all'?S.proj:'');
+  Object.assign(PMK,{id:fid,img,sh:[],cur:null,pid,src,tool:'pen'});
+  const ppl=pmkPeople(pid),def=src&&src.r.by&&src.r.by!==ME.id&&ppl.some(p=>p.account===src.r.by)?src.r.by:'';
+  const canT=['tasks','dtasks'].some(k=>CANW0&&canEditView(k));
+  const ths=(typeof myThreads==='function'?myThreads():[]).filter(t=>!t.archived&&canSendIn(t.g)&&(t.pid===pid||t.pid===CO)).sort((a,b)=>(a.pid===pid?0:1)-(b.pid===pid?0:1));
+  const canC=canView('messages')&&ths.length;
+  L.innerHTML=`<div class="drawer pmk-d"><form class="pane pmk" id="pmkForm"><div class="pane-h"><h2 style="flex:1">Mark the correction</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+  <div class="pane-b" style="display:grid;gap:10px">
+   <div class="pmk-bar" role="toolbar" aria-label="Marking tools">${[['pen','pencil','Pen'],['arrow','arrow-up-right','Arrow'],['ring','circle','Ring'],['text','type','Text']].map(([k,ic,l])=>`<button type="button" class="btn sm ${k==='pen'?'pri':''}" data-pmkt="${k}" aria-pressed="${k==='pen'}">${ico(ic)}<span>${l}</span></button>`).join('')}
+    ${['#e11d48','#facc15','#2563eb','#ffffff'].map(c=>`<button type="button" class="pmk-c ${c===PMK.col?'on':''}" data-pmkc="${c}" style="background:${c}" aria-label="Colour"></button>`).join('')}
+    <button type="button" class="btn sm ghost" data-pmkundo aria-label="Undo">${ico('undo-2')}<span>Undo</span></button></div>
+   <input id="pmkTx" class="pmk-tx" maxlength="80" placeholder="Type the text, then tap the photo where it goes" hidden>
+   <div class="pmk-st"><canvas id="pmkCv" aria-label="Photo — draw on it"></canvas></div>
+   <label>What to correct<textarea name="note" rows="2" maxlength="600" required placeholder="e.g. Plaster not level near the window — redo before painting"></textarea></label>
+   <label>Send as<select name="how">${canT?`<option value="task">Task for a person (on their My day until done)</option>`:''}${canC?`<option value="chat">Message in the chat</option>`:''}${canT&&canC?`<option value="both">Task + chat message</option>`:''}</select></label>
+   ${canT?`<div class="pmk-task" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><label>Who corrects it<select name="who"><option value="">Choose the person…</option>${ppl.filter(p=>p.account!==ME.id).map(p=>`<option value="${esc(p.account)}" ${p.account===def?'selected':''}>${esc(p.name)}${p.role?' · '+esc(p.role):''}</option>`).join('')}</select></label>
+    <label>Correct by<input type="date" name="due" min="${today()}" value="${nextDay(today())}"></label></div>`:''}
+   ${pid?'':`<label>Project<select name="proj" required><option value="">Choose the project…</option>${PJ().map(p=>`<option value="${esc(p.id)}">${esc(pname(p.id))}</option>`).join('')}</select></label>`}
+   ${canC?`<label class="pmk-chat">Chat<select name="th">${ths.map(t=>`<option value="${esc(t.key)}">${esc(pnameX(t.pid))} · ${esc(grpLabel(t.g))}</option>`).join('')}</select></label>`:''}
+   <div class="code">${pid?esc(pname(pid))+' · ':''}When they finish, they tick it done (with a photo of the corrected work) and you get “please check”.</div>
+  </div><div class="pane-f"><button class="btn pri" id="pmkGo">${ico('send')}<span>Send</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;
+  pmkHow();pmkFit();}
+function pmkHow(){const f=document.getElementById('pmkForm');if(!f||!f.elements.how)return;const h=f.elements.how.value,t=f.querySelector('.pmk-task'),c=f.querySelector('.pmk-chat');if(t)t.hidden=h==='chat';if(c)c.hidden=h==='task';}
+function pmkFit(){const cv=document.getElementById('pmkCv');if(!cv||!PMK.img)return;const st=cv.parentElement,W=Math.max(200,st.clientWidth||600),H=Math.max(200,Math.round(innerHeight*.5));
+  const k=Math.min(W/PMK.img.width,H/PMK.img.height),dpr=Math.min(2,devicePixelRatio||1);cv.style.width=Math.round(PMK.img.width*k)+'px';cv.style.height=Math.round(PMK.img.height*k)+'px';
+  cv.width=Math.round(PMK.img.width*k*dpr);cv.height=Math.round(PMK.img.height*k*dpr);PMK.k=k*dpr;pmkDraw();}
+function pmkPaint(g,sc,list){const lw=Math.max(3,Math.max(PMK.img.width,PMK.img.height)/260);
+  list.forEach(s=>{g.save();g.strokeStyle=g.fillStyle=s.c;g.lineWidth=lw*sc;g.lineCap=g.lineJoin='round';
+    if(s.t==='pen'){g.beginPath();s.p.forEach(([x,y],i)=>i?g.lineTo(x*sc,y*sc):g.moveTo(x*sc,y*sc));g.stroke();}
+    else if(s.t==='arrow'){const [x1,y1]=s.a,[x2,y2]=s.b,an=Math.atan2(y2-y1,x2-x1),hl=lw*5*sc;g.beginPath();g.moveTo(x1*sc,y1*sc);g.lineTo(x2*sc,y2*sc);g.stroke();g.beginPath();g.moveTo(x2*sc,y2*sc);g.lineTo(x2*sc-hl*Math.cos(an-.45),y2*sc-hl*Math.sin(an-.45));g.lineTo(x2*sc-hl*Math.cos(an+.45),y2*sc-hl*Math.sin(an+.45));g.closePath();g.fill();}
+    else if(s.t==='ring'){const [x1,y1]=s.a,[x2,y2]=s.b;g.beginPath();g.ellipse((x1+x2)/2*sc,(y1+y2)/2*sc,Math.max(2,Math.abs(x2-x1)/2*sc),Math.max(2,Math.abs(y2-y1)/2*sc),0,0,Math.PI*2);g.stroke();}
+    else if(s.t==='text'){const fs=lw*7*sc;g.font=`700 ${fs}px system-ui,sans-serif`;g.textBaseline='top';const w=g.measureText(s.x).width;g.fillStyle='rgba(0,0,0,.55)';g.fillRect(s.a[0]*sc-fs*.2,s.a[1]*sc-fs*.15,w+fs*.4,fs*1.3);g.fillStyle=s.c;g.fillText(s.x,s.a[0]*sc,s.a[1]*sc);}
+    g.restore();});}
+function pmkDrawSoon(){if(PMK.raf)return;PMK.raf=requestAnimationFrame(()=>{PMK.raf=0;pmkDraw();});}
+function pmkDraw(){const cv=document.getElementById('pmkCv');if(!cv||!PMK.img)return;const g=cv.getContext('2d');g.drawImage(PMK.img,0,0,cv.width,cv.height);pmkPaint(g,PMK.k,PMK.cur?[...PMK.sh,PMK.cur]:PMK.sh);}
+const pmkPt=e=>{const cv=document.getElementById('pmkCv'),r=cv.getBoundingClientRect(),k=PMK.img.width/r.width;return [Math.round((e.clientX-r.left)*k),Math.round((e.clientY-r.top)*k)];};
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='pmkCv'||!PMK.img||!e.isPrimary||PMK.cur)return;e.preventDefault();const p=pmkPt(e);
+  if(PMK.tool==='text'){const tx=document.getElementById('pmkTx'),v=tx&&tx.value.trim();if(!v){toast('Type the text first, then tap the photo');tx&&tx.focus();return;}PMK.sh.push({t:'text',c:PMK.col,a:p,x:v});tx.value='';pmkDraw();return;}
+  try{e.target.setPointerCapture(e.pointerId);}catch(_){}PMK.cur=PMK.tool==='pen'?{t:'pen',c:PMK.col,p:[p]}:{t:PMK.tool,c:PMK.col,a:p,b:p};pmkDraw();});
+document.addEventListener('pointermove',e=>{if(e.target.id!=='pmkCv'||!PMK.cur||!e.isPrimary)return;const p=pmkPt(e);if(PMK.cur.t==='pen')PMK.cur.p.push(p);else PMK.cur.b=p;pmkDrawSoon();});
+const pmkUp=e=>{if(!PMK.cur||(e&&e.isPrimary===false))return;const c=PMK.cur;PMK.cur=null;if(c.t==='pen'?c.p.length>1:Math.hypot(c.b[0]-c.a[0],c.b[1]-c.a[1])>4)PMK.sh.push(c);pmkDraw();};
+document.addEventListener('pointerup',pmkUp);document.addEventListener('pointercancel',pmkUp);
+window.addEventListener('resize',()=>{if(document.getElementById('pmkCv'))pmkFit();});
+document.addEventListener('change',e=>{if(e.target&&e.target.name==='how'&&e.target.closest&&e.target.closest('#pmkForm'))pmkHow();});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pmk],[data-pmkt],[data-pmkc],[data-pmkundo]');if(!b)return;const d=b.dataset;
+  if(d.pmk){e.preventDefault();pmkOpen(d.pmk);return;}
+  if(d.pmkt){PMK.tool=d.pmkt;document.querySelectorAll('[data-pmkt]').forEach(x=>{const on=x.dataset.pmkt===PMK.tool;x.classList.toggle('pri',on);x.setAttribute('aria-pressed',on);});const tx=document.getElementById('pmkTx');if(tx){tx.hidden=PMK.tool!=='text';if(!tx.hidden)tx.focus();}return;}
+  if(d.pmkc){PMK.col=d.pmkc;document.querySelectorAll('[data-pmkc]').forEach(x=>x.classList.toggle('on',x.dataset.pmkc===PMK.col));return;}
+  if(d.pmkundo!==undefined){PMK.sh.pop();pmkDraw();return;}});
+async function pmkExport(){const W=PMK.img.width,H=PMK.img.height,k=Math.min(1,1600/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);
+  const g=c.getContext('2d');g.drawImage(PMK.img,0,0,c.width,c.height);pmkPaint(g,k,PMK.sh);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.82));}
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='pmkForm')return;e.preventDefault();if(PMK.busy)return;
+  const note=f.elements.note.value.trim(),how=f.elements.how?f.elements.how.value:'',who=f.elements.who?f.elements.who.value:'',due=f.elements.due?f.elements.due.value:'',th=f.elements.th?f.elements.th.value:'';
+  if(!how){toast('You cannot give tasks or send chat messages here.');return;}
+  if(!note){toast('Write what to correct');return;}
+  if(how!=='chat'&&!who){toast('Choose who corrects it');f.elements.who&&f.elements.who.focus();return;}
+  if(how!=='chat'&&due&&due<today()){toast('Choose today or a later date');return;}
+  const go=document.getElementById('pmkGo');PMK.busy=true;if(go)go.disabled=true;
+  try{const bl=await pmkExport();if(!bl)throw new Error('Could not make the marked photo');
+    const nm=`Correction ${fd(today())}.jpg`.replace(/[\\/:*?"<>|]/g,'-');toast('Uploading the marked photo…');
+    const up=await A.upload(new File([bl],nm,{type:'image/jpeg'}),{type:'image/jpeg'});const file={id:up.id,name:nm,type:'image/jpeg'};
+    const now=Date.now(),pid=PMK.pid||(f.elements.proj?f.elements.proj.value:'');let tdone=PMK.tdone||'';
+    if(how!=='chat'&&!pid)throw new Error('Choose the project');
+    if(how!=='chat'&&!PMK.tid){const c=['tasks','dtasks'].find(k=>CANW0&&canEditView(k));const tid=(crypto.randomUUID?crypto.randomUUID():now.toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);NTF.mine[c+'|'+tid]=now;
+      const title='Correction: '+note.split('\n')[0].slice(0,70);
+      const ok=await write(()=>db.doc(c+'/'+tid).set({project:pid,title,who,by:ME.id,start:today(),due:due||nextDay(today()),status:'Not started',progress:0,files:[file],notes:note,source:'Photo correction',fromPhoto:PMK.id,log:[{k:'give',by:ME.id,at:now,t:note,files:[file]}],...(PMK.src?{fromRec:PMK.src.col+'|'+PMK.src.r.id}:{}),at:now}),`Correction given to ${pnm(who)} — on their My day until done`);
+      if(!ok)throw new Error('The task was not saved');PMK.tid=tid;tdone=PMK.tdone=` — given to ${pnm(who)}, by ${fd(due||nextDay(today()))}`;}   // sent again after a chat error: the task is not made twice
+    if(how!=='task'){const t=myThreads().find(x=>x.key===th);if(!t||!canSendIn(t.g))throw new Error('Choose a chat you can send in');
+      const ok=await write(()=>db.collection('chats').add({project:t.pid,grp:t.g,text:'📌 Correction: '+note+tdone,mentions:[],photos:[file.id],from:myChatId(),by:ME.id,at:now}),how==='chat'?'Sent in the chat':null);
+      if(!ok)throw new Error('The chat message was not sent'+(PMK.tid?' (the task was saved) — tap Send to try the chat again':''));
+      try{await db.doc('chatseen/'+safeId(t.key+'__'+myChatId())).set({thread:t.key,who:myChatId(),last:now});}catch(_){}}
+    try{PMK.img&&PMK.img.close&&PMK.img.close();}catch(_){}PMK.img=null;PMK.sh=[];PMK.tid='';PMK.tdone='';closeLayer();render();}
+  catch(err){toast(err.message||'Could not send');}
+  finally{PMK.busy=false;if(go)go.disabled=false;}});
 
 /* opening a drawing for the first time on this device: the file comes through the BuildMitr server (a few seconds, ~1 s per MB on 4G).
    Meanwhile: Drive's small preview of page 1 is shown as soon as it arrives, and the seconds are counted so it never looks stuck.
@@ -7675,6 +7772,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .al-chips .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:16px;padding:4px 10px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
 .al-chips .chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.al-chips .chip .i{width:14px;height:14px}
 .al-g{display:flex;justify-content:space-between;padding:8px 16px;background:var(--grey);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--grey-ink)}
+.al-selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line)}.al-ck{width:18px;height:18px;flex:none;cursor:pointer}.al-row.sel{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .al-row{display:flex;gap:10px;align-items:center;padding:10px 16px 10px 13px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
 .al-row.sev-high{border-left-color:var(--red-ink)}.al-row.sev-med{border-left-color:var(--amber-ink)}.al-row.new{background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .al-ic{flex:0 0 30px;height:30px;border-radius:8px;background:var(--grey);color:var(--grey-ink);display:grid;place-items:center}.al-ic .i{width:16px;height:16px}
@@ -8001,6 +8099,20 @@ function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());con
     const same=CAM.v&&Date.now()-CAM.at<10000&&CAM.k.length===k.length&&CAM.k.every((x,i)=>x===k[i])&&CAM.len===len&&CAM.arr.every((x,i)=>x===arr[i]);
     if(!same){CAM.v=_ca();CAM.k=k;CAM.arr=arr;CAM.len=len;CAM.at=Date.now();}
     return CAM.v.slice();};}
+{const _ca=computeAlerts;computeAlerts=function(){const v=_ca(),h=alHid();return Object.keys(h).length?v.filter(a=>!h[alKey(a)]):v;};}   // alerts you cleared or marked done
+{const _ba=bellActs;bellActs=function(){const v=_ba(),h=alHid();return Object.keys(h).length?v.filter(a=>!h[alKeyU(a)]):v;};}
+document.addEventListener('change',e=>{const i=e.target;if(!i||!i.dataset||S.view!=='alerts')return;
+  if(i.dataset.alsel){if(i.checked)AL.sel.add(i.dataset.alsel);else AL.sel.delete(i.dataset.alsel);render();return;}
+  if(i.dataset.alselall!==undefined){const vis=[...new Set(AL.vis)];if(i.checked)vis.forEach(k=>AL.sel.add(k));else vis.forEach(k=>AL.sel.delete(k));render();}});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-aldone],[data-alclear],[data-alnone]');if(!b||S.view!=='alerts')return;
+  if(b.dataset.alnone!==undefined){AL.sel.clear();render();return;}
+  if(!alCanSel())return;const vis=new Set(AL.vis),{act,upd}=alItems(),all=[...act,...upd].filter(x=>AL.sel.has(x.k)&&vis.has(x.k));if(!all.length){AL.sel.clear();render();return;}   // only what is on the screen now
+  b.disabled=true;
+  if(b.dataset.aldone!==undefined){let ticked=0;for(const x of all){const [c,id]=String(x.ref||'').split('|');const r=c&&id&&TR_COLS.includes(c)?trRec(c,id):null;
+      if(r&&isWho(r,ME.id)&&trTickable(c,r)&&!trTicked(c,r)&&r.status!=='Changes requested'){await trTick(c,id,true);ticked++;}}   // only your own tasks are ticked; others' alerts are just put away for you
+    const ok=await alHide(all.map(x=>x.k),true);if(ok)toast(ticked?`${ticked} of your task${ticked>1?'s':''} ticked done${all.length>ticked?` · ${all.length-ticked} other alert${all.length-ticked>1?'s':''} put away`:''}`:`${all.length} alert${all.length>1?'s':''} marked done — put away for you`);}
+  else{const ok=await alHide(all.map(x=>x.k),false);if(ok)toast(`${all.length} alert${all.length>1?'s':''} cleared — only from your alerts, nothing else is removed`);}
+  AL.sel.clear();render();});
 /* the activity table is updated in place: only rows that changed are redrawn and moved rows are just moved,
    so a long schedule stays quick, keeps its scroll position and the box being typed in */
 function viewSet(h){const V=document.getElementById('view');
