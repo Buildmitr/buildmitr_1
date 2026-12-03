@@ -1,4 +1,4 @@
-/* bm-build:22cd78190282 */
+/* bm-build:6fd99fe75d82 */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
@@ -159,11 +159,20 @@ function apDialog(id,kind,st,o){const d=D.documents.find(x=>x.id===id);if(!d)ret
    <form id="apForm" class="pane-b" data-id="${esc(id)}" data-kind="${kind}" data-st="${st||0}"><div class="code" style="margin-bottom:8px">${esc(t)} · ${esc(pname(d.project))}</div>
     ${apChips(d)}
     <label style="display:block;margin-top:12px">${kind==='back'?'What needs to change (required)':'Comment (optional)'}<textarea name="t" rows="3" ${kind==='back'?'required':''} placeholder="${kind==='back'?'e.g. Staircase width 1.2 m, update the door schedule':'e.g. Checked dimensions and grid lines'}"></textarea></label>
-    ${kind==='back'?`${sbaBox('ap_'+id,d,'ap|'+id,true)}${(()=>{const tk=trTasksOf(d.project,d.dkey||d.title,[d.id])[0];const bw=apBackCanTask()?apBackWho(d):'';void tk;const tk2=apBackTask(d);return tk2?`<div class="code" style="margin-top:6px">The task “${esc(tk2[1].title)}” goes back to ${esc(pnm(tk2[1].who))} with this note.</div>`:tk?`<div class="code" style="margin-top:6px">The task “${esc(tk[1].title)}” goes back to ${esc(pnm(tk[1].who))} with this note.</div>`:bw?`<div class="code" style="margin-top:6px">${esc(pnm(bw))} gets a task “Update ${esc(d.dkey||d.title)}”, due ${esc(fd(apBackDue()))} — it stays on their My day every day until the corrected drawing is uploaded.</div>`:'';})()}`:''}
+    ${kind==='back'?`${sbaBox('ap_'+id,d,'ap|'+id,true)}${apBackBox(d)}`:''}
     ${kind!=='back'&&st===3&&relCan()&&isDrawing(d)?`<label class="pl-chk" style="margin-top:8px"><input type="checkbox" name="rel" checked> Also release to site engineers & clients</label>`:''}
     <label class="pl-chk" style="margin-top:8px"><input type="checkbox" name="wa" checked> Tell the team on WhatsApp</label>
     <div class="srow" style="padding:12px 0 0;border:0"><button class="btn ${kind==='back'?'warn':'pri'}">${ico(kind==='back'?'corner-up-left':'check')}<span>${esc(head)}</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div></div>`;
   if(kind==='back')sbaRestore('ap_'+id);setTimeout(()=>{const ta=document.querySelector('#apForm textarea');if(ta)ta.focus();},50);}
+function apBackWho(d){const u=d&&(d.upby||d.by);return u&&u!==ME.id&&D.team.some(t=>t.account===u&&t.status!=='Removed')?u:'';}
+function apBackBox(d){const tk=apBackFind(d,''),canT=CANW0&&['dtasks','tasks'].some(k=>canEditView(k));   // who corrects it: always chosen here, so the task never goes to the wrong person (or nobody) silently
+  if(!tk&&!canT&&!apBackFind(d,apBackWho(d)))return `<input type="hidden" name="who" value="-"><div class="code" style="margin-top:6px">You cannot give tasks, so the drawing is only marked “Sent back”. Ask the admin to give the correction task.</div>`;
+  const inP=p=>p.role==='Admin'||(p.projects||[]).includes('all')||(p.projects||[]).includes(d.project);
+  const ppl=schPeople().filter(p=>p.account!==ME.id),a=ppl.filter(inP),b=ppl.filter(p=>!inP(p));const def=(tk&&tk[1].who!==ME.id&&tk[1].who)||apBackWho(d)||'';const due=tk&&tk[1].due&&tk[1].due>today()?tk[1].due:apBackDue();
+  const opt=p=>`<option value="${esc(p.account)}" ${p.account===def?'selected':''}>${esc(p.name)} — ${esc(p.role||'')}</option>`;
+  return `<label style="display:block;margin-top:10px">Who corrects it<select name="who" required><option value="">Choose the person…</option>${b.length?`<optgroup label="On this project">${a.map(opt).join('')}</optgroup><optgroup label="Other team (not on this project)">${b.map(opt).join('')}</optgroup>`:a.map(opt).join('')}<option value="-">No one — only mark it sent back</option></select></label>
+    <label style="display:block;margin-top:8px">Correct by<input type="date" name="due" min="${esc(today())}" value="${esc(due)}"></label>
+    <div class="code" style="margin-top:6px">${tk?`The open task “${esc(tk[1].title)}” goes to the person you pick`:`The person you pick gets the task “Update ${esc(d.dkey||d.title)}” (or their earlier task for it reopens)`} — it stays on their My day every day until the corrected drawing is uploaded.</div>`;}
 function sbaAdd(k,fl){const st=sbaState(k);let n=0;
   for(const f of fl){if(f.size>10*1048576){toast(`${f.name} is over 10 MB — not added. Zip it, or put it on Google Drive and paste the link in the note.`);continue;}
     if(st.files.some(x=>x.name===f.name&&x.size===f.size))continue;st.files.push(f);n++;}

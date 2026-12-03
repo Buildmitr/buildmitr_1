@@ -1,10 +1,10 @@
-/* bm-build:d035efa88e9c */
+/* bm-build:6fd99fe75d82 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='d035efa88e9c';
+const BM_BUILD='6fd99fe75d82';
 const PK=(()=>{
   const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","fileShareText","shareFiles","shareFilesTo","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -6682,7 +6682,7 @@ const CAL_REP=[['','Does not repeat'],['daily','Every day'],['weekdays','Every w
 const CAL_PAL=['#2f7d55','#2563eb','#c2410c','#7c3aed','#0e7490','#b91c1c','#a16207','#be185d','#4d7c0f','#475569'];
 const CAL={m:'',sel:'',mode:'month',who:'all',sched:true,sort:'time'};
 /* rows of one day, in time order or grouped by project */
-function calSortRows(xs,rowFn){const tm=(a,b)=>(a.src==='cal'?0:1)-(b.src==='cal'?0:1)||String(a.time||'99').localeCompare(String(b.time||'99'))||String(a.title).localeCompare(String(b.title));
+function calSortRows(xs,rowFn){const tm=(a,b)=>(a.done||a.rv?1:0)-(b.done||b.rv?1:0)||(a.src==='cal'?0:1)-(b.src==='cal'?0:1)||String(a.time||'99').localeCompare(String(b.time||'99'))||String(a.title).localeCompare(String(b.title));
   if(CAL.sort!=='project')return [...xs].sort(tm).map(rowFn).join('');
   const by={};xs.forEach(x=>{const k=calPn(x)||'Office / no project';(by[k]=by[k]||[]).push(x);});
   return Object.keys(by).sort((a,b)=>a==='Office / no project'?1:b==='Office / no project'?-1:a.localeCompare(b)).map(k=>`<div class="md-g" style="display:flex;gap:8px;align-items:center"><i style="width:10px;height:10px;border-radius:5px;background:${calColor(by[k][0].project)}"></i>${esc(k)} · ${by[k].length}</div>${by[k].sort(tm).map(rowFn).join('')}`).join('');}
@@ -6717,16 +6717,25 @@ function calOn(c,d){
 const calAll=()=>actBoss();
 const calWhoOK=xs=>{const w=calAll()?CAL.who:'me';return w==='all'||(xs||[]).includes(w==='me'?ME.id:w);};
 /* everything on the calendar between two dates, one entry per day */
+const calTkOK=t=>!calShown(t)||(t.status==='Changes requested'&&!(D.cal||[]).some(c=>c.id===t.calId&&calOn(c,today())));   // calendar work already shows it — except a sent-back task, which shows until corrected
+const calPtOK=t=>S.proj==='all'?(!t.project||(projOK(t.project)&&!projArch(t.project))):t.project===S.proj;
 function calItems(from,to){
   const out=[],days=[];for(let d=dOf(from);isoD(d)<=to;d.setDate(d.getDate()+1))days.push(isoD(d));
   const inP=r=>inProj(r)||(r.who||[]).includes(ME.id);
   (D.cal||[]).filter(c=>inP(c)&&(calWhoOK(c.who)||(!calAll()&&c.by===ME.id))).forEach(c=>days.forEach(d=>{if(calOn(c,d))out.push({src:'cal',id:c.id,c,date:d,title:c.title,project:c.project,who:c.who||[],kind:c.kind,time:c.time});}));
-  if(CAL.sched)[['tasks','Site'],['dtasks','Design']].forEach(([col,lab])=>{if(!canView(col==='tasks'?'schedule':'designsched')&&!canView(col))return;
-    (D[col]||[]).filter(t=>!calShown(t)&&(inProj(t)||S.proj==='all'&&isWho(t,ME.id))&&t.status!=='Completed'&&(t.start||t.due)&&calWhoOK(whoAll(t))).forEach(t=>{const a=t.start||t.due,b=t.due&&t.due>=a?t.due:a;
-      days.forEach(d=>{if(d>=a&&d<=b)out.push({src:col,id:t.id,date:d,title:t.title,project:t.project,who:whoAll(t),kind:lab+' schedule',first:d===a||d===from,last:d===b});});});});
+  if(CAL.sched){const d0=today(),inR=d0>=from&&d0<=to,big=days.length>62;
+    const put=(src,t,a,b,kind,who,st,carry,only)=>{const back=st==='back',done=st==='done',rv=st==='review';
+      if(a&&!only&&!(big&&(done||rv))&&b>=from&&a<=to)days.forEach(d=>{if(d>=a&&d<=b)out.push({src,id:t.id,date:d,title:t.title,project:t.project,who,kind,done,rv,back,first:d===a||d===from,last:d===b});});
+      if(carry&&inR&&(only||!(a&&d0>=a&&d0<=b)))out.push({src,id:t.id,date:d0,title:t.title,project:t.project,who,kind,back,carry,first:true,last:true});};   // every open task is on the calendar: no date / overdue / sent back → also on today until it is finished
+    [['tasks','Site'],['dtasks','Design']].forEach(([col,lab])=>{const vw=canView(col==='tasks'?'schedule':'designsched')||canView(col);
+      (D[col]||[]).filter(t=>(vw||isWho(t,ME.id))&&calTkOK(t)&&(inProj(t)||S.proj==='all'&&isWho(t,ME.id))&&calWhoOK(whoAll(t))).forEach(t=>{const due=t.due||'',a=t.start||due,b=due&&due>=a?due:a,
+        st=trIsDone(col,t)?'done':t.status==='For review'?'review':t.status==='Changes requested'?'back':'';
+        put(col,t,a,b,lab+' task',whoAll(t),st,st==='done'||st==='review'?'':st==='back'?'Sent back':!a?'No date':b<d0?'Overdue':'',calShown(t));});});   // a sent-back task of calendar work: the work itself is on its days, the task only on today
+    if(calWhoOK([ME.id]))(D.ptask||[]).filter(t=>t.user===ME.id&&calPtOK(t)).forEach(t=>{const a=t.done?(String(t.doneAt||'').slice(0,10)||t.due||''):(t.due||'');
+      put('ptask',t,a,a,'My to-do',[ME.id],t.done?'done':'',t.done?'':!a?'No date':a<d0?'Overdue':'');});}
   return out;}
 function calLeaves(d){return (D.leave||[]).filter(l=>l.status==='Approved'&&l.from<=d&&(l.to||l.from)>=d);}
-function calLoad(d){const m={};calItems(d,d).forEach(x=>x.who.forEach(u=>m[u]=(m[u]||0)+1));return m;}
+function calLoad(d){const m={};calItems(d,d).filter(x=>!x.carry&&!x.done&&!x.rv&&x.src!=='ptask').forEach(x=>x.who.forEach(u=>m[u]=(m[u]||0)+1));return m;}
 /* today's calendar work for one person (My day) */
 function calMine(d,uid){uid=uid||ME.id;return (D.cal||[]).filter(c=>(c.who||[]).includes(uid)&&calOn(c,d)).map(c=>({src:'cal',id:c.id+'|'+d,cid:c.id,date:d,title:c.title,project:c.project,pn:c.pn,due:d,start:d,time:c.time,kind:c.kind,done:!!calDone(c.id,d,uid)}));}
 function calMissed(uid){const d0=today(),out=[];for(let k=1;k<=7;k++){const d=new Date(dOf(d0));d.setDate(d.getDate()-k);const ds=isoD(d);
@@ -6734,6 +6743,9 @@ function calMissed(uid){const d0=today(),out=[];for(let k=1;k<=7;k++){const d=ne
 
 /* ---------------- the calendar box (Dashboard, My day and the Calendar page) ---------------- */
 const mCalLink=()=>`<div class="box m-only"><button type="button" class="m-link" data-go="calendar">${ico('calendar')}<span><b>Calendar</b><small>Who is doing what, day by day</small></span>${ico('chevron-right')}</button></div>`;
+const calTkBox=(x,st)=>x.src==='ptask'?`<input type="checkbox" data-mdpt="${esc(x.id)}" ${x.done?'checked':''} aria-label="Done">`:st&&trTickable(x.src,st)?trTickBox(x.src,st):'<span class="cal-bar-c"></span>';
+const calTag=x=>(x.done&&x.src!=='cal'?' <span class="pill p-green">Done</span>':'')+(x.rv?' <span class="pill p-grey">For review</span>':'')+(x.back?' <span class="pill p-red">Sent back</span>':'')+(x.carry&&x.carry!=='Sent back'?` <span class="pill ${x.carry==='No date'?'p-grey':'p-red'}">${esc(x.carry)}</span>`:'');
+const calTkBtn=x=>x.src==='ptask'?(canView('myday')?`<button type="button" class="btn sm" data-go="myday">My day</button>`:''):`<button type="button" class="btn sm ghost" data-tropen="${x.src}|${esc(x.id)}">${ico('message-square')}<span>Details</span></button>${canView(x.src==='dtasks'?'designsched':'schedule')?`<button type="button" class="btn sm" data-go="${x.src==='dtasks'?'designsched':'schedule'}" ${x.project?`data-pid="${esc(x.project)}"`:''} data-mopen>Open</button>`:''}`;
 function calBox(where){
   const d0=today();if(!CAL.m)CAL.m=ymOf(d0);if(!CAL.sel)CAL.sel=d0;
   const people=calPeople(),canAdd=calCanEdit(null);
@@ -6742,18 +6754,18 @@ function calBox(where){
   const tools=`<div class="cal-bar"><div class="cal-nav"><button type="button" class="btn sm ghost" data-calm="-1" aria-label="Previous">‹</button><b class="cal-t">${esc(title)}</b><button type="button" class="btn sm ghost" data-calm="1" aria-label="Next">›</button><button type="button" class="btn sm" data-caltoday>Today</button></div>
     <div class="cal-nav">${[['month','Month'],['year','Year'],['list','List']].map(([k,l])=>`<button type="button" class="btn sm ${CAL.mode===k?'pri':''}" data-calmode="${k}">${l}</button>`).join('')}
     ${calAll()?`<select data-calwho aria-label="Whose work"><option value="all" ${CAL.who==='all'?'selected':''}>Everyone</option><option value="me" ${CAL.who==='me'?'selected':''}>My work</option>${people.filter(p=>p.account!==ME.id).map(p=>`<option value="${esc(p.account)}" ${CAL.who===p.account?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`:'<span class="pill p-grey">My work</span>'}
-    <label class="cal-chk"><input type="checkbox" data-calsched ${CAL.sched?'checked':''}> Project schedules</label></div></div>`;
+    <label class="cal-chk"><input type="checkbox" data-calsched ${CAL.sched?'checked':''}> Tasks</label></div></div>`;
   let body='';
   if(CAL.mode==='year')body=calYear(y);
   else if(CAL.mode==='list')body=calList();
   else body=calMonth(y,m)+calDay(CAL.sel);
   const fk='cal-'+where,fo=where!=='page'&&folded(fk);
-  const head=`<div class="box-h">${where!=='page'?foldBtn(fk):''}${ico('calendar')}<h2>Calendar</h2>${fo?`<span class="code">${calMine(d0).filter(x=>!x.done).length} for you today</span>`:''}${canAdd&&where==='page'?`<button type="button" class="btn sm pri" data-caladd="${esc(CAL.sel)}" data-caltask="1">${ico('list-checks')}<span>New task</span></button>`:''}${where!=='page'&&canView('calendar')?`<button type="button" class="btn sm" data-go="calendar">Open full calendar</button>`:''}</div>`;
+  const head=`<div class="box-h">${where!=='page'?foldBtn(fk):''}${ico('calendar')}<h2>Calendar</h2>${fo?`<span class="code">${calItems(d0,d0).filter(x=>!x.done&&!x.rv&&(x.src==='cal'?x.who.includes(ME.id)&&!calDone(x.id,d0):x.who.includes(ME.id))).length} for you today</span>`:''}${canAdd&&where==='page'?`<button type="button" class="btn sm pri" data-caladd="${esc(CAL.sel)}" data-caltask="1">${ico('list-checks')}<span>New task</span></button>`:''}${where!=='page'&&canView('calendar')?`<button type="button" class="btn sm" data-go="calendar">Open full calendar</button>`:''}</div>`;
   if(fo)return `<div class="box cal">${head}</div>`;
   return `<div class="box cal ${where==='page'?'cal-page':''}">${head}${tools}${body}</div>`;}
-function calChip(x){const done=x.src==='cal'&&x.who.includes(ME.id)&&calDone(x.id,x.date);const col=calColor(x.project);
+function calChip(x){const done=x.src==='cal'?x.who.includes(ME.id)&&calDone(x.id,x.date):!!(x.done||x.rv);const col=calColor(x.project);
   const drag=x.src==='cal'&&!x.c.repeat&&calCanEdit(x.c);
-  return `<span class="cal-ch ${x.src!=='cal'?'sch':''} ${done?'done':''}" style="--c:${col}" ${drag?`draggable="true" data-caldrag="${esc(x.id)}"`:''} title="${esc(x.title+(x.project?' · '+pname(x.project):''))}">${x.time?`<i>${esc(x.time)}</i> `:''}${esc(x.title)}</span>`;}
+  return `<span class="cal-ch ${x.src!=='cal'?'sch':''} ${done?'done':''}" style="--c:${col}" ${drag?`draggable="true" data-caldrag="${esc(x.id)}"`:''} title="${esc(x.title+(x.project?' · '+pname(x.project):''))}">${x.time?`<i>${esc(x.time)}</i> `:''}${x.back?'↩ ':x.carry==='Overdue'?'⚠ ':''}${esc(x.title)}</span>`;}
 function calMonth(y,m){
   const first=new Date(y,m-1,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
   const cells=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);cells.push(isoD(d));}
@@ -6762,7 +6774,7 @@ function calMonth(y,m){
   const hol=plHolidays(),c=hrCfg(),d0=today();
   const wk=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   return `<div class="cal-g" role="grid">${wk.map(w=>`<div class="cal-wd">${w}</div>`).join('')}${cells.map(d=>{const dt=dOf(d),w=dt.getDay(),off=w===0||(w===6&&!c.sat)||hol[d];
-    const xs=(by[d]||[]).sort((a,b)=>(a.src==='cal'?0:1)-(b.src==='cal'?0:1)||String(a.time||'').localeCompare(String(b.time||''))),lv=calLeaves(d).length;
+    const xs=(by[d]||[]).sort((a,b)=>(a.done||a.rv?1:0)-(b.done||b.rv?1:0)||(a.src==='cal'?0:1)-(b.src==='cal'?0:1)||String(a.time||'').localeCompare(String(b.time||''))),lv=calLeaves(d).length;
     return `<button type="button" class="cal-c ${+d.slice(5,7)!==m?'out':''} ${off?'off':''} ${d===d0?'td':''} ${d===CAL.sel?'sel':''}" data-calday="${d}" data-caldrop="${d}">
       <span class="cal-n"><b class="cal-dn">${dt.getDate()}</b>${hol[d]?`<em>${esc(hol[d])}</em>`:''}</span>
       <span class="cal-xs">${xs.slice(0,3).map(calChip).join('')}${xs.length>3?`<span class="cal-more">+${xs.length-3} more</span>`:''}</span>
@@ -6774,18 +6786,18 @@ function calDay(d){
   const row=x=>{const c=x.c,mine=x.src==='cal'&&x.who.includes(ME.id),dn=mine&&calDone(x.id,d);
     const doneN=x.src==='cal'?x.who.filter(u=>calDone(x.id,d,u)).length:0;
     const st=x.src!=='cal'?trRec(x.src,x.id):null;
-    return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${dn?'checked':''} aria-label="Done">`:st&&trTickable(x.src,st)?trTickBox(x.src,st):`<span class="cal-bar-c"></span>`}
-      <div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}</b>
+    return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${dn?'checked':''} aria-label="Done">`:calTkBox(x,st)}
+      <div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}</b>${calTag(x)}
       <div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${c&&c.repeat?' · '+esc((CAL_REP.find(r=>r[0]===c.repeat)||[])[1]||''):''}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')+(onLeave(u,d)?' (on leave)':'')).join(', '):''}${x.src==='cal'&&x.who.length>1?` · ${doneN}/${x.who.length} done`:''}</div>
       ${c&&c.notes?`<div class="code" style="white-space:pre-wrap">${esc(c.notes)}</div>`:''}${c&&(c.files||[]).length?`<div class="dl-files">${c.files.map(f=>`<span class="dl-f"><a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico(fileIco(f))}${esc(f.name)}</a></span>`).join('')}</div>`:''}</div>
-      ${x.src==='cal'&&(calCanEdit(c)||mine)?`<div class="cal-act">${mine&&!dn&&x.project&&!REL_ROLES.includes(curRole())?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}" title="Not on this day">Skip day</button>`:''}`:''}</div>`:x.src!=='cal'?`<button type="button" class="btn sm" data-go="${x.src==='dtasks'?'designsched':'schedule'}" ${x.project?`data-pid="${esc(x.project)}"`:''} data-mopen>Open</button>`:''}</div>`;};
+      ${x.src==='cal'&&(calCanEdit(c)||mine)?`<div class="cal-act">${mine&&!dn&&x.project&&!REL_ROLES.includes(curRole())?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}" title="Not on this day">Skip day</button>`:''}`:''}</div>`:x.src!=='cal'?`<div class="cal-act">${calTkBtn(x)}</div>`:''}</div>`;};
   return `<div class="cal-day"><div class="srow"><b style="flex:1">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}${hol?` · ${esc(hol)}`:''}</b>${calCanEdit(null)?`<button type="button" class="btn sm" data-caladd="${d}" data-caltask="1">${ico('plus')}<span>New task this day</span></button>`:''}</div>
     ${busy.length&&calAll()?`<div class="note">${ico('alert-triangle')}<span>Busy day: ${busy.map(([u,k])=>`${esc(pnm(u))} has ${k} works`).join(', ')}.</span></div>`:''}
     ${xs.length>1?`<div class="srow" style="padding-top:0"><label class="code" style="display:flex;gap:6px;align-items:center">Sort<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div>`:''}
     ${xs.length?calSortRows(xs,row):`<div class="empty">Nothing scheduled.${calCanEdit(null)?' Tap “New task this day” to plan something.':''}</div>`}
     ${lv.length?`<div class="srow"><span class="code">${ico('calendar')} On leave: ${lv.map(l=>esc(pnm(l.user))+' ('+esc(l.type)+')').join(', ')}</span></div>`:''}</div>`;}
 function calYear(y){
-  const items=calItems(`${y}-01-01`,`${y}-12-31`),cnt={};items.forEach(x=>cnt[x.date]=(cnt[x.date]||0)+1);
+  const items=calItems(`${y}-01-01`,`${y}-12-31`).filter(x=>!x.done&&!x.rv&&!x.carry),cnt={};items.forEach(x=>cnt[x.date]=(cnt[x.date]||0)+1);
   const d0=today();
   return `<div class="cal-y">${Array.from({length:12},(_,i)=>{const m=i+1,f=new Date(y,i,1),pad=(f.getDay()+6)%7,n=dimOf(y,m);
     const tot=Object.keys(cnt).filter(k=>k.startsWith(`${y}-${String(m).padStart(2,'0')}`)).reduce((s,k)=>s+cnt[k],0);
@@ -6795,8 +6807,8 @@ function calList(){
   const a=CAL.sel||today(),b=(()=>{const d=dOf(a);d.setDate(d.getDate()+59);return isoD(d);})();
   const xs=calItems(a,b).filter(x=>x.src==='cal'||x.first),by={};xs.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
   const ds=Object.keys(by).sort();
-  return `<div class="srow"><label class="code" style="display:flex;gap:6px;align-items:center">Sort each day<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div><div class="cal-list">${ds.length?ds.map(d=>`<div class="md-g">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}))}</div>${calSortRows(by[d],x=>{const mine=x.src==='cal'&&x.who.includes(ME.id),c=x.c,st=x.src!=='cal'?trRec(x.src,x.id):null;return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${calDone(x.id,d)?'checked':''} aria-label="Done">`:st&&trTickable(x.src,st)?trTickBox(x.src,st):'<span class="cal-bar-c"></span>'}<div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}${x.src!=='cal'?' <span class="pill p-grey">starts</span>':''}</b><div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')).join(', '):''}</div></div>
-      <div class="cal-act">${mine&&!calDone(x.id,d)&&x.project&&!REL_ROLES.includes(curRole())?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${x.src==='cal'&&calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}">Skip day</button>`:''}`:''}<button type="button" class="btn sm ghost" data-calday="${d}" data-calmode2="month">Day</button></div></div>`;})}`).join(''):`<div class="empty">Nothing in the next 60 days.</div>`}</div>`;}
+  return `<div class="srow"><label class="code" style="display:flex;gap:6px;align-items:center">Sort each day<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div><div class="cal-list">${ds.length?ds.map(d=>`<div class="md-g">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}))}</div>${calSortRows(by[d],x=>{const mine=x.src==='cal'&&x.who.includes(ME.id),c=x.c,st=x.src!=='cal'?trRec(x.src,x.id):null;return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${calDone(x.id,d)?'checked':''} aria-label="Done">`:calTkBox(x,st)}<div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}${x.src!=='cal'&&!x.carry&&!x.done&&!x.rv?' <span class="pill p-grey">starts</span>':''}</b>${calTag(x)}<div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')).join(', '):''}</div></div>
+      <div class="cal-act">${mine&&!calDone(x.id,d)&&x.project&&!REL_ROLES.includes(curRole())?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${x.src==='cal'&&calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}">Skip day</button>`:''}`:''}${x.src!=='cal'?calTkBtn(x):''}<button type="button" class="btn sm ghost" data-calday="${d}" data-calmode2="month">Day</button></div></div>`;})}`).join(''):`<div class="empty">Nothing in the next 60 days.</div>`}</div>`;}
 /* ================= Ready-made project templates for each kind of company =================
    A new project can start from a template: a construction schedule (construction companies), a design schedule
    (architecture / structural design) or a monthly content plan (digital marketing), with payment stages. */
@@ -6943,6 +6955,8 @@ function calWarn(){const f=document.getElementById('calForm');if(!f)return;const
   const who=[...f.querySelectorAll('input[name=who]:checked')].map(x=>x.value);const lv=who.filter(u=>onLeave(u,d)),load=calLoad(d),busy=who.filter(u=>(load[u]||0)>=3);
   w.innerHTML=(lv.length?`⚠ On leave that day: ${lv.map(u=>esc(pnm(u))).join(', ')}. `:'')+(busy.length?`⚠ Already busy that day: ${busy.map(u=>esc(pnm(u))+' ('+load[u]+')').join(', ')}.`:'');}
 function calIcs(){const d0=today(),xs=(D.cal||[]).filter(c=>(c.who||[]).includes(ME.id)&&(c.repeat?(!c.until||c.until>=d0):(c.end||c.start)>=d0));
+  [['tasks','Site'],['dtasks','Design']].forEach(([col,lab])=>(D[col]||[]).filter(t=>isWho(t,ME.id)&&!trTicked(col,t)&&calTkOK(t)&&(!t.project||(projOK(t.project)&&!projArch(t.project)))).forEach(t=>{const st=t.start&&t.start>d0?t.start:d0,due=t.due&&t.due>st?t.due:st;xs.push({id:col+'-'+t.id,title:t.title,project:t.project,start:st,end:due>st?due:'',kind:lab+' task'+(t.status==='Changes requested'?' — sent back':''),notes:t.notes||''});}));   // my open tasks too (overdue / no date → today)
+  (D.ptask||[]).filter(t=>t.user===ME.id&&!t.done&&(!t.project||(projOK(t.project)&&!projArch(t.project)))).forEach(t=>xs.push({id:'pt-'+t.id,title:t.title,project:t.project,start:t.due&&t.due>=d0?t.due:d0,kind:'My to-do'}));
   if(!xs.length){toast('Nothing is scheduled for you yet');return;}
   const z=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n'),dd=s=>s.replace(/-/g,'');
   const nx=s=>{const d=dOf(s);d.setDate(d.getDate()+1);return dd(isoD(d));};
