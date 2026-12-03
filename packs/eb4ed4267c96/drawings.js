@@ -1,4 +1,4 @@
-/* bm-build:ad04ee44c439 */
+/* bm-build:eb4ed4267c96 */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
@@ -109,35 +109,57 @@ async function dlUpload(key,files){return dlUploadTo(S.proj,DL.disc,key,files);}
 function fileShareText(files,title){const p=S.proj!=='all'?pname(S.proj):'';
   return [`*${title}*${p?' — '+p:''}`,...files.map(f=>`${f.name}: ${f.link||fileLink(f)}`),'',`— ${orgName()} (BuildMitr)`].join('\n');}
 function shareFiles(files,title){
-  files=files.map(f=>({...f,link:fileLink(f)}));const text=fileShareText(files,title);
-  document.getElementById('layer').innerHTML=`<div class="drawer"><div class="pane" style="height:auto;max-height:100%;margin-top:auto"><div class="pane-h"><h2>Share ${esc(title)}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
-   <div class="pane-b"><div class="code" style="margin-bottom:10px">${files.map(f=>esc(f.name)).join(', ')}</div>
-    <div class="sh-grid">
-     <button type="button" class="btn pri" data-fsto="file">${ico('share-2')}<span>Send the file${files.length>1?'s':''}</span></button>
-     <button type="button" class="btn" data-fsto="wa">${ico('message-circle')}<span>WhatsApp</span></button>
-     <button type="button" class="btn" data-fsto="mail">${ico('mail')}<span>Email</span></button>
-     <button type="button" class="btn" data-fsto="copy">${ico('copy')}<span>Copy member link${files.length>1?'s':''}</span></button>
-     <button type="button" class="btn" data-fsto="tg">${ico('send')}<span>Telegram</span></button>
-     <button type="button" class="btn" data-fsto="dl">${ico('file-down')}<span>Download</span></button>
-     ${relCan()&&CLOUD.blob?`<button type="button" class="btn ghost warn" data-fsto="pub">${ico('globe')}<span>Public link${files.length>1?'s':''}</span></button>`:''}</div>
-    <p class="code" style="margin-top:10px">Files are private. <b>Send the file</b> attaches the file itself (WhatsApp, email…) — use it for people outside BuildMitr. Links open only for BuildMitr members after they sign in.${relCan()&&CLOUD.blob?' <b>Public link</b> lets anyone with the link open that file.':''}</p></div></div></div>`;
-  SHF={files,title,text};
-}
+  files=files.filter(f=>f&&f.id).map(f=>({...f,link:fileLink(f),kind:shKind(f)}));if(!files.length){toast('Nothing to share');return;}
+  SHF={files,title,sel:new Set(files.map(f=>f.id)),days:7,guest:null};shRender();}
+function shRender(){const sl0=document.querySelector('.sh-list'),st0=sl0?sl0.scrollTop:0;const {files,title,sel}=SHF,kinds=[...new Set(files.map(f=>f.kind))],picked=files.filter(f=>sel.has(f.id)),n=picked.length,pk=new Set(picked.map(f=>f.kind));
+  const hasPdf=files.some(f=>f.kind==='PDF'),tipDwg=pk.has('DWG')?`<div class="note sh-tip">${ico('info')}<span><b>DWG files open only in AutoCAD or a DWG app.</b> Most clients and site people cannot open them${hasPdf&&!pk.has('PDF')?' — send the PDF too':''}. A DWG link tells them how to open it for free (Autodesk Viewer, in the browser).${hasPdf&&!pk.has('PDF')?` <button type="button" class="btn sm" data-shaddpdf>${ico('plus')}<span>Add the PDF</span></button>`:''}</span></div>`:'';
+  const guest=shGuestOk();
+  document.getElementById('layer').innerHTML=`<div class="drawer"><div class="pane" style="height:auto;max-height:100%;margin-top:auto"><div class="pane-h"><h2 style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Share ${esc(title)}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+   <div class="pane-b" style="display:grid;gap:12px">
+    ${files.length>1?`<div><div class="sh-chips">${kinds.length>1?`<button type="button" class="chip ${n===files.length?'on':''}" data-shonly="">All · ${files.length}</button>`:''}${kinds.map(k=>`<button type="button" class="chip ${n&&picked.every(f=>f.kind===k)&&n===files.filter(f=>f.kind===k).length?'on':''}" data-shonly="${k}">${ico(SH_ICO[k])}${k==='Photo'?'Photos':k} only · ${files.filter(f=>f.kind===k).length}</button>`).join('')}</div>
+     <div class="sh-list">${files.map(f=>`<label class="sh-f"><input type="checkbox" data-shpick="${esc(f.id)}" ${sel.has(f.id)?'checked':''}><span class="pill p-grey">${f.kind}</span><span class="sh-n">${esc(f.name||'File')}</span></label>`).join('')}</div></div>`
+     :`<div class="sh-list"><div class="sh-f"><span class="pill p-grey">${files[0].kind}</span><span class="sh-n">${esc(files[0].name||'File')}</span></div></div>`}
+    ${tipDwg}
+    <div class="sh-sec"><b>Send the file${n>1?'s':''} itself</b><span class="code">WhatsApp, Gmail, Bluetooth… straight from this ${/Android|iPhone|iPad/i.test(navigator.userAgent)?'phone':'device'} — nothing is saved. Email takes files up to about 20 MB.</span>
+     <div class="sh-grid"><button type="button" class="btn pri" data-fsto="file" ${n?'':'disabled'}>${ico('share-2')}<span>Send ${n>1?n+' files':'the file'}</span></button><button type="button" class="btn ghost" data-fsto="dl" ${n?'':'disabled'}>${ico('file-down')}<span>Download</span></button></div></div>
+    ${guest?`<div class="sh-sec"><b>Send a link</b><span class="code">Opens in any phone or computer browser — no sign-in, no app. PDFs and photos open at once. Ends after <select data-shdays aria-label="Link ends after">${[1,7,30].map(dd=>`<option value="${dd}" ${SHF.days===dd?'selected':''}>${dd===1?'1 day':dd+' days'}</option>`).join('')}</select>; your Drive file stays private.</span>
+     ${n>20?'<span class="code" style="color:var(--red-ink)">A link can carry up to 20 files — untick some.</span>':''}
+     <div class="sh-grid"><button type="button" class="btn" data-fsto="gwa" ${n&&n<=20?'':'disabled'}>${ico('message-circle')}<span>WhatsApp</span></button><button type="button" class="btn" data-fsto="gmail" ${n&&n<=20?'':'disabled'}>${ico('mail')}<span>Email</span></button><button type="button" class="btn" data-fsto="gcopy" ${n&&n<=20?'':'disabled'}>${ico('copy')}<span>Copy link</span></button><button type="button" class="btn" data-fsto="gmore" ${n&&n<=20?'':'disabled'}>${ico('send')}<span>Other apps</span></button></div>
+     <div><button type="button" class="btn sm ghost" data-shlinks>${ico('list')}<span>${isBoss()?'Open links of the team':'My open links'} — stop one</span></button><div id="shLinks"></div></div></div>`:''}
+    <div class="sh-sec"><b>For your team</b><span class="code">Opens in BuildMitr after they sign in.</span>
+     <div class="sh-grid"><button type="button" class="btn ghost" data-fsto="copy" ${n?'':'disabled'}>${ico('copy')}<span>Copy team link</span></button><button type="button" class="btn ghost" data-fsto="wa" ${n?'':'disabled'}>${ico('message-circle')}<span>Team link on WhatsApp</span></button>${relCan()&&CLOUD.blob?`<button type="button" class="btn ghost warn" data-fsto="pub" ${n?'':'disabled'}>${ico('globe')}<span>Public Drive link</span></button>`:''}</div></div>
+   </div></div></div>`;
+  const sl=document.querySelector('.sh-list');if(sl&&st0)sl.scrollTop=st0;
+  clearTimeout(SHF.pt);if(guest&&n&&n<=20)SHF.pt=setTimeout(()=>{shGuest().catch(()=>{});},350);}
 async function shareFilesTo(k){
-  const {files,title,text}=SHF||{};if(!files)return;
-  if(k==='pub'){if(!SHF.sure){SHF.sure=1;const b=document.querySelector('[data-fsto="pub"] span');if(b)b.textContent='Tap again: anyone with the link can open it';return;}
+  if(!SHF)return;const files=shPicked();if(!files.length){toast('Tick a file to share');return;}const title=SHF.title,text=fileShareText(files,title);
+  if(k==='pub'){if(!SHF.sure){SHF.sure=1;const b=document.querySelector('[data-fsto="pub"] span');if(b)b.textContent='Tap again: anyone with the link can open it, with no end date';return;}
     try{toast('Making a public link…');const out=[];for(const f of files){const j=await gasApi('pubFile',{id:f.id});out.push({...f,pub:j.url});}
-      const t=fileShareText(out,title).replace(/\*/g,'');try{await navigator.clipboard.writeText(t);toast('Public link copied — paste it anywhere');}catch(_){prompt('Copy the public link',t);}SHF.files=out;SHF.text=fileShareText(out,title);}catch(e){toast(e.message||'Could not make a public link');}return;}
-  if(k==='wa'&&navigator.canShare&&/Android|iPhone|iPad/i.test(navigator.userAgent)&&!files.some(f=>f.pub)){return shareFilesTo('file');}
+      const t=fileShareText(out,title).replace(/\*/g,'');try{await navigator.clipboard.writeText(t);toast('Public link copied — paste it anywhere');}catch(_){prompt('Copy the public link',t);}}catch(e){toast(e.message||'Could not make a public link');}return;}
+  if(['gwa','gmail','gcopy','gmore'].includes(k)){const g=SHF.guest&&SHF.guest.key===shKey()?SHF.guest:null;
+    if(!g){toast('Making the link — tap again in a moment');try{await shGuest();toast('Link ready — tap the button again');}catch(e){toast(e.message||'Could not make the link');}return;}   // the tap must open the app straight away (phones block it after a wait)
+    const mob=/Android|iPhone|iPad/i.test(navigator.userAgent);
+    if(k==='gwa'){const u='https://wa.me/?text='+encodeURIComponent(g.text);if(mob)location.href=u;else{const w=window.open(u,'_blank');if(w)try{w.opener=null;}catch(_){}}}
+    else if(k==='gmail')location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(g.text.replace(/\*/g,''));
+    else if(k==='gcopy'){try{await navigator.clipboard.writeText(g.text.replace(/\*/g,''));toast('Link copied — paste it in any app');}catch(_){prompt('Copy the link',g.url);}}
+    else{try{if(navigator.share)await navigator.share({title,text:g.text.replace(/\*/g,'')});else{await navigator.clipboard.writeText(g.text.replace(/\*/g,''));toast('Link copied — paste it in any app');}}catch(e){if(e&&e.name!=='AbortError')toast('Could not open the share menu — use Copy link');}}
+    return;}
   if(k==='wa'){const w=window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');if(w)try{w.opener=null;}catch(_){}}
-  else if(k==='tg'){const w=window.open('https://t.me/share/url?url='+encodeURIComponent(files[0].link)+'&text='+encodeURIComponent(text),'_blank');if(w)try{w.opener=null;}catch(_){}}
-  else if(k==='mail')location.href='mailto:?subject='+encodeURIComponent(`${title}${S.proj!=='all'?' — '+pname(S.proj):''}`)+'&body='+encodeURIComponent(text.replace(/\*/g,''));
   else if(k==='copy'){try{await navigator.clipboard.writeText(text.replace(/\*/g,''));toast('Copied — paste it anywhere');}catch(_){toast('Could not copy');}}
   else if(k==='dl'){try{for(const f of files){const b=await (await bmBlob(f.id)).blob();await saveFile(f.name||BMF.name[f.id]||'file',b);}}catch(e){toast(e.message||'Could not download');}}
-  else if(k==='file'){try{toast('Preparing the file…');const fs=[];for(const f of files){const r=await bmBlob(f.id);const b=await r.blob();fs.push(new File([b],f.name,{type:f.type||b.type||'application/octet-stream'}));}
-      if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs,title,text:text.replace(/\*/g,'')});}
-      else{for(const f of fs)await saveFile(f.name,f);toast('Saved — attach it in WhatsApp or email');}}catch(e){if(e&&e.name!=='AbortError')toast(e.message||'Could not share the file');}}
+  else if(k==='file'){const key=files.map(f=>f.id).join(',');
+    if(!(SHF.ready&&SHF.ready.key===key)){const t0=Date.now();try{toast(`Preparing ${files.length>1?files.length+' files':'the file'}…`);const fs=[];for(const f of files){const r=await bmBlob(f.id);const b=await r.blob();fs.push(new File([b],f.name||BMF.name[f.id]||'file',{type:f.type||b.type||'application/octet-stream'}));}SHF.ready={key,fs};
+        if(Date.now()-t0>2500){const b=document.querySelector('[data-fsto="file"] span');if(b)b.textContent='Tap again to send';toast('Ready — tap “Tap again to send”');return;}}   // phones allow the share menu only right after a tap
+      catch(e){toast(e.message||'Could not get the file');return;}}
+    const fs=SHF.ready.fs;
+    try{if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs,title});}
+      else{const dwg=files.some(f=>f.kind==='DWG');toast(dwg&&navigator.canShare?'This phone cannot attach DWG files from the browser — use “Send a link” or Download':shGuestOk()?'This browser cannot attach files — use “Send a link” instead (nothing is saved)':'This browser cannot attach files — use Download, then attach it');
+        const sec=document.querySelector('[data-fsto="gwa"]');if(sec){const x=sec.closest('.sh-sec');x.classList.add('sh-hi');setTimeout(()=>x.classList.remove('sh-hi'),4000);}}}
+    catch(e){if(e&&e.name==='NotAllowedError'){const b=document.querySelector('[data-fsto="file"] span');if(b)b.textContent='Tap again to send';}else if(e&&e.name!=='AbortError')toast(e.message||'Could not share the file');}}
 }
+async function shLinks(){const box=document.getElementById('shLinks');if(!box)return;box.innerHTML='<div class="code">Loading…</div>';
+  try{const j=await gasApi('guestList',{});const L=j.links||[];box.innerHTML=L.length?L.map(l=>`<div class="sh-f"><span class="sh-n">${esc(l.title||'Files')} · ${l.n} file${l.n>1?'s':''}<br><span class="code">${isBoss()&&l.by!==ME.id?esc(pnm(l.by))+' · ':''}till ${fd(isoD(new Date(l.x)))}</span></span><button type="button" class="btn sm warn" data-shgstop="${esc(l.t)}">Stop</button></div>`).join(''):'<div class="code">No open links.</div>';}
+  catch(e){box.innerHTML=`<div class="code">${esc(/Unknown request/i.test(e.message||'')?'Needs the new server version.':e.message||'Could not load')}</div>`;}}
 function apChips(d){const st=apStage(d),a=(d&&d.appr)||{};
   return `<span class="ap-chips" aria-label="Approval stage ${st} of 3">${AP_STEPS.map((s,i)=>{const x=a['s'+(i+1)],done=st>i;
     return `<span class="ap-chip ${done?'on':''} ${st===i&&d&&d.status!=='Sent back'?'next':''}" title="${esc(s.n)}${x?` — ${esc(nm(x.by))}, ${esc(fdAt(x.at))}`:` — ${esc(s.who)}`}"><b>${i+1}</b>${esc(s.n)}${x&&done?`<small>${esc(String(nm(x.by)).split(' ')[0])}</small>`:''}</span>`;}).join('<i class="ap-ln"></i>')}</span>`;}

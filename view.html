@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src blob:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<title>Shared files – BuildMitr</title>
+<style>
+:root{--bg:#f4f6f5;--ink:#1a2420;--muted:#5d6c66;--accent:#2f6b4f;--panel:#fff;--line:#dce3e0;--warn:#8a5a00;--warnbg:#fff4dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101614;--ink:#e3ece8;--muted:#93a59d;--accent:#7cc4a0;--panel:#17201c;--line:#26332e;--warn:#f3c56b;--warnbg:#2a2312}}
+:root[data-theme="dark"]{--bg:#101614;--ink:#e3ece8;--muted:#93a59d;--accent:#7cc4a0;--panel:#17201c;--line:#26332e;--warn:#f3c56b;--warnbg:#2a2312}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 2px;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nm{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.6;cursor:default}
+.pv{margin-top:12px}.pv img{max-width:100%;border-radius:8px;display:block}.pv iframe{width:100%;height:75vh;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tip{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
+.tip a{color:inherit;font-weight:600}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.err{color:#b42318;font-weight:600}
+</style></head><body>
+<main id="m"><h1>Opening the shared files…</h1><p class="muted">One moment.</p></main>
+<script src="config.js"></script>
+<script>
+(function(){
+  var M=document.getElementById('m'),t=(location.hash.match(/t=([a-f0-9]{40})/)||[])[1]||'';
+  var url=(window.BM_CONFIG&&window.BM_CONFIG.googleScriptUrl)||'';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function api(o){return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json();}).then(function(j){if(!j||j.ok===false)throw new Error((j&&j.error)||'Could not open the link.');return j;});}
+  function kind(n,ty){n=String(n||'').toLowerCase();ty=String(ty||'');return /\.pdf$/.test(n)||/pdf/.test(ty)?'PDF':/\.(dwg|dxf|dwf)$/.test(n)?'DWG':/^image\//.test(ty)||/\.(jpe?g|png|webp|gif)$/.test(n)?'Photo':'File';}
+  function mb(s){return s>1048576?(s/1048576).toFixed(1)+' MB':Math.max(1,Math.round(s/1024))+' KB';}
+  function fail(msg){M.innerHTML='<h1>This link cannot be opened</h1><p class="err">'+esc(msg)+'</p><p class="muted">Ask the person who sent it for a new link.</p>';}
+  if(!t){fail('The link is not complete.');return;}
+  if(!url){fail('This website is not connected to its server.');return;}
+  var cache={};
+  var SAFE={PDF:'application/pdf'},IMG=/^image\/(jpeg|png|webp|gif)$/;
+  function bytes(b64){var bin=atob(b64||''),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);return u;}
+  function getFile(i,prog){if(cache[i])return Promise.resolve(cache[i]);var parts=[],first=null;
+    function next(start){return api({action:'guestGet',t:t,i:i,start:start}).then(function(j){if(!first)first=j;parts.push(bytes(j.b64));var got=start+(j.b64?Math.floor(j.b64.length*3/4)-((j.b64.match(/=+$/)||[''])[0].length):0);
+      if(prog&&j.size)prog(Math.min(100,Math.round(got/j.size*100)));return got<j.size&&j.b64?next(got):null;});}   // big files come in 2 MB pieces
+    return next(0).then(function(){var k=kind(first.n,first.t),ty=k==='PDF'?SAFE.PDF:k==='Photo'&&IMG.test(first.t)?first.t:'application/octet-stream';   // only a real PDF or picture type is shown here; anything else is just downloaded
+      var b=new Blob(parts,{type:ty});cache[i]={blob:b,name:first.n,kind:ty==='application/octet-stream'?'File':k,url:URL.createObjectURL(b)};return cache[i];});}
+  api({action:'guestGet',t:t,i:0}).then(function(j){
+    var until=new Date(j.until).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+    document.title=(j.title||'Shared files')+' – '+j.org;
+    var h='<h1>'+esc(j.title||'Shared files')+'</h1><div class="muted">Sent by '+esc(j.org)+' · link works till '+esc(until)+'</div>';
+    var dwg=false;
+    j.files.forEach(function(f,ix){var k=kind(f.n,f.t);if(k==='DWG')dwg=true;
+      if(f.gone){h+='<div class="card"><div class="row"><span class="pill">'+k+'</span><span class="nm">'+esc(f.n)+'</span></div><p class="muted">The sender removed this file.</p></div>';return;}
+      h+='<div class="card"><div class="row"><span class="pill">'+k+'</span><span class="nm">'+esc(f.n)+'</span><span class="muted">'+(f.s?mb(f.s):'')+'</span></div>'+
+        '<div class="row" style="margin-top:10px">'+(k==='PDF'||k==='Photo'?'<button class="btn pri" data-open="'+(ix+1)+'">Open</button>':'')+'<button class="btn'+(k==='PDF'||k==='Photo'?'':' pri')+'" data-dl="'+(ix+1)+'">Download</button><button class="btn" data-share="'+(ix+1)+'" hidden>Share</button></div>'+
+        (k==='DWG'?'<div class="tip"><b>How to open a DWG drawing for free:</b> on a computer, go to <a href="https://viewer.autodesk.com" target="_blank" rel="noopener">viewer.autodesk.com</a> (Autodesk Viewer, in the browser — sign up free) and drop this file in. On a phone, install <b>DWG FastView</b> or <b>AutoCAD</b> from the app store and open the downloaded file with it.</div>':'')+
+        '<div class="pv" id="pv'+(ix+1)+'"></div></div>';});
+    M.innerHTML=h+'<p class="muted" style="margin-top:18px">Shared with BuildMitr. The files are opened directly from the sender — nothing is stored on this page.</p>';
+    if(navigator.canShare)document.querySelectorAll('[data-share]').forEach(function(b){b.hidden=false;});
+    if(j.files.length===1&&!j.files[0].gone&&(kind(j.files[0].n,j.files[0].t)==='PDF'||kind(j.files[0].n,j.files[0].t)==='Photo'))show(1);
+  }).catch(function(e){fail(e.message);});
+  function busy(b,on,txt){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=txt||'Loading…';}else if(b.dataset.t)b.textContent=b.dataset.t;}
+  function show(i,b){var box=document.getElementById('pv'+i);if(!box)return;busy(b,true);box.innerHTML='<p class="muted">Loading…</p>';
+    getFile(i,function(p){box.innerHTML='<p class="muted">Loading… '+p+'%</p>';}).then(function(f){var k=f.kind;if(k==='File'){box.innerHTML='<p class="muted">This file cannot be shown here — use Download.</p>';busy(b,false);return;}
+      if(k==='Photo')box.innerHTML='<img alt="" src="'+f.url+'">';
+      else if(k==='PDF'){var mob=/Android|iPhone|iPad/i.test(navigator.userAgent);box.innerHTML=mob?'<a class="btn pri" href="'+f.url+'" target="_blank" rel="noopener">Open the PDF full screen</a>':'<iframe title="PDF" src="'+f.url+'"></iframe>';}
+      busy(b,false);}).catch(function(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>';busy(b,false);});}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-open],[data-dl],[data-share]');if(!b)return;
+    if(b.dataset.open){show(+b.dataset.open,b);return;}
+    var i=+(b.dataset.dl||b.dataset.share);busy(b,true);
+    getFile(i).then(function(f){busy(b,false);
+      if(b.dataset.share){var file=new File([f.blob],f.name,{type:f.blob.type});if(navigator.canShare&&navigator.canShare({files:[file]}))return navigator.share({files:[file],title:f.name}).catch(function(e){if(e&&e.name==='NotAllowedError')b.textContent='Tap again to share';});}
+      var d=URL.createObjectURL(new Blob([f.blob],{type:'application/octet-stream'}));var a=document.createElement('a');a.href=d;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(d);},60000);})
+      .catch(function(e){busy(b,false);alert(e.message);});});
+})();
+</script>
+</body></html>
