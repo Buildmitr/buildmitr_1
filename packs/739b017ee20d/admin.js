@@ -1,4 +1,4 @@
-/* bm-build:eb4ed4267c96 */
+/* bm-build:739b017ee20d */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -178,7 +178,7 @@ async function dlDelete(id){const d=D.documents.find(x=>x.id===id);if(!d)return;
   const files=recFileIds(d);const ok=await write(async()=>{await db.doc('documents/'+id).delete();
     if(prev&&prev.status==='Superseded'){const a=prev.appr||{};await db.doc('documents/'+prev.id).update({status:a.s3?'Approved':a.s2?'For approval':a.s1?'For checking':'Draft'});}},
     prev?`${d.rev||'Revision'} deleted — ${prev.rev||'the previous revision'} is current again`:'Drawing deleted');
-  if(ok){audit('deleted','documents',id,`${d.dkey||d.title} ${d.rev||''}`);trashFiles(files);render();}}
+  if(ok){audit('deleted','documents',id,`${d.dkey||d.title} ${d.rev||''}`);void files;render();}}
 async function dlMarkDel(id,at){const d=D.documents.find(x=>x.id===id);if(!d)return;const x=(d.rv||[]).find(v=>String(v.at)===String(at));if(!x)return;
   const ok=await write(()=>db.doc('documents/'+id).update({rv:(d.rv||[]).filter(v=>v!==x),rvDel:[String(x.at)]}),x.k==='mark'?'Mark-up removed':'Comment removed');if(ok)render();}
 async function feedLoad(reset){if(FEED.busy)return;FEED.busy=1;try{const j=await gasApi('feedGet',{reset:!!reset});FEED.tok=j.token||'';FEED.err='';if(reset)toast('New links made — the old ones no longer work.');}catch(e){FEED.err=/Unknown request/i.test(e.message||'')?'Needs the server update — deploy the new server version.':(e.message||'Could not make the links');}FEED.busy=0;render();}

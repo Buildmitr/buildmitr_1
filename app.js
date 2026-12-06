@@ -1,12 +1,12 @@
-/* bm-build:6ee9569965dc */
+/* bm-build:739b017ee20d */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='6ee9569965dc';
+const BM_BUILD='739b017ee20d';
 const PK=(()=>{
-  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"reports":["vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -2666,11 +2666,15 @@ const cloudCfg=()=>{const c=window.BM_CONFIG||{};return c.googleScriptUrl&&/^htt
 const JOIN_ROLES=['Site engineer','Supervisor','Architect','Structural engineer','Client','Project manager','Accountant','Storekeeper','Sub-contractor','Marketing'];
 const LG={mode:'pw',   // sign-in page opens on password; “Get a login code” and “I have an invite code” are just below
   hasPw:true,pwAsked:false,email:'',name:'',phone:'',role:'',busy:false,err:'',sentAt:0,orgs:[],toAdmin:true,owner:false,wait:null};
+const GAS_TO={dlRev:150000,load:180000,put:150000,merge:150000,del:150000,putMany:180000,ops:180000,mergeMany:180000,delMany:180000,since:90000};   // saves and syncs that get no answer in this time count as a network problem (sent again) instead of waiting for ever; file transfers have their own limit
 async function gasApi(action,args){
-  let r;
-  try{r=await fetch(CLOUD.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:CLOUD.token,org:CLOUD.org,...(args||{})}),redirect:'follow'});}
-  catch(_){const e=new Error('Could not reach the server. Check your internet connection.');e.code='net';throw e;}
-  let j;try{j=await r.json();}catch(_){const e=new Error('The server did not answer properly. Try again in a minute.');e.code='net';throw e;}
+  const lim=action==='upload'?(GAS_TO.upload||180000+Math.round(String((args&&args.b64)||'').length/10)):GAS_TO[action];   // an upload: 3 min + about 100 kbit/s for the file
+  let r,j;const ac=lim&&typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>{try{ac.abort();}catch(_){}},lim):0;
+  try{
+    try{r=await fetch(CLOUD.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:CLOUD.token,org:CLOUD.org,...(args||{})}),redirect:'follow',...(ac?{signal:ac.signal}:{})});}
+    catch(_){const e=new Error(ac&&ac.signal.aborted?'The server took too long to answer. Check your internet connection.':'Could not reach the server. Check your internet connection.');e.code='net';e.slow=!!(ac&&ac.signal.aborted);throw e;}
+    try{j=await r.json();}catch(_){const e=new Error(ac&&ac.signal.aborted?'The server took too long to answer. Check your internet connection.':'The server did not answer properly. Try again in a minute.');e.code='net';throw e;}
+  }finally{clearTimeout(tm);}
   if(!j.ok){const e=new Error(j.error||'Something went wrong.');e.code=j.code||'error';
     if(e.code==='auth'&&S.ready){toast('Your login has expired. Please sign in again.');setTimeout(cloudSignOut,1500);}
     if(e.code==='no_access'&&S.ready){toast(e.message);setTimeout(cloudSignOut,2500);}
@@ -2909,24 +2913,27 @@ function gasDb(org,pre){
   const saveOut=()=>{bmSet(OK,out);pend=out.length;saveChip(out.length?(navigator.onLine===false?'offline':'saving'):'');};
   const opIds=o=>o.a==='putMany'||o.a==='delMany'||o.a==='mergeMany'?o.args.items.map(([c,id])=>c+'|'+id):[o.args.col+'|'+o.args.id];
   const pendingIds=()=>new Set(out.flatMap(opIds));
+  const WR={},sent=ops=>{const t=Date.now();ops.forEach(o=>opIds(o).forEach(k=>{WR[k]=t;}));};   // when each change reached the server
+  let FAILS=[];
   const applyOp=o=>{if(o.a==='put')put(o.args.col,o.args.id,o.args.data);else if(o.a==='merge'){const pr=(store[o.args.col]||[]).find(x=>x.id===o.args.id);put(o.args.col,o.args.id,{...(pr?pr.data:{}),...o.args.patch});}
     else if(o.a==='del')drop(o.args.col,o.args.id);else if(o.a==='delMany')o.args.items.forEach(([c,id])=>drop(c,id));else if(o.a==='putMany')o.args.items.forEach(([c,id,d])=>put(c,id,d));
     else if(o.a==='mergeMany')o.args.items.forEach(([c,id,pt])=>{const pr=(store[c]||[]).find(x=>x.id===id);if(pr)put(c,id,{...pr.data,...pt});});};
   let opsOk=null,opsMax=25,opsFails=0,pmOff=false,pmFails=0;   // does this server take several changes in one request? (batch size shrinks if a batch keeps failing)
-  const flush=async()=>{if(flushing||!out.length)return;flushing=true;saveChip('saving');
+  let fErr=0;const flush=async()=>{try{await flush1();fErr=0;}catch(e){flushing=false;fErr++;try{console.warn('outbox',e);}catch(_){}if(fErr>=5)saveChip('failed','changes on this device could not be sent ('+String(e&&e.message||e).slice(0,80)+') — they are kept and will be tried again');else saveChip(out.length?'offline':'');if(out.length)setTimeout(flush,Math.min(60000,5000*fErr));}};   // never stuck: an unexpected error is retried
+  const flush1=async()=>{if(flushing||!out.length)return;flushing=true;FAILS=[];saveChip('saving');
     while(out.length){
       /* several saves waiting (e.g. typing down a schedule): whole entries go together in one quick request */
       const PMC=['tasks','dtasks'];   // only schedule activities are grouped (other kinds keep the server's full one-by-one checks)
       if(!pmOff&&(out[0].a==='putMany'||out[0].a==='put')&&out.length>1){let n=0,items=[];
         for(const o of out){const it=o.a==='putMany'?o.args.items:o.a==='put'?[[o.args.col,o.args.id,o.args.data]]:null;if(!it||!it.every(x=>PMC.includes(x[0]))||items.length+it.length>300)break;items=items.concat(it);n++;}
-        if(n>1){try{await gasApi('putMany',{items});out.splice(0,n);saveOut();pmFails=0;continue;}
+        if(n>1){try{await gasApi('putMany',{items});sent(out.slice(0,n));out.splice(0,n);saveOut();pmFails=0;continue;}
           catch(e){if(e.code==='net'&&navigator.onLine===false){flushing=false;saveChip('offline');setTimeout(flush,15000);return;}
             if(e.code==='net'&&++pmFails<2){flushing=false;saveChip('offline');setTimeout(flush,5000);return;}
             pmOff=true;continue;}}}   // refused, or too big / too slow twice: send them one by one so only a refused one fails
       const batch=[];for(const o of out){if(!['put','merge','del'].includes(o.a))break;batch.push(o);if(batch.length>=opsMax)break;}
       if(batch.length>1&&opsOk!==false){   // many changes (e.g. a meeting + its tasks + history) go in one request instead of one by one
-        try{const j=await gasApi('ops',{ops:batch.map(o=>({a:o.a,args:o.args}))});opsOk=true;opsFails=0;opsMax=25;out.splice(0,batch.length);saveOut();
-          (j.res||[]).forEach(r=>{if(!r||!r.error)return;resync=true;
+        try{const j=await gasApi('ops',{ops:batch.map(o=>({a:o.a,args:o.args}))});opsOk=true;opsFails=0;opsMax=25;sent(batch);out.splice(0,batch.length);saveOut();
+          (j.res||[]).forEach(r=>{if(!r||!r.error)return;resync=true;FAILS.push(r.error||'server error');
             if(r.code==='denied')deniedToast(r.error);   // one change was not allowed — everything else keeps working
             else if(r.code!=='auth'&&r.code!=='no_access')toast('A change could not be saved: '+(r.error||'server error'));});
           continue;}
@@ -2936,25 +2943,26 @@ function gasDb(org,pre){
           if(e.code==='net'){flushing=false;saveChip('offline');setTimeout(flush,navigator.onLine===false?15000:5000);return;}
           if(opsMax>1)continue;}}   // older server or a request-level problem: send one by one below
       const o=out[0];
-      try{const j=await gasApi(o.a,o.args);out.shift();saveOut();if(j&&j.failed){resync=true;toast(j.failed+' change'+(j.failed>1?'s':'')+' could not be saved — showing the latest from the server.');}}
+      try{const j=await gasApi(o.a,o.args);sent([o]);out.shift();saveOut();if(j&&j.failed){resync=true;FAILS.push(j.failed+' change'+(j.failed>1?'s':''));toast(j.failed+' change'+(j.failed>1?'s':'')+' could not be saved — showing the latest from the server.');}}
       catch(e){if(o.a==='mergeMany'&&/Unknown request/i.test(e.message||'')){out.splice(0,1,...o.args.items.map(([col,id,patch])=>({a:'merge',args:{col,id,patch}})));saveOut();continue;}
         if(e.code==='net'){flushing=false;saveChip('offline');setTimeout(flush,navigator.onLine===false?15000:5000);return;}
         if(e.code==='auth'){flushing=false;saveChip('offline');return;}   // login expired: kept, sent after signing in again
-        out.shift();saveOut();resync=true;
+        sent([o]);out.shift();saveOut();resync=true;FAILS.push(e.message||'server error');
         if(e.code==='denied')deniedToast(e.message);
         else if(e.code!=='auth'&&e.code!=='no_access')toast('A change could not be saved: '+(e.message||'server error'));}}
-    flushing=false;saveChip('');pmOff=false;pmFails=0;   // next time, group again
+    flushing=false;saveChip(FAILS.length?'failed':'saved',FAILS.length?FAILS.join(' · '):'');pmOff=false;pmFails=0;   // next time, group again — and the person sees "Saved" or what was not saved
     if(resync){resync=false;try{const j=await gasApi('load');fill(j.rows);cursor=(j.now||Date.now())-15000;saveCache();COLS.forEach(emit);}catch(_){}}};
   const send=(a,args)=>{out.push({a,args});saveOut();setTimeout(flush,0);return Promise.resolve();};
   try{window.addEventListener('online',()=>flush());window.addEventListener('beforeunload',ev=>{if(out.length){ev.preventDefault();ev.returnValue='';}});}catch(_){}
   let shsig=null;   // which projects other companies share with us: when it changes, everything is loaded again
   const poll=async()=>{if(polling||!ready)return;polling=true;
-    try{const j=await gasApi('since',{ts:cursor,ph:PPLH});
+    try{const t0=Date.now();const j=await gasApi('since',{ts:cursor,ph:PPLH});
       if(j.shsig!==undefined&&shsig!==null&&j.shsig!==shsig){const k=await gasApi('load');fill(k.rows);shsig=k.shsig!==undefined?k.shsig:null;cursor=(k.now||Date.now())-15000;saveCache();COLS.forEach(emit);polling=false;return;}
       if(j.shsig!==undefined)shsig=j.shsig;
-      const pi=pendingIds();try{if(window.bmIncoming&&(j.rows||[]).length)window.bmIncoming(j.rows.filter(([c,id])=>!pi.has(c+'|'+id)).map(([c,id,s])=>{const o=(store[c]||[]).find(x=>x.id===id);return [c,id,parse(s),o?o.data:null];}));}catch(_){}
+      const pi=pendingIds();let skip=false;Object.keys(WR).forEach(k=>{if(WR[k]>t0-3000){pi.add(k);skip=true;}else if(Date.now()-WR[k]>600000)delete WR[k];});   // read before our own change reached the server: the next sync brings the saved version
+      try{if(window.bmIncoming&&(j.rows||[]).length)window.bmIncoming(j.rows.filter(([c,id])=>!pi.has(c+'|'+id)).map(([c,id,s])=>{const o=(store[c]||[]).find(x=>x.id===id);return [c,id,parse(s),o?o.data:null];}));}catch(_){}
       (j.rows||[]).forEach(([c,id,s])=>{if(COLS.includes(c)&&!pi.has(c+'|'+id))put(c,id,parse(s));});(j.gone||[]).forEach(([c,id])=>{if(!pi.has(c+'|'+id))drop(c,id);});
-      cursor=Math.max(cursor,(j.now||Date.now())-15000);if((j.rows||[]).length||(j.gone||[]).length)saveCache();}catch(_){}
+      if(!skip)cursor=Math.max(cursor,(j.now||Date.now())-15000);if((j.rows||[]).length||(j.gone||[]).length)saveCache();}catch(_){}   // rows skipped: asked again next time
     polling=false;};
   const tick=()=>{const hidden=document.visibilityState==='hidden';setTimeout(async()=>{await poll();tick();},hidden?30000:(S.view==='messages'?4000:8000));};
   try{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll();});}catch(_){}
@@ -2988,6 +2996,10 @@ function gasDb(org,pre){
     mergeMany:async list=>{list=list.filter(([c,id])=>(store[c]||[]).some(x=>x.id===id));list.forEach(([c,id,pt])=>{try{NTF.mine[c+'|'+id]=Date.now();}catch(_){}const pr=(store[c]||[]).find(x=>x.id===id);put(c,id,{...pr.data,...pt});});saveCache();for(let i=0;i<list.length;i+=300)await send('mergeMany',{items:list.slice(i,i+300)});},
     delMany:async list=>{list.forEach(([c,id])=>drop(c,id));saveCache();for(let i=0;i<list.length;i+=1500)await send('delMany',{items:list.slice(i,i+1500)});},
     flush,pending:()=>out.length,
+    /* wait until every change waiting on this device has reached the server (or the time is up) */
+    flushWait:async ms=>{const end=Date.now()+(ms||60000);while(out.length&&Date.now()<end){flush();await new Promise(r=>setTimeout(r,400));}return !out.length;},
+    /* entries the server just saved and sent back: shown as saved */
+    applyRows:rows=>{const cs=new Set();(rows||[]).forEach(([c,id,s])=>{if(COLS.includes(c)){put(c,id,typeof s==='string'?parse(s):s);WR[c+'|'+id]=Date.now();cs.add(c);}});saveCache();cs.forEach(c=>{clearTimeout(timers[c]);(ls[c]||[]).forEach(f=>f(snap(c)));});},   // shown at once (the code right after reads the lists)
     reset:()=>toast('Your data is saved on the server — nothing to reset.')
   };
 }
@@ -3043,8 +3055,11 @@ async function bmThumbPump(){BMT.run=true;while(BMT.q.length){const [id,blob,sma
     await new Promise(r=>setTimeout(r,800));}BMT.run=false;}
 try{new MutationObserver(ms=>{if(!CLOUD.blob)return;for(const m of ms)for(const n of m.addedNodes)fixBlobs(n);}).observe(document.body,{childList:true,subtree:true});}catch(_){}
 /* the PDF report reads photo bytes: ask the server for them (Drive pictures cannot be read directly by the page) */
-function saveChip(st){let c=document.getElementById('saveChip');if(!c){c=document.createElement('div');c.id='saveChip';c.setAttribute('role','status');document.body.appendChild(c);}
-  c.className=st?'on '+st:'';c.textContent=st==='offline'?'Offline — changes will save when you are back online':st==='saving'?'Saving…':'';}
+let SAVEC={t:0};
+function saveChip(st,msg){let c=document.getElementById('saveChip');if(!c){c=document.createElement('div');c.id='saveChip';c.setAttribute('role','status');document.body.appendChild(c);c.addEventListener('click',()=>{if(c.classList.contains('failed')){c.className='';c.textContent='';}});}
+  clearTimeout(SAVEC.t);if(st!=='failed'&&c.classList.contains('failed'))return;   // a "not saved" message stays until it is tapped
+  c.className=st?'on '+st:'';c.textContent=st==='offline'?'Offline — changes will save when you are back online':st==='saving'?'Saving…':st==='saved'?'Saved ✓':st==='failed'?'Not saved: '+String(msg||'a change was refused').slice(0,240)+' — tap to close':'';
+  if(st==='saved')SAVEC.t=setTimeout(()=>{if(c.classList.contains('saved')){c.className='';c.textContent='';}},1800);}
 const BMQ={};   // files on their way: asking again waits for the same download
 async function bmBlob(id,thumb){
   if(!CLOUD.blob)return fetch('/_blob/'+id);
@@ -4940,7 +4955,10 @@ function dlSeen(ids){dlSeenGet.c=null;const o=dlSeenGet(),now=Date.now();let ch=
 const DLNEW={v:-1,m:null,n:0};
 function dlNewIn(pid,disc){const docs=D.documents||[];if(DLNEW.v!==docs.length+'|'+(dlSeenGet().base)+'|'+DLNEW.n||DLNEW.docs!==docs||Date.now()-(DLNEW.t||0)>800){DLNEW.t=Date.now();const m={};docs.forEach(d=>{if(dlIsNew(d)){(m[d.project]=m[d.project]||[]).push(d);}});DLNEW.m=m;DLNEW.docs=docs;DLNEW.v=docs.length+'|'+dlSeenGet().base+'|'+DLNEW.n;}
   const L=DLNEW.m[pid]||[];return disc?L.filter(d=>d.disc===disc):L;}
-const dlNewPill=d=>dlIsNew(d)?` <span class="pill dl-new" title="Uploaded ${esc(fdAt(d.at))} by ${esc(nm(d.upby||d.by))} — opens as seen">${String(d.rev||'R0')!=='R0'?'NEW REV':'NEW'}</span>`:'';
+/* who uploaded a drawing and when (date + time). The name is also saved on the drawing at upload, so it shows even if that person later leaves the team */
+const upWho=d=>{const id=d&&(d.upby||d.by);const n=id?pnm(id):'';return n&&n!=='Someone'&&n!=='—'?n:(d&&d.upname)||'—';};
+const fdAtT=t=>{if(t==null||t==='')return '—';const x=new Date(typeof t==='string'&&/^\d+$/.test(t)?+t:t);return isNaN(x)?'—':fdAt(t)+', '+x.toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'});};
+const dlNewPill=d=>dlIsNew(d)?` <span class="pill dl-new" title="Uploaded ${esc(fdAtT(d.at))}${curRole()==='Client'?'':' by '+esc(upWho(d))} — opens as seen">${String(d.rev||'R0')!=='R0'?'NEW REV':'NEW'}</span>`:'';
 /* → drawings: vDrawLib */
 /* → drawings: dlFloorBox */
 document.addEventListener('click',e=>{const id=(e.target.closest&&(e.target.closest('button')||{}).id);if(id==='dlFlEdit'){DL.flEdit=true;render();}if(id==='dlFlCancel'){DL.flEdit=false;render();}},true);
@@ -4952,27 +4970,63 @@ document.addEventListener('submit',e=>{if(e.target.id!=='dlFlForm')return;e.prev
   const above=list.filter(x=>!/cellar|stilt/i.test(x)).length,base=[list.some(x=>/cellar/i.test(x))?'Cellar':'',list.some(x=>/stilt/i.test(x))?'Stilt floor':''].filter(Boolean).join(' + ')||'None';
   write(()=>db.doc('projects/'+S.proj).update({floors:list,nfloors:above,base,floorsKey:`${above}|${base}`}),`Floors saved: ${list.length}`).then(ok=>{if(ok){DL.flEdit=false;render();}});},true);
 /* → drawings: dlUpload */
+var DLREV={off:false};
+/* one file-open window for the library, outside the list: the list is not redrawn while it is open, and the files go to the row that was clicked */
+var DLPICK={open:false,tgt:null,inp:null,later:false,t:0};
+function dlPickDone(){if(!DLPICK.open)return;DLPICK.open=false;if(DLPICK.later){DLPICK.later=false;render();}}
+/* → drawings: dlPickOpen */
+try{addEventListener('focus',()=>{if(DLPICK.open)setTimeout(()=>{if(DLPICK.open&&Date.now()-DLPICK.t>600)dlPickDone();},1500);});   // the window closed without a "cancel" event
+  document.addEventListener('visibilitychange',()=>{if(DLPICK.open&&document.visibilityState==='visible')setTimeout(()=>{if(DLPICK.open&&Date.now()-DLPICK.t>600)dlPickDone();},1500);});
+  ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(DLPICK.open)setTimeout(dlPickDone,0);},true));   // the person is using the page again
+  setInterval(()=>{if(DLPICK.open&&Date.now()-DLPICK.t>120000)dlPickDone();},5000);}catch(_){}   // never held for more than 2 minutes
+document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('label.dl-upl');if(!l)return;const inp=l.querySelector('input[data-dlup]');if(!inp)return;
+  e.preventDefault();e.stopPropagation();dlPickOpen({pid:S.proj,disc:DL.disc,key:inp.dataset.dlup});},true);
 const DL_UPB=new Set();
 async function dlUploadTo(pid,disc,key,files,extra){const lk=pid+'|'+disc+'|'+key;if(DL_UPB.has(lk)){toast(`${key} is still uploading — wait for it to finish, then upload again.`);return false;}
   DL_UPB.add(lk);try{return await dlUploadTo0(pid,disc,key,files,extra);}finally{DL_UPB.delete(lk);}}
+/* an upload that failed says so on its own row until the next try (a toast is easy to miss) */
+const DLERR={};
+function dlErr(pid,disc,key,msg){const k=pid+'|'+disc+'|'+key;if(msg)DLERR[k]={msg,at:Date.now()};else delete DLERR[k];}
 async function dlUploadTo0(pid,disc,key,files,extra){
   if(!A){toast('File upload needs Contributor access.');return false;}
+  dlErr(pid,disc,key,'');
+  const r0=await dlUploadTo1(pid,disc,key,files,extra);
+  if(!r0&&!DLERR[pid+'|'+disc+'|'+key])dlErr(pid,disc,key,'Upload did not finish — nothing was filed. Please try again.');
+  render();return r0;}
+async function dlUploadTo1(pid,disc,key,files,extra){
   const prev=dlItems(pid,disc).find(x=>x.k===key);const up=[];
   const big=[...files].find(f=>f.size>10*1048576);   // one file too big or one upload failing: nothing is filed (no revision with files missing, the task is not finished)
-  if(big){toast(`${big.name} is over 10 MB — nothing was uploaded. Save it as PDF, zip it, or put it on Drive and add the link.`);return false;}
+  if(big){const m=`${big.name} is over 10 MB — nothing was uploaded. Save it as PDF, zip it, or put it on Drive and add the link.`;toast(m);dlErr(pid,disc,key,m);return false;}
   for(const file of [...files]){const type=fileType(file.name)||file.type||'application/octet-stream';
-    toast(`Uploading ${file.name}…`);try{const r=await A.upload(file,{type});up.push({id:r.id,name:file.name,type});}catch(e){toast(`${file.name}: ${e.message||'upload failed'} — nothing was filed, please try again`);return false;}}
+    toast(`Uploading ${file.name}…`);try{const r=await A.upload(file,{type});up.push({id:r.id,name:file.name,type});}catch(e){const m=`${file.name}: ${e.message||'upload failed'} — nothing was filed, please try again`;toast(m);dlErr(pid,disc,key,m);return false;}}
   if(!up.length)return false;return dlFileTo0(pid,disc,key,up,extra);}
 /* file already-uploaded files as the next revision of a drawing (the current one becomes Superseded) */
-async function dlFileTo0(pid,disc,key,up,extra){extra=extra||{};const prev=dlItems(pid,disc).find(x=>x.k===key);
+async function dlFileTo0(pid,disc,key,up,extra){extra=extra||{};
+  /* online: the server files it on the saved records (never on this device's copy, which may be out of date) */
+  if(S.cloud&&!S.demo&&db&&db.applyRows&&!(DLREV.off&&Date.now()-DLREV.off<600000)){
+    const nid0=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
+    if(db.pending())toast('Saving your earlier changes first…');
+    if(!(await db.flushWait(60000))){const m=`${key}: your earlier changes have not reached the server yet — the file is uploaded but not filed. Check the connection and upload again.`;toast(m);dlErr(pid,disc,key,m);return false;}   // e.g. the item just added with "Add to list" must be saved first
+    let j=null,lastE=null;
+    for(let k=0;k<3&&!j;k++){try{j=await gasApi('dlRev',{project:pid,disc,dkey:key,nid:nid0,files:up,cat:dlCat(disc),upname:ME.name||'',extra:Object.fromEntries(Object.entries(extra).filter(([a,v])=>v!==undefined&&v!==''&&(v===null||['string','number','boolean'].includes(typeof v))))});}
+      catch(e){if(/Unknown request/i.test(e.message||'')){DLREV.off=Date.now();return dlFileTo0(pid,disc,key,up,extra);}   // an older server: the way below
+        if(e.code==='net'){lastE=e;if(k<2){await new Promise(r=>setTimeout(r,4000*(k+1)));continue;}break;}   // asked again with the same number: the server never files it twice
+        const m=`${key}: ${e.message||'could not be filed'} — nothing was filed, please try again`;toast(m);dlErr(pid,disc,key,m);return false;}}
+    if(!j){const m=`${key}: no answer from the server (${(lastE&&lastE.message)||'network'}). It may still have been filed — wait a minute for the list to update and check before uploading again.`;toast(m);dlErr(pid,disc,key,m);setTimeout(()=>{try{db.refreshNow();}catch(_){}},30000);return false;}
+    db.applyRows(j.rows);toast(`${key}: ${up.length} file${up.length>1?'s':''} uploaded (${j.rev||'saved'})`);dlErr(pid,disc,key,'');
+    const nid=j.id,revN=+(String(j.rev||'R0').slice(1))||0;
+    try{for(const [c,t] of trTasksOf(pid,key,[nid]).filter(([c,t])=>t.id!==extra.task&&t.status==='Changes requested'&&isWho(t,ME.id)&&trCanWrite(c,t)))
+      await trPatch(c,t.id,{status:trGate(c,t,TR_DONE(c)),progress:100,doneFile:key,log:[...(t.log||[]),{k:'done',by:ME.id,at:Date.now(),t:`Uploaded the corrected drawing (R${revN})`,key,rev:'R'+revN}]});}catch(_){}
+    render();return {id:nid,rev:'R'+revN,files:up};}
+  const prev=dlItems(pid,disc).find(x=>x.k===key);
   const cur=prev&&prev.cur;const revN=prev?prev.all.filter(d=>(d.files||[]).length||d.link).length:0;
-  const list=[];
+  const list=[],sup=[];
   let nid='';
-  if(cur&&!(cur.files||[]).length&&!cur.link){nid=cur.id;list.push(['documents',cur.id,{...recOf(cur),...extra,files:up,rev:'R'+revN,status:'For checking',appr:{s1:{by:ME.id,at:Date.now()}},rv:[],fu:1,at:Date.now(),by:ME.id}]);}
-  else{if(cur&&cur.status!=='Superseded')list.push(['documents',cur.id,{...recOf(cur),status:'Superseded'}]);
+  if(cur&&!(cur.files||[]).length&&!cur.link){nid=cur.id;list.push(['documents',cur.id,{...recOf(cur),...extra,files:up,rev:'R'+revN,status:'For checking',appr:{s1:{by:ME.id,at:Date.now()}},rv:[],fu:1,at:Date.now(),by:ME.id,upby:ME.id,upname:ME.name||''}]);}
+  else{if(prev)prev.all.forEach(d=>{if(d.status!=='Superseded'&&((d.files||[]).length||d.link))sup.push(['documents',d.id,{status:'Superseded'}]);});   // only the status changes
     const id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
-    nid=id;list.push(['documents',id,{project:pid,disc,...extra,...(prev&&prev.cur&&prev.cur.grp?{grp:prev.cur.grp}:{}),dkey:key,title:key,cat:dlCat(disc),rev:'R'+revN,status:'For checking',appr:{s1:{by:ME.id,at:Date.now()}},files:up,fu:1,by:ME.id,at:Date.now()}]);}
-  const ok=await write(()=>dbBatch(list),`${key}: ${up.length} file${up.length>1?'s':''} uploaded (R${revN})`);
+    nid=id;list.push(['documents',id,{project:pid,disc,...extra,...(prev&&prev.cur&&prev.cur.grp?{grp:prev.cur.grp}:{}),dkey:key,title:key,cat:dlCat(disc),rev:'R'+revN,status:'For checking',appr:{s1:{by:ME.id,at:Date.now()}},files:up,fu:1,by:ME.id,upby:ME.id,upname:ME.name||'',at:Date.now()}]);}
+  const ok=await write(async()=>{await dbBatch(list);if(sup.length)await dbMerge(sup);},`${key}: ${up.length} file${up.length>1?'s':''} uploaded (R${revN})`);
   if(ok){try{for(const [c,t] of trTasksOf(pid,key,[nid]).filter(([c,t])=>t.id!==extra.task&&t.status==='Changes requested'&&isWho(t,ME.id)&&trCanWrite(c,t)))   // the corrected drawing went straight into the library: its "Update …" task is done (or goes for review)
     await trPatch(c,t.id,{status:trGate(c,t,TR_DONE(c)),progress:100,doneFile:key,log:[...(t.log||[]),{k:'done',by:ME.id,at:Date.now(),t:`Uploaded the corrected drawing (R${revN})`,key,rev:'R'+revN}]});}catch(_){}}
   render();return ok?{id:nid,rev:'R'+revN,files:up}:false;
@@ -6160,10 +6214,11 @@ async function delRecord(k,id){const r=(D[k]||[]).find(x=>x.id===id);if(!r)retur
 /* who may delete a drawing (the server checks the same): the uploader; the admin — in a project shared by another company, only what their own company uploaded */
 /* → admin: dlCanDel */
 /* → admin: dlDelBtn */
-/* → admin: dlDelete */
+/* → admin: dlDelete */   // the file itself is kept in Drive (BuildMitr never trashes drawings)
 /* → admin: dlMarkDel */   // the file itself stays in Drive
 document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
-  if((b=e.target.closest('[data-dldel]'))){const id=b.dataset.dldel;if(S.confirm!=='dl'+id){S.confirm='dl'+id;b.innerHTML=`${ico('trash-2')}<span>Tap again to delete</span>`;setTimeout(()=>{if(S.confirm==='dl'+id){S.confirm=null;render();}},5000);return;}
+  if((b=e.target.closest('[data-dldel]'))){const id=b.dataset.dldel;const d=D.documents.find(x=>x.id===id);if(!d)return;   // a real question that names the revision (a second tap on a list that moved can not delete one by mistake)
+    if(!confirm(`Delete ${d.rev||'this revision'} of “${d.dkey||d.title||'this drawing'}”?\n\nThe revision before it becomes current again. Its file is kept in Google Drive.`))return;S.confirm='dl'+id;
     S.confirm=null;dlDelete(id);return;}
   if((b=e.target.closest('[data-rvdel]'))){const [id,at]=b.dataset.rvdel.split('|');if(S.confirm!=='rv'+at){S.confirm='rv'+at;b.textContent='Tap again';setTimeout(()=>{if(S.confirm==='rv'+at)S.confirm=null;},5000);return;}
     S.confirm=null;dlMarkDel(id,at);return;}
@@ -8266,7 +8321,8 @@ function stMorphTbl(ow,nw){const ot=ow.querySelector('.st-tbl'),nt=nw.querySelec
   const keep=new Set(want);[...ob.rows].forEach(tr=>{if(!keep.has(tr))tr.remove();});
   let cur=ob.firstElementChild;want.forEach(tr=>{if(tr===cur){cur=cur.nextElementSibling;return;}ob.insertBefore(tr,cur);});
   while(cur){const nx=cur.nextElementSibling;cur.remove();cur=nx;}}
-function render(){try{DLNEW.t=0;}catch(_){}
+function render(){if(typeof DLPICK!=='undefined'&&DLPICK.open){DLPICK.later=true;return;}   // the file-open window is up: redraw when it closes
+  try{DLNEW.t=0;}catch(_){}
   document.documentElement.lang=LANG;
   if(S.chatTh)try{thRefresh();}catch(_){}
   if(S.cloud&&S.authStep){if(!LG.warm&&CLOUD.url){LG.warm=1;try{fetch(CLOUD.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'{"action":"ping"}'}).catch(()=>{});}catch(_){}}   // wakes the server while the person types
