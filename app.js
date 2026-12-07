@@ -194,7 +194,7 @@ const MOD={
   documents:{label:'Drawings & documents',te:'డ్రాయింగ్‌లు & పత్రాలు',icon:'folder-open',fields:[
     {k:'project',l:'Project',t:'project',req:1,list:1},{k:'title',l:'Title',t:'text',req:1,list:1},
     {k:'cat',l:'Type',t:'select',o:['Architectural drawing','Structural drawing','Electrical / plumbing','3D view / render','Interior drawing','Approval / permit','Agreement','BOQ / estimate','Report','Other'],list:1},{k:'disc',l:'Drawings library section',t:'select',o:['Architecture','Structure','MEP','3D views','Interiors']},
-    {k:'rev',l:'Revision',t:'text',list:1},{k:'status',l:'Status',t:'select',o:['Draft','For approval','Approved','Superseded'],list:1},{k:'files',l:'Files (DWG, PDF, photos and more — up to 10 MB each)',t:'files',list:1},
+    {k:'rev',l:'Revision',t:'text',list:1},{k:'status',l:'Status',t:'select',o:['Draft','For approval','Approved','Superseded'],list:1},{k:'files',l:'Files (DWG, PDF, photos and more — up to 200 MB each)',t:'files',list:1},
     {k:'link',l:'Or link (Drive / Dropbox for DWG, Revit, Excel)',t:'url',list:1},
     {k:'capp',l:'Client approval — choose “Waiting” to ask the client (the drawing must be approved and released first)',t:'select',o:['','Waiting'],list:1},{k:'notes',l:'Notes',t:'textarea'}],
     extra:[{l:'Client comments',f:r=>r.cnote?esc(String(r.cnote).slice(0,80)):''}]},
@@ -1260,7 +1260,7 @@ async function pupUp(job){if(!job.tgt&&!pupOpen(job)){job.state='gone';pupGone(j
   try{let f=job.file;if(!f.name)f=new File([f],job.name||'photo.jpg',{type:job.type});
     const r=await A.upload(f,{type:/heic|heif/.test(job.type)?'image/jpeg':job.type});job.id=r.id;if(job.state==='gone'||(!job.tgt&&!pupOpen(job))){job.state='gone';pupForget(job);pupGone(job);return;}job.state='done';}
   catch(e){job.tries++;job.err={too_large:'Photo is too large.',quota_or_state:'Storage is full.',rate_limited:'Too many uploads — trying again.'}[e&&e.code]||(navigator.onLine===false?'No internet — will try again.':'Upload failed — will try again.');
-    job.state=(job.tries>=4&&!job.tgt)||job.tries>=8||e&&['too_large','too_big','quota_or_state','bad','denied'].includes(e.code)||/larger than 10 MB/.test(e&&e.message||'')?'err':'wait';if(job.state==='wait')job.retryAt=Date.now()+Math.min(60000,3000*2**job.tries);
+    job.state=(job.tries>=4&&!job.tgt)||job.tries>=8||e&&['too_large','too_big','quota_or_state','bad','denied'].includes(e.code)||/larger than (10|200) MB/.test(e&&e.message||'')?'err':'wait';if(job.state==='wait')job.retryAt=Date.now()+Math.min(60000,3000*2**job.tries);
     if(job.state==='err'&&job.tgt)toast(`A photo could not be uploaded (${job.err}) — tap the blue “photos” note to try again.`);}
   pupDraw(job.jid);
   if(job.state==='done'){pupPlace(job);if(job.tgt){pupKeep(job);await pupAttach(job);}}
@@ -1318,7 +1318,7 @@ async function addFiles(files,fk){
     const ext=(file.name.split('.').pop()||'').toLowerCase();
     const type=fileType(file.name);
     if(!type){toast(`${ext.toUpperCase()} files can't be uploaded here. Use the link box instead.`);continue;}
-    if(file.size>10*1048576){toast(`${file.name} is over 10 MB. Save it as PDF, zip it, or use the link box.`);continue;}
+    if(file.size>BM_UPMAX){toast(`${file.name} is over 200 MB. Zip it, split it, or use the link box.`);continue;}
     toast(`Uploading ${file.name}…`);
     try{const r=await A.upload(file,{type});DRAFT.files[fk].push({id:r.id,name:file.name,type});DRAFT.fresh&&DRAFT.fresh.add(r.id);flDraw();
       
@@ -2668,7 +2668,7 @@ const LG={mode:'pw',   // sign-in page opens on password; “Get a login code”
   hasPw:true,pwAsked:false,email:'',name:'',phone:'',role:'',busy:false,err:'',sentAt:0,orgs:[],toAdmin:true,owner:false,wait:null};
 const GAS_TO={dlRev:150000,load:180000,put:150000,merge:150000,del:150000,putMany:180000,ops:180000,mergeMany:180000,delMany:180000,since:90000};   // saves and syncs that get no answer in this time count as a network problem (sent again) instead of waiting for ever; file transfers have their own limit
 async function gasApi(action,args){
-  const lim=action==='upload'?(GAS_TO.upload||180000+Math.round(String((args&&args.b64)||'').length/10)):GAS_TO[action];   // an upload: 3 min + about 100 kbit/s for the file
+  const lim=action==='upload'||action==='upChunk'?(GAS_TO[action]||Math.min(action==='upChunk'?420000:1e9,180000+Math.round(String((args&&args.b64)||'').length/10))):GAS_TO[action];   // a piece: the server stops after 6 minutes anyway   // an upload: 3 min + about 100 kbit/s for the file
   let r,j;const ac=lim&&typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>{try{ac.abort();}catch(_){}},lim):0;
   try{
     try{r=await fetch(CLOUD.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:CLOUD.token,org:CLOUD.org,...(args||{})}),redirect:'follow',...(ac?{signal:ac.signal}:{})});}
@@ -3007,8 +3007,9 @@ function gasAssets(org){
   CLOUD.blob='drive';
   return {upload:async(file,{type}={})=>{
     file=await bmShrink(file);
-    if(file.size>10*1024*1024)throw new Error('The file is larger than 10 MB.');
+    if(file.size>BM_UPMAX)throw new Error('The file is larger than 200 MB. Zip it, split it, or put it on Google Drive and add the link.');
     const ty=type||file.type||'application/octet-stream',th=/^image\//.test(ty)?await bmThumbOf(file):null;
+    if(file.size>9.5*1048576){const rb=await bmUpBig(file,ty,th);if(rb)return rb;}   // a big file goes in 8 MB pieces
     const args={b64:await bmB64(file),name:file.name||'file',type:ty};if(th&&th.size<300e3)args.t64=await bmB64(th);
     const j=await gasApi('upload',args);bmKeepLocal(j.id,file,th);return {id:j.id};}};   // a file attached to a shared project moves to the owner company when the entry is saved (server)
 }
@@ -3044,6 +3045,21 @@ async function bmShrink(file){try{const png=/^image\/png$/.test(file.type||''); 
 async function bmThumbOf(blob,force){try{if(!/^image\/(jpeg|png|webp|gif)$/.test(blob.type||'')||(!force&&blob.size<120e3))return null;const bmp=await bmBmp(blob);const k=Math.min(1,BM_PH.thumb/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);try{bmp.close&&bmp.close();}catch(_){}
   return await new Promise(ok=>c.toBlob(ok,'image/jpeg',BM_PH.tq));}catch(_){return null;}}
+const BM_UPMAX=200*1048576;
+/* a big file (10–200 MB): pieces of 8 MB, each sent again if the line drops; the server passes them on to Google Drive */
+async function bmUpBig(file,ty,th){
+  const nm=file.name||'file',rk=nm+'|'+file.size+'|'+(file.lastModified||0);let st=BMUP[rk],got=0;
+  if(st){try{got=(await gasApi('upChunk',{sid:st.sid,peek:1})).got||0;}catch(_){st=null;got=0;}}   // the same file again after a break: go on where it stopped
+  if(!st){try{st=await gasApi('upStart',{name:nm,type:ty,size:file.size});}
+    catch(e){if(/Unknown request/i.test(e.message||'')){if(file.size<=10*1048576)return null;throw new Error(`${nm} is larger than 10 MB. Save it as PDF, zip it, or use the link box.`);}throw e;}}   // an older server: up to 10 MB still goes the normal way
+  BMUP[rk]=st;const cs=st.chunk||8388608;let id='',stall=0;
+  while(!id){const end=Math.min(file.size,got+cs);const args={sid:st.sid,start:got,b64:await bmB64(file.slice(got,end))};
+    if(end>=file.size&&th&&th.size<300e3)args.t64=await bmB64(th);
+    let j=null;for(let t=0;t<8&&!j;t++){try{j=await gasApi('upChunk',args);}catch(e){if(e.code!=='net'||t===7){if(e.code==='net')e.message=`${nm}: the connection keeps dropping — ${Math.round(got/file.size*100)}% is sent. Upload the same file again to go on from there.`;throw e;}await new Promise(r=>setTimeout(r,Math.min(30000,3000*(t+1))));}}
+    if(j.id)id=j.id;else{stall=j.got>got?0:stall+1;if(stall>=3)throw new Error('Google Drive is not taking the file. Please try again.');got=j.got;}   // no progress three times running: stop
+    toast(`Uploading ${nm}… ${Math.round((id?file.size:got)/file.size*100)}%`);}
+  delete BMUP[rk];if(file.size<25*1048576)bmKeepLocal(id,file,th);return {id};}
+const BMUP={};   // big uploads that stopped part-way (this session): the next try goes on from there
 const bmB64=blob=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]||'');fr.onerror=()=>no(new Error('Could not read the file.'));fr.readAsDataURL(blob);});
 /* the photo you just uploaded is kept on this device, so it never has to come back down from the server */
 async function bmKeepLocal(id,blob,thumb){try{const c=await caches.open('bm-files');await c.put('/f/'+id,new Response(blob,{headers:{'Content-Type':blob.type||'application/octet-stream'}}));
@@ -4995,8 +5011,8 @@ async function dlUploadTo0(pid,disc,key,files,extra){
   render();return r0;}
 async function dlUploadTo1(pid,disc,key,files,extra){
   const prev=dlItems(pid,disc).find(x=>x.k===key);const up=[];
-  const big=[...files].find(f=>f.size>10*1048576);   // one file too big or one upload failing: nothing is filed (no revision with files missing, the task is not finished)
-  if(big){const m=`${big.name} is over 10 MB — nothing was uploaded. Save it as PDF, zip it, or put it on Drive and add the link.`;toast(m);dlErr(pid,disc,key,m);return false;}
+  const big=[...files].find(f=>f.size>BM_UPMAX);   // one file too big or one upload failing: nothing is filed (no revision with files missing, the task is not finished)
+  if(big){const m=`${big.name} is over 200 MB — nothing was uploaded. Save it as PDF, zip it, or put it on Drive and add the link.`;toast(m);dlErr(pid,disc,key,m);return false;}
   for(const file of [...files]){const type=fileType(file.name)||file.type||'application/octet-stream';
     toast(`Uploading ${file.name}…`);try{const r=await A.upload(file,{type});up.push({id:r.id,name:file.name,type});}catch(e){const m=`${file.name}: ${e.message||'upload failed'} — nothing was filed, please try again`;toast(m);dlErr(pid,disc,key,m);return false;}}
   if(!up.length)return false;return dlFileTo0(pid,disc,key,up,extra);}
@@ -7273,7 +7289,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='calForm
   const id=f.dataset.id||`c${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}`,old=(D.cal||[]).find(x=>x.id===id)||{};
   let files=(old.files||[]).filter(x=>[...f.querySelectorAll('input[name=keepf]:checked')].some(i=>i.value===x.id));
   const att=f.elements.att&&f.elements.att.files;if(att&&att.length){if(!A){toast('File upload needs Contributor access.');return;}
-    for(const file of [...att]){if(file.size>10*1048576){toast(file.name+' is over 10 MB');continue;}toast('Uploading '+file.name+'…');try{const r=await A.upload(file,{type:fileType(file.name)||file.type||'application/octet-stream'});files.push({id:r.id,name:file.name,type:fileType(file.name)||file.type});}catch(e){toast(file.name+': '+(e.message||'upload failed'));}}}
+    for(const file of [...att]){if(file.size>BM_UPMAX){toast(file.name+' is over 200 MB');continue;}toast('Uploading '+file.name+'…');try{const r=await A.upload(file,{type:fileType(file.name)||file.type||'application/octet-stream'});files.push({id:r.id,name:file.name,type:fileType(file.name)||file.type});}catch(e){toast(file.name+': '+(e.message||'upload failed'));}}}
   const mk=!!(f.elements.mktask&&f.elements.mktask.checked);
   const fo=f.elements.forOrg?f.elements.forOrg.value:(g('project')===(old.project||'')?(old.forOrg||''):'');   // company list not loaded: keep the company if the project is unchanged
   const rec={files,mkTask:mk,forOrg:fo,title:g('title'),project:g('project'),pn:g('project')?pname(g('project')):'',kind:g('kind'),start,end:!rep&&end&&end>start?end:'',time:g('time'),repeat:rep,until:rep?g('until'):'',who,notes:g('notes'),skip:old.skip||[]};
@@ -7529,7 +7545,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='qtForm'
   const title=g('title');if(!title)return;const project=g('project');if(!project&&PJ().length){toast('Pick the project');f.elements.project.focus();return;}
   const btn=f.querySelector('.btn.pri');btn.disabled=true;
   const files=[];const att=f.elements.att&&f.elements.att.files;
-  if(att&&att.length&&A)for(const file of [...att]){if(file.size>10*1048576){toast(file.name+' is over 10 MB');continue;}try{const r=await A.upload(file,{type:fileType(file.name)||file.type||'application/octet-stream'});files.push({id:r.id,name:file.name,type:fileType(file.name)||file.type});}catch(_){toast(file.name+': upload failed');}}
+  if(att&&att.length&&A)for(const file of [...att]){if(file.size>BM_UPMAX){toast(file.name+' is over 200 MB');continue;}try{const r=await A.upload(file,{type:fileType(file.name)||file.type||'application/octet-stream'});files.push({id:r.id,name:file.name,type:fileType(file.name)||file.type});}catch(_){toast(file.name+': upload failed');}}
   const chk=g('chk').split('\n').map(x=>x.trim()).filter(Boolean).map(t=>({t,done:false}));
   const due=g('due'),start=g('start')||today();
   const rec={project,title,who:g('who'),start:start>due&&due?due:start,due,status:'Not started',progress:0,by:ME.id,at:Date.now(),...(g('prio')?{first:true}:{}),...(g('notes')?{notes:g('notes')}:{}),...(chk.length?{chk}:{}),...(files.length?{files}:{}),...(col==='dtasks'?{disc:g('disc')||''}:{})};
@@ -7646,7 +7662,7 @@ document.addEventListener('submit',async e=>{const f=e.target;
   if(f.id!=='stdUpForm')return;e.preventDefault();
   const fid=f.elements.folder.value,fo=stdF(fid),id=f.dataset.id,old=id?(D.stdlib||[]).find(r=>r.id===id):null;if(!fo||!stdCanUp(fo))return;
   const btn=f.querySelector('.btn.pri');btn.disabled=true;btn.querySelector('span').textContent='Uploading…';
-  const up=[];for(const file of [...f.elements.files.files]){if(file.size>25*1048576){toast(file.name+' is over 25 MB');continue;}
+  const up=[];for(const file of [...f.elements.files.files]){if(file.size>BM_UPMAX){toast(file.name+' is over 200 MB');continue;}
     try{const r=await A.upload(file,{type:fileType(file.name)||file.type||'application/octet-stream'});up.push({id:r.id,name:file.name,type:fileType(file.name)||file.type});}catch(er){toast(file.name+': '+(er.message||'upload failed'));}}
   if(!up.length){btn.disabled=false;btn.querySelector('span').textContent='Upload';return;}
   const rec={folder:fid,title:f.elements.title.value.trim(),rev:f.elements.rev.value.trim()||(old&&old.rev?'':''),notes:f.elements.notes.value.trim(),files:up,at:Date.now(),by:ME.id,acc:{view:fo.view||[],up:fo.up||[]},
@@ -7750,7 +7766,7 @@ function trTasksOf(pid,key,ids){const out=[];['tasks','dtasks'].forEach(c=>(D[c]
   return out.sort((a,b)=>((b[1].log||[]).slice(-1)[0]||{at:0}).at-((a[1].log||[]).slice(-1)[0]||{at:0}).at);}
 async function trUpload(fs){const up=[];if(!fs||!fs.length)return up;if(!A){toast('File upload needs Contributor access.');return null;}
   for(const file of [...fs]){const type=fileType(file.name)||file.type||'application/octet-stream';
-    if(file.size>10*1048576){toast(`${file.name} is over 10 MB — nothing was sent. Zip it, or put it on Google Drive and paste the link in the note.`);return null;}
+    if(file.size>BM_UPMAX){toast(`${file.name} is over 200 MB — nothing was sent. Zip it, or put it on Google Drive and paste the link in the note.`);return null;}
     toast(`Uploading ${file.name}…`);try{const r=await A.upload(file,{type});up.push({id:r.id,name:file.name,type});}catch(e){toast(`${file.name}: ${e.message||'upload failed'} — nothing was sent, try again`);return null;}}
   return up;}
 const trCanWrite=(c,t)=>CANW0&&(canEditView(c)||(t&&(t.who===ME.id||t.by===ME.id)));

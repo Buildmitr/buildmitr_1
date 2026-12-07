@@ -1,0 +1,58 @@
+/* Big files (10 MB – 200 MB): the phone sends 8 MB pieces; this server passes each straight on to a Google Drive "resumable" upload in the company's folder.
+   The Drive address of the upload never leaves the server; a piece sent twice (no answer heard) is only counted once. */
+const UP_MAX_ = 200 * 1048576, UP_CHUNK_ = 8 * 1048576;
+function upName_(q) {
+  const name = String(q.name || 'file').replace(/[\\\/:*?"<>|]/g, '_').slice(0, 120);
+  if (/\.(html?|xht(ml)?|svgz?|js|mjs|exe|msi|bat|cmd|com|scr|ps1|vbs|jar|sh|php|hta)$/i.test(name) || /html|javascript|ecmascript|svg|x-msdownload|x-sh|php|x-msdos/i.test(String(q.type || '')))
+    fail_('This kind of file cannot be uploaded (web pages, scripts and programs). Save it as PDF or zip it.', 'bad');
+  return name;
+}
+function upStart_(m, org, q) {
+  const name = upName_(q), type = String(q.type || 'application/octet-stream').slice(0, 120), size = Math.floor(Number(q.size) || 0);
+  if (!(size > 0)) fail_('Empty file.', 'bad');
+  if (size > UP_MAX_) fail_('The file is larger than 200 MB. Zip it, split it, or put it on Google Drive and add the link.', 'too_big');
+  const c = CacheService.getScriptCache(), dk = 'upd_' + m.uid, used = Number(c.get(dk) || 0);
+  if (used + size > 2 * 1024 * 1048576) fail_('Too many big uploads today from this account. Try again tomorrow.', 'too_big');   // 2 GB of finished big files a day each: Drive is not filled by mistake
+  const sp = sharedIn_(org).filter(function (s) { return s.project === String(q.project || ''); })[0];
+  if (sp && !inScope_(m, sp.project)) fail_('You are not on this project.', 'denied');
+  const forg = sp ? sp.from : org, fo = folder_(forg);
+  const res = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,size', {
+    method: 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true, followRedirects: false,
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Type': type, 'X-Upload-Content-Length': String(size) },
+    payload: JSON.stringify({ name: name, mimeType: type, parents: [fo.getId()], description: 'bmup:' + m.uid }) });
+  const hd = res.getHeaders() || {}, url = hd.Location || hd.location || '';
+  if (res.getResponseCode() === 403) fail_('Google Drive is full or refused the file. Ask the office to free some Drive space.', 'quota_or_state');
+  if (res.getResponseCode() !== 200 || !url) fail_('Google Drive did not accept the upload (' + res.getResponseCode() + '). Try again in a minute.', 'net');
+  const sid = Utilities.getUuid().replace(/-/g, '');
+  c.put('ups_' + sid, JSON.stringify({ url: url, uid: m.uid, org: forg, size: size, got: 0, name: name, type: type }), 21600);
+  return { sid: sid, chunk: UP_CHUNK_ };
+}
+function upChunk_(m, org, q) {
+  const c = CacheService.getScriptCache(), k = 'ups_' + String(q.sid || '').replace(/[^a-f0-9]/g, '').slice(0, 40), raw = c.get(k);
+  if (!raw) fail_('This upload has expired. Please upload the file again.', 'bad');
+  const st = JSON.parse(raw);
+  if (st.uid !== m.uid) fail_('You do not have permission to do this.', 'denied');
+  if (st.id) return { got: st.size, id: st.id, tid: st.tid || '' };   // finished already (the answer was lost)
+  if (q.peek) return { got: st.got };   // where to go on after a break
+  const start = Math.floor(Number(q.start) || 0), bytes = Utilities.base64Decode(String(q.b64 || '')), end = start + bytes.length;
+  if (start !== st.got) { if (start < st.got) return { got: st.got }; fail_('A piece of the file is missing. Please upload the file again.', 'bad'); }   // a piece sent twice
+  if (!bytes.length || bytes.length > UP_CHUNK_ || end > st.size || (end < st.size && bytes.length % 262144)) fail_('Bad request.', 'bad');
+  const res = UrlFetchApp.fetch(st.url, { method: 'put', contentType: st.type, payload: bytes, muteHttpExceptions: true, followRedirects: false, headers: { 'Content-Range': 'bytes ' + start + '-' + (end - 1) + '/' + st.size } });
+  const code = res.getResponseCode(), hd = res.getHeaders() || {};
+  if (code === 308) {   // more to come: Drive says how much it has
+    const rg = String(hd.Range || hd.range || ''), mt = /bytes=0-(\d+)/.exec(rg);
+    st.got = mt ? Number(mt[1]) + 1 : 0; c.put(k, JSON.stringify(st), 21600); return { got: st.got };
+  }
+  if (code === 403) fail_('Google Drive is full or refused the file. Ask the office to free some Drive space.', 'quota_or_state');
+  if (code !== 200 && code !== 201) fail_('Google Drive stopped the upload (' + code + '). Please try again.', code >= 500 || code === 429 ? 'net' : 'bad');
+  let j = {}; try { j = JSON.parse(res.getContentText() || '{}'); } catch (e) {}
+  if (!j.id) fail_('Google Drive did not confirm the file. Please upload it again.', 'net');
+  const f = DriveApp.getFileById(j.id);
+  if (Number(j.size || f.getSize()) !== st.size) fail_('The file arrived incomplete. Please upload it again.', 'bad');
+  let tid = '';
+  if (q.t64 && /^image\//.test(st.type)) { try { tid = thumbSave_(f.getParents().next(), f, String(q.t64), st.name); } catch (e) { tid = ''; } }
+  c.putAll({ ['fu_' + j.id]: String(m.uid), ['fo_' + j.id]: st.org }, 21600);
+  const dk = 'upd_' + m.uid; c.put(dk, String(Number(c.get(dk) || 0) + st.size), 86400);   // counted when finished   // as upload_: the uploader may attach it; whose folder
+  st.id = j.id; st.tid = tid; st.got = st.size; c.put(k, JSON.stringify(st), 21600);
+  return { got: st.size, id: j.id, tid: tid };
+}
