@@ -5473,9 +5473,8 @@ async function loadPdfJs(){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/
 /* → drawings: mkImage */
 /* → drawings: mkPage */
 /* → drawings: mkReady */
-function mkFit(){const cv=document.getElementById('mkCv'),st=document.getElementById('mkStage');if(!cv||!st)return;mkTouchBind();const sd=typeof mkSideOn==='function'&&mkSideOn()&&!(document.getElementById('mkSideCv')||{}).hidden,vert=sd&&st.clientWidth<st.clientHeight;st.classList.toggle('mk-sbs',sd);st.classList.toggle('mk-sbv',vert);
-  const k=sd?(vert?Math.min((st.clientWidth-8)/cv.width,(st.clientHeight-20)/2/cv.height):Math.min((st.clientWidth-20)/2/cv.width,(st.clientHeight-8)/cv.height)):Math.min((st.clientWidth-8)/cv.width,(st.clientHeight-8)/cv.height);
-  cv.style.width=Math.round(cv.width*k*MK.zoom)+'px';cv.style.height=Math.round(cv.height*k*MK.zoom)+'px';if(typeof mkSideSize==='function')mkSideSize(cv);cv.style.touchAction='none';st.style.touchAction='none';const zl=document.querySelector('.mk-zl');if(zl)zl.textContent=Math.round(MK.zoom*100)+'%';
+function mkFit(){const cv=document.getElementById('mkCv'),st=document.getElementById('mkStage');if(!cv||!st)return;mkTouchBind();if(typeof mkSideLay==='function')mkSideLay();const k=Math.min((st.clientWidth-8)/cv.width,(st.clientHeight-8)/cv.height);
+  cv.style.width=Math.round(cv.width*k*MK.zoom)+'px';cv.style.height=Math.round(cv.height*k*MK.zoom)+'px';cv.style.touchAction='none';st.style.touchAction='none';const zl=document.querySelector('.mk-zl');if(zl)zl.textContent=Math.round(MK.zoom*100)+'%';
   cv.style.cursor=MK.tool==='hand'?'grab':MK.tool==='sel'?'default':MK.tool==='text'?'text':MK.tool==='erase'?'cell':'crosshair';st.classList.toggle('zoomed',MK.zoom>1);}
 const mkU=()=>Math.max(MK.img?MK.img.width:1000,MK.img?MK.img.height:1000)/700;   // 1 "screen pixel" in drawing pixels
 /* text layout: lines, font size, width/height (legacy text kept its size from the line width) */
@@ -5653,10 +5652,11 @@ function mkPt(e){const cv=document.getElementById('mkCv'),r=cv.getBoundingClient
 function mkWrOpen(o){MK.wr=o;const s=o.i!=null?MK.shapes[o.i]:null;if(s){MK.fs=s.fs||MK.fs;MK.bg=!!s.bg;}
   const w=document.getElementById('mkWr'),t=document.getElementById('mkWrT');if(!w||!t)return;w.hidden=false;t.value=s?s.s:'';t.style.color=s?s.c:MK.color;
   document.getElementById('mkWrBg').checked=s?!!s.bg:(o.callout?true:MK.bg);mkTools();mkFit();t.focus();setTimeout(()=>{if(document.activeElement!==t)t.focus();},60);}
-function mkWrClose(){const w=document.getElementById('mkWr');if(w)w.hidden=true;MK.wr=null;mkFit();}
+function mkWrClose(){const w=document.getElementById('mkWr');if(w)w.hidden=true;if(MK.wr&&MK.wr.hw&&MK.hwFs0){MK.fs=MK.hwFs0;MK.hwFs0=null;}MK.wr=null;mkFit();}
+function mkHwSt(t){let e=document.getElementById('mkHwSt');if(!t){if(e)e.remove();return;}const m=document.querySelector('.mk');if(!m)return;if(!e){e=document.createElement('div');e.id='mkHwSt';e.className='mk-hwst';e.setAttribute('role','status');m.appendChild(e);}e.textContent=t;}
 function mkWrOk(){const o=MK.wr,t=document.getElementById('mkWrT');if(!o||!t)return;const v=t.value.replace(/\s+$/,''),bg=document.getElementById('mkWrBg').checked;
   if(o.i!=null){const s=MK.shapes[o.i];if(s){mkPush();if(!v.trim()){MK.shapes.splice(o.i,1);MK.sel=-1;}else Object.assign(s,{s:v,fs:MK.fs,bg,c:o.c||s.c});}}
-  else if(v.trim()){mkPush();if(o.hw){const del=new Set(o.hw.idx);MK.shapes=MK.shapes.filter((s,i)=>!del.has(i));MK.sel=-1;MK.ms=[];}   // the handwriting is replaced by its text (undo brings it back)
+  else if(v.trim()){mkPush();if(o.hw&&o.hw.ink.every(s=>MK.shapes.indexOf(s)>=0)){const del=new Set(o.hw.ink);MK.shapes=MK.shapes.filter(s=>!del.has(s));MK.sel=-1;MK.ms=[];}   // the handwriting is replaced by its text (undo brings it back)
     MK.shapes.push(o.callout?{t:'callout',c:MK.color,w:MK.size,a:o.a,b:o.b,s:v,fs:MK.fs,bg:true}:{t:'text',c:o.c||MK.color,w:MK.size,a:o.a,s:v,fs:MK.fs,bg});}
   {const t2=o.i!=null?MK.shapes[o.i]:MK.shapes[MK.shapes.length-1];if(mkIsTxt(t2))mkKeepIn(t2);}
   mkWrClose();mkTools();mkDraw();}
@@ -5679,7 +5679,7 @@ document.addEventListener('pointerdown',e=>{
     else{MK.sel=i;MK.selAt=Date.now();MK.drag={i,last:p,snap:JSON.stringify(MK.shapes),moved:false};mkTools();mkDraw();}
     try{e.target.setPointerCapture(e.pointerId);}catch(_){}return;}
   try{e.target.setPointerCapture(e.pointerId);}catch(_){}const pr=e.pointerType==='pen'&&e.pressure>0?[Math.round(e.pressure*100)/100]:[];
-  MK.draw=T==='lasso'?{t:'lasso',p:[p]}:T==='pen'||T==='hl'?{t:T,c:MK.color,w:MK.size,...(T==='pen'&&MK.preset==='marker'?{o:MK_PENS.marker.o}:MK.opa<1?{o:MK.opa}:{}),...(T==='pen'?{v:MK.preset||'ink'}:{}),p:[[...p,...pr]]}:{t:T,c:MK.color,w:MK.size,...(MK.opa<1?{o:MK.opa}:{}),a:p,b:p};MK.drawPt=e.pointerType;MK.qsP=null;mkQsArm(p);mkDraw();});
+  MK.draw=T==='lasso'?{t:'lasso',p:[p]}:T==='pen'||T==='hl'?{t:T,c:MK.color,w:MK.size,...(T==='pen'&&MK.preset==='marker'?{o:MK_PENS.marker.o}:MK.opa<1?{o:MK.opa}:{}),...(T==='pen'?{v:MK.preset||'ink',at:Date.now()}:{}),p:[[...p,...pr]]}:{t:T,c:MK.color,w:MK.size,...(MK.opa<1?{o:MK.opa}:{}),a:p,b:p};MK.drawPt=e.pointerType;MK.qsP=null;mkQsArm(p);mkDraw();});
 document.addEventListener('pointermove',e=>{if(MK.pan){const st=document.getElementById('mkStage');if(st){st.scrollLeft=MK.pan.l-(e.clientX-MK.pan.x);st.scrollTop=MK.pan.t-(e.clientY-MK.pan.y);}return;}
   if(MK.xf){e.preventDefault();mkXfMove(mkPt(e));return;}
   if(e.target.id!=='mkCv')return;
@@ -5700,40 +5700,54 @@ Object.assign(ICONS,{pause:ICONS.pause||'<rect x="14" y="4" width="4" height="16
 function mkAnyOk(id,isImg,name){return !!id&&(!!isImg||/\.pdf$/i.test((typeof BMF!=='undefined'&&BMF.name&&BMF.name[id])||name||''));}
 const MK_TINT={r:'#e11d48',b:'#2563eb'};
 const mkRefKey=()=>{const R=MK.ref;return R&&R.src&&R.on&&!MK.noRef?[Math.round(R.x),Math.round(R.y),R.z,R.a,R.tint,R.pg,R.v,R.view||'ov',R.sw].join(','):'';};
-function mkRefImg(R,force){const tn=force||R.tint;if(!tn)return R.src;const k=tn+'|'+R.v;if(R.tc&&R.tc.k===k)return R.tc.c;
-  const c=document.createElement('canvas');c.width=R.src.width;c.height=R.src.height;const g=c.getContext('2d');g.drawImage(R.src,0,0);g.globalCompositeOperation='screen';g.fillStyle=MK_TINT[tn]||'#e11d48';g.fillRect(0,0,c.width,c.height);   // black lines take the colour, white stays white
-  R.tc={k,c};return c;}
+function mkRefImg(R,force,grey){const tn=force||R.tint;if(!tn&&!grey)return R.src;const k=tn+'|'+(grey?'g':'')+'|'+R.v;R.tcs=R.tcs||{};if(R.tcv!==R.v){Object.values(R.tcs).forEach(c=>c.width=0);R.tcs={};R.tcv=R.v;}if(R.tcs[k])return R.tcs[k];
+  const c=document.createElement('canvas');c.width=R.src.width;c.height=R.src.height;const g=c.getContext('2d');g.drawImage(grey?mkGrey(R.src):R.src,0,0);if(!tn){R.tcs[k]=c;return c;}g.globalCompositeOperation='screen';g.fillStyle=MK_TINT[tn]||'#e11d48';g.fillRect(0,0,c.width,c.height);   // black lines take the colour, white stays white
+  R.tcs[k]=c;return c;}
+/* grey copy (light paper → white, colours → grey), so 'Changes' also works on photos, coloured PDFs and scans */
+function mkGrey(src){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0);
+  try{const im=g.getImageData(0,0,c.width,c.height),a=im.data;for(let i=0;i<a.length;i+=4){let l=.3*a[i]+.59*a[i+1]+.11*a[i+2];l=l>200?255:l*0.9;a[i]=a[i+1]=a[i+2]=l;}g.putImageData(im,0,0);}catch(_){}return c;}
+const MKGB={img:null,c:null};
+function mkGreyBase(){if(MKGB.img!==MK.img||!MKGB.c){if(MKGB.c)MKGB.c.width=0;MKGB.c=mkGrey(MK.img);MKGB.img=MK.img;}return MKGB.c;}
 function mkRefPaint(x){const R=MK.ref;if(!R||!R.on||MK.noRef||!R.src){mkSidePaint();return;}const s=R.f*R.z,W=MK.img.width,H=MK.img.height,v=R.view||'ov';
   if(v==='side'){mkSidePaint();return;}
   x.save();
   if(v==='chg'){   // changes: this drawing's lines blue, the earlier one's red — lines in both come out dark
-    x.globalCompositeOperation='screen';x.fillStyle=MK_TINT.b;x.fillRect(0,0,W,H);x.globalCompositeOperation='multiply';x.globalAlpha=1;x.drawImage(mkRefImg(R,'r'),R.x,R.y,R.src.width*s,R.src.height*s);}
+    x.drawImage(mkGreyBase(),0,0);x.globalCompositeOperation='screen';x.fillStyle=MK_TINT.b;x.fillRect(0,0,W,H);x.globalCompositeOperation='multiply';x.globalAlpha=1;x.drawImage(mkRefImg(R,'r',true),R.x,R.y,R.src.width*s,R.src.height*s);}
   else if(v==='swipe'){const sx=Math.round(W*R.sw);x.beginPath();x.rect(0,0,sx,H);x.clip();x.fillStyle='#fff';x.fillRect(0,0,sx,H);x.drawImage(R.src,R.x,R.y,R.src.width*s,R.src.height*s);x.restore();x.save();   // left of the line: the earlier one
     const u=mkU();x.fillStyle='#e11d48';x.fillRect(sx-1.5*u,0,3*u,H);const lab=(t,lx,al)=>{x.font=`700 ${14*u}px system-ui,sans-serif`;x.textAlign=al;x.textBaseline='top';const w=x.measureText(t).width;x.fillStyle='rgba(17,24,39,.8)';x.fillRect(al==='right'?lx-w-10*u:lx,8*u,w+10*u,22*u);x.fillStyle='#fff';x.fillText(t,al==='right'?lx-5*u:lx+5*u,12*u);};
-    lab(R.lab||'Earlier',sx-4*u,'right');lab('This one',sx+4*u,'left');}
+    const lw=120*u;if(sx>lw)lab(R.lab||'Earlier',sx-4*u,'right');if(W-sx>lw)lab('This one',sx+4*u,'left');}
   else{x.globalAlpha=R.a;if(R.tint)x.globalCompositeOperation='multiply';   // multiply: the white paper of the reference does not wash out the drawing
     x.drawImage(mkRefImg(R),R.x,R.y,R.src.width*s,R.src.height*s);}
   x.restore();mkSidePaint();}
 /* side by side: the earlier one in its own picture next to this one (above it on a tall screen), same size, zoom and scroll */
 const mkSideOn=()=>!!(MK.ref&&MK.ref.on&&MK.ref.src&&MK.ref.view==='side'&&MK.img);
-function mkSidePaint(){const sc=document.getElementById('mkSideCv');if(!sc)return;if(!mkSideOn()){if(!sc.hidden){sc.hidden=true;sc.width=sc.height=0;}return;}
-  const R=MK.ref,k=[mkRefKey(),MK.img.width,MK.img.height].join('|');if(sc.dataset.k===k&&!sc.hidden)return;sc.dataset.k=k;
-  sc.width=MK.img.width;sc.height=MK.img.height;const g=sc.getContext('2d'),s=R.f*R.z;g.fillStyle='#fff';g.fillRect(0,0,sc.width,sc.height);g.drawImage(R.src,R.x,R.y,R.src.width*s,R.src.height*s);
-  const u=mkU(),t=R.lab||'Earlier';g.font=`700 ${14*u}px system-ui,sans-serif`;g.textBaseline='top';const w=g.measureText(t).width;g.fillStyle='rgba(17,24,39,.8)';g.fillRect(8*u,8*u,w+10*u,22*u);g.fillStyle='#fff';g.fillText(t,13*u,12*u);
-  if(sc.hidden){sc.hidden=false;mkFitSoon();}}
-function mkSideSize(cv){const sc=document.getElementById('mkSideCv');if(sc&&!sc.hidden){sc.style.width=cv.style.width;sc.style.height=cv.style.height;}}
+/* side by side: a panel of its own beside the drawing (above it on a tall screen). It shows the same part of the earlier one as the drawing shows now,
+   so zooming and scrolling the drawing moves both together. Its picture is only screen-sized (not a second full-size sheet). */
+function mkSideLay(){const P=document.getElementById('mkSideP'),pr=document.getElementById('mkPair');if(!P||!pr)return false;const on=mkSideOn();
+  if(P.hidden===on){P.hidden=!on;if(!on){const sc=document.getElementById('mkSideCv');if(sc){sc.width=sc.height=0;sc.dataset.k='';}}}
+  pr.classList.toggle('mk-sbv',on&&pr.clientWidth<pr.clientHeight);return on;}
+function mkSidePaint(){if(MK.noRef)return;const P=document.getElementById('mkSideP'),sc=document.getElementById('mkSideCv'),cv=document.getElementById('mkCv'),st=document.getElementById('mkStage');if(!P||!sc||!cv||!st)return;
+  if(!mkSideOn()){if(!P.hidden){mkSideLay();mkFitSoon();}return;}if(P.hidden){mkSideLay();mkFitSoon();return;}
+  const R=MK.ref,dpr=Math.min(2,window.devicePixelRatio||1),pw=Math.round(P.clientWidth*dpr),ph=Math.round(P.clientHeight*dpr),r=cv.getBoundingClientRect(),s=st.getBoundingClientRect();if(!pw||!ph||!r.width)return;
+  const key=[mkRefKey(),pw,ph,Math.round(r.left-s.left),Math.round(r.top-s.top),Math.round(r.width)].join('|');if(sc.dataset.k===key)return;sc.dataset.k=key;
+  if(sc.width!==pw)sc.width=pw;if(sc.height!==ph)sc.height=ph;const g=sc.getContext('2d'),k=r.width/cv.width,sc2=R.f*R.z;
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#111827';g.fillRect(0,0,pw,ph);g.setTransform(dpr*k,0,0,dpr*k,dpr*(r.left-s.left),dpr*(r.top-s.top));   // same place as the drawing in its own frame
+  g.fillStyle='#fff';g.fillRect(0,0,MK.img.width,MK.img.height);g.save();g.beginPath();g.rect(0,0,MK.img.width,MK.img.height);g.clip();g.drawImage(R.src,R.x,R.y,R.src.width*sc2,R.src.height*sc2);g.restore();
+  g.setTransform(1,0,0,1,0,0);const t=R.lab||'Earlier';g.font=`700 ${13*dpr}px system-ui,sans-serif`;g.textBaseline='top';const w=g.measureText(t).width;g.fillStyle='rgba(17,24,39,.85)';g.fillRect(6*dpr,6*dpr,w+12*dpr,20*dpr);g.fillStyle='#fff';g.fillText(t,12*dpr,10*dpr);}
+document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='mkStage'&&mkSideOn())requestAnimationFrame(mkSidePaint);},true);
+window.addEventListener('resize',()=>{if(mkSideOn())mkFitSoon();});
 function mkRefFit(R){if(!R||!R.src||!MK.img)return;R.f=Math.min(MK.img.width/R.src.width,MK.img.height/R.src.height);R.z=1;R.x=(MK.img.width-R.src.width*R.f)/2;R.y=(MK.img.height-R.src.height*R.f)/2;}
 async function mkRefPdfPage(R,n){const pg=await R.pdf.getPage(n),v0=pg.getViewport({scale:1}),k=Math.min(4,Math.max(400,Math.min(3000,Math.max(MK.img.width,MK.img.height)))/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
   const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:v}).promise;return c;}
 async function mkRefLoad(o){if(!MK.img){toast('Wait until the drawing has opened');return;}if(MK.refBusy){toast('Still opening the reference…');return;}MK.refBusy=true;const tok=MK.refTok=(MK.refTok||0)+1;toast('Opening the reference…');
   try{const blob=o.blob||await (await bmBlob(o.fid)).blob();const name=String(o.name||'Reference'),pdf=/pdf/.test(o.type||blob.type||'')||/\.pdf$/i.test(name);
     const R={name,lab:o.lab||'',view:o.rev?'chg':'ov',sw:.5,fid:o.fid||'',on:true,tint:pdf||o.lib?'r':'',a:pdf||o.lib?.8:.5,v:Date.now(),pdf:null,pg:1,pages:1,src:null,x:0,y:0,f:1,z:1};
-    if(pdf){await loadPdfJs();R.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;R.pages=R.pdf.numPages;R.src=await mkRefPdfPage(R,1);}
+    if(pdf){await loadPdfJs();R.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;R.pages=R.pdf.numPages;const pg0=o.rev&&MK.page<=R.pages?MK.page:1;R.src=await mkRefPdfPage(R,pg0);R.pg=pg0;}   // a revision opens at the same page
     else{let bm;try{bm=await createImageBitmap(blob,{imageOrientation:'from-image'});}catch(_){bm=await createImageBitmap(blob);}const k=Math.min(1,3000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(bm,0,0,c.width,c.height);try{bm.close&&bm.close();}catch(_){}R.src=c;}
     if(MK.refTok!==tok||!document.getElementById('mkCv')){try{R.pdf&&R.pdf.destroy();}catch(_){}return;}   // closed or reopened meanwhile
     mkRefFit(R);mkRefDrop();MK.ref=R;MK.refMove=false;mkRefPickClose();mkRefBar();mkDraw();if(R.view==='side')mkFitSoon();toast(o.rev?'Comparing with '+(R.lab||'the earlier one')+' — red is only in the earlier one, blue only in this one':'Reference laid over — drag with ✋ Move to line it up');}
   catch(e){toast(/decod|Invalid PDF|not a picture|format|password/i.test(String((e&&(e.name+' '+e.message))||e))?'This file cannot be used as a reference — use a photo (JPG, PNG) or a PDF':'Could not open the reference: '+((e&&e.message)||e));}finally{if(MK.refTok===tok)MK.refBusy=false;}}
-function mkRefDrop(){const R=MK.ref;MK.ref=null;MK.refMove=false;MK.refDrag=null;{const sc=document.getElementById('mkSideCv');if(sc){sc.hidden=true;sc.width=sc.height=0;}}if(!R)return;try{const st=document.getElementById('mkStage');st&&st.classList.remove('mk-sbs','mk-sbv');}catch(_){}try{R.pdf&&R.pdf.destroy();}catch(_){}try{if(R.src)R.src.width=0;if(R.tc&&R.tc.c)R.tc.c.width=0;}catch(_){}}   // frees the big canvases and the PDF
+function mkRefDrop(){const R=MK.ref;MK.ref=null;MK.refMove=false;MK.refDrag=null;{const P=document.getElementById('mkSideP'),sc=document.getElementById('mkSideCv');if(P)P.hidden=true;if(sc){sc.width=sc.height=0;sc.dataset.k='';}}if(!R)return;try{if(R.gc)R.gc.width=0;if(R.tcs)Object.values(R.tcs).forEach(c=>c.width=0);}catch(_){}try{R.pdf&&R.pdf.destroy();}catch(_){}try{if(R.src)R.src.width=0;if(R.tc&&R.tc.c)R.tc.c.width=0;}catch(_){}}   // frees the big canvases and the PDF
 async function mkRefPage(d){const R=MK.ref;if(!R||!R.pdf||R.busy)return;const n=Math.max(1,Math.min(R.pages,R.pg+d));if(n===R.pg)return;R.busy=true;
   try{let c=await mkRefPdfPage(R,n);if(MK.ref!==R){c.width=0;return;}if(R.rot){const c0=c;c=mkRotCanvas(c0,R.rot*90);c0.width=0;}const w0=R.src.width;R.src.width=0;if(R.tc&&R.tc.c)R.tc.c.width=0;R.tc=null;R.f=R.f*w0/c.width;R.src=c;R.pg=n;R.v=Date.now();mkRefBar();mkDraw();}   // same width on the screen
   catch(e){toast('Could not show that page');}finally{R.busy=false;}}
@@ -5744,7 +5758,7 @@ function mkRefBar(){const b=document.getElementById('mkRefBar'),R=MK.ref,bt=docu
    <label class="mk-refs" title="See-through" ${R.view&&R.view!=='ov'?'hidden':''}>${ico('eye')}<span class="code">See-through</span><input type="range" id="mkRefA" min="10" max="95" step="5" value="${Math.round(R.a*100)}" aria-label="How strong the reference shows"></label>
    <label class="mk-refs"><span class="code">Size</span><b id="mkRefZl">${Math.round(R.z*100)}%</b><input type="range" id="mkRefZ" min="-200" max="200" step="1" value="${Math.round(Math.log2(R.z)*100)}" aria-label="Reference size"></label>
    <select id="mkRefV" aria-label="How to compare"><option value="ov" ${(R.view||'ov')==='ov'?'selected':''}>Overlay</option><option value="chg" ${R.view==='chg'?'selected':''}>Changes</option><option value="swipe" ${R.view==='swipe'?'selected':''}>Swipe</option><option value="side" ${R.view==='side'?'selected':''}>Side by side</option></select>
-   ${R.view==='chg'?`<span class="mk-leg"><i style="background:#e11d48"></i>Only in ${esc(R.lab||'earlier')}<i style="background:#2563eb"></i>Only in this one</span>`:''}
+   ${R.view==='chg'?`<span class="mk-leg" title="Red: only in ${esc(R.lab||'the earlier one')} · Blue: only in this one"><i style="background:#e11d48"></i><span>Only in ${esc(R.lab||'earlier')}</span><i style="background:#2563eb"></i><span>Only in this one</span></span>`:''}
    ${R.view==='swipe'?`<label class="mk-refs"><span class="code">Wipe</span><input type="range" id="mkRefSw" min="0" max="100" step="1" value="${Math.round(R.sw*100)}" aria-label="Wipe between earlier and this one"></label>`:''}
    <select id="mkRefT" ${R.view&&R.view!=='ov'?'hidden':''} aria-label="Reference colour"><option value="r" ${R.tint==='r'?'selected':''}>Red lines</option><option value="b" ${R.tint==='b'?'selected':''}>Blue lines</option><option value="" ${!R.tint?'selected':''}>Colours as is</option></select>
    ${R.pages>1?`<span class="mk-refpg"><button type="button" class="btn sm ghost" data-mkrefpg="-1" aria-label="Previous page of the reference">${ico('chevron-left')}</button><span>${R.pg}/${R.pages}</span><button type="button" class="btn sm ghost" data-mkrefpg="1" aria-label="Next page of the reference">${ico('chevron-right')}</button></span>`:''}
@@ -5755,7 +5769,8 @@ function mkRefBar(){const b=document.getElementById('mkRefBar'),R=MK.ref,bt=docu
 function mkRefCursor(){const cv=document.getElementById('mkCv');if(!cv)return;if(MK.refMove&&MK.ref&&MK.ref.on)cv.style.cursor='move';else if(typeof mkFit==='function'&&cv.style.cursor==='move')mkFit();}
 function mkRefPid(){if(MK.doc&&MK.doc.project)return MK.doc.project;if(MK.any){if(MK.any.src===undefined)MK.any.src=pmkSrc(MK.any.fid)||null;const s=MK.any.src;if(s&&s.r.project&&s.r.project!=='_co')return s.r.project;}return S.proj&&S.proj!=='all'?S.proj:'';}
 function mkRefRevs(){const d0=MK.doc;if(!d0||MK.any||!d0.project)return [];const key=String(d0.dkey||d0.title||'').trim().toLowerCase(),cur=MK.file&&MK.file.id,out=[];   // earlier revisions of this drawing, and the copies kept before marks were saved into it
-  if(key)(D.documents||[]).filter(d=>d.id!==d0.id&&d.project===d0.project&&String(d.dkey||d.title||'').trim().toLowerCase()===key&&(d.disc||'')===(d0.disc||'')).sort((a,b)=>(b.at||0)-(a.at||0)).forEach(d=>{const f=(d.files||[]).find(f=>/pdf|^image\//.test(f.type||fileType(f.name)));
+  const same=f=>String(f.name||'').toLowerCase()===String(MK.file&&MK.file.name||'').toLowerCase();
+  if(key)(D.documents||[]).filter(d=>d.id!==d0.id&&d.project===d0.project&&String(d.dkey||d.title||'').trim().toLowerCase()===key&&(!d.disc||!d0.disc||d.disc===d0.disc)&&(d.at||0)<(d0.at||Infinity)).sort((a,b)=>(b.at||0)-(a.at||0)).forEach(d=>{const fs=(d.files||[]).filter(f=>/pdf|^image\//.test(f.type||fileType(f.name)));const f=fs.find(same)||fs[0];
     if(f&&f.id!==cur)out.push({lib:1,rev:1,fid:f.id,name:f.name||'File',type:f.type||fileType(f.name),l:(d.rev?d.rev:'Earlier')+(d.status==='Superseded'?' (superseded)':''),lab:d.rev||'Earlier',p:'',disc:d.status||''});});
   (d0.fprev||[]).slice().reverse().forEach(f=>{if(f.id!==cur)out.push({lib:1,rev:1,fid:f.id,name:f.name||'File',type:fileType(f.name||'')||'image/jpeg',l:'Before marks of '+fd(new Date(f.at||0).toISOString().slice(0,10)),lab:'Before marks',p:'',disc:''});});
   return out.slice(0,40);}
@@ -5785,9 +5800,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const R=MK.ref;if(!R)return;
   if(d.mkrefmv!==undefined){MK.refMove=!MK.refMove;if(MK.refMove&&!R.on)R.on=true;mkRefBar();mkDraw();if(MK.refMove)toast('Drag on the drawing to move the reference — tap a tool to draw again');return;}
   if(d.mkreffit!==undefined){const z=R.z;mkRefFit(R);void z;mkRefBar();mkDraw();return;}
-  if(d.mkrefon!==undefined){R.on=!R.on;if(!R.on)MK.refMove=false;mkRefBar();mkDraw();return;}
+  if(d.mkrefon!==undefined){R.on=!R.on;if(!R.on)MK.refMove=false;mkRefBar();mkDraw();mkFitSoon();return;}
   if(d.mkrefpg){mkRefPage(+d.mkrefpg);return;}
-  if(d.mkrefx!==undefined){MK.ref=null;MK.refMove=false;mkRefBar();mkDraw();return;}});
+  if(d.mkrefx!==undefined){mkRefDrop();mkRefBar();mkDraw();mkFitSoon();return;}});
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;
   if(t.id==='mkRefQ'){mkRefFill(t.value);return;}
   const R=MK.ref;if(!R)return;
@@ -5796,7 +5811,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;
   if(t.id==='mkRefZ'){const z=Math.pow(2,(+t.value||0)/100),s0=R.f*R.z,s1=R.f*z,cx=R.x+R.src.width*s0/2,cy=R.y+R.src.height*s0/2;R.z=z;R.x=cx-R.src.width*s1/2;R.y=cy-R.src.height*s1/2;   // grows from its middle
     const l=document.getElementById('mkRefZl');if(l)l.textContent=Math.round(z*100)+'%';mkDrawSoon();}});
 document.addEventListener('change',e=>{const t=e.target;if(!t)return;
-  if(t.id==='mkRefV'&&MK.ref){MK.ref.view=t.value;const sc=document.getElementById('mkSideCv');if(sc&&t.value!=='side'){sc.hidden=true;sc.width=sc.height=0;}mkRefBar();mkDraw();mkFitSoon();return;}
+  if(t.id==='mkRefV'&&MK.ref){MK.ref.view=t.value;mkRefBar();mkDraw();mkFitSoon();return;}
   if(t.id==='mkRefT'&&MK.ref){MK.ref.tint=t.value;if(MK.ref.tint&&MK.ref.a<.6)MK.ref.a=.8;mkRefBar();mkDraw();return;}
   if(t.id==='mkRefFile'){const f=t.files&&t.files[0];t.value='';if(!f)return;if(f.size>60*1048576){toast('That file is too big for a reference (60 MB at most)');return;}mkRefLoad({blob:f,name:f.name,type:f.type});}});
 /* moving the reference: one finger, the Pencil or the mouse drags it while ✋ Move is on (two fingers still zoom) */
@@ -5815,22 +5830,27 @@ document.addEventListener('keydown',e=>{if(!document.querySelector('.mk'))return
 
 /* handwriting → typed text: the latest pen writing (or the selected strokes) is read by the server's AI and put back as text in the same place.
    English, Telugu, Hindi and mixed writing; the text opens in the write box first, so it can be corrected before it replaces the ink. */
-function mkHwIdx(){let idx=((MK.ms&&MK.ms.length)?MK.ms:(MK.sel>=0?[MK.sel]:[])).filter(i=>MK.shapes[i]&&MK.shapes[i].t==='pen');
-  if(!idx.length)for(let i=MK.shapes.length-1;i>=0&&MK.shapes[i].t==='pen'&&idx.length<400;i--)idx.unshift(i);return idx;}
-async function mkHwGo(){if(MK.hwBusy||!MK.img)return;if(MK.wr)mkWrOk();const idx=mkHwIdx();if(!idx.length){toast('Write with the pen first, then tap ✨ To text');return;}
+function mkHwIdx(){let idx=((MK.ms&&MK.ms.length)?MK.ms:(MK.sel>=0?[MK.sel]:[])).filter(i=>MK.shapes[i]&&MK.shapes[i].t==='pen');if(idx.length)return {idx,sel:true};
+  let last=0;for(let i=MK.shapes.length-1;i>=0&&idx.length<60;i--){const s=MK.shapes[i];if(s.t!=='pen'||(s.o!=null&&s.o<1))break;   // the latest writing: pen strokes made one after another (a marker or another mark ends it)
+    if(s.at&&last&&last-s.at>8000)break;if(!s.at&&idx.length)break;idx.unshift(i);last=s.at||last;}
+  return {idx,sel:false};}
+async function mkHwGo(){if(MK.hwBusy||!MK.img)return;if(MK.wr)mkWrOk();const H0=mkHwIdx(),idx=H0.idx;if(!idx.length){toast('Write with the pen first, then tap ✨ To text');return;}
+  const ink=idx.map(i=>MK.shapes[i]),tok=MK.refTok,img0=MK.img,rot0=MK.rot,pg0=MK.page;
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,wm=1;idx.forEach(i=>{const s=MK.shapes[i];wm=Math.max(wm,s.w||2);(s.p||[]).forEach(q=>{x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1]);});});
   if(!(x1>x0||y1>y0)){toast('Write a little more, then tap ✨ To text');return;}
+  if(!H0.sel&&(x1-x0)*(y1-y0)>.4*MK.img.width*MK.img.height){toast('That is a lot of ink — select just the writing (Select tool, drag round it), then tap ✨ To text');return;}
   const u=mkU(),pad=wm*u*2+12*u;x0-=pad;y0-=pad;x1+=pad;y1+=pad;const w=x1-x0,h=y1-y0,k=Math.max(.2,Math.min(3,1600/Math.max(w,h)));
   const c=document.createElement('canvas');c.width=Math.max(32,Math.round(w*k));c.height=Math.max(32,Math.round(h*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,-x0*k,-y0*k);
   idx.forEach(i=>mkShape(g,{...MK.shapes[i],c:'#111827',o:1}));
-  MK.hwBusy=true;mkTools();toast('Reading your writing…');let text='';
+  MK.hwBusy=true;mkTools();mkHwSt('Reading your writing…');let text='';
   try{if(S.demo||!S.cloud)text='(Demo) your handwriting appears here as text';
     else{const b64=c.toDataURL('image/jpeg',.9).split(',')[1];const j=await gasApi('inkText',{b64,mime:'image/jpeg'});text=String(j&&j.text||'').trim();}}
   catch(e){toast(/Unknown request/i.test(String(e&&e.message||''))?'Handwriting to text needs the server update':'Could not read the writing: '+((e&&e.message)||e));return;}
-  finally{MK.hwBusy=false;c.width=c.height=0;mkTools();}
+  finally{MK.hwBusy=false;c.width=c.height=0;mkHwSt('');if(MK.refTok===tok)mkTools();}
+  if(MK.refTok!==tok||MK.img!==img0||MK.rot!==rot0||MK.page!==pg0||ink.some(s=>MK.shapes.indexOf(s)<0)){toast('The drawing changed while reading — tap ✨ To text again');return;}   // never touch marks that are not the ones read
   if(!text){toast('Could not read the writing — write a little larger and try again');return;}
   const lines=Math.max(1,text.split('\n').length),lh=(h-2*pad)/lines,fsKeys=Object.keys(MK_FS);let best=fsKeys[1]||fsKeys[0];fsKeys.forEach(kk=>{if(Math.abs(MK_FS[kk]*u-lh*.7)<Math.abs(MK_FS[best]*u-lh*.7))best=kk;});
-  MK.fs=best;const col=(MK.shapes[idx[0]]||{}).c||MK.color;mkWrOpen({a:[x0+pad,y0+pad],c:col,hw:{idx}});const t=document.getElementById('mkWrT');if(t){t.value=text;t.style.color=col;}
+  MK.hwFs0=MK.fs;MK.fs=best;const col=ink[0].c||MK.color;mkWrOpen({a:[x0+pad,y0+pad],c:col,hw:{ink}});const t=document.getElementById('mkWrT');if(t){t.value=text;t.style.color=col;}
   toast('Check the text, then tap OK — it replaces the handwriting');}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-mkhw]')){e.preventDefault();mkHwGo();}});
 const MKG={pts:new Map(),g:null,ign:new Set(),pen:0,pIgn:new Set()};
@@ -5914,8 +5934,8 @@ function mkTools(){const s=MK.shapes[MK.sel];try{mkSideSync();}catch(_){}
   const op=document.getElementById('mkOpt');if(op){const T=MK.tool;let h='';
     if(T==='stamp')h=Object.keys(MK_STAMPS).map(k=>`<button type="button" class="btn sm mk-stp ${MK.stamp===k?'on':''}" data-mkstamp="${esc(k)}" style="--c:${MK_STAMPS[k]}">${esc(k)}</button>`).join('');
     else if(T==='meas'||T==='area')h=`<span class="code">${MK.cal?`Scale set (${MK.cal.u==='ft'?'feet & inches':'mm'})`:'Scale not set — draw a line along a dimension you know'}</span><button type="button" class="btn sm" data-mkcalset>${ico('ruler')}<span>${MK.cal?'Set scale again':'Set scale'}</span></button>`;
-    else if(T==='pen')h=Object.keys(MK_PENS).map(k=>`<button type="button" class="btn sm mk-pset ${MK.preset===k?'pri':''}" data-mkpreset="${esc(k)}" aria-pressed="${MK.preset===k}"><i style="background:${esc(MK_PENS[k].c)};height:${MK_PENS[k].w+1}px;opacity:${MK_PENS[k].o}"></i><span>${esc(MK_PENS[k].l)}</span></button>`).join('')+`<button type="button" class="btn sm mk-hw" data-mkhw ${MK.hwBusy?'disabled':''} title="Turn your latest handwriting into typed text (English, Telugu, Hindi)">✨<span>${MK.hwBusy?'Reading…':'To text'}</span></button>`;
-    else if(T==='sel'&&idx.length)h=`${idx.some(i=>MK.shapes[i]&&MK.shapes[i].t==='pen')?`<button type="button" class="btn sm mk-hw" data-mkhw ${MK.hwBusy?'disabled':''} title="Turn the selected handwriting into typed text">✨<span>${MK.hwBusy?'Reading…':'To text'}</span></button>`:''}<span class="code">${idx.length>1?idx.length+' selected · ':''}◻ size · ○ turn</span><button type="button" class="btn sm" data-mkrot90>${ico('rotate-cw')}<span>90°</span></button>`;
+    else if(T==='pen')h=Object.keys(MK_PENS).map(k=>`<button type="button" class="btn sm mk-pset ${MK.preset===k?'pri':''}" data-mkpreset="${esc(k)}" aria-pressed="${MK.preset===k}"><i style="background:${esc(MK_PENS[k].c)};height:${MK_PENS[k].w+1}px;opacity:${MK_PENS[k].o}"></i><span>${esc(MK_PENS[k].l)}</span></button>`).join('')+`<button type="button" class="btn sm mk-hw" data-mkhw ${MK.hwBusy?'disabled':''} aria-label="Turn handwriting into text" title="Turn your latest handwriting into typed text (English, Telugu, Hindi)"><span aria-hidden="true">✨</span><span>${MK.hwBusy?'Reading…':'To text'}</span></button>`;
+    else if(T==='sel'&&idx.length)h=`${idx.some(i=>MK.shapes[i]&&MK.shapes[i].t==='pen')?`<button type="button" class="btn sm mk-hw" data-mkhw ${MK.hwBusy?'disabled':''} aria-label="Turn the selected handwriting into text" title="Turn the selected handwriting into typed text"><span aria-hidden="true">✨</span><span>${MK.hwBusy?'Reading…':'To text'}</span></button>`:''}<span class="code">${idx.length>1?idx.length+' selected · ':''}◻ size · ○ turn</span><button type="button" class="btn sm" data-mkrot90>${ico('rotate-cw')}<span>90°</span></button>`;
     if(!h){const t=MK_TOOLS.find(x=>x[0]===T);h=`<span class="code">${esc(t?t[2]:'')}</span>`;}op.innerHTML=h;}   // the row keeps its height, so the drawing never jumps
   const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;mkFit();}
 const mkDirty=()=>!!MK.doc&&!MK.ret&&JSON.stringify(MK.shapes)!==MK.saved;
