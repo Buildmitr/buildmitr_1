@@ -91,7 +91,7 @@ function vDrawLib(){
       ${relCan()&&items.some(x=>x.has&&x.cur&&!x.cur.rel&&apStage(x.cur)>=3&&x.cur.status!=='Superseded')?`<button type="button" class="btn sm pri" data-dlrelall>${ico('send')}<span>Release all approved</span></button>`:''}${n?`<button type="button" class="btn sm" data-dlshareall>${ico('share-2')}<span>Share all ${esc(DL.grp||(TT&&TT.l)||DL.disc)}</span></button>`:''}</div>
     <div class="dl-list">${rows}</div>
     ${canUp?`<form id="dlAdd" class="srow"><input name="t" placeholder="${DL.disc==='3D views'?'Add another 3D view, e.g. Balcony 3D':DL.disc==='Interiors'?'Add another interior drawing, e.g. Bar unit details':`Add another ${esc((TT&&TT.l)||DL.disc)} drawing${DL.disc==='Architecture'||DL.disc==='Structure'?', e.g. Lift shaft details':''}`}" style="flex:1;min-width:200px"><button class="btn sm">${ico('plus')}<span>Add to list</span></button></form>`:''}
-    <div class="code" style="padding:0 16px 14px">${DL.disc==='3D views'?'Renders (JPG, PNG, PDF), walkthrough videos (MP4) and 3D model files (SketchUp, Revit, GLB, OBJ, ZIP) — up to 200 MB each. For a bigger walkthrough video, put it on Drive or YouTube and add the link with ✎.':'Any file — DWG, PDF, images, videos, 3D models, Excel, Word, ZIP… up to 200 MB each. Upload again any time for the next revision.'} A new upload becomes the next revision (R0, R1…), the older one is kept as Superseded.<br>
+    <div class="code" style="padding:0 16px 14px">${DL.disc==='3D views'?'Renders (JPG, PNG, PDF), walkthrough videos (MP4) and 3D model files (SketchUp, Revit, GLB, OBJ, ZIP) — up to 10 MB each. For a bigger walkthrough video, put it on Drive or YouTube and add the link with ✎.':'Any file — DWG, PDF, images, videos, 3D models, Excel, Word, ZIP… up to 10 MB each. Upload again any time for the next revision.'} A new upload becomes the next revision (R0, R1…), the older one is kept as Superseded.<br>
       Approval: ① Drafted (draftsman uploads) → ② Checked (architect / project manager) → ③ Approved (senior architect) → the admin taps <b>Release to site & client</b>; only then can clients and site engineers see it. Upload a PDF or image print with the DWG to use <b>Mark up</b> (pen, arrows, boxes, text).</div></div>`;
 }
 function dlFloorBox(pid){
@@ -148,7 +148,7 @@ function apBackBox(d){const tk=apBackFind(d,''),canT=CANW0&&['dtasks','tasks'].s
     <label style="display:block;margin-top:8px">Correct by<input type="date" name="due" min="${esc(today())}" value="${esc(due)}"></label>
     <div class="code" style="margin-top:6px">${tk?`The open task “${esc(tk[1].title)}” goes to the person you pick`:`The person you pick gets the task “Update ${esc(d.dkey||d.title)}” (or their earlier task for it reopens)`} — it stays on their My day every day until the corrected drawing is uploaded.</div>`;}
 function sbaAdd(k,fl){const st=sbaState(k);let n=0;
-  for(const f of fl){if(f.size>BM_UPMAX){toast(`${f.name} is over 200 MB — not added. Zip it, or put it on Google Drive and paste the link in the note.`);continue;}
+  for(const f of fl){if(f.size>10*1048576){toast(`${f.name} is over 10 MB — not added. Zip it, or put it on Google Drive and paste the link in the note.`);continue;}
     if(st.files.some(x=>x.name===f.name&&x.size===f.size))continue;st.files.push(f);n++;}
   const L=document.getElementById('sbaL_'+k);if(L)L.innerHTML=sbaList(k);if(n)toast(`${n} file${n>1?'s':''} added — ${st.files.length} attached`);}
 function sbaKeep(k){const st=sbaState(k),b=document.getElementById('sba_'+k),f=b&&b.closest('form');if(!f)return;const E=f.elements;

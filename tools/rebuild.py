@@ -16,7 +16,7 @@ for f in files:
     s = open(f, encoding='utf-8').read()
     open(f, 'w', encoding='utf-8').write(s.replace(cur, new))
 os.rename('packs/' + cur, 'packs/' + new)
-subprocess.run(['git', 'checkout', 'HEAD', '--', 'packs/' + cur], check=True)   # the previous version's pages stay for phones still on it
+subprocess.run(['git', 'checkout', 'origin/main', '--', 'packs/' + cur], check=True)   # the previous version's pages, exactly as last published, stay for phones still on it
 for d in os.listdir('packs'):
     if d not in (cur, new): subprocess.run(['git', 'rm', '-rq', 'packs/' + d], check=True)
 print('build', cur, '->', new)
