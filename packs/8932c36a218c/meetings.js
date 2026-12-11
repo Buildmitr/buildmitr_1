@@ -140,7 +140,7 @@ const mnRedraw=()=>{if(S.view==='meetings'&&MM.tab==='mine')refresh();};   // re
 function mnReset(){MN.list=null;MN.err='';MN.old=false;MN.q='';MN.open='';MN.edit='';MN.work={};MN.lost=[];MN.lostChecked=false;MN.mem={};}
 async function mnLoad(force){if(MN.busy||(MN.list&&!force))return;if(mnLocal()){MN.list=MN.list||[];MN.err='';return;}
   MN.busy=true;try{const j=await gasApi('myNotes',{op:'list'});MN.list=(j.notes||[]).map(mnNorm);MN.err='';MN.old=false;}
-  catch(e){MN.old=/Unknown request|unknown action/i.test(String(e&&e.message||''));MN.err=MN.old?'My notes need the server update — ask for it to be deployed. Recordings made now are kept on this device until then.':'Could not load your notes: '+((e&&e.message)||e);if(!MN.list)MN.list=[];}
+  catch(e){MN.old=/Unknown request|unknown action/i.test(String(e&&e.message||''));MN.err=MN.old?'My notes need the server update — ask for it to be deployed. Recordings made now are kept on this device until then.':/fetch|network|offline/i.test(String(e&&e.message||''))?'No internet — your notes will show when you are back online.':'Could not load your notes: '+((e&&e.message)||e);if(!MN.list)MN.list=[];}
   finally{MN.busy=false;mnRedraw();}}
 const mnArr=a=>Array.isArray(a)?a.map(x=>String(x==null?'':x)).filter(Boolean).slice(0,200):[];
 function mnNorm(n){const m=n.mom&&typeof n.mom==='object'&&n.mom.d&&typeof n.mom.d==='object'?n.mom:null;
@@ -166,7 +166,7 @@ function vMyNotes(tabs){if(!mnMay())return header(label('meetings'))+tabs+`<div 
   if(MN.list===null){mnLoad();return header(label('meetings'))+tabs+`<div class="box"><p class="code" style="padding:16px">Loading your notes…</p></div>`;}
   mnLostCheck();const q=(MN.q||'').trim().toLowerCase(),R=MN.rec;
   const xs=MN.list.filter(n=>(MN.showHidden?n.hidden:!n.hidden)&&(!q||mnText(n).includes(q))).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.upd||b.at)-(a.upd||a.at)),nh=MN.list.filter(n=>n.hidden).length;
-  return header(label('meetings'))+tabs+`${MN.err?`<div class="mn-ban" role="status">${ico('alert-triangle')}<span>${esc(MN.err)}</span>${MN.old?'':`<button type="button" class="btn sm" data-mnretry>Try again</button>`}</div>`:''}
+  return header(label('meetings'))+tabs+`${mnLocal()?`<div class="mn-ban" role="note">${ico('info')}<span>Demo: notes here are not kept after the page is reloaded. In the team version they are saved and private to you.</span></div>`:''}${MN.err?`<div class="mn-ban" role="status">${ico('alert-triangle')}<span>${esc(MN.err)}</span>${MN.old?'':`<button type="button" class="btn sm" data-mnretry>Try again</button>`}</div>`:''}
    <div class="box mn">
     <div class="mn-new">${R?mnRecPanel():`<form id="mnForm" class="tr-f"><input name="t" maxlength="200" placeholder="Title (optional) — e.g. Meeting with Mr. Rao at site" aria-label="Title">
       <textarea name="body" rows="3" maxlength="20000" placeholder="Write anything — only you can see your notes" aria-label="Note"></textarea>
