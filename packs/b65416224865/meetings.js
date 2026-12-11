@@ -1,4 +1,4 @@
-/* bm-build:8932c36a218c */
+/* bm-build:b65416224865 */
 /* BuildMitr page code: meetings */
 function momText(m){const P=m.project?pname(m.project):'';const L=[`*Minutes of meeting — ${m.title||m.kind||'Meeting'}*`,`${P?P+' · ':''}${fd(m.date)}${m.time?' '+m.time:''}${m.place?' · '+m.place:''}`,`Type: ${m.kind||'—'}`];
   const att=[...(m.att||[]).map(pnm),...momLines(m.others)];if(att.length)L.push('','*Present:* '+att.join(', '));
@@ -80,7 +80,7 @@ function mrSegStart(){const mt=mrMime();const r=new MediaRecorder(MR.stream,{...
   r.onstop=()=>{if(chunks.length)MR.parts.push(new Blob(chunks,{type:r.mimeType||mt||'audio/webm'}));if(MR._after){const f=MR._after;MR._after=null;f();}};
   r.onerror=()=>{toast('Recording stopped — the microphone was interrupted');mrStop();};
   r.start(1000);MR.rec=r;MR.segT0=Date.now();}
-async function mrStart(){if(MR.rec||MR.starting)return;if(!navigator.mediaDevices||!window.MediaRecorder){toast('Recording is not supported in this browser. Use Upload recording instead.');return;}
+async function mrStart(){if(typeof MN!=='undefined'&&(MN.rec||MN.starting)){toast('A recording is running in My notes — stop it first');return;}if(MR.rec||MR.starting)return;if(!navigator.mediaDevices||!window.MediaRecorder){toast('Recording is not supported in this browser. Use Upload recording instead.');return;}
   if(!MR.consent){toast('First tick: everyone present knows this meeting is being recorded');return;}
   MR.starting=true;try{MR.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});}catch(e){MR.starting=false;toast('Microphone permission was not given — allow the microphone for BuildMitr and try again');return;}
   MR.starting=false;const fm=document.getElementById('momForm');MR.formId=fm?(fm.dataset.id||'new'):'new';mrReset();MR.t0=Date.now();
@@ -168,13 +168,13 @@ function vMyNotes(tabs){if(!mnMay())return header(label('meetings'))+tabs+`<div 
   const xs=MN.list.filter(n=>(MN.showHidden?n.hidden:!n.hidden)&&(!q||mnText(n).includes(q))).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.upd||b.at)-(a.upd||a.at)),nh=MN.list.filter(n=>n.hidden).length;
   return header(label('meetings'))+tabs+`${mnLocal()?`<div class="mn-ban" role="note">${ico('info')}<span>Demo: notes here are not kept after the page is reloaded. In the team version they are saved and private to you.</span></div>`:''}${MN.err?`<div class="mn-ban" role="status">${ico('alert-triangle')}<span>${esc(MN.err)}</span>${MN.old?'':`<button type="button" class="btn sm" data-mnretry>Try again</button>`}</div>`:''}
    <div class="box mn">
-    <div class="mn-new">${R?mnRecPanel():`<form id="mnForm" class="tr-f"><input name="t" maxlength="200" placeholder="Title (optional) — e.g. Meeting with Mr. Rao at site" aria-label="Title">
+    <div class="mn-new">${MN.lost.map(L=>`<div class="mn-ban mn-lost" role="status">${ico('alert-triangle')}<span>${L.up?'A recording':'An unsaved recording'} from ${esc(trWhen(L.at))} (${mrFmt(L.dur||0)}) ${L.why==='up'?'could not be uploaded':L.why==='save'?'was uploaded but not yet saved as a note':'was not saved — the app closed while it ran'}.</span>
+       <button type="button" class="btn sm pri" data-mnlost="keep" data-rid="${esc(L.rid)}" ${MN.lostBusy[L.rid]?'disabled':''}>${MN.lostBusy[L.rid]?'Saving…':'Save it now'}</button><button type="button" class="btn sm" data-mnlost="dl" data-rid="${esc(L.rid)}">${ico('download')}<span>Download</span></button><button type="button" class="btn sm ghost" data-mnlost="drop" data-rid="${esc(L.rid)}">Throw away</button></div>`).join('')}${R?mnRecPanel():`<form id="mnForm" class="tr-f"><input name="t" maxlength="200" placeholder="Title (optional) — e.g. Meeting with Mr. Rao at site" aria-label="Title">
       <textarea name="body" rows="3" maxlength="20000" placeholder="Write anything — only you can see your notes" aria-label="Note"></textarea>
       <div class="srow" style="padding:0;border:0;flex-wrap:wrap;gap:8px"><select name="project" aria-label="Project (optional)"><option value="">No project</option>${D.projects.filter(p=>projOK(p.id)).map(p=>`<option value="${esc(p.id)}" ${S.proj===p.id?'selected':''}>${esc(pname(p.id))}</option>`).join('')}</select>
        <label class="pl-chk"><input type="checkbox" name="pin"> Pin to top</label><span style="flex:1"></span>
        <button type="button" class="btn" data-mnrec ${MN.starting?'disabled':''}>${ico('mic')}<span>Record</span></button><button class="btn pri">${ico('plus')}<span>Save note</span></button></div></form>`}
-     ${MN.lost.map(L=>`<div class="mn-ban mn-lost" role="status">${ico('alert-triangle')}<span>${L.up?'A recording':'An unsaved recording'} from ${esc(trWhen(L.at))} (${mrFmt(L.dur||0)}) ${L.why==='up'?'could not be uploaded':L.why==='save'?'was uploaded but not yet saved as a note':'was not saved — the app closed while it ran'}.</span>
-       <button type="button" class="btn sm pri" data-mnlost="keep" data-rid="${esc(L.rid)}" ${MN.lostBusy[L.rid]?'disabled':''}>${MN.lostBusy[L.rid]?'Saving…':'Save it now'}</button><button type="button" class="btn sm" data-mnlost="dl" data-rid="${esc(L.rid)}">${ico('download')}<span>Download</span></button><button type="button" class="btn sm ghost" data-mnlost="drop" data-rid="${esc(L.rid)}">Throw away</button></div>`).join('')}</div>
+</div>
     <div class="al-bar"><label class="al-q">${ico('search')}<input type="search" id="mnQ" placeholder="Search my notes, transcripts and minutes" value="${esc(MN.q||'')}" aria-label="Search my notes"></label>
      <label class="mn-lg">${ico('languages')}<select id="mnLang" aria-label="Language for minutes">${MN_LANG.map(([k,v])=>`<option value="${k}" ${mnLang()===k?'selected':''}>${k==='orig'?'Minutes in the language spoken':'Minutes in '+v}</option>`).join('')}</select></label>
      ${nh||MN.showHidden?`<button type="button" class="btn sm ghost" data-mnshowh aria-pressed="${MN.showHidden}">${MN.showHidden?'Back to my notes':`Hidden (${nh})`}</button>`:''}</div>
