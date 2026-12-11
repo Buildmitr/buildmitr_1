@@ -159,7 +159,7 @@ async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset(
   const d=an?{id:'any:'+an.fid,title:af.name.replace(/\.[a-z0-9]{2,5}$/i,''),files:[af],rv:[]}:D.documents.find(x=>x.id===id);let f=an?af:fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
   const reCp=!f&&fileId&&d?mkCopyL(d).find(x=>x.img.id===fileId):null;if(reCp){if(!/pdf|^image\/(jpe?g|png|webp)/.test(reCp.img.type||fileType(reCp.img.name))){toast('This copy cannot be drawn on');return;}f={id:reCp.img.id,name:reCp.img.name,type:reCp.img.type||fileType(reCp.img.name)};}   // editing a marked-up copy again
   if(!d||!f){toast('Upload a PDF or image print of this drawing to mark it up — DWG files cannot be drawn on in a phone or browser.');return;}
-  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null,base:null,baseImg:null,baseKey:'',quiet:false,reCopy:null,reName:'',any:an,ref:null,refMove:false,noRef:false});
+  if(typeof mkRefDrop==='function')mkRefDrop();Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null,base:null,baseImg:null,baseKey:'',quiet:false,reCopy:null,reName:'',any:an,ref:null,refMove:false,noRef:false,refDrag:null,refBusy:false,refTok:(MK.refTok||0)+1});
   if(reCp){const mine=mkCopyMine(reCp);MK.reCopy=reCp;MK.copyBase=f;MK.copyCur=mine?f:null;MK.autoRv=mine?reCp:null;MK.reName=mine?reCp.img.name:'';}   // own copy (or admin / PM): saved back into the same copy; otherwise a new copy
   if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';
   const back=!ret&&!an&&mkCanBack(d);
@@ -197,7 +197,7 @@ async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset(
 function mkImage(blob){return new Promise((ok,no)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,3000/Math.max(im.width,im.height));MK.imgSmall=k<1;c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c);};im.onerror=()=>no(new Error('not a picture'));im.src=u;});}
 async function mkPage(n){if(!MK.pdf)return;if(MK.img&&mkDirty()&&mkCanAuto()){if(!(await mkAuto()))return;}
   if(MK.img&&!MK.ret&&!mkDirty()){MK.shapes=[];}
-  if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast('Marks on this page are not saved — Save first, or tap again to leave them');return;}const keepRv=MK.copyCur&&MK.autoRv&&MK.autoRv.img&&MK.autoRv.img.id===MK.copyCur.id?MK.autoRv:null;   // one marked-up copy for all pages of this sitting
+  if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast(MK.any?'Marks on this page are not sent — Download or Send first, or tap again to leave them':'Marks on this page are not saved — Save first, or tap again to leave them');return;}const keepRv=MK.copyCur&&MK.autoRv&&MK.autoRv.img&&MK.autoRv.img.id===MK.copyCur.id?MK.autoRv:null;   // one marked-up copy for all pages of this sitting
   mkWrClose();mkCalClose();MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;MK.ms=[];MK.xf=null;MK.rot=0;MK.autoRv=null;MK.saved='[]';mkHB();
   if(keepRv){MK.autoRv=keepRv;MK.copyBase=MK.copyCur;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(MK.copyCur.id)).blob()).arrayBuffer())}).promise;}catch(_){}}
   if(MK.sameCur){const nf=(((D.documents||[]).find(x=>x.id===MK.doc.id)||MK.doc).files||[]).find(f=>f.id===MK.sameCur);if(nf){MK.sameBase=nf;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(nf.id)).blob()).arrayBuffer())}).promise;}catch(_){}}MK.sameCur=null;}mkCalLoad();mkHB();   // marks already written into the file show on every page
@@ -231,7 +231,8 @@ function mkTurn(){if(!MK.img)return;if(MK.wr)mkWrOk();mkCalClose();if(MK.xf)mkXf
   const fx=s=>{mkXf(s,[W/2,H/2],1,Math.PI/2);mkMove(s,H/2-W/2,W/2-H/2);if(s.t==='box'||s.t==='ring'||s.t==='cloud'||s.t==='area'){/* a quarter turn keeps the box square to the page */const c0=mkC(s),hx=Math.abs(s.b[0]-s.a[0])/2,hy=Math.abs(s.b[1]-s.a[1])/2;s.a=[c0[0]-hy,c0[1]-hx];s.b=[c0[0]+hy,c0[1]+hx];s.rot=((s.rot||0)-Math.PI/2)%(2*Math.PI);if(Math.abs(s.rot)<1e-6)delete s.rot;}};
   const mapJ=j=>{const a=JSON.parse(j);a.forEach(fx);return JSON.stringify(a);};
   MK.shapes.forEach(fx);MK.hist=MK.hist.map(mapJ);MK.redo=MK.redo.map(mapJ);if(MK.saved&&MK.saved.startsWith('['))MK.saved=mapJ(MK.saved);
-  MK.rot=((MK.rot||0)+1)%4;const cv=document.getElementById('mkCv');if(cv){cv.width=MK.img.width;cv.height=MK.img.height;}mkFit();mkDraw();}
+  MK.rot=((MK.rot||0)+1)%4;const R=MK.ref;if(R&&R.src){const sc=R.f*R.z,w=R.src.width*sc,h=R.src.height*sc,nx=H-(R.y+h),ny=R.x;R.src=mkRotCanvas(R.src,90);R.tc=null;R.v=Date.now();R.x=nx;R.y=ny;void w;}   // the reference turns with the page and stays lined up
+  const cv=document.getElementById('mkCv');if(cv){cv.width=MK.img.width;cv.height=MK.img.height;}mkFit();mkDraw();}
 async function loadPdfLib(){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',()=>window.PDFLib);}
 function mkRotCanvas(src,deg){deg=((deg%360)+360)%360;if(!deg)return src;const c=document.createElement('canvas'),q=deg===90||deg===270;c.width=q?src.height:src.width;c.height=q?src.width:src.height;const x=c.getContext('2d');
   x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(src,-src.width/2,-src.height/2);return c;}
@@ -325,13 +326,13 @@ async function mkAnyGo(go){const cv=document.getElementById('mkCv');if(!cv||!MK.
   try{bl=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.88));}finally{MK.noRef=false;MK.saving=false;MK.sel=sel;MK.ms=ms;mkDraw();}
   if(!bl){toast('Could not make the marked picture');return;}
   const base=String(MK.file.name||'Photo').replace(/\.[a-z0-9]{2,5}$/i,''),nm=(base+' marked'+(MK.pages>1?' p'+MK.page:'')+'.jpg').replace(/[\\/:*?"<>|]/g,'-');
-  if(go==='anysend'){const a=MK.any;mkGReset();MK.shapes=[];MK.saved='[]';MK.fv=null;MK.any=null;MK.ref=null;if(typeof pmkOpen==='function')pmkOpen(a.fid,{blob:bl,name:nm});return;}
+  if(go==='anysend'){const a=MK.any;const ok=typeof pmkOpen==='function'&&await pmkOpen(a.fid,{blob:bl,name:nm});if(ok){mkGReset();MK.shapes=[];MK.saved='[]';MK.fv=null;mkRefDrop();MK.any=null;}else toast('Could not open the send form — try again');return;}
   const file=new File([bl],nm,{type:'image/jpeg'});
   if(go==='anyshare'&&navigator.canShare&&navigator.share){let ok=false;try{ok=navigator.canShare({files:[file]});}catch(_){}
-    if(ok){try{await navigator.share({files:[file],title:base});MK.saved=JSON.stringify(MK.shapes);}catch(e){if(!e||e.name!=='AbortError')toast('Could not share: '+((e&&e.message)||e));}return;}}
+    if(ok){try{await navigator.share({files:[file],title:base});MK.saved=JSON.stringify(MK.shapes);return;}catch(e){if(e&&e.name==='AbortError')return;}}}   // sharing refused (e.g. Safari after a slow picture): downloaded instead
   const u=URL.createObjectURL(bl),el=document.createElement('a');el.href=u;el.download=nm;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);
   MK.saved=JSON.stringify(MK.shapes);toast(go==='anyshare'?'Sharing is not available on this device — the marked picture was downloaded':'Marked picture downloaded'+(MK.pages>1?' (page '+MK.page+')':''));}
-async function mkSave2(d,cv,go,txt){
+async function mkSave2(d,cv,go,txt){if(MK.any||String(d&&d.id).startsWith('any:'))return false;
   const sel=MK.sel;MK.sel=-1;mkDraw();
   const auto=go==='auto',prev=MK.autoRv,snap=JSON.stringify(MK.shapes);
   MK.noRef=true;mkDraw();let blob;try{blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));}finally{MK.noRef=false;mkDraw();}const n=((d.rv||[]).filter(x=>x.k==='mark'&&(!prev||String(x.at)!==String(prev.at))).length)+1;
@@ -357,8 +358,10 @@ async function mkUndoSave(did,ent,prev){const d=(D.documents||[]).find(x=>x.id==
   if(MK.copyCur&&ent.img&&MK.copyCur.id===ent.img.id)MK.copyCur=prev&&prev.img||null;
   if(MK.doc&&MK.doc.id===did&&MK.autoRv&&String(MK.autoRv.at)===String(ent.at)){MK.doc.rv=rv;MK.autoRv=prev||null;MK.saved=prev?'__prev__':'[]';MK.noAuto=true;}   // not saved again by itself until something new is drawn
   if(!document.querySelector('.mk'))render();}
-function mkLeave(){mkGReset();MK.ref=null;MK.refMove=false;MK.refDrag=null;MK.base=null;MK.baseImg=null;MK.baseKey='';if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
+function mkLeave(){mkGReset();mkRefDrop();MK.any=null;MK.base=null;MK.baseImg=null;MK.baseKey='';if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
 async function mkClose(){if(MK.penBusy||MK.saving){toast('Saving your marks…');return;}
+  if(MK.any){if(mkDirty()&&MK.shapes.length&&!MK.okClose){MK.okClose=true;toast('Marks not sent — tap ✕ again to close without them');setTimeout(()=>MK.okClose=false,4000);return;}MK.okClose=false;MK.shapes=[];mkLeave();return;}   // any photo / PDF: back to the file viewer
+  mkRefDrop();
   if(!MK.ret&&mkDirty()&&mkCanAuto()){if(MK.closing)return;MK.closing=true;try{const ok=await mkAuto();if(ok){MK.shapes=[];mkGReset();closeLayer();MK.fv=null;render();return;}}finally{MK.closing=false;}}
   if(!MK.ret&&!mkDirty()){mkGReset();MK.shapes=[];MK.fv=null;closeLayer();return;}
   if(MK.shapes.length&&!MK.okClose){MK.okClose=true;toast(`Marks not saved — tap ${MK.ret?'←':'✕'} again to ${MK.ret?'go back':'close'} without saving`);setTimeout(()=>MK.okClose=false,4000);return;}

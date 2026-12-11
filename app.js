@@ -4489,7 +4489,7 @@ async function pmkOpen(fid,pre){if(PMK.busy)return;try{OPENF.t=0;}catch(_){}try{
   if(!blob){try{blob=await (await bmBlob(fid)).blob();}catch(e){toast(e.message||'Could not open the photo');return;}}
   let img;try{img=await createImageBitmap(blob,{imageOrientation:'from-image'});}catch(_){try{img=await createImageBitmap(blob);}catch(e){toast('This photo cannot be marked here');return;}}
   const src=pmkSrc(fid),pid=(src&&src.r.project&&src.r.project!=='_co'?src.r.project:'')||(S.proj!=='all'?S.proj:'');
-  Object.assign(PMK,{id:fid,img,sh:[],cur:null,pid,src,tool:'pen'});
+  Object.assign(PMK,{id:fid,img,sh:[],cur:null,pid,src,tool:'pen',pre:pre&&pre.blob||null});
   const ppl=pmkPeople(pid),def=src&&src.r.by&&src.r.by!==ME.id&&ppl.some(p=>p.account===src.r.by)?src.r.by:'';
   const canT=['tasks','dtasks'].some(k=>CANW0&&canEditView(k));
   const ths=(typeof myThreads==='function'?myThreads():[]).filter(t=>!t.archived&&canSendIn(t.g)&&(t.pid===pid||t.pid===CO)).sort((a,b)=>(a.pid===pid?0:1)-(b.pid===pid?0:1));
@@ -4509,7 +4509,7 @@ async function pmkOpen(fid,pre){if(PMK.busy)return;try{OPENF.t=0;}catch(_){}try{
    ${canC?`<label class="pmk-chat">Chat<select name="th">${ths.map(t=>`<option value="${esc(t.key)}">${esc(pnameX(t.pid))} · ${esc(grpLabel(t.g))}</option>`).join('')}</select></label>`:''}
    <div class="code">${pid?esc(pname(pid))+' · ':''}When they finish, they tick it done (with a photo of the corrected work) and you get “please check”.</div>
   </div><div class="pane-f"><button class="btn pri" id="pmkGo">${ico('send')}<span>Send</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;
-  pmkHow();pmkFit();}
+  pmkHow();pmkFit();return true;}
 function pmkHow(){const f=document.getElementById('pmkForm');if(!f||!f.elements.how)return;const h=f.elements.how.value,t=f.querySelector('.pmk-task'),c=f.querySelector('.pmk-chat');if(t)t.hidden=h==='chat';if(c)c.hidden=h==='task';}
 function pmkFit(){const cv=document.getElementById('pmkCv');if(!cv||!PMK.img)return;const st=cv.parentElement,W=Math.max(200,st.clientWidth||600),H=Math.max(200,Math.round(innerHeight*.5));
   const k=Math.min(W/PMK.img.width,H/PMK.img.height),dpr=Math.min(2,devicePixelRatio||1);cv.style.width=Math.round(PMK.img.width*k)+'px';cv.style.height=Math.round(PMK.img.height*k)+'px';
@@ -4539,7 +4539,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(d.pmkt){PMK.tool=d.pmkt;document.querySelectorAll('[data-pmkt]').forEach(x=>{const on=x.dataset.pmkt===PMK.tool;x.classList.toggle('pri',on);x.setAttribute('aria-pressed',on);});const tx=document.getElementById('pmkTx');if(tx){tx.hidden=PMK.tool!=='text';if(!tx.hidden)tx.focus();}return;}
   if(d.pmkc){PMK.col=d.pmkc;document.querySelectorAll('[data-pmkc]').forEach(x=>x.classList.toggle('on',x.dataset.pmkc===PMK.col));return;}
   if(d.pmkundo!==undefined){PMK.sh.pop();pmkDraw();return;}});
-async function pmkExport(){const W=PMK.img.width,H=PMK.img.height,k=Math.min(1,1600/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);
+async function pmkExport(){if(PMK.pre&&!PMK.sh.length)return PMK.pre;   // marked in the full mark-up screen: sent as it is
+  const W=PMK.img.width,H=PMK.img.height,k=Math.min(1,(PMK.pre?3000:1600)/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);
   const g=c.getContext('2d');g.drawImage(PMK.img,0,0,c.width,c.height);pmkPaint(g,k,PMK.sh);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.82));}
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='pmkForm')return;e.preventDefault();if(PMK.busy)return;
   const note=f.elements.note.value.trim(),how=f.elements.how?f.elements.how.value:'',who=f.elements.who?f.elements.who.value:'',due=f.elements.due?f.elements.due.value:'',th=f.elements.th?f.elements.th.value:'';
@@ -5666,7 +5667,7 @@ function mkPlace(T,p){if(T==='text'){mkWrOpen({a:p});return;}mkPush();
 document.addEventListener('pointerdown',e=>{
   if(e.target.id==='mkCv'&&MK.view&&e.pointerType==='pen'&&!MK.penBusy&&!MK.saving&&!MK.closing&&!MK.ret){MK.view=false;MK.quiet=true;MK.tool=['pen','hl','line','arrow','box','ring','cloud'].includes(MK.tool0)?MK.tool0:'pen';const b=document.querySelector('[data-mkpen]');if(b){b.classList.add('on');b.setAttribute('aria-pressed','true');b.innerHTML=`${ico('check')}<span>Done</span>`;b.title='Finished marking — your marks save by themselves (tap Mark up again for all the tools)';}mkTools();}   // the Pencil on the page: writing, straight away
   if(e.target.id==='mkCv'&&MK.tool==='hand'&&e.pointerType!=='touch'){const st=document.getElementById('mkStage');MK.pan={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop};e.preventDefault();return;}
-  if(e.target.id!=='mkCv'||MK.tool==='hand')return;e.preventDefault();const p=mkPt(e);
+  if(e.target.id!=='mkCv'||MK.tool==='hand')return;if(MK.refMove&&MK.ref&&MK.ref.on){e.preventDefault();return;}e.preventDefault();const p=mkPt(e);
   if(MK.wr){mkWrOk();if(MK.tool==='text')return;}
   const T=MK.tool;
   if(T==='text'||T==='tick'||T==='cross'||T==='ask'||T==='stamp'){if(e.pointerType==='touch'){MK.pend={T,p,id:e.pointerId};return;}mkPlace(T,p);return;}
@@ -5705,40 +5706,42 @@ function mkRefPaint(x){const R=MK.ref;if(!R||!R.on||MK.noRef||!R.src)return;cons
 function mkRefFit(R){if(!R||!R.src||!MK.img)return;R.f=Math.min(MK.img.width/R.src.width,MK.img.height/R.src.height);R.z=1;R.x=(MK.img.width-R.src.width*R.f)/2;R.y=(MK.img.height-R.src.height*R.f)/2;}
 async function mkRefPdfPage(R,n){const pg=await R.pdf.getPage(n),v0=pg.getViewport({scale:1}),k=Math.min(4,Math.max(400,Math.min(3000,Math.max(MK.img.width,MK.img.height)))/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
   const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:v}).promise;return c;}
-async function mkRefLoad(o){if(!MK.img){toast('Wait until the drawing has opened');return;}if(MK.refBusy)return;MK.refBusy=true;const tok=MK.doc;toast('Opening the reference…');
+async function mkRefLoad(o){if(!MK.img){toast('Wait until the drawing has opened');return;}if(MK.refBusy){toast('Still opening the reference…');return;}MK.refBusy=true;const tok=MK.refTok=(MK.refTok||0)+1;toast('Opening the reference…');
   try{const blob=o.blob||await (await bmBlob(o.fid)).blob();const name=String(o.name||'Reference'),pdf=/pdf/.test(o.type||blob.type||'')||/\.pdf$/i.test(name);
     const R={name,fid:o.fid||'',on:true,tint:pdf||o.lib?'r':'',a:pdf||o.lib?.8:.5,v:Date.now(),pdf:null,pg:1,pages:1,src:null,x:0,y:0,f:1,z:1};
     if(pdf){await loadPdfJs();R.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;R.pages=R.pdf.numPages;R.src=await mkRefPdfPage(R,1);}
-    else{let bm;try{bm=await createImageBitmap(blob,{imageOrientation:'from-image'});}catch(_){bm=await createImageBitmap(blob);}const k=Math.min(1,3000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);try{bm.close&&bm.close();}catch(_){}R.src=c;}
-    if(MK.doc!==tok||!document.getElementById('mkCv'))return;   // the mark-up screen was closed meanwhile
-    mkRefFit(R);MK.ref=R;MK.refMove=false;mkRefPickClose();mkRefBar();mkDraw();toast('Reference laid over — drag with ✋ Move to line it up');}
-  catch(e){toast('Could not open the reference: '+((e&&e.message)||e));}finally{MK.refBusy=false;}}
-async function mkRefPage(d){const R=MK.ref;if(!R||!R.pdf)return;const n=Math.max(1,Math.min(R.pages,R.pg+d));if(n===R.pg)return;
-  try{const c=await mkRefPdfPage(R,n);if(MK.ref!==R)return;const s=R.f*R.z;R.src=c;R.pg=n;R.v=Date.now();R.f=s/R.z;mkRefBar();mkDraw();}catch(e){toast('Could not show that page');}}
-function mkRefBar(){const b=document.getElementById('mkRefBar'),R=MK.ref,bt=document.querySelector('[data-mkref]');if(bt){bt.classList.toggle('on',!!R);bt.setAttribute('aria-pressed',R?'true':'false');}if(!b)return;
-  if(!R){b.hidden=true;b.innerHTML='';mkRefCursor();return;}b.hidden=false;
+    else{let bm;try{bm=await createImageBitmap(blob,{imageOrientation:'from-image'});}catch(_){bm=await createImageBitmap(blob);}const k=Math.min(1,3000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(bm,0,0,c.width,c.height);try{bm.close&&bm.close();}catch(_){}R.src=c;}
+    if(MK.refTok!==tok||!document.getElementById('mkCv')){try{R.pdf&&R.pdf.destroy();}catch(_){}return;}   // closed or reopened meanwhile
+    mkRefFit(R);mkRefDrop();MK.ref=R;MK.refMove=false;mkRefPickClose();mkRefBar();mkDraw();toast('Reference laid over — drag with ✋ Move to line it up');}
+  catch(e){toast(/decod|Invalid PDF|not a picture|format|password/i.test(String((e&&(e.name+' '+e.message))||e))?'This file cannot be used as a reference — use a photo (JPG, PNG) or a PDF':'Could not open the reference: '+((e&&e.message)||e));}finally{if(MK.refTok===tok)MK.refBusy=false;}}
+function mkRefDrop(){const R=MK.ref;MK.ref=null;MK.refMove=false;MK.refDrag=null;if(!R)return;try{R.pdf&&R.pdf.destroy();}catch(_){}try{if(R.src)R.src.width=0;if(R.tc&&R.tc.c)R.tc.c.width=0;}catch(_){}}   // frees the big canvases and the PDF
+async function mkRefPage(d){const R=MK.ref;if(!R||!R.pdf||R.busy)return;const n=Math.max(1,Math.min(R.pages,R.pg+d));if(n===R.pg)return;R.busy=true;
+  try{const c=await mkRefPdfPage(R,n);if(MK.ref!==R){c.width=0;return;}const w0=R.src.width;R.src.width=0;if(R.tc&&R.tc.c)R.tc.c.width=0;R.tc=null;R.f=R.f*w0/c.width;R.src=c;R.pg=n;R.v=Date.now();mkRefBar();mkDraw();}   // same width on the screen
+  catch(e){toast('Could not show that page');}finally{R.busy=false;}}
+function mkRefBar(){const b=document.getElementById('mkRefBar'),R=MK.ref,bt=document.querySelector('[data-mkref]');if(bt){bt.classList.toggle('on',!!R);bt.setAttribute('aria-pressed',R&&R.on?'true':'false');}if(!b)return;const was=b.hidden;
+  if(!R){b.hidden=true;b.innerHTML='';mkRefCursor();if(!was)mkFitSoon();return;}b.hidden=false;if(was)mkFitSoon();
   b.innerHTML=`<span class="mk-refn" title="${esc(R.name)}">${ico('layers')}<span>${esc(R.name)}</span></span>
-   <button type="button" class="btn sm ${MK.refMove?'pri':'ghost'}" data-mkrefmv aria-pressed="${MK.refMove?'true':'false'}" title="Drag the reference to line it up (fingers or mouse)">${ico('move')}<span>Move</span></button>
+   <button type="button" class="btn sm ${MK.refMove?'pri':'ghost'}" data-mkrefmv aria-pressed="${MK.refMove?'true':'false'}" aria-label="Move the reference" title="Drag the reference to line it up (arrow keys nudge it)">${ico('move')}<span>Move</span></button>
    <label class="mk-refs" title="See-through">${ico('eye')}<span class="code">See-through</span><input type="range" id="mkRefA" min="10" max="95" step="5" value="${Math.round(R.a*100)}" aria-label="How strong the reference shows"></label>
    <label class="mk-refs"><span class="code">Size</span><b id="mkRefZl">${Math.round(R.z*100)}%</b><input type="range" id="mkRefZ" min="-200" max="200" step="1" value="${Math.round(Math.log2(R.z)*100)}" aria-label="Reference size"></label>
    <select id="mkRefT" aria-label="Reference colour"><option value="r" ${R.tint==='r'?'selected':''}>Red lines</option><option value="b" ${R.tint==='b'?'selected':''}>Blue lines</option><option value="" ${!R.tint?'selected':''}>Colours as is</option></select>
    ${R.pages>1?`<span class="mk-refpg"><button type="button" class="btn sm ghost" data-mkrefpg="-1" aria-label="Previous page of the reference">${ico('chevron-left')}</button><span>${R.pg}/${R.pages}</span><button type="button" class="btn sm ghost" data-mkrefpg="1" aria-label="Next page of the reference">${ico('chevron-right')}</button></span>`:''}
    <button type="button" class="btn sm ghost" data-mkreffit title="Fit the reference to the drawing again">Fit</button>
-   <button type="button" class="btn sm ghost" data-mkrefon aria-pressed="${R.on?'false':'true'}">${ico(R.on?'eye-off':'eye')}<span>${R.on?'Hide':'Show'}</span></button>
+   <button type="button" class="btn sm ghost" data-mkrefon aria-label="${R.on?'Hide the reference':'Show the reference'}" title="${R.on?'Hide the reference':'Show the reference'}">${ico(R.on?'eye-off':'eye')}<span>${R.on?'Hide':'Show'}</span></button>
    <button type="button" class="btn sm ghost" data-mkrefpick title="Lay a different reference">Change</button>
-   <button type="button" class="btn sm ghost" data-mkrefx aria-label="Take the reference off">${ico('x')}</button>`;mkRefCursor();}
+   <button type="button" class="btn sm ghost" data-mkrefx aria-label="Take the reference off" title="Take the reference off">${ico('x')}</button>`;mkRefCursor();}
 function mkRefCursor(){const cv=document.getElementById('mkCv');if(!cv)return;if(MK.refMove&&MK.ref&&MK.ref.on)cv.style.cursor='move';else if(typeof mkFit==='function'&&cv.style.cursor==='move')mkFit();}
-function mkRefPid(){if(MK.doc&&MK.doc.project)return MK.doc.project;if(MK.any){const s=pmkSrc(MK.any.fid);if(s&&s.r.project&&s.r.project!=='_co')return s.r.project;}return S.proj&&S.proj!=='all'?S.proj:'';}
+function mkRefPid(){if(MK.doc&&MK.doc.project)return MK.doc.project;if(MK.any){if(MK.any.src===undefined)MK.any.src=pmkSrc(MK.any.fid)||null;const s=MK.any.src;if(s&&s.r.project&&s.r.project!=='_co')return s.r.project;}return S.proj&&S.proj!=='all'?S.proj:'';}
 function mkRefList(){const pid=mkRefPid(),cur=MK.file&&MK.file.id,out=[];
   (D.documents||[]).forEach(d=>{if(d.status==='Superseded'||(pid&&d.project!==pid))return;(d.files||[]).forEach(f=>{const ty=f.type||fileType(f.name);if(f.id===cur||!/pdf|^image\//.test(ty))return;
     out.push({lib:1,fid:f.id,name:f.name||'File',type:ty,l:(d.dkey||d.title||'Drawing')+(d.rev?' '+d.rev:''),p:pid?'':pnameX(d.project),disc:d.disc||d.cat||''});});});
   return out.slice(0,400);}
 function mkRefPick(){const p=document.getElementById('mkRefPick');if(!p)return;MK.refL=mkRefList();
-  p.innerHTML=`<div class="mk-rp-h"><b>Lay a reference over this ${MK.any?'picture':'drawing'}</b><button type="button" class="btn sm ghost" data-mkrefpx aria-label="Close">${ico('x')}</button></div>
+  p.setAttribute('role','dialog');p.setAttribute('aria-label','Choose a reference');p.innerHTML=`<div class="mk-rp-h"><b>Lay a reference over this ${MK.any?'picture':'drawing'}</b><button type="button" class="btn sm ghost" data-mkrefpx aria-label="Close">${ico('x')}</button></div>
    <input id="mkRefQ" type="search" placeholder="Search drawings (name, number, folder)" aria-label="Search drawings" autocomplete="off">
    <div class="mk-rp-l" id="mkRefL"></div>
-   <div class="mk-rp-f"><label class="btn sm">${ico('upload')}<span>From this device</span><input type="file" id="mkRefFile" accept="image/*,application/pdf,.pdf" hidden></label><span class="code">A guide on your screen only — never saved into your marks, nothing is uploaded.</span></div>`;
-  p.hidden=false;mkRefFill('');}
+   <div class="mk-rp-f"><label class="btn sm" tabindex="0" role="button" data-mkreffl>${ico('upload')}<span>From this device</span><input type="file" id="mkRefFile" accept="image/*,application/pdf,.pdf" hidden></label><span class="code">A guide on your screen only — never saved into your marks, nothing is uploaded.</span></div>`;
+  p.hidden=false;mkRefFill('');try{if(matchMedia('(pointer:fine)').matches)document.getElementById('mkRefQ').focus();}catch(_){}}
 function mkRefFill(q){const l=document.getElementById('mkRefL');if(!l)return;q=String(q||'').toLowerCase().trim();
   const it=(MK.refL||[]).map((x,i)=>[x,i]).filter(([x])=>!q||(x.l+' '+x.name+' '+x.p+' '+x.disc).toLowerCase().includes(q)).slice(0,80);
   l.innerHTML=it.length?it.map(([x,i])=>`<button type="button" class="mk-rp-i" data-mkrefsel="${i}">${ico(/pdf/.test(x.type)?'file-text':'image')}<span><b>${esc(x.l)}</b><small>${esc([x.p,x.disc,x.name].filter(Boolean).join(' · '))}</small></span></button>`).join('')
@@ -5748,7 +5751,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(d.mkany){e.preventDefault();const fid=d.mkany,args=OPENF.args||[fid,true,''],pg=fvPage(),isImg=!!args[1];const nm=(BMF.name&&BMF.name[fid])||(isImg&&/^Photo \d+ of \d+$/.test(args[2]||'')?'':args[2])||(isImg?'Photo.jpg':'File.pdf');
     mkOpen(null,fid,null,{fv:args,page:pg,any:{fid,name:nm,type:isImg&&!/\.pdf$/i.test(nm)?'image/*':'application/pdf',send:pmkOk(fid)}});return;}
   if(d.mktool!==undefined){if(MK.refMove){MK.refMove=false;mkRefBar();}return;}   // picking a tool: back to drawing
-  if(d.mkref!==undefined){const p=document.getElementById('mkRefPick');if(p&&!p.hidden){mkRefPickClose();return;}if(MK.ref){const bar=document.getElementById('mkRefBar');if(bar)bar.hidden=!bar.hidden;return;}mkRefPick();return;}
+  if(d.mkref!==undefined){const p=document.getElementById('mkRefPick');if(p&&!p.hidden){mkRefPickClose();return;}if(MK.ref){const bar=document.getElementById('mkRefBar');if(bar){bar.hidden=!bar.hidden;mkFitSoon();}return;}mkRefPick();return;}
   if(d.mkrefpx!==undefined){mkRefPickClose();return;}
   if(d.mkrefpick!==undefined){mkRefPick();return;}
   if(d.mkrefsel!==undefined){const x=(MK.refL||[])[+d.mkrefsel];if(x)mkRefLoad(x);return;}
@@ -5768,10 +5771,18 @@ document.addEventListener('change',e=>{const t=e.target;if(!t)return;
   if(t.id==='mkRefT'&&MK.ref){MK.ref.tint=t.value;if(MK.ref.tint&&MK.ref.a<.6)MK.ref.a=.8;mkRefBar();mkDraw();return;}
   if(t.id==='mkRefFile'){const f=t.files&&t.files[0];t.value='';if(!f)return;if(f.size>60*1048576){toast('That file is too big for a reference (60 MB at most)');return;}mkRefLoad({blob:f,name:f.name,type:f.type});}});
 /* moving the reference: one finger, the Pencil or the mouse drags it while ✋ Move is on (two fingers still zoom) */
-document.addEventListener('pointerdown',e=>{if(e.target.id!=='mkCv'||!MK.refMove||!MK.ref||!MK.ref.on||!e.isPrimary||e.button>0)return;e.stopImmediatePropagation();e.preventDefault();
-  const p=mkPt(e);MK.refDrag={id:e.pointerId,p,x:MK.ref.x,y:MK.ref.y};try{e.target.setPointerCapture(e.pointerId);}catch(_){}},true);
-document.addEventListener('pointermove',e=>{const g=MK.refDrag;if(!g||e.pointerId!==g.id||!MK.ref)return;e.stopImmediatePropagation();const p=mkPt(e);MK.ref.x=g.x+p[0]-g.p[0];MK.ref.y=g.y+p[1]-g.p[1];mkDrawSoon();},true);
-['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{const g=MK.refDrag;if(!g||e.pointerId!==g.id)return;e.stopImmediatePropagation();MK.refDrag=null;mkDraw();},true));
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='mkCv'||!MK.refMove||!MK.ref||!MK.ref.on||e.button>0)return;   // never stopped: the pinch / two-finger code still sees every finger
+  const g=MK.refDrag;if(g&&e.pointerId!==g.id){if(e.pointerType==='touch'&&g.pt==='touch'){MK.ref.x=g.x;MK.ref.y=g.y;MK.refDrag=null;mkDraw();}return;}   // a second finger: it is a pinch, the reference goes back
+  if(!e.isPrimary||(MK.pencil&&e.pointerType==='touch'))return;   // Pencil-only: a resting palm never moves it
+  if(MK.wr)mkWrOk();const p=mkPt(e);MK.refDrag={id:e.pointerId,pt:e.pointerType,p,x:MK.ref.x,y:MK.ref.y};},true);
+document.addEventListener('pointermove',e=>{const g=MK.refDrag;if(!g||e.pointerId!==g.id||!MK.ref)return;const p=mkPt(e);MK.ref.x=g.x+p[0]-g.p[0];MK.ref.y=g.y+p[1]-g.p[1];mkDrawSoon();},true);
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{const g=MK.refDrag;if(!g||e.pointerId!==g.id)return;MK.refDrag=null;if(MK.ref)mkDraw();},true));
+function mkFitSoon(){requestAnimationFrame(()=>{try{mkFit();mkDraw();}catch(_){}});}
+document.addEventListener('keydown',e=>{if(!document.querySelector('.mk'))return;
+  if(e.key==='Escape'){const p=document.getElementById('mkRefPick');if(p&&!p.hidden){e.preventDefault();e.stopImmediatePropagation();mkRefPickClose();const b=document.querySelector('[data-mkref]');b&&b.focus();return;}}
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-mkreffl]')){e.preventDefault();const i=document.getElementById('mkRefFile');i&&i.click();return;}
+  const R=MK.ref;if(!MK.refMove||!R||!R.on||!/^Arrow/.test(e.key)||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;   // arrow keys nudge the reference while Move is on
+  e.preventDefault();e.stopImmediatePropagation();const st=(e.shiftKey?20:2)*mkU();if(e.key==='ArrowLeft')R.x-=st;if(e.key==='ArrowRight')R.x+=st;if(e.key==='ArrowUp')R.y-=st;if(e.key==='ArrowDown')R.y+=st;mkDrawSoon();},true);
 const MKG={pts:new Map(),g:null,ign:new Set(),pen:0,pIgn:new Set()};
 /* → drawings: mkGReset */
 /* → drawings: mkGestStart */
