@@ -4444,7 +4444,7 @@ async function openFile(id,isImg,name,gal){
   if(OPENF.gal)name=`Photo ${gi+1} of ${gn}`;
   const nav=OPENF.gal?`<button type="button" class="fv-nav fv-prev" data-fvgo="-1" aria-label="Previous photo" ${gi===0?'disabled':''}>${ico('chevron-left')}</button><button type="button" class="fv-nav fv-next" data-fvgo="1" aria-label="Next photo" ${gi===gn-1?'disabled':''}>${ico('chevron-right')}</button><span class="fv-count">${gi+1} / ${gn}</span>`:'';
   OPENF.args=[id,isImg,name,gal];const pd=fvPenDoc(id);
-  const shell=(body,extra='')=>`<div class="drawer fv"><div class="pane fv-pane"><div class="pane-h"><h2 style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name||(isImg?'Photo':'File'))}</h2>${extra}${pd?`<button type="button" class="btn ghost fv-pen" data-fvpen="${esc(pd.id)}" aria-pressed="false" title="Mark up this drawing — marks save by themselves">${ico('pencil')}<span class="fv-pen-l">Mark up</span></button>`:''}${isImg&&!pd&&pmkOk(id)?`<button type="button" class="btn ghost fv-pen" data-pmk="${esc(id)}" title="Mark what to correct on this photo and give it to someone">${ico('pencil')}<span class="fv-pen-l">Correction</span></button>`:''}
+  const shell=(body,extra='')=>`<div class="drawer fv"><div class="pane fv-pane"><div class="pane-h"><h2 style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name||(isImg?'Photo':'File'))}</h2>${extra}${pd?`<button type="button" class="btn ghost fv-pen" data-fvpen="${esc(pd.id)}" aria-pressed="false" title="Mark up this drawing — marks save by themselves">${ico('pencil')}<span class="fv-pen-l">Mark up</span></button>`:''}${!pd&&mkAnyOk(id,isImg,name)?`<button type="button" class="btn ghost fv-pen" data-mkany="${esc(id)}" title="Draw and write on this ${isImg?'photo':'file'} — then send it as a correction, share or download it">${ico('pencil')}<span class="fv-pen-l">Mark up</span></button>`:''}
     <button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div><div class="pane-b" id="fvBody" style="padding:8px">${body}</div></div></div>`;
   OPENF.z=1;OPENF.r=0;OPENF.pdf=null;   // every file opens fitted to the screen, upright
   const pdfName=/\.pdf$/i.test(name||BMF.name[id]||'');if(pdfName)loadPdfJs().catch(()=>{});   // the PDF viewer loads while the file downloads
@@ -4485,8 +4485,8 @@ function pmkSrc(fid){const q='"'+fid+'"';for(const c of ['dpr','issues','tasks',
 function pmkOk(fid){if(!A||S.demo||S.viewAs||!S.ready||!CANW0||REL_ROLES.includes(curRole()))return false;if(fvPenDoc(fid))return false;   // drawings have their own mark-up
   return ['tasks','dtasks'].some(k=>canEditView(k))||canView('messages');}
 function pmkPeople(pid){return D.team.filter(t=>t.account&&t.status!=='Removed'&&t.role!=='Client'&&(t.role==='Admin'||!pid||(t.projects||[]).includes('all')||(t.projects||[]).includes(pid)));}
-async function pmkOpen(fid){if(PMK.busy)return;try{OPENF.t=0;}catch(_){}try{PMK.img&&PMK.img.close&&PMK.img.close();}catch(_){}PMK.img=null;PMK.tid='';const L=document.getElementById('layer');let blob;
-  try{blob=await (await bmBlob(fid)).blob();}catch(e){toast(e.message||'Could not open the photo');return;}
+async function pmkOpen(fid,pre){if(PMK.busy)return;try{OPENF.t=0;}catch(_){}try{PMK.img&&PMK.img.close&&PMK.img.close();}catch(_){}PMK.img=null;PMK.tid='';PMK.tdone='';const L=document.getElementById('layer');let blob=pre&&pre.blob;   // pre: already marked in the full mark-up screen
+  if(!blob){try{blob=await (await bmBlob(fid)).blob();}catch(e){toast(e.message||'Could not open the photo');return;}}
   let img;try{img=await createImageBitmap(blob,{imageOrientation:'from-image'});}catch(_){try{img=await createImageBitmap(blob);}catch(e){toast('This photo cannot be marked here');return;}}
   const src=pmkSrc(fid),pid=(src&&src.r.project&&src.r.project!=='_co'?src.r.project:'')||(S.proj!=='all'?S.proj:'');
   Object.assign(PMK,{id:fid,img,sh:[],cur:null,pid,src,tool:'pen'});
@@ -4494,7 +4494,7 @@ async function pmkOpen(fid){if(PMK.busy)return;try{OPENF.t=0;}catch(_){}try{PMK.
   const canT=['tasks','dtasks'].some(k=>CANW0&&canEditView(k));
   const ths=(typeof myThreads==='function'?myThreads():[]).filter(t=>!t.archived&&canSendIn(t.g)&&(t.pid===pid||t.pid===CO)).sort((a,b)=>(a.pid===pid?0:1)-(b.pid===pid?0:1));
   const canC=canView('messages')&&ths.length;
-  L.innerHTML=`<div class="drawer pmk-d"><form class="pane pmk" id="pmkForm"><div class="pane-h"><h2 style="flex:1">Mark the correction</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+  L.innerHTML=`<div class="drawer pmk-d"><form class="pane pmk" id="pmkForm"><div class="pane-h"><h2 style="flex:1">${pre?'Send the correction':'Mark the correction'}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
   <div class="pane-b" style="display:grid;gap:10px">
    <div class="pmk-bar" role="toolbar" aria-label="Marking tools">${[['pen','pencil','Pen'],['arrow','arrow-up-right','Arrow'],['ring','circle','Ring'],['text','type','Text']].map(([k,ic,l])=>`<button type="button" class="btn sm ${k==='pen'?'pri':''}" data-pmkt="${k}" aria-pressed="${k==='pen'}">${ico(ic)}<span>${l}</span></button>`).join('')}
     ${['#e11d48','#facc15','#2563eb','#ffffff'].map(c=>`<button type="button" class="pmk-c ${c===PMK.col?'on':''}" data-pmkc="${c}" style="background:${c}" aria-label="Colour"></button>`).join('')}
@@ -5615,7 +5615,7 @@ function mkCalClose(){MK.calLine=null;MK.calNext=false;const w=document.getEleme
 /* turn the whole drawing a quarter turn (marks turn with it) */
 /* → drawings: mkTurn */
 /* save on the same file: the marks are written into the drawing's own file (a PDF stays sharp); the old file stays in Drive and Undo puts it back */
-function mkSameWhy(){const d=MK.doc;if(!d||!MK.file||MK.ret)return 'no';if(MK.reCopy)return 'You are editing a marked-up copy — the marks are saved into the copy';if(REL_ROLES.includes(curRole()))return 'Your role can only save a marked-up copy';
+function mkSameWhy(){const d=MK.doc;if(!d||!MK.file||MK.ret||MK.any)return 'no';if(MK.reCopy)return 'You are editing a marked-up copy — the marks are saved into the copy';if(REL_ROLES.includes(curRole()))return 'Your role can only save a marked-up copy';
   if(d.status==='Approved'||(d.appr&&(d.appr.s2||d.appr.s3)))return 'This drawing is approved or being approved — mark it as a copy, or upload a new revision';
   if(projShared(d.project)&&d.by!==ME.id&&d.upby!==ME.id)return 'This drawing belongs to the company that shared the project — save a copy';
   if(MK.imgSmall)return 'This picture is very large — saving into it would make it smaller, so a copy is saved';
@@ -5634,9 +5634,9 @@ const mkIsPdf=f=>/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name||'');
 /* → drawings: mkPen */
 function mkHB(){const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;}
 function mkDraw(){if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}mkHB();const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;const x=cv.getContext('2d');
-  const key=MK.img.width+'x'+MK.img.height+'|'+MK.shapes.length+'|'+MK.hist.length+'|'+MK.sel+'|'+(MK.ms||[]).length;
+  const key=MK.img.width+'x'+MK.img.height+'|'+MK.shapes.length+'|'+MK.hist.length+'|'+MK.sel+'|'+(MK.ms||[]).length+'|'+mkRefKey();
   if(MK.draw&&MK.base&&MK.baseKey===key&&MK.baseImg===MK.img){x.drawImage(MK.base,0,0);mkShape(x,MK.draw);return;}   // a stroke in progress: the page and earlier marks come from the copy
-  x.drawImage(MK.img,0,0);MK.shapes.forEach(s=>mkShape(x,s));mkSelDraw(x);
+  x.drawImage(MK.img,0,0);mkRefPaint(x);MK.shapes.forEach(s=>mkShape(x,s));mkSelDraw(x);
   if(MK.draw){try{if(!MK.base||MK.base.width!==cv.width||MK.base.height!==cv.height){MK.base=document.createElement('canvas');MK.base.width=cv.width;MK.base.height=cv.height;}
     const bx=MK.base.getContext('2d');bx.clearRect(0,0,cv.width,cv.height);bx.drawImage(cv,0,0);MK.baseKey=key;MK.baseImg=MK.img;}catch(_){MK.base=null;}mkShape(x,MK.draw);}
   else MK.baseKey='';}
@@ -5689,6 +5689,89 @@ function mkZoomTo(z,cx,cy){const cv=document.getElementById('mkCv'),st=document.
   const r=cv.getBoundingClientRect(),fx=r.width?(cx-r.left)/r.width:.5,fy=r.height?(cy-r.top)/r.height:.5;MK.zoom=z;mkFit();
   const r2=cv.getBoundingClientRect();st.scrollLeft+=(r2.left+fx*r2.width)-cx;st.scrollTop+=(r2.top+fy*r2.height)-cy;}
 /* → drawings: mkQsArm */
+Object.assign(ICONS,{move:ICONS.move||'<path d="M12 2v20"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/>','share-2':ICONS['share-2']||'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>'});
+/* ================= Mark up any photo or PDF, and the see-through reference overlay =================
+   Any photo or PDF that is not a drawing opens in the full mark-up screen; the marked picture is then sent as a correction, shared or downloaded.
+   Reference: another drawing or photo laid see-through over the one being marked (move, size, see-through, red / blue lines).
+   It is only a guide on the screen — never saved into the marks. */
+function mkAnyOk(id,isImg,name){return !!id&&(!!isImg||/\.pdf$/i.test((typeof BMF!=='undefined'&&BMF.name&&BMF.name[id])||name||''));}
+const MK_TINT={r:'#e11d48',b:'#2563eb'};
+const mkRefKey=()=>{const R=MK.ref;return R&&R.src&&R.on&&!MK.noRef?[Math.round(R.x),Math.round(R.y),R.z,R.a,R.tint,R.pg,R.v].join(','):'';};
+function mkRefImg(R){if(!R.tint)return R.src;const k=R.tint+'|'+R.v;if(R.tc&&R.tc.k===k)return R.tc.c;
+  const c=document.createElement('canvas');c.width=R.src.width;c.height=R.src.height;const g=c.getContext('2d');g.drawImage(R.src,0,0);g.globalCompositeOperation='screen';g.fillStyle=MK_TINT[R.tint]||'#e11d48';g.fillRect(0,0,c.width,c.height);   // black lines take the colour, white stays white
+  R.tc={k,c};return c;}
+function mkRefPaint(x){const R=MK.ref;if(!R||!R.on||MK.noRef||!R.src)return;const s=R.f*R.z;x.save();x.globalAlpha=R.a;if(R.tint)x.globalCompositeOperation='multiply';   // multiply: the white paper of the reference does not wash out the drawing
+  x.drawImage(mkRefImg(R),R.x,R.y,R.src.width*s,R.src.height*s);x.restore();}
+function mkRefFit(R){if(!R||!R.src||!MK.img)return;R.f=Math.min(MK.img.width/R.src.width,MK.img.height/R.src.height);R.z=1;R.x=(MK.img.width-R.src.width*R.f)/2;R.y=(MK.img.height-R.src.height*R.f)/2;}
+async function mkRefPdfPage(R,n){const pg=await R.pdf.getPage(n),v0=pg.getViewport({scale:1}),k=Math.min(4,Math.max(400,Math.min(3000,Math.max(MK.img.width,MK.img.height)))/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
+  const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:v}).promise;return c;}
+async function mkRefLoad(o){if(!MK.img){toast('Wait until the drawing has opened');return;}if(MK.refBusy)return;MK.refBusy=true;const tok=MK.doc;toast('Opening the reference…');
+  try{const blob=o.blob||await (await bmBlob(o.fid)).blob();const name=String(o.name||'Reference'),pdf=/pdf/.test(o.type||blob.type||'')||/\.pdf$/i.test(name);
+    const R={name,fid:o.fid||'',on:true,tint:pdf||o.lib?'r':'',a:pdf||o.lib?.8:.5,v:Date.now(),pdf:null,pg:1,pages:1,src:null,x:0,y:0,f:1,z:1};
+    if(pdf){await loadPdfJs();R.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;R.pages=R.pdf.numPages;R.src=await mkRefPdfPage(R,1);}
+    else{let bm;try{bm=await createImageBitmap(blob,{imageOrientation:'from-image'});}catch(_){bm=await createImageBitmap(blob);}const k=Math.min(1,3000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);try{bm.close&&bm.close();}catch(_){}R.src=c;}
+    if(MK.doc!==tok||!document.getElementById('mkCv'))return;   // the mark-up screen was closed meanwhile
+    mkRefFit(R);MK.ref=R;MK.refMove=false;mkRefPickClose();mkRefBar();mkDraw();toast('Reference laid over — drag with ✋ Move to line it up');}
+  catch(e){toast('Could not open the reference: '+((e&&e.message)||e));}finally{MK.refBusy=false;}}
+async function mkRefPage(d){const R=MK.ref;if(!R||!R.pdf)return;const n=Math.max(1,Math.min(R.pages,R.pg+d));if(n===R.pg)return;
+  try{const c=await mkRefPdfPage(R,n);if(MK.ref!==R)return;const s=R.f*R.z;R.src=c;R.pg=n;R.v=Date.now();R.f=s/R.z;mkRefBar();mkDraw();}catch(e){toast('Could not show that page');}}
+function mkRefBar(){const b=document.getElementById('mkRefBar'),R=MK.ref,bt=document.querySelector('[data-mkref]');if(bt){bt.classList.toggle('on',!!R);bt.setAttribute('aria-pressed',R?'true':'false');}if(!b)return;
+  if(!R){b.hidden=true;b.innerHTML='';mkRefCursor();return;}b.hidden=false;
+  b.innerHTML=`<span class="mk-refn" title="${esc(R.name)}">${ico('layers')}<span>${esc(R.name)}</span></span>
+   <button type="button" class="btn sm ${MK.refMove?'pri':'ghost'}" data-mkrefmv aria-pressed="${MK.refMove?'true':'false'}" title="Drag the reference to line it up (fingers or mouse)">${ico('move')}<span>Move</span></button>
+   <label class="mk-refs" title="See-through">${ico('eye')}<span class="code">See-through</span><input type="range" id="mkRefA" min="10" max="95" step="5" value="${Math.round(R.a*100)}" aria-label="How strong the reference shows"></label>
+   <label class="mk-refs"><span class="code">Size</span><b id="mkRefZl">${Math.round(R.z*100)}%</b><input type="range" id="mkRefZ" min="-200" max="200" step="1" value="${Math.round(Math.log2(R.z)*100)}" aria-label="Reference size"></label>
+   <select id="mkRefT" aria-label="Reference colour"><option value="r" ${R.tint==='r'?'selected':''}>Red lines</option><option value="b" ${R.tint==='b'?'selected':''}>Blue lines</option><option value="" ${!R.tint?'selected':''}>Colours as is</option></select>
+   ${R.pages>1?`<span class="mk-refpg"><button type="button" class="btn sm ghost" data-mkrefpg="-1" aria-label="Previous page of the reference">${ico('chevron-left')}</button><span>${R.pg}/${R.pages}</span><button type="button" class="btn sm ghost" data-mkrefpg="1" aria-label="Next page of the reference">${ico('chevron-right')}</button></span>`:''}
+   <button type="button" class="btn sm ghost" data-mkreffit title="Fit the reference to the drawing again">Fit</button>
+   <button type="button" class="btn sm ghost" data-mkrefon aria-pressed="${R.on?'false':'true'}">${ico(R.on?'eye-off':'eye')}<span>${R.on?'Hide':'Show'}</span></button>
+   <button type="button" class="btn sm ghost" data-mkrefpick title="Lay a different reference">Change</button>
+   <button type="button" class="btn sm ghost" data-mkrefx aria-label="Take the reference off">${ico('x')}</button>`;mkRefCursor();}
+function mkRefCursor(){const cv=document.getElementById('mkCv');if(!cv)return;if(MK.refMove&&MK.ref&&MK.ref.on)cv.style.cursor='move';else if(typeof mkFit==='function'&&cv.style.cursor==='move')mkFit();}
+function mkRefPid(){if(MK.doc&&MK.doc.project)return MK.doc.project;if(MK.any){const s=pmkSrc(MK.any.fid);if(s&&s.r.project&&s.r.project!=='_co')return s.r.project;}return S.proj&&S.proj!=='all'?S.proj:'';}
+function mkRefList(){const pid=mkRefPid(),cur=MK.file&&MK.file.id,out=[];
+  (D.documents||[]).forEach(d=>{if(d.status==='Superseded'||(pid&&d.project!==pid))return;(d.files||[]).forEach(f=>{const ty=f.type||fileType(f.name);if(f.id===cur||!/pdf|^image\//.test(ty))return;
+    out.push({lib:1,fid:f.id,name:f.name||'File',type:ty,l:(d.dkey||d.title||'Drawing')+(d.rev?' '+d.rev:''),p:pid?'':pnameX(d.project),disc:d.disc||d.cat||''});});});
+  return out.slice(0,400);}
+function mkRefPick(){const p=document.getElementById('mkRefPick');if(!p)return;MK.refL=mkRefList();
+  p.innerHTML=`<div class="mk-rp-h"><b>Lay a reference over this ${MK.any?'picture':'drawing'}</b><button type="button" class="btn sm ghost" data-mkrefpx aria-label="Close">${ico('x')}</button></div>
+   <input id="mkRefQ" type="search" placeholder="Search drawings (name, number, folder)" aria-label="Search drawings" autocomplete="off">
+   <div class="mk-rp-l" id="mkRefL"></div>
+   <div class="mk-rp-f"><label class="btn sm">${ico('upload')}<span>From this device</span><input type="file" id="mkRefFile" accept="image/*,application/pdf,.pdf" hidden></label><span class="code">A guide on your screen only — never saved into your marks, nothing is uploaded.</span></div>`;
+  p.hidden=false;mkRefFill('');}
+function mkRefFill(q){const l=document.getElementById('mkRefL');if(!l)return;q=String(q||'').toLowerCase().trim();
+  const it=(MK.refL||[]).map((x,i)=>[x,i]).filter(([x])=>!q||(x.l+' '+x.name+' '+x.p+' '+x.disc).toLowerCase().includes(q)).slice(0,80);
+  l.innerHTML=it.length?it.map(([x,i])=>`<button type="button" class="mk-rp-i" data-mkrefsel="${i}">${ico(/pdf/.test(x.type)?'file-text':'image')}<span><b>${esc(x.l)}</b><small>${esc([x.p,x.disc,x.name].filter(Boolean).join(' · '))}</small></span></button>`).join('')
+    :`<p class="code" style="padding:10px">${(MK.refL||[]).length?'No drawing matches':'No other drawings in this project yet'} — use “From this device”.</p>`;}
+function mkRefPickClose(){const p=document.getElementById('mkRefPick');if(p){p.hidden=true;p.innerHTML='';}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mkany],[data-mkref],[data-mkrefmv],[data-mkreffit],[data-mkrefon],[data-mkrefpick],[data-mkrefx],[data-mkrefpx],[data-mkrefsel],[data-mkrefpg],[data-mktool]');if(!b)return;const d=b.dataset;
+  if(d.mkany){e.preventDefault();const fid=d.mkany,args=OPENF.args||[fid,true,''],pg=fvPage(),isImg=!!args[1];const nm=(BMF.name&&BMF.name[fid])||(isImg&&/^Photo \d+ of \d+$/.test(args[2]||'')?'':args[2])||(isImg?'Photo.jpg':'File.pdf');
+    mkOpen(null,fid,null,{fv:args,page:pg,any:{fid,name:nm,type:isImg&&!/\.pdf$/i.test(nm)?'image/*':'application/pdf',send:pmkOk(fid)}});return;}
+  if(d.mktool!==undefined){if(MK.refMove){MK.refMove=false;mkRefBar();}return;}   // picking a tool: back to drawing
+  if(d.mkref!==undefined){const p=document.getElementById('mkRefPick');if(p&&!p.hidden){mkRefPickClose();return;}if(MK.ref){const bar=document.getElementById('mkRefBar');if(bar)bar.hidden=!bar.hidden;return;}mkRefPick();return;}
+  if(d.mkrefpx!==undefined){mkRefPickClose();return;}
+  if(d.mkrefpick!==undefined){mkRefPick();return;}
+  if(d.mkrefsel!==undefined){const x=(MK.refL||[])[+d.mkrefsel];if(x)mkRefLoad(x);return;}
+  const R=MK.ref;if(!R)return;
+  if(d.mkrefmv!==undefined){MK.refMove=!MK.refMove;if(MK.refMove&&!R.on)R.on=true;mkRefBar();mkDraw();if(MK.refMove)toast('Drag on the drawing to move the reference — tap a tool to draw again');return;}
+  if(d.mkreffit!==undefined){const z=R.z;mkRefFit(R);void z;mkRefBar();mkDraw();return;}
+  if(d.mkrefon!==undefined){R.on=!R.on;if(!R.on)MK.refMove=false;mkRefBar();mkDraw();return;}
+  if(d.mkrefpg){mkRefPage(+d.mkrefpg);return;}
+  if(d.mkrefx!==undefined){MK.ref=null;MK.refMove=false;mkRefBar();mkDraw();return;}});
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;
+  if(t.id==='mkRefQ'){mkRefFill(t.value);return;}
+  const R=MK.ref;if(!R)return;
+  if(t.id==='mkRefA'){R.a=Math.max(.1,Math.min(.95,(+t.value||50)/100));mkDrawSoon();return;}
+  if(t.id==='mkRefZ'){const z=Math.pow(2,(+t.value||0)/100),s0=R.f*R.z,s1=R.f*z,cx=R.x+R.src.width*s0/2,cy=R.y+R.src.height*s0/2;R.z=z;R.x=cx-R.src.width*s1/2;R.y=cy-R.src.height*s1/2;   // grows from its middle
+    const l=document.getElementById('mkRefZl');if(l)l.textContent=Math.round(z*100)+'%';mkDrawSoon();}});
+document.addEventListener('change',e=>{const t=e.target;if(!t)return;
+  if(t.id==='mkRefT'&&MK.ref){MK.ref.tint=t.value;if(MK.ref.tint&&MK.ref.a<.6)MK.ref.a=.8;mkRefBar();mkDraw();return;}
+  if(t.id==='mkRefFile'){const f=t.files&&t.files[0];t.value='';if(!f)return;if(f.size>60*1048576){toast('That file is too big for a reference (60 MB at most)');return;}mkRefLoad({blob:f,name:f.name,type:f.type});}});
+/* moving the reference: one finger, the Pencil or the mouse drags it while ✋ Move is on (two fingers still zoom) */
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='mkCv'||!MK.refMove||!MK.ref||!MK.ref.on||!e.isPrimary||e.button>0)return;e.stopImmediatePropagation();e.preventDefault();
+  const p=mkPt(e);MK.refDrag={id:e.pointerId,p,x:MK.ref.x,y:MK.ref.y};try{e.target.setPointerCapture(e.pointerId);}catch(_){}},true);
+document.addEventListener('pointermove',e=>{const g=MK.refDrag;if(!g||e.pointerId!==g.id||!MK.ref)return;e.stopImmediatePropagation();const p=mkPt(e);MK.ref.x=g.x+p[0]-g.p[0];MK.ref.y=g.y+p[1]-g.p[1];mkDrawSoon();},true);
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{const g=MK.refDrag;if(!g||e.pointerId!==g.id)return;e.stopImmediatePropagation();MK.refDrag=null;mkDraw();},true));
 const MKG={pts:new Map(),g:null,ign:new Set(),pen:0,pIgn:new Set()};
 /* → drawings: mkGReset */
 /* → drawings: mkGestStart */
@@ -5775,7 +5858,7 @@ function mkTools(){const s=MK.shapes[MK.sel];try{mkSideSync();}catch(_){}
     if(!h){const t=MK_TOOLS.find(x=>x[0]===T);h=`<span class="code">${esc(t?t[2]:'')}</span>`;}op.innerHTML=h;}   // the row keeps its height, so the drawing never jumps
   const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;mkFit();}
 const mkDirty=()=>!!MK.doc&&!MK.ret&&JSON.stringify(MK.shapes)!==MK.saved;
-const mkCanAuto=()=>!!(A&&!S.demo&&MK.doc&&MK.img&&!MK.ret&&!MK.noAuto);
+const mkCanAuto=()=>!!(A&&!S.demo&&MK.doc&&MK.img&&!MK.ret&&!MK.noAuto&&!MK.any);
 /* marks save by themselves (pencil off, page change, close): one marked-up copy per drawing page per sitting — a later save replaces this sitting's earlier copy */
 /* → drawings: mkAuto */
 /* → drawings: mkUnsave */

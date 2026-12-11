@@ -154,17 +154,19 @@ function sbaAdd(k,fl){const st=sbaState(k);let n=0;
 function sbaKeep(k){const st=sbaState(k),b=document.getElementById('sba_'+k),f=b&&b.closest('form');if(!f)return;const E=f.elements;
   st.form={t:E.t?E.t.value:'',who:E.who?E.who.value:undefined,due:E.due?E.due.value:undefined,doc:E.doc?E.doc.checked:undefined,wa:E.wa?E.wa.checked:undefined};}
 function sbaReopen(ret){const [w,a,b]=String(ret||'').split('|');if(w==='ap')apDialog(a,'back',0,{keep:true});else if(w==='tr')trOpen(a,b,'back',{keep:true});else if(w==='sd')trSendForm(a,{keep:true});}
-async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset();o=o||{};try{OPENF.t=0;}catch(_){}const d=D.documents.find(x=>x.id===id);let f=fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
+async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset();o=o||{};try{OPENF.t=0;}catch(_){}const an=o.any&&o.any.fid?o.any:null;   // any photo or PDF (not a drawing): marked here, then sent, shared or downloaded — nothing is saved into its record
+  const af=an?{id:an.fid,name:String(an.name||'Photo'),type:an.type||fileType(an.name||'')||'image/jpeg'}:null;
+  const d=an?{id:'any:'+an.fid,title:af.name.replace(/\.[a-z0-9]{2,5}$/i,''),files:[af],rv:[]}:D.documents.find(x=>x.id===id);let f=an?af:fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
   const reCp=!f&&fileId&&d?mkCopyL(d).find(x=>x.img.id===fileId):null;if(reCp){if(!/pdf|^image\/(jpe?g|png|webp)/.test(reCp.img.type||fileType(reCp.img.name))){toast('This copy cannot be drawn on');return;}f={id:reCp.img.id,name:reCp.img.name,type:reCp.img.type||fileType(reCp.img.name)};}   // editing a marked-up copy again
   if(!d||!f){toast('Upload a PDF or image print of this drawing to mark it up — DWG files cannot be drawn on in a phone or browser.');return;}
-  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null,base:null,baseImg:null,baseKey:'',quiet:false,reCopy:null,reName:''});
+  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null,base:null,baseImg:null,baseKey:'',quiet:false,reCopy:null,reName:'',any:an,ref:null,refMove:false,noRef:false});
   if(reCp){const mine=mkCopyMine(reCp);MK.reCopy=reCp;MK.copyBase=f;MK.copyCur=mine?f:null;MK.autoRv=mine?reCp:null;MK.reName=mine?reCp.img.name:'';}   // own copy (or admin / PM): saved back into the same copy; otherwise a new copy
   if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';
-  const back=!ret&&mkCanBack(d);
+  const back=!ret&&!an&&mkCanBack(d);
   document.getElementById('layer').innerHTML=`<div class="mk" role="dialog" aria-label="Mark up drawing">
-   <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="${ret?'Back to the form':'Close'}">${ico(ret?'chevron-left':'x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>${ret?'':`<button type="button" class="btn sm mk-pen on" data-mkpen aria-pressed="true" title="Finished marking — your marks save by themselves">${ico('check')}<span>Done</span></button>`}
+   <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="${ret?'Back to the form':'Close'}">${ico(ret?'chevron-left':'x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>${ret||an?'':`<button type="button" class="btn sm mk-pen on" data-mkpen aria-pressed="true" title="Finished marking — your marks save by themselves">${ico('check')}<span>Done</span></button>`}
     <span class="mk-pg" hidden><button type="button" class="btn sm ghost" data-mkpg="-1" aria-label="Previous page">${ico('chevron-left')}</button><span id="mkPg">1/1</span><button type="button" class="btn sm ghost" data-mkpg="1" aria-label="Next page">${ico('chevron-right')}</button></span>
-    <button type="button" class="btn sm ghost" data-mkz="-1" aria-label="Zoom out">${ico('zoom-out')}</button><button type="button" class="btn sm ghost mk-zl" data-mkz="0" aria-label="Fit the drawing" title="Fit (pinch in quickly)">100%</button><button type="button" class="btn sm ghost" data-mkz="1" aria-label="Zoom in">${ico('zoom-in')}</button><button type="button" class="btn sm ghost" data-mkturn aria-label="Turn the drawing a quarter turn" title="Turn the drawing 90°">${ico('rotate-cw')}</button></div>
+    <button type="button" class="btn sm ghost" data-mkz="-1" aria-label="Zoom out">${ico('zoom-out')}</button><button type="button" class="btn sm ghost mk-zl" data-mkz="0" aria-label="Fit the drawing" title="Fit (pinch in quickly)">100%</button><button type="button" class="btn sm ghost" data-mkz="1" aria-label="Zoom in">${ico('zoom-in')}</button><button type="button" class="btn sm ghost mk-refb" data-mkref aria-label="Reference overlay" title="Lay another drawing or photo see-through over this one">${ico('layers')}</button><button type="button" class="btn sm ghost" data-mkturn aria-label="Turn the drawing a quarter turn" title="Turn the drawing 90°">${ico('rotate-cw')}</button></div>
    <div class="mk-mid"><div class="mk-side" aria-label="Brush">
      <span class="mk-sl-l">Size</span><input type="range" class="mk-vsl" id="mkSzR" min="1" max="12" step="0.5" value="${MK.size}" aria-label="Line thickness" orient="vertical">
      <span class="mk-sl-l">Opacity</span><input type="range" class="mk-vsl" id="mkOpR" min="10" max="100" step="5" value="${Math.round(MK.opa*100)}" aria-label="Opacity" orient="vertical">
@@ -176,6 +178,7 @@ async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset(
      <button type="button" class="btn sm ghost" data-mkwr="x">Cancel</button><button type="button" class="btn sm pri" data-mkwr="ok">${ico('check')}<span>Place</span></button></div></div>
    <div class="mk-cal" id="mkCal" hidden><span class="code">Real length of this line:</span><input id="mkCalT" placeholder="e.g. 12'-6&quot; or 3810 mm" aria-label="Real length of the line" maxlength="20" autocomplete="off">
     <button type="button" class="btn sm ghost" data-mkcal="x">Cancel</button><button type="button" class="btn sm pri" data-mkcal="ok">${ico('check')}<span>Set scale</span></button></div>
+   <div class="mk-refbar" id="mkRefBar" hidden></div><div class="mk-refpick" id="mkRefPick" hidden></div>
    <div class="mk-opt" id="mkOpt"></div>
    <div class="mk-tools mk-row1">${MK_TOOLS.map(([k,i,l])=>`<button type="button" class="btn sm mk-tool" data-mktool="${k}" aria-label="${esc(l)}" title="${esc(l)}">${ico(i)}</button>`).join('')}</div>
    <div class="mk-tools mk-row2">${MK_COLORS.map(c=>`<button type="button" class="mk-col" data-mkcol="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}<span id="mkRecent">${MK.recent.filter(c=>!MK_COLORS.includes(c)).map(c=>`<button type="button" class="mk-col" data-mkcol="${esc(c)}" style="background:${esc(c)}" aria-label="Colour ${esc(c)}"></button>`).join('')}</span><label class="mk-col mk-colpick" title="Any colour" aria-label="Pick any colour"><input type="color" id="mkColPick" value="${MK.color}"></label>
@@ -183,9 +186,9 @@ async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset(
     <span class="mk-sep"></span><button type="button" class="btn sm" data-mkundo aria-label="Undo" title="Undo (Ctrl+Z)">${ico('undo-2')}</button><button type="button" class="btn sm" data-mkredo aria-label="Redo" title="Redo (Ctrl+Y)">${ico('redo-2')}</button>
     <button type="button" class="btn sm" data-mkedit aria-label="Edit text" title="Edit the selected text" hidden>${ico('type')}</button><button type="button" class="btn sm" data-mkdup aria-label="Copy the selected marks" title="Copy (duplicate) the selected marks" hidden>${ico('copy-plus')}</button><button type="button" class="btn sm warn" data-mkdel aria-label="Delete the selected mark" title="Delete the selected mark" hidden>${ico('trash-2')}</button>
     <button type="button" class="btn sm ghost" data-mkclear>Clear</button></div>
-   <form class="mk-foot" id="mkForm">${ret?'':`<label class="mk-svm" title="Where your marks are saved"><span class="code">Save as</span><select id="mkSaveMode" aria-label="Save the marks as"><option value="copy">Copy</option><option value="same">Same file</option></select></label>`}<textarea name="t" rows="1" maxlength="1500" placeholder="${back?'Comment / what needs to change (optional)':'Comment (optional)'}" aria-label="Comment"></textarea>
+   ${an?`<form class="mk-foot" id="mkForm"><input type="hidden" name="t" value=""><span class="code mk-anyh">Not saved by itself — send, share or download it</span>${an.send?`<button class="btn pri" name="go" value="anysend" title="Give it as a task or post it in the chat">${ico('send')}<span>Send</span></button>`:''}<button class="btn" name="go" value="anyshare" aria-label="Share" title="Share the marked picture">${ico('share-2')}<span>Share</span></button><button class="btn" name="go" value="anydl" aria-label="Download" title="Download the marked picture">${ico('download')}<span>Download</span></button></form>`:`<form class="mk-foot" id="mkForm">${ret?'':`<label class="mk-svm" title="Where your marks are saved"><span class="code">Save as</span><select id="mkSaveMode" aria-label="Save the marks as"><option value="copy">Copy</option><option value="same">Same file</option></select></label>`}<textarea name="t" rows="1" maxlength="1500" placeholder="${back?'Comment / what needs to change (optional)':'Comment (optional)'}" aria-label="Comment"></textarea>
     ${ret?`<button class="btn pri" name="go" value="att">${ico('paperclip')}<span>Attach & go back</span></button>`
-      :`<button class="btn ${back?'':'pri'}" name="go" value="save" aria-label="Save" title="Save">${ico('save')}<span>Save</span></button><button class="btn" name="go" value="share" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>${back?`<button class="btn warn" name="go" value="back" aria-label="Save and send back" title="Save & send back">${ico('corner-up-left')}<span>Save & send back</span></button>`:''}`}</form></div>`;
+      :`<button class="btn ${back?'':'pri'}" name="go" value="save" aria-label="Save" title="Save">${ico('save')}<span>Save</span></button><button class="btn" name="go" value="share" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>${back?`<button class="btn warn" name="go" value="back" aria-label="Save and send back" title="Save & send back">${ico('corner-up-left')}<span>Save & send back</span></button>`:''}`}</form>`}</div>`;
   mkTools();
   try{const r=await bmBlob(f.id);const blob=await r.blob();
     if(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name)){await loadPdfJs();MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;MK.pages=MK.pdf.numPages;await mkPage(Math.max(1,Math.min(MK.pages,o.page||1)));}
@@ -301,6 +304,7 @@ async function mkUnsave(){const d=MK.doc;
   const rv=(d.rv||[]).filter(x=>String(x.at)!==String(old.at));const ok=await write(()=>db.doc('documents/'+d.id).update({rv,rvDel:[String(old.at)]}),null);
   if(ok){const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec)rec.rv=rv;d.rv=rv;MK.autoRv=null;MK.saved='[]';}return ok;}
 async function mkSave(go,txt){const d=MK.doc,cv=document.getElementById('mkCv');if(!d||!cv||!MK.img||MK.saving)return;if(MK.wr)mkWrOk();
+  if(MK.any)return mkAnyGo(go);
   if(go==='save'&&!txt&&(MK.autoRv||MK.sameCur)&&!mkDirty()){mkGReset();MK.shapes=[];toast('Marked-up drawing saved');mkLeave();return;}   // already saved by itself
   if(go==='share'&&!txt&&MK.saveMode==='same'&&mkSameOk()&&!MK.autoRv&&(MK.shapes.length||MK.sameCur)){if(!A){toast('Saving needs Contributor access.');return;}MK.saving=true;MK.sel=-1;MK.ms=[];mkDraw();let ok=true;   // share the drawing with the marks written in, no extra copy
     try{if(mkDirty())ok=await mkSaveSame(d,false);}catch(e){ok=false;toast('Could not save: '+(e.message||e));}finally{MK.saving=false;}if(!ok)return;
@@ -314,10 +318,23 @@ async function mkSave(go,txt){const d=MK.doc,cv=document.getElementById('mkCv');
   if(!MK.shapes.length&&!txt){toast('Draw or write something on the drawing first');return;}
   if(!A){toast('Saving needs Contributor access.');return;}
   MK.saving=true;document.querySelectorAll('#mkForm button').forEach(b=>b.disabled=true);try{return await mkSave2(d,cv,go,txt);}finally{MK.saving=false;}}
+/* any photo or PDF that is not a drawing: the marked picture (this page) is sent as a correction, shared or downloaded — the file and its record stay as they are */
+async function mkAnyGo(go){const cv=document.getElementById('mkCv');if(!cv||!MK.img||MK.saving||!MK.any)return;if(MK.wr)mkWrOk();
+  if(go!=='anysend'&&!MK.shapes.length){toast('Draw or write something first');return;}
+  MK.saving=true;const sel=MK.sel,ms=MK.ms;MK.sel=-1;MK.ms=[];MK.noRef=true;mkDraw();let bl=null;
+  try{bl=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.88));}finally{MK.noRef=false;MK.saving=false;MK.sel=sel;MK.ms=ms;mkDraw();}
+  if(!bl){toast('Could not make the marked picture');return;}
+  const base=String(MK.file.name||'Photo').replace(/\.[a-z0-9]{2,5}$/i,''),nm=(base+' marked'+(MK.pages>1?' p'+MK.page:'')+'.jpg').replace(/[\\/:*?"<>|]/g,'-');
+  if(go==='anysend'){const a=MK.any;mkGReset();MK.shapes=[];MK.saved='[]';MK.fv=null;MK.any=null;MK.ref=null;if(typeof pmkOpen==='function')pmkOpen(a.fid,{blob:bl,name:nm});return;}
+  const file=new File([bl],nm,{type:'image/jpeg'});
+  if(go==='anyshare'&&navigator.canShare&&navigator.share){let ok=false;try{ok=navigator.canShare({files:[file]});}catch(_){}
+    if(ok){try{await navigator.share({files:[file],title:base});MK.saved=JSON.stringify(MK.shapes);}catch(e){if(!e||e.name!=='AbortError')toast('Could not share: '+((e&&e.message)||e));}return;}}
+  const u=URL.createObjectURL(bl),el=document.createElement('a');el.href=u;el.download=nm;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);
+  MK.saved=JSON.stringify(MK.shapes);toast(go==='anyshare'?'Sharing is not available on this device — the marked picture was downloaded':'Marked picture downloaded'+(MK.pages>1?' (page '+MK.page+')':''));}
 async function mkSave2(d,cv,go,txt){
   const sel=MK.sel;MK.sel=-1;mkDraw();
   const auto=go==='auto',prev=MK.autoRv,snap=JSON.stringify(MK.shapes);
-  const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));const n=((d.rv||[]).filter(x=>x.k==='mark'&&(!prev||String(x.at)!==String(prev.at))).length)+1;
+  MK.noRef=true;mkDraw();let blob;try{blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));}finally{MK.noRef=false;mkDraw();}const n=((d.rv||[]).filter(x=>x.k==='mark'&&(!prev||String(x.at)!==String(prev.at))).length)+1;
   const name=MK.reName&&prev&&/\.jpe?g$/i.test(MK.reName)?MK.reName:mkCopyName(d,'jpg',prev);void n;
   const btns=document.querySelectorAll('#mkForm button');btns.forEach(b=>b.disabled=true);toast(auto?'Saving your marks…':'Saving the marked-up drawing…');
   try{const r=await A.upload(new File([blob],name,{type:'image/jpeg'}),{type:'image/jpeg'});const img={id:r.id,name,type:'image/jpeg'};
@@ -340,7 +357,7 @@ async function mkUndoSave(did,ent,prev){const d=(D.documents||[]).find(x=>x.id==
   if(MK.copyCur&&ent.img&&MK.copyCur.id===ent.img.id)MK.copyCur=prev&&prev.img||null;
   if(MK.doc&&MK.doc.id===did&&MK.autoRv&&String(MK.autoRv.at)===String(ent.at)){MK.doc.rv=rv;MK.autoRv=prev||null;MK.saved=prev?'__prev__':'[]';MK.noAuto=true;}   // not saved again by itself until something new is drawn
   if(!document.querySelector('.mk'))render();}
-function mkLeave(){mkGReset();MK.base=null;MK.baseImg=null;MK.baseKey='';if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
+function mkLeave(){mkGReset();MK.ref=null;MK.refMove=false;MK.refDrag=null;MK.base=null;MK.baseImg=null;MK.baseKey='';if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
 async function mkClose(){if(MK.penBusy||MK.saving){toast('Saving your marks…');return;}
   if(!MK.ret&&mkDirty()&&mkCanAuto()){if(MK.closing)return;MK.closing=true;try{const ok=await mkAuto();if(ok){MK.shapes=[];mkGReset();closeLayer();MK.fv=null;render();return;}}finally{MK.closing=false;}}
   if(!MK.ret&&!mkDirty()){mkGReset();MK.shapes=[];MK.fv=null;closeLayer();return;}
