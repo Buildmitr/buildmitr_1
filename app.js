@@ -5666,7 +5666,7 @@ function mkPlace(T,p){if(T==='text'){mkWrOpen({a:p});return;}mkPush();
   MK.shapes.push(T==='stamp'?{t:'stamp',c:MK_STAMPS[MK.stamp]||'#16a34a',s:MK.stamp,by:String(nm(ME.id)||'').slice(0,40),dt:fd(today()),a:p}:{t:T,c:MK.color,w:MK.size,a:p});mkDraw();}
 document.addEventListener('pointerdown',e=>{
   if(e.target.id==='mkCv'&&MK.view&&e.pointerType==='pen'&&!MK.penBusy&&!MK.saving&&!MK.closing&&!MK.ret){MK.view=false;MK.quiet=true;MK.tool=['pen','hl','line','arrow','box','ring','cloud'].includes(MK.tool0)?MK.tool0:'pen';const b=document.querySelector('[data-mkpen]');if(b){b.classList.add('on');b.setAttribute('aria-pressed','true');b.innerHTML=`${ico('check')}<span>Done</span>`;b.title='Finished marking — your marks save by themselves (tap Mark up again for all the tools)';}mkTools();}   // the Pencil on the page: writing, straight away
-  if(e.target.id==='mkCv'&&MK.tool==='hand'&&e.pointerType!=='touch'){const st=document.getElementById('mkStage');MK.pan={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop};e.preventDefault();return;}
+  if(e.target.id==='mkCv'&&MK.tool==='hand'&&e.pointerType!=='touch'&&!(MK.refMove&&MK.ref&&MK.ref.on)){const st=document.getElementById('mkStage');MK.pan={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop};e.preventDefault();return;}
   if(e.target.id!=='mkCv'||MK.tool==='hand')return;if(MK.refMove&&MK.ref&&MK.ref.on){e.preventDefault();return;}e.preventDefault();const p=mkPt(e);
   if(MK.wr){mkWrOk();if(MK.tool==='text')return;}
   const T=MK.tool;
@@ -5716,7 +5716,7 @@ async function mkRefLoad(o){if(!MK.img){toast('Wait until the drawing has opened
   catch(e){toast(/decod|Invalid PDF|not a picture|format|password/i.test(String((e&&(e.name+' '+e.message))||e))?'This file cannot be used as a reference — use a photo (JPG, PNG) or a PDF':'Could not open the reference: '+((e&&e.message)||e));}finally{if(MK.refTok===tok)MK.refBusy=false;}}
 function mkRefDrop(){const R=MK.ref;MK.ref=null;MK.refMove=false;MK.refDrag=null;if(!R)return;try{R.pdf&&R.pdf.destroy();}catch(_){}try{if(R.src)R.src.width=0;if(R.tc&&R.tc.c)R.tc.c.width=0;}catch(_){}}   // frees the big canvases and the PDF
 async function mkRefPage(d){const R=MK.ref;if(!R||!R.pdf||R.busy)return;const n=Math.max(1,Math.min(R.pages,R.pg+d));if(n===R.pg)return;R.busy=true;
-  try{const c=await mkRefPdfPage(R,n);if(MK.ref!==R){c.width=0;return;}const w0=R.src.width;R.src.width=0;if(R.tc&&R.tc.c)R.tc.c.width=0;R.tc=null;R.f=R.f*w0/c.width;R.src=c;R.pg=n;R.v=Date.now();mkRefBar();mkDraw();}   // same width on the screen
+  try{let c=await mkRefPdfPage(R,n);if(MK.ref!==R){c.width=0;return;}if(R.rot){const c0=c;c=mkRotCanvas(c0,R.rot*90);c0.width=0;}const w0=R.src.width;R.src.width=0;if(R.tc&&R.tc.c)R.tc.c.width=0;R.tc=null;R.f=R.f*w0/c.width;R.src=c;R.pg=n;R.v=Date.now();mkRefBar();mkDraw();}   // same width on the screen
   catch(e){toast('Could not show that page');}finally{R.busy=false;}}
 function mkRefBar(){const b=document.getElementById('mkRefBar'),R=MK.ref,bt=document.querySelector('[data-mkref]');if(bt){bt.classList.toggle('on',!!R);bt.setAttribute('aria-pressed',R&&R.on?'true':'false');}if(!b)return;const was=b.hidden;
   if(!R){b.hidden=true;b.innerHTML='';mkRefCursor();if(!was)mkFitSoon();return;}b.hidden=false;if(was)mkFitSoon();
@@ -5775,9 +5775,9 @@ document.addEventListener('pointerdown',e=>{if(e.target.id!=='mkCv'||!MK.refMove
   const g=MK.refDrag;if(g&&e.pointerId!==g.id){if(e.pointerType==='touch'&&g.pt==='touch'){MK.ref.x=g.x;MK.ref.y=g.y;MK.refDrag=null;mkDraw();}return;}   // a second finger: it is a pinch, the reference goes back
   if(!e.isPrimary||(MK.pencil&&e.pointerType==='touch'))return;   // Pencil-only: a resting palm never moves it
   if(MK.wr)mkWrOk();const p=mkPt(e);MK.refDrag={id:e.pointerId,pt:e.pointerType,p,x:MK.ref.x,y:MK.ref.y};},true);
-document.addEventListener('pointermove',e=>{const g=MK.refDrag;if(!g||e.pointerId!==g.id||!MK.ref)return;const p=mkPt(e);MK.ref.x=g.x+p[0]-g.p[0];MK.ref.y=g.y+p[1]-g.p[1];mkDrawSoon();},true);
+document.addEventListener('pointermove',e=>{const g=MK.refDrag;if(!g||e.pointerId!==g.id||!MK.ref)return;if(e.pointerType==='mouse'&&!e.buttons){MK.refDrag=null;mkDraw();return;}const p=mkPt(e);MK.ref.x=g.x+p[0]-g.p[0];MK.ref.y=g.y+p[1]-g.p[1];mkDrawSoon();},true);
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{const g=MK.refDrag;if(!g||e.pointerId!==g.id)return;MK.refDrag=null;if(MK.ref)mkDraw();},true));
-function mkFitSoon(){requestAnimationFrame(()=>{try{mkFit();mkDraw();}catch(_){}});}
+function mkFitSoon(){requestAnimationFrame(()=>{try{mkFit();mkRefCursor();mkDraw();}catch(_){}});}
 document.addEventListener('keydown',e=>{if(!document.querySelector('.mk'))return;
   if(e.key==='Escape'){const p=document.getElementById('mkRefPick');if(p&&!p.hidden){e.preventDefault();e.stopImmediatePropagation();mkRefPickClose();const b=document.querySelector('[data-mkref]');b&&b.focus();return;}}
   if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-mkreffl]')){e.preventDefault();const i=document.getElementById('mkRefFile');i&&i.click();return;}
@@ -5794,7 +5794,7 @@ document.addEventListener('pointerdown',e=>{const st=document.getElementById('mk
   MKG.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(MKG.pts.size===2){e.stopImmediatePropagation();e.preventDefault();MKG.pts.forEach((_,id)=>MKG.ign.add(id));mkGestStart();return;}
   if(MKG.pts.size>2){e.stopImmediatePropagation();MKG.ign.add(e.pointerId);if(MKG.g)MKG.g.n=Math.max(MKG.g.n,MKG.pts.size);return;}
-  if(MK.pencil||MK.tool==='hand'||MK.quiet){e.stopImmediatePropagation();e.preventDefault();MKG.ign.add(e.pointerId);MKG.g={one:1,x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop,t0:Date.now(),moved:false};}   // one finger moves the drawing
+  if(MK.pencil||((MK.tool==='hand'||MK.quiet)&&!(MK.refMove&&MK.ref&&MK.ref.on))){e.stopImmediatePropagation();e.preventDefault();MKG.ign.add(e.pointerId);MKG.g={one:1,x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop,t0:Date.now(),moved:false};}   // one finger moves the drawing
 },true);
 document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&MKG.pIgn.has(e.pointerId)){e.stopImmediatePropagation();e.preventDefault();return;}if(e.pointerType!=='touch'||!MKG.pts.has(e.pointerId))return;MKG.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(!MKG.ign.has(e.pointerId))return;e.stopImmediatePropagation();e.preventDefault();const g=MKG.g,st=document.getElementById('mkStage');if(!g||!st)return;

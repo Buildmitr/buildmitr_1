@@ -198,13 +198,14 @@ function mkImage(blob){return new Promise((ok,no)=>{const u=URL.createObjectURL(
 async function mkPage(n){if(!MK.pdf)return;if(MK.img&&mkDirty()&&mkCanAuto()){if(!(await mkAuto()))return;}
   if(MK.img&&!MK.ret&&!mkDirty()){MK.shapes=[];}
   if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast(MK.any?'Marks on this page are not sent — Download or Send first, or tap again to leave them':'Marks on this page are not saved — Save first, or tap again to leave them');return;}const keepRv=MK.copyCur&&MK.autoRv&&MK.autoRv.img&&MK.autoRv.img.id===MK.copyCur.id?MK.autoRv:null;   // one marked-up copy for all pages of this sitting
-  mkWrClose();mkCalClose();MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;MK.ms=[];MK.xf=null;MK.rot=0;MK.autoRv=null;MK.saved='[]';mkHB();
+  mkWrClose();mkCalClose();if(MK.ref&&MK.ref.rot&&MK.ref.src){const R=MK.ref,o=R.src;R.src=mkRotCanvas(o,(4-R.rot)*90);R.rot=0;R.tc=null;R.v=Date.now();if(R.src!==o)o.width=0;R.refit=1;}   // the new page opens upright: so does the reference
+  MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;MK.ms=[];MK.xf=null;MK.rot=0;MK.autoRv=null;MK.saved='[]';mkHB();
   if(keepRv){MK.autoRv=keepRv;MK.copyBase=MK.copyCur;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(MK.copyCur.id)).blob()).arrayBuffer())}).promise;}catch(_){}}
   if(MK.sameCur){const nf=(((D.documents||[]).find(x=>x.id===MK.doc.id)||MK.doc).files||[]).find(f=>f.id===MK.sameCur);if(nf){MK.sameBase=nf;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(nf.id)).blob()).arrayBuffer())}).promise;}catch(_){}}MK.sameCur=null;}mkCalLoad();mkHB();   // marks already written into the file show on every page
   const pg=await MK.pdf.getPage(MK.page),v0=pg.getViewport({scale:1}),k=Math.min(4,2600/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
   const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
   await pg.render({canvasContext:x,viewport:v}).promise;MK.img=c;mkReady();}
-function mkReady(){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;MK.okLeave=false;cv.width=MK.img.width;cv.height=MK.img.height;cv.hidden=false;
+function mkReady(){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;if(MK.ref&&MK.ref.refit){delete MK.ref.refit;mkRefFit(MK.ref);}MK.okLeave=false;cv.width=MK.img.width;cv.height=MK.img.height;cv.hidden=false;
   const l=document.querySelector('#mkStage .mk-load');if(l)l.remove();const pg=document.querySelector('.mk-pg');if(pg){pg.hidden=MK.pages<2;document.getElementById('mkPg').textContent=MK.page+'/'+MK.pages;}
   mkFit();mkDraw();}
 function mkMove(s,dx,dy){const m=q=>[q[0]+dx,q[1]+dy,...q.slice(2)];if(s.p)s.p=s.p.map(m);if(s.a)s.a=m(s.a);if(s.b)s.b=m(s.b);}
@@ -231,7 +232,7 @@ function mkTurn(){if(!MK.img)return;if(MK.wr)mkWrOk();mkCalClose();if(MK.xf)mkXf
   const fx=s=>{mkXf(s,[W/2,H/2],1,Math.PI/2);mkMove(s,H/2-W/2,W/2-H/2);if(s.t==='box'||s.t==='ring'||s.t==='cloud'||s.t==='area'){/* a quarter turn keeps the box square to the page */const c0=mkC(s),hx=Math.abs(s.b[0]-s.a[0])/2,hy=Math.abs(s.b[1]-s.a[1])/2;s.a=[c0[0]-hy,c0[1]-hx];s.b=[c0[0]+hy,c0[1]+hx];s.rot=((s.rot||0)-Math.PI/2)%(2*Math.PI);if(Math.abs(s.rot)<1e-6)delete s.rot;}};
   const mapJ=j=>{const a=JSON.parse(j);a.forEach(fx);return JSON.stringify(a);};
   MK.shapes.forEach(fx);MK.hist=MK.hist.map(mapJ);MK.redo=MK.redo.map(mapJ);if(MK.saved&&MK.saved.startsWith('['))MK.saved=mapJ(MK.saved);
-  MK.rot=((MK.rot||0)+1)%4;const R=MK.ref;if(R&&R.src){const sc=R.f*R.z,w=R.src.width*sc,h=R.src.height*sc,nx=H-(R.y+h),ny=R.x;R.src=mkRotCanvas(R.src,90);R.tc=null;R.v=Date.now();R.x=nx;R.y=ny;void w;}   // the reference turns with the page and stays lined up
+  MK.rot=((MK.rot||0)+1)%4;const R=MK.ref;if(R&&R.src){const sc=R.f*R.z,w=R.src.width*sc,h=R.src.height*sc,nx=H-(R.y+h),ny=R.x;const o1=R.src,o2=R.tc&&R.tc.c;R.src=mkRotCanvas(R.src,90);R.tc=null;R.rot=((R.rot||0)+1)%4;R.v=Date.now();R.x=nx;R.y=ny;void w;o1.width=0;if(o2)o2.width=0;}   // the reference turns with the page and stays lined up
   const cv=document.getElementById('mkCv');if(cv){cv.width=MK.img.width;cv.height=MK.img.height;}mkFit();mkDraw();}
 async function loadPdfLib(){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',()=>window.PDFLib);}
 function mkRotCanvas(src,deg){deg=((deg%360)+360)%360;if(!deg)return src;const c=document.createElement('canvas'),q=deg===90||deg===270;c.width=q?src.height:src.width;c.height=q?src.width:src.height;const x=c.getContext('2d');
@@ -326,7 +327,7 @@ async function mkAnyGo(go){const cv=document.getElementById('mkCv');if(!cv||!MK.
   try{bl=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.88));}finally{MK.noRef=false;MK.saving=false;MK.sel=sel;MK.ms=ms;mkDraw();}
   if(!bl){toast('Could not make the marked picture');return;}
   const base=String(MK.file.name||'Photo').replace(/\.[a-z0-9]{2,5}$/i,''),nm=(base+' marked'+(MK.pages>1?' p'+MK.page:'')+'.jpg').replace(/[\\/:*?"<>|]/g,'-');
-  if(go==='anysend'){const a=MK.any;const ok=typeof pmkOpen==='function'&&await pmkOpen(a.fid,{blob:bl,name:nm});if(ok){mkGReset();MK.shapes=[];MK.saved='[]';MK.fv=null;mkRefDrop();MK.any=null;}else toast('Could not open the send form — try again');return;}
+  if(go==='anysend'){if(MK.anySend)return;MK.anySend=true;const a=MK.any;let ok=false;try{ok=typeof pmkOpen==='function'&&await pmkOpen(a.fid,{blob:bl,name:nm});}finally{MK.anySend=false;}if(ok){mkGReset();MK.shapes=[];MK.saved='[]';MK.fv=null;mkRefDrop();MK.any=null;}else toast('Could not open the send form — try again');return;}
   const file=new File([bl],nm,{type:'image/jpeg'});
   if(go==='anyshare'&&navigator.canShare&&navigator.share){let ok=false;try{ok=navigator.canShare({files:[file]});}catch(_){}
     if(ok){try{await navigator.share({files:[file],title:base});MK.saved=JSON.stringify(MK.shapes);return;}catch(e){if(e&&e.name==='AbortError')return;}}}   // sharing refused (e.g. Safari after a slow picture): downloaded instead
@@ -361,11 +362,10 @@ async function mkUndoSave(did,ent,prev){const d=(D.documents||[]).find(x=>x.id==
 function mkLeave(){mkGReset();mkRefDrop();MK.any=null;MK.base=null;MK.baseImg=null;MK.baseKey='';if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
 async function mkClose(){if(MK.penBusy||MK.saving){toast('Saving your marks…');return;}
   if(MK.any){if(mkDirty()&&MK.shapes.length&&!MK.okClose){MK.okClose=true;toast('Marks not sent — tap ✕ again to close without them');setTimeout(()=>MK.okClose=false,4000);return;}MK.okClose=false;MK.shapes=[];mkLeave();return;}   // any photo / PDF: back to the file viewer
-  mkRefDrop();
-  if(!MK.ret&&mkDirty()&&mkCanAuto()){if(MK.closing)return;MK.closing=true;try{const ok=await mkAuto();if(ok){MK.shapes=[];mkGReset();closeLayer();MK.fv=null;render();return;}}finally{MK.closing=false;}}
-  if(!MK.ret&&!mkDirty()){mkGReset();MK.shapes=[];MK.fv=null;closeLayer();return;}
+  if(!MK.ret&&mkDirty()&&mkCanAuto()){if(MK.closing)return;MK.closing=true;try{const ok=await mkAuto();if(ok){MK.shapes=[];mkGReset();mkRefDrop();closeLayer();MK.fv=null;render();return;}}finally{MK.closing=false;}}
+  if(!MK.ret&&!mkDirty()){mkGReset();MK.shapes=[];MK.fv=null;mkRefDrop();closeLayer();return;}
   if(MK.shapes.length&&!MK.okClose){MK.okClose=true;toast(`Marks not saved — tap ${MK.ret?'←':'✕'} again to ${MK.ret?'go back':'close'} without saving`);setTimeout(()=>MK.okClose=false,4000);return;}
-  mkGReset();MK.okClose=false;MK.shapes=[];const ret=MK.ret;MK.ret=null;if(ret)sbaReopen(ret.ret);else closeLayer();}
+  mkGReset();mkRefDrop();MK.okClose=false;MK.shapes=[];const ret=MK.ret;MK.ret=null;if(ret)sbaReopen(ret.ret);else closeLayer();}
 function finForm(src,id,date,pick){
   const t=src==='cal'?(D.cal||[]).find(x=>x.id===id):(D[src]||[]).find(x=>x.id===id);if(!t)return;
   const pid=t.project||pick||'';   // work with no project: the person picks the project here (never the one that happens to be selected)
