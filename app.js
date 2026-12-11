@@ -5735,6 +5735,18 @@ function mkSidePaint(){if(MK.noRef)return;const P=document.getElementById('mkSid
   g.fillStyle='#fff';g.fillRect(0,0,MK.img.width,MK.img.height);g.save();g.beginPath();g.rect(0,0,MK.img.width,MK.img.height);g.clip();g.drawImage(R.src,R.x,R.y,R.src.width*sc2,R.src.height*sc2);g.restore();
   g.setTransform(1,0,0,1,0,0);const t=R.lab||'Earlier';g.font=`700 ${13*dpr}px system-ui,sans-serif`;g.textBaseline='top';const w=g.measureText(t).width;g.fillStyle='rgba(17,24,39,.85)';g.fillRect(6*dpr,6*dpr,w+12*dpr,20*dpr);g.fillStyle='#fff';g.fillText(t,12*dpr,10*dpr);}
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='mkStage'&&mkSideOn())requestAnimationFrame(mkSidePaint);},true);
+/* the side picture follows the drawing: a drag or pinch on it moves / zooms the drawing (and so both) */
+const MKSP={pts:new Map(),d0:0,z0:1};
+document.addEventListener('pointerdown',e=>{const P=e.target.closest&&e.target.closest('#mkSideP');if(!P)return;e.preventDefault();try{P.setPointerCapture(e.pointerId);}catch(_){}MKSP.pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(MKSP.pts.size===2){const [a,b]=[...MKSP.pts.values()];MKSP.d0=Math.hypot(a[0]-b[0],a[1]-b[1])||1;MKSP.z0=MK.zoom||1;}},true);
+document.addEventListener('pointermove',e=>{if(!MKSP.pts.has(e.pointerId))return;const st=document.getElementById('mkStage'),P=document.getElementById('mkSideP');if(!st||!P)return;e.preventDefault();
+  const was=MKSP.pts.get(e.pointerId);MKSP.pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(MKSP.pts.size===1){st.scrollLeft-=e.clientX-was[0];st.scrollTop-=e.clientY-was[1];return;}
+  const [a,b]=[...MKSP.pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),pr=P.getBoundingClientRect(),sr=st.getBoundingClientRect(),cx=(a[0]+b[0])/2-pr.left+sr.left,cy=(a[1]+b[1])/2-pr.top+sr.top;
+  mkZoomTo(MKSP.z0*d/MKSP.d0,cx,cy);mkSidePaint();},true);
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(MKSP.pts.delete(e.pointerId)&&MKSP.pts.size<2)MKSP.d0=0;},true));
+document.addEventListener('wheel',e=>{const P=e.target.closest&&e.target.closest('#mkSideP');if(!P)return;const st=document.getElementById('mkStage');if(!st)return;e.preventDefault();
+  if(e.ctrlKey){const pr=P.getBoundingClientRect(),sr=st.getBoundingClientRect();mkZoomTo((MK.zoom||1)*(e.deltaY<0?1.1:1/1.1),e.clientX-pr.left+sr.left,e.clientY-pr.top+sr.top);mkSidePaint();}else{st.scrollLeft+=e.deltaX;st.scrollTop+=e.deltaY;}},{passive:false,capture:true});
 window.addEventListener('resize',()=>{if(mkSideOn())mkFitSoon();});
 function mkRefFit(R){if(!R||!R.src||!MK.img)return;R.f=Math.min(MK.img.width/R.src.width,MK.img.height/R.src.height);R.z=1;R.x=(MK.img.width-R.src.width*R.f)/2;R.y=(MK.img.height-R.src.height*R.f)/2;}
 async function mkRefPdfPage(R,n){const pg=await R.pdf.getPage(n),v0=pg.getViewport({scale:1}),k=Math.min(4,Math.max(400,Math.min(3000,Math.max(MK.img.width,MK.img.height)))/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
@@ -5834,7 +5846,8 @@ function mkHwIdx(){let idx=((MK.ms&&MK.ms.length)?MK.ms:(MK.sel>=0?[MK.sel]:[]))
   let last=0;for(let i=MK.shapes.length-1;i>=0&&idx.length<60;i--){const s=MK.shapes[i];if(s.t!=='pen'||(s.o!=null&&s.o<1))break;   // the latest writing: pen strokes made one after another (a marker or another mark ends it)
     if(s.at&&last&&last-s.at>8000)break;if(!s.at&&idx.length)break;idx.unshift(i);last=s.at||last;}
   return {idx,sel:false};}
-async function mkHwGo(){if(MK.hwBusy||!MK.img)return;if(MK.wr)mkWrOk();const H0=mkHwIdx(),idx=H0.idx;if(!idx.length){toast('Write with the pen first, then tap ✨ To text');return;}
+async function mkHwGo(){if(MK.hwBusy||!MK.img)return;if(MK.wr&&MK.wr.hw)return;   // its text is waiting to be checked
+  if(MK.wr)mkWrOk();const H0=mkHwIdx(),idx=H0.idx;if(!idx.length){toast('Write with the pen first, then tap ✨ To text');return;}
   const ink=idx.map(i=>MK.shapes[i]),tok=MK.refTok,img0=MK.img,rot0=MK.rot,pg0=MK.page;
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,wm=1;idx.forEach(i=>{const s=MK.shapes[i];wm=Math.max(wm,s.w||2);(s.p||[]).forEach(q=>{x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1]);});});
   if(!(x1>x0||y1>y0)){toast('Write a little more, then tap ✨ To text');return;}
@@ -5847,11 +5860,12 @@ async function mkHwGo(){if(MK.hwBusy||!MK.img)return;if(MK.wr)mkWrOk();const H0=
     else{const b64=c.toDataURL('image/jpeg',.9).split(',')[1];const j=await gasApi('inkText',{b64,mime:'image/jpeg'});text=String(j&&j.text||'').trim();}}
   catch(e){toast(/Unknown request/i.test(String(e&&e.message||''))?'Handwriting to text needs the server update':'Could not read the writing: '+((e&&e.message)||e));return;}
   finally{MK.hwBusy=false;c.width=c.height=0;mkHwSt('');if(MK.refTok===tok)mkTools();}
+  if(!document.getElementById('mkCv'))return;   // the mark-up screen was closed meanwhile
   if(MK.refTok!==tok||MK.img!==img0||MK.rot!==rot0||MK.page!==pg0||ink.some(s=>MK.shapes.indexOf(s)<0)){toast('The drawing changed while reading — tap ✨ To text again');return;}   // never touch marks that are not the ones read
   if(!text){toast('Could not read the writing — write a little larger and try again');return;}
   const lines=Math.max(1,text.split('\n').length),lh=(h-2*pad)/lines,fsKeys=Object.keys(MK_FS);let best=fsKeys[1]||fsKeys[0];fsKeys.forEach(kk=>{if(Math.abs(MK_FS[kk]*u-lh*.7)<Math.abs(MK_FS[best]*u-lh*.7))best=kk;});
   MK.hwFs0=MK.fs;MK.fs=best;const col=ink[0].c||MK.color;mkWrOpen({a:[x0+pad,y0+pad],c:col,hw:{ink}});const t=document.getElementById('mkWrT');if(t){t.value=text;t.style.color=col;}
-  toast('Check the text, then tap OK — it replaces the handwriting');}
+  toast('Check the text, then tap Place — it replaces the handwriting');}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-mkhw]')){e.preventDefault();mkHwGo();}});
 const MKG={pts:new Map(),g:null,ign:new Set(),pen:0,pIgn:new Set()};
 /* → drawings: mkGReset */
@@ -5934,7 +5948,7 @@ function mkTools(){const s=MK.shapes[MK.sel];try{mkSideSync();}catch(_){}
   const op=document.getElementById('mkOpt');if(op){const T=MK.tool;let h='';
     if(T==='stamp')h=Object.keys(MK_STAMPS).map(k=>`<button type="button" class="btn sm mk-stp ${MK.stamp===k?'on':''}" data-mkstamp="${esc(k)}" style="--c:${MK_STAMPS[k]}">${esc(k)}</button>`).join('');
     else if(T==='meas'||T==='area')h=`<span class="code">${MK.cal?`Scale set (${MK.cal.u==='ft'?'feet & inches':'mm'})`:'Scale not set — draw a line along a dimension you know'}</span><button type="button" class="btn sm" data-mkcalset>${ico('ruler')}<span>${MK.cal?'Set scale again':'Set scale'}</span></button>`;
-    else if(T==='pen')h=Object.keys(MK_PENS).map(k=>`<button type="button" class="btn sm mk-pset ${MK.preset===k?'pri':''}" data-mkpreset="${esc(k)}" aria-pressed="${MK.preset===k}"><i style="background:${esc(MK_PENS[k].c)};height:${MK_PENS[k].w+1}px;opacity:${MK_PENS[k].o}"></i><span>${esc(MK_PENS[k].l)}</span></button>`).join('')+`<button type="button" class="btn sm mk-hw" data-mkhw ${MK.hwBusy?'disabled':''} aria-label="Turn handwriting into text" title="Turn your latest handwriting into typed text (English, Telugu, Hindi)"><span aria-hidden="true">✨</span><span>${MK.hwBusy?'Reading…':'To text'}</span></button>`;
+    else if(T==='pen')h=`<button type="button" class="btn sm mk-hw" data-mkhw ${MK.hwBusy?'disabled':''} aria-label="Turn handwriting into text" title="Turn your latest handwriting into typed text (English, Telugu, Hindi)"><span aria-hidden="true">✨</span><span>${MK.hwBusy?'Reading…':'To text'}</span></button>`+Object.keys(MK_PENS).map(k=>`<button type="button" class="btn sm mk-pset ${MK.preset===k?'pri':''}" data-mkpreset="${esc(k)}" aria-pressed="${MK.preset===k}"><i style="background:${esc(MK_PENS[k].c)};height:${MK_PENS[k].w+1}px;opacity:${MK_PENS[k].o}"></i><span>${esc(MK_PENS[k].l)}</span></button>`).join('');
     else if(T==='sel'&&idx.length)h=`${idx.some(i=>MK.shapes[i]&&MK.shapes[i].t==='pen')?`<button type="button" class="btn sm mk-hw" data-mkhw ${MK.hwBusy?'disabled':''} aria-label="Turn the selected handwriting into text" title="Turn the selected handwriting into typed text"><span aria-hidden="true">✨</span><span>${MK.hwBusy?'Reading…':'To text'}</span></button>`:''}<span class="code">${idx.length>1?idx.length+' selected · ':''}◻ size · ○ turn</span><button type="button" class="btn sm" data-mkrot90>${ico('rotate-cw')}<span>90°</span></button>`;
     if(!h){const t=MK_TOOLS.find(x=>x[0]===T);h=`<span class="code">${esc(t?t[2]:'')}</span>`;}op.innerHTML=h;}   // the row keeps its height, so the drawing never jumps
   const u=document.querySelector('[data-mkundo]'),r=document.querySelector('[data-mkredo]');if(u)u.disabled=!MK.hist.length;if(r)r.disabled=!MK.redo.length;mkFit();}
