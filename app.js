@@ -463,7 +463,7 @@ async function saveFile(filename,blob){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
 }
 
-function setDemo(on){
+function setDemo(on){try{if(typeof mnReset==='function')mnReset();}catch(_){}
   S.demo=on;S.proj='all';S.view='dashboard';
   if(on){const X=demoData();COLS.forEach(c=>D[c]=X[c]||[]);}else COLS.forEach(c=>D[c]=REAL[c]||[]);
   render();scrollTo(0,0);toast(on?'Demo loaded — sample data only, nothing is saved':'Back to your real data');
@@ -2666,7 +2666,7 @@ const cloudCfg=()=>{const c=window.BM_CONFIG||{};return c.googleScriptUrl&&/^htt
 const JOIN_ROLES=['Site engineer','Supervisor','Architect','Structural engineer','Client','Project manager','Accountant','Storekeeper','Sub-contractor','Marketing'];
 const LG={mode:'pw',   // sign-in page opens on password; “Get a login code” and “I have an invite code” are just below
   hasPw:true,pwAsked:false,email:'',name:'',phone:'',role:'',busy:false,err:'',sentAt:0,orgs:[],toAdmin:true,owner:false,wait:null};
-const GAS_TO={dlRev:150000,load:180000,put:150000,merge:150000,del:150000,putMany:180000,ops:180000,mergeMany:180000,delMany:180000,since:90000};   // saves and syncs that get no answer in this time count as a network problem (sent again) instead of waiting for ever; file transfers have their own limit
+const GAS_TO={myNotes:90000,inkText:60000,dlRev:150000,load:180000,put:150000,merge:150000,del:150000,putMany:180000,ops:180000,mergeMany:180000,delMany:180000,since:90000};   // saves and syncs that get no answer in this time count as a network problem (sent again) instead of waiting for ever; file transfers have their own limit
 async function gasApi(action,args){
   const lim=action==='upload'||action==='upChunk'?(GAS_TO[action]||Math.min(action==='upChunk'?420000:1e9,180000+Math.round(String((args&&args.b64)||'').length/10))):GAS_TO[action];   // a piece: the server stops after 6 minutes anyway   // an upload: 3 min + about 100 kbit/s for the file
   let r,j;const ac=lim&&typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>{try{ac.abort();}catch(_){}},lim):0;
@@ -8051,6 +8051,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .mr-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .mr-box.rec{border-style:solid;border-color:var(--red-ink);background:var(--red)}.mr-dot{width:12px;height:12px;border-radius:6px;background:var(--red-ink);display:inline-block;animation:mrb 1s infinite}
 @keyframes mrb{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.mr-dot{animation:none}}
+#mnChip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom));z-index:70;display:flex;gap:8px;align-items:center;background:var(--panel);color:var(--ink);border:2px solid var(--red-ink);border-radius:24px;padding:6px 8px 6px 14px;box-shadow:0 6px 20px rgba(0,0,0,.2)}.mn-chipb{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px}
 #mrChip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:70;display:flex;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--red-ink);border-radius:24px;padding:6px 8px 6px 14px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .mr-tr{white-space:pre-wrap;max-height:260px;overflow:auto;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px}
 .snap-big{display:grid;grid-template-columns:1fr 1fr;gap:10px}.snap-big .btn{justify-content:center;min-height:56px;font-size:16px}
@@ -8143,7 +8144,7 @@ function momForm(id,pid0){const m=id?D.meetings.find(x=>x.id===id):null;if(id&&!
 /* → meetings: pnAdd */
 /* → meetings: pnPatch */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mmtab],[data-momnew],[data-momopen],[data-momedit],[data-momaddact],[data-pnpin],[data-pnarch]');if(!b)return;const d=b.dataset;
-  if(d.mmtab){MM.tab=d.mmtab;MM.q='';render();return;}
+  if(d.mmtab){MM.tab=d.mmtab;MM.q='';if(d.mmtab==='mine'&&typeof MN!=='undefined'&&MN.list)mnLoad(true);render();return;}
   if(b.hasAttribute('data-momnew')){if(!D.projects.some(p=>projOK(p.id))){toast('Add a project first');return;}momForm('');return;}
   if(d.momopen){momOpen(d.momopen);return;}if(d.momedit){momForm(d.momedit);return;}
   if(b.hasAttribute('data-momaddact')){const box=document.getElementById('momActs');if(box){const r=box.querySelector('.mom-act:not(.mom-done)');if(!r)return;const c=r.cloneNode(true);c.querySelectorAll('input').forEach(i=>i.value='');c.querySelectorAll('select').forEach(s=>s.selectedIndex=0);box.appendChild(c);}return;}
