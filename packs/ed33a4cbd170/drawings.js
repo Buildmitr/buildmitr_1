@@ -1,4 +1,4 @@
-/* bm-build:739b017ee20d */
+/* bm-build:ed33a4cbd170 */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
@@ -91,7 +91,7 @@ function vDrawLib(){
       ${relCan()&&items.some(x=>x.has&&x.cur&&!x.cur.rel&&apStage(x.cur)>=3&&x.cur.status!=='Superseded')?`<button type="button" class="btn sm pri" data-dlrelall>${ico('send')}<span>Release all approved</span></button>`:''}${n?`<button type="button" class="btn sm" data-dlshareall>${ico('share-2')}<span>Share all ${esc(DL.grp||(TT&&TT.l)||DL.disc)}</span></button>`:''}</div>
     <div class="dl-list">${rows}</div>
     ${canUp?`<form id="dlAdd" class="srow"><input name="t" placeholder="${DL.disc==='3D views'?'Add another 3D view, e.g. Balcony 3D':DL.disc==='Interiors'?'Add another interior drawing, e.g. Bar unit details':`Add another ${esc((TT&&TT.l)||DL.disc)} drawing${DL.disc==='Architecture'||DL.disc==='Structure'?', e.g. Lift shaft details':''}`}" style="flex:1;min-width:200px"><button class="btn sm">${ico('plus')}<span>Add to list</span></button></form>`:''}
-    <div class="code" style="padding:0 16px 14px">${DL.disc==='3D views'?'Renders (JPG, PNG, PDF), walkthrough videos (MP4) and 3D model files (SketchUp, Revit, GLB, OBJ, ZIP) — up to 10 MB each. For a bigger walkthrough video, put it on Drive or YouTube and add the link with ✎.':'Any file — DWG, PDF, images, videos, 3D models, Excel, Word, ZIP… up to 10 MB each. Upload again any time for the next revision.'} A new upload becomes the next revision (R0, R1…), the older one is kept as Superseded.<br>
+    <div class="code" style="padding:0 16px 14px">${DL.disc==='3D views'?'Renders (JPG, PNG, PDF), walkthrough videos (MP4) and 3D model files (SketchUp, Revit, GLB, OBJ, ZIP) — up to 200 MB each. For a bigger walkthrough video, put it on Drive or YouTube and add the link with ✎.':'Any file — DWG, PDF, images, videos, 3D models, Excel, Word, ZIP… up to 200 MB each. Upload again any time for the next revision.'} A new upload becomes the next revision (R0, R1…), the older one is kept as Superseded.<br>
       Approval: ① Drafted (draftsman uploads) → ② Checked (architect / project manager) → ③ Approved (senior architect) → the admin taps <b>Release to site & client</b>; only then can clients and site engineers see it. Upload a PDF or image print with the DWG to use <b>Mark up</b> (pen, arrows, boxes, text).</div></div>`;
 }
 function dlFloorBox(pid){
@@ -148,44 +148,47 @@ function apBackBox(d){const tk=apBackFind(d,''),canT=CANW0&&['dtasks','tasks'].s
     <label style="display:block;margin-top:8px">Correct by<input type="date" name="due" min="${esc(today())}" value="${esc(due)}"></label>
     <div class="code" style="margin-top:6px">${tk?`The open task “${esc(tk[1].title)}” goes to the person you pick`:`The person you pick gets the task “Update ${esc(d.dkey||d.title)}” (or their earlier task for it reopens)`} — it stays on their My day every day until the corrected drawing is uploaded.</div>`;}
 function sbaAdd(k,fl){const st=sbaState(k);let n=0;
-  for(const f of fl){if(f.size>10*1048576){toast(`${f.name} is over 10 MB — not added. Zip it, or put it on Google Drive and paste the link in the note.`);continue;}
+  for(const f of fl){if(f.size>BM_UPMAX){toast(`${f.name} is over 200 MB — not added. Zip it, or put it on Google Drive and paste the link in the note.`);continue;}
     if(st.files.some(x=>x.name===f.name&&x.size===f.size))continue;st.files.push(f);n++;}
   const L=document.getElementById('sbaL_'+k);if(L)L.innerHTML=sbaList(k);if(n)toast(`${n} file${n>1?'s':''} added — ${st.files.length} attached`);}
 function sbaKeep(k){const st=sbaState(k),b=document.getElementById('sba_'+k),f=b&&b.closest('form');if(!f)return;const E=f.elements;
   st.form={t:E.t?E.t.value:'',who:E.who?E.who.value:undefined,due:E.due?E.due.value:undefined,doc:E.doc?E.doc.checked:undefined,wa:E.wa?E.wa.checked:undefined};}
 function sbaReopen(ret){const [w,a,b]=String(ret||'').split('|');if(w==='ap')apDialog(a,'back',0,{keep:true});else if(w==='tr')trOpen(a,b,'back',{keep:true});else if(w==='sd')trSendForm(a,{keep:true});}
-async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset();o=o||{};try{OPENF.t=0;}catch(_){}const d=D.documents.find(x=>x.id===id);let f=fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
+async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset();o=o||{};try{OPENF.t=0;}catch(_){}const an=o.any&&o.any.fid?o.any:null;   // any photo or PDF (not a drawing): marked here, then sent, shared or downloaded — nothing is saved into its record
+  const af=an?{id:an.fid,name:String(an.name||'Photo'),type:an.type||fileType(an.name||'')||'image/jpeg'}:null;
+  const d=an?{id:'any:'+an.fid,title:af.name.replace(/\.[a-z0-9]{2,5}$/i,''),files:[af],rv:[]}:D.documents.find(x=>x.id===id);let f=an?af:fileId?((d&&d.files)||[]).find(x=>x.id===fileId):dlMarkFile(d);
   const reCp=!f&&fileId&&d?mkCopyL(d).find(x=>x.img.id===fileId):null;if(reCp){if(!/pdf|^image\/(jpe?g|png|webp)/.test(reCp.img.type||fileType(reCp.img.name))){toast('This copy cannot be drawn on');return;}f={id:reCp.img.id,name:reCp.img.name,type:reCp.img.type||fileType(reCp.img.name)};}   // editing a marked-up copy again
   if(!d||!f){toast('Upload a PDF or image print of this drawing to mark it up — DWG files cannot be drawn on in a phone or browser.');return;}
-  Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null,base:null,baseImg:null,baseKey:'',quiet:false,reCopy:null,reName:''});
+  if(typeof mkRefDrop==='function')mkRefDrop();Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null,base:null,baseImg:null,baseKey:'',quiet:false,reCopy:null,reName:'',any:an,ref:null,refMove:false,noRef:false,refDrag:null,refBusy:false,refTok:(MK.refTok||0)+1});
   if(reCp){const mine=mkCopyMine(reCp);MK.reCopy=reCp;MK.copyBase=f;MK.copyCur=mine?f:null;MK.autoRv=mine?reCp:null;MK.reName=mine?reCp.img.name:'';}   // own copy (or admin / PM): saved back into the same copy; otherwise a new copy
-  if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';
-  const back=!ret&&mkCanBack(d);
+  if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';if(MK.tool==='pin'&&!pinCanAdd())MK.tool='pen';MKP.new=null;MKP.open=null;MKP.key='';MKP.focus=o.pin||null;   // a pin box never carries over to another drawing
+  const back=!ret&&!an&&mkCanBack(d);
   document.getElementById('layer').innerHTML=`<div class="mk" role="dialog" aria-label="Mark up drawing">
-   <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="${ret?'Back to the form':'Close'}">${ico(ret?'chevron-left':'x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>${ret?'':`<button type="button" class="btn sm mk-pen on" data-mkpen aria-pressed="true" title="Finished marking — your marks save by themselves">${ico('check')}<span>Done</span></button>`}
+   <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="${ret?'Back to the form':'Close'}">${ico(ret?'chevron-left':'x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>${ret||an?'':`<button type="button" class="btn sm mk-pen on" data-mkpen aria-pressed="true" title="Finished marking — your marks save by themselves">${ico('check')}<span>Done</span></button>`}
     <span class="mk-pg" hidden><button type="button" class="btn sm ghost" data-mkpg="-1" aria-label="Previous page">${ico('chevron-left')}</button><span id="mkPg">1/1</span><button type="button" class="btn sm ghost" data-mkpg="1" aria-label="Next page">${ico('chevron-right')}</button></span>
-    <button type="button" class="btn sm ghost" data-mkz="-1" aria-label="Zoom out">${ico('zoom-out')}</button><button type="button" class="btn sm ghost mk-zl" data-mkz="0" aria-label="Fit the drawing" title="Fit (pinch in quickly)">100%</button><button type="button" class="btn sm ghost" data-mkz="1" aria-label="Zoom in">${ico('zoom-in')}</button><button type="button" class="btn sm ghost" data-mkturn aria-label="Turn the drawing a quarter turn" title="Turn the drawing 90°">${ico('rotate-cw')}</button></div>
+    <button type="button" class="btn sm ghost" data-mkz="-1" aria-label="Zoom out">${ico('zoom-out')}</button><button type="button" class="btn sm ghost mk-zl" data-mkz="0" aria-label="Fit the drawing" title="Fit (pinch in quickly)">100%</button><button type="button" class="btn sm ghost" data-mkz="1" aria-label="Zoom in">${ico('zoom-in')}</button><button type="button" class="btn sm ghost mk-refb" data-mkref aria-label="Reference overlay" title="Lay another drawing or photo see-through over this one">${ico('layers')}</button><button type="button" class="btn sm ghost" data-mkturn aria-label="Turn the drawing a quarter turn" title="Turn the drawing 90°">${ico('rotate-cw')}</button></div>
    <div class="mk-mid"><div class="mk-side" aria-label="Brush">
      <span class="mk-sl-l">Size</span><input type="range" class="mk-vsl" id="mkSzR" min="1" max="12" step="0.5" value="${MK.size}" aria-label="Line thickness" orient="vertical">
      <span class="mk-sl-l">Opacity</span><input type="range" class="mk-vsl" id="mkOpR" min="10" max="100" step="5" value="${Math.round(MK.opa*100)}" aria-label="Opacity" orient="vertical">
      <button type="button" class="btn sm ghost mk-pcl" data-mkpencil aria-pressed="${MK.pencil?'true':'false'}" title="Pencil only: draw with Apple Pencil / stylus, fingers move and zoom">✍</button></div>
-    <div class="mk-stage" id="mkStage"><div class="mk-load">Opening ${esc(f.name)}…</div><canvas id="mkCv" hidden></canvas></div></div>
+    <div class="mk-pair" id="mkPair"><div class="mk-sidep" id="mkSideP" hidden><canvas id="mkSideCv" role="img" aria-label="Earlier revision, side by side"></canvas></div><div class="mk-stage" id="mkStage"><div class="mk-load">Opening ${esc(f.name)}…</div><canvas id="mkCv" hidden></canvas></div></div></div>
    <div class="mk-wr" id="mkWr" hidden><textarea id="mkWrT" rows="3" maxlength="600" placeholder="Write here — Enter starts a new line" aria-label="Text on the drawing"></textarea>
     <div class="mk-wr-o"><span class="code">Size</span>${Object.keys(MK_FS).map(s=>`<button type="button" class="btn sm mk-fs" data-mkfs="${s}">${s}</button>`).join('')}
      <label class="mk-bgchk"><input type="checkbox" id="mkWrBg"> Box behind</label><span style="flex:1"></span>
      <button type="button" class="btn sm ghost" data-mkwr="x">Cancel</button><button type="button" class="btn sm pri" data-mkwr="ok">${ico('check')}<span>Place</span></button></div></div>
    <div class="mk-cal" id="mkCal" hidden><span class="code">Real length of this line:</span><input id="mkCalT" placeholder="e.g. 12'-6&quot; or 3810 mm" aria-label="Real length of the line" maxlength="20" autocomplete="off">
     <button type="button" class="btn sm ghost" data-mkcal="x">Cancel</button><button type="button" class="btn sm pri" data-mkcal="ok">${ico('check')}<span>Set scale</span></button></div>
+   <div class="mk-refbar" id="mkRefBar" hidden></div><div class="mk-refpick" id="mkRefPick" hidden></div>
    <div class="mk-opt" id="mkOpt"></div>
-   <div class="mk-tools mk-row1">${MK_TOOLS.map(([k,i,l])=>`<button type="button" class="btn sm mk-tool" data-mktool="${k}" aria-label="${esc(l)}" title="${esc(l)}">${ico(i)}</button>`).join('')}</div>
+   <div class="mk-tools mk-row1">${MK_TOOLS.filter(t=>t[0]!=='pin'||pinCanAdd()).map(([k,i,l])=>`<button type="button" class="btn sm mk-tool" data-mktool="${k}" aria-label="${esc(l)}" title="${esc(l)}">${ico(i)}</button>`).join('')}</div>
    <div class="mk-tools mk-row2">${MK_COLORS.map(c=>`<button type="button" class="mk-col" data-mkcol="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}<span id="mkRecent">${MK.recent.filter(c=>!MK_COLORS.includes(c)).map(c=>`<button type="button" class="mk-col" data-mkcol="${esc(c)}" style="background:${esc(c)}" aria-label="Colour ${esc(c)}"></button>`).join('')}</span><label class="mk-col mk-colpick" title="Any colour" aria-label="Pick any colour"><input type="color" id="mkColPick" value="${MK.color}"></label>
     <span class="mk-sep"></span>${[1,2,3,5].map(s=>`<button type="button" class="btn sm mk-sz" data-mksz="${s}" aria-label="Line ${s}"><i style="height:${s+1}px"></i></button>`).join('')}
     <span class="mk-sep"></span><button type="button" class="btn sm" data-mkundo aria-label="Undo" title="Undo (Ctrl+Z)">${ico('undo-2')}</button><button type="button" class="btn sm" data-mkredo aria-label="Redo" title="Redo (Ctrl+Y)">${ico('redo-2')}</button>
     <button type="button" class="btn sm" data-mkedit aria-label="Edit text" title="Edit the selected text" hidden>${ico('type')}</button><button type="button" class="btn sm" data-mkdup aria-label="Copy the selected marks" title="Copy (duplicate) the selected marks" hidden>${ico('copy-plus')}</button><button type="button" class="btn sm warn" data-mkdel aria-label="Delete the selected mark" title="Delete the selected mark" hidden>${ico('trash-2')}</button>
     <button type="button" class="btn sm ghost" data-mkclear>Clear</button></div>
-   <form class="mk-foot" id="mkForm">${ret?'':`<label class="mk-svm" title="Where your marks are saved"><span class="code">Save as</span><select id="mkSaveMode" aria-label="Save the marks as"><option value="copy">Copy</option><option value="same">Same file</option></select></label>`}<textarea name="t" rows="1" maxlength="1500" placeholder="${back?'Comment / what needs to change (optional)':'Comment (optional)'}" aria-label="Comment"></textarea>
+   ${an?`<form class="mk-foot" id="mkForm"><input type="hidden" name="t" value=""><span class="code mk-anyh">Not saved by itself — send, share or download it</span>${an.send?`<button class="btn pri" name="go" value="anysend" title="Give it as a task or post it in the chat">${ico('send')}<span>Send</span></button>`:''}<button class="btn" name="go" value="anyshare" aria-label="Share" title="Share the marked picture">${ico('share-2')}<span>Share</span></button><button class="btn" name="go" value="anydl" aria-label="Download" title="Download the marked picture">${ico('download')}<span>Download</span></button></form>`:`<form class="mk-foot" id="mkForm">${ret?'':`<label class="mk-svm" title="Where your marks are saved"><span class="code">Save as</span><select id="mkSaveMode" aria-label="Save the marks as"><option value="copy">Copy</option><option value="same">Same file</option></select></label>`}<textarea name="t" rows="1" maxlength="1500" placeholder="${back?'Comment / what needs to change (optional)':'Comment (optional)'}" aria-label="Comment"></textarea>
     ${ret?`<button class="btn pri" name="go" value="att">${ico('paperclip')}<span>Attach & go back</span></button>`
-      :`<button class="btn ${back?'':'pri'}" name="go" value="save" aria-label="Save" title="Save">${ico('save')}<span>Save</span></button><button class="btn" name="go" value="share" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>${back?`<button class="btn warn" name="go" value="back" aria-label="Save and send back" title="Save & send back">${ico('corner-up-left')}<span>Save & send back</span></button>`:''}`}</form></div>`;
+      :`<button class="btn ${back?'':'pri'}" name="go" value="save" aria-label="Save" title="Save">${ico('save')}<span>Save</span></button><button class="btn" name="go" value="share" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>${back?`<button class="btn warn" name="go" value="back" aria-label="Save and send back" title="Save & send back">${ico('corner-up-left')}<span>Save & send back</span></button>`:''}`}</form>`}</div>`;
   mkTools();
   try{const r=await bmBlob(f.id);const blob=await r.blob();
     if(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name)){await loadPdfJs();MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;MK.pages=MK.pdf.numPages;await mkPage(Math.max(1,Math.min(MK.pages,o.page||1)));}
@@ -194,14 +197,15 @@ async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset(
 function mkImage(blob){return new Promise((ok,no)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,3000/Math.max(im.width,im.height));MK.imgSmall=k<1;c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c);};im.onerror=()=>no(new Error('not a picture'));im.src=u;});}
 async function mkPage(n){if(!MK.pdf)return;if(MK.img&&mkDirty()&&mkCanAuto()){if(!(await mkAuto()))return;}
   if(MK.img&&!MK.ret&&!mkDirty()){MK.shapes=[];}
-  if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast('Marks on this page are not saved — Save first, or tap again to leave them');return;}const keepRv=MK.copyCur&&MK.autoRv&&MK.autoRv.img&&MK.autoRv.img.id===MK.copyCur.id?MK.autoRv:null;   // one marked-up copy for all pages of this sitting
-  mkWrClose();mkCalClose();MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;MK.ms=[];MK.xf=null;MK.rot=0;MK.autoRv=null;MK.saved='[]';mkHB();
+  if(MK.shapes.length&&!MK.okLeave){MK.okLeave=true;toast(MK.any?'Marks on this page are not sent — Download or Send first, or tap again to leave them':'Marks on this page are not saved — Save first, or tap again to leave them');return;}const keepRv=MK.copyCur&&MK.autoRv&&MK.autoRv.img&&MK.autoRv.img.id===MK.copyCur.id?MK.autoRv:null;   // one marked-up copy for all pages of this sitting
+  mkWrClose();mkCalClose();if(MK.ref&&MK.ref.rot&&MK.ref.src){const R=MK.ref,o=R.src;R.src=mkRotCanvas(o,(4-R.rot)*90);R.rot=0;R.tc=null;R.v=Date.now();if(R.src!==o)o.width=0;R.refit=1;}   // the new page opens upright: so does the reference
+  MK.page=Math.max(1,Math.min(MK.pages,n));MK.shapes=[];MK.hist=[];MK.redo=[];MK.sel=-1;MK.ms=[];MK.xf=null;MK.rot=0;MK.autoRv=null;MK.saved='[]';mkHB();
   if(keepRv){MK.autoRv=keepRv;MK.copyBase=MK.copyCur;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(MK.copyCur.id)).blob()).arrayBuffer())}).promise;}catch(_){}}
   if(MK.sameCur){const nf=(((D.documents||[]).find(x=>x.id===MK.doc.id)||MK.doc).files||[]).find(f=>f.id===MK.sameCur);if(nf){MK.sameBase=nf;try{MK.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await (await (await bmBlob(nf.id)).blob()).arrayBuffer())}).promise;}catch(_){}}MK.sameCur=null;}mkCalLoad();mkHB();   // marks already written into the file show on every page
   const pg=await MK.pdf.getPage(MK.page),v0=pg.getViewport({scale:1}),k=Math.min(4,2600/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
   const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
   await pg.render({canvasContext:x,viewport:v}).promise;MK.img=c;mkReady();}
-function mkReady(){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;MK.okLeave=false;cv.width=MK.img.width;cv.height=MK.img.height;cv.hidden=false;
+function mkReady(){const cv=document.getElementById('mkCv');if(!cv||!MK.img)return;if(MK.ref&&MK.ref.refit){delete MK.ref.refit;mkRefFit(MK.ref);}MK.okLeave=false;cv.width=MK.img.width;cv.height=MK.img.height;cv.hidden=false;
   const l=document.querySelector('#mkStage .mk-load');if(l)l.remove();const pg=document.querySelector('.mk-pg');if(pg){pg.hidden=MK.pages<2;document.getElementById('mkPg').textContent=MK.page+'/'+MK.pages;}
   mkFit();mkDraw();}
 function mkMove(s,dx,dy){const m=q=>[q[0]+dx,q[1]+dy,...q.slice(2)];if(s.p)s.p=s.p.map(m);if(s.a)s.a=m(s.a);if(s.b)s.b=m(s.b);}
@@ -228,7 +232,8 @@ function mkTurn(){if(!MK.img)return;if(MK.wr)mkWrOk();mkCalClose();if(MK.xf)mkXf
   const fx=s=>{mkXf(s,[W/2,H/2],1,Math.PI/2);mkMove(s,H/2-W/2,W/2-H/2);if(s.t==='box'||s.t==='ring'||s.t==='cloud'||s.t==='area'){/* a quarter turn keeps the box square to the page */const c0=mkC(s),hx=Math.abs(s.b[0]-s.a[0])/2,hy=Math.abs(s.b[1]-s.a[1])/2;s.a=[c0[0]-hy,c0[1]-hx];s.b=[c0[0]+hy,c0[1]+hx];s.rot=((s.rot||0)-Math.PI/2)%(2*Math.PI);if(Math.abs(s.rot)<1e-6)delete s.rot;}};
   const mapJ=j=>{const a=JSON.parse(j);a.forEach(fx);return JSON.stringify(a);};
   MK.shapes.forEach(fx);MK.hist=MK.hist.map(mapJ);MK.redo=MK.redo.map(mapJ);if(MK.saved&&MK.saved.startsWith('['))MK.saved=mapJ(MK.saved);
-  MK.rot=((MK.rot||0)+1)%4;const cv=document.getElementById('mkCv');if(cv){cv.width=MK.img.width;cv.height=MK.img.height;}mkFit();mkDraw();}
+  MK.rot=((MK.rot||0)+1)%4;const R=MK.ref;if(R&&R.src){const sc=R.f*R.z,w=R.src.width*sc,h=R.src.height*sc,nx=H-(R.y+h),ny=R.x;const o1=R.src,o2=R.tc&&R.tc.c;R.src=mkRotCanvas(R.src,90);R.tc=null;R.rot=((R.rot||0)+1)%4;R.v=Date.now();R.x=nx;R.y=ny;void w;o1.width=0;if(o2)o2.width=0;}   // the reference turns with the page and stays lined up
+  const cv=document.getElementById('mkCv');if(cv){cv.width=MK.img.width;cv.height=MK.img.height;}mkFit();mkDraw();}
 async function loadPdfLib(){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',()=>window.PDFLib);}
 function mkRotCanvas(src,deg){deg=((deg%360)+360)%360;if(!deg)return src;const c=document.createElement('canvas'),q=deg===90||deg===270;c.width=q?src.height:src.width;c.height=q?src.width:src.height;const x=c.getContext('2d');
   x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(src,-src.width/2,-src.height/2);return c;}
@@ -301,6 +306,7 @@ async function mkUnsave(){const d=MK.doc;
   const rv=(d.rv||[]).filter(x=>String(x.at)!==String(old.at));const ok=await write(()=>db.doc('documents/'+d.id).update({rv,rvDel:[String(old.at)]}),null);
   if(ok){const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec)rec.rv=rv;d.rv=rv;MK.autoRv=null;MK.saved='[]';}return ok;}
 async function mkSave(go,txt){const d=MK.doc,cv=document.getElementById('mkCv');if(!d||!cv||!MK.img||MK.saving)return;if(MK.wr)mkWrOk();
+  if(MK.any)return mkAnyGo(go);
   if(go==='save'&&!txt&&(MK.autoRv||MK.sameCur)&&!mkDirty()){mkGReset();MK.shapes=[];toast('Marked-up drawing saved');mkLeave();return;}   // already saved by itself
   if(go==='share'&&!txt&&MK.saveMode==='same'&&mkSameOk()&&!MK.autoRv&&(MK.shapes.length||MK.sameCur)){if(!A){toast('Saving needs Contributor access.');return;}MK.saving=true;MK.sel=-1;MK.ms=[];mkDraw();let ok=true;   // share the drawing with the marks written in, no extra copy
     try{if(mkDirty())ok=await mkSaveSame(d,false);}catch(e){ok=false;toast('Could not save: '+(e.message||e));}finally{MK.saving=false;}if(!ok)return;
@@ -314,10 +320,23 @@ async function mkSave(go,txt){const d=MK.doc,cv=document.getElementById('mkCv');
   if(!MK.shapes.length&&!txt){toast('Draw or write something on the drawing first');return;}
   if(!A){toast('Saving needs Contributor access.');return;}
   MK.saving=true;document.querySelectorAll('#mkForm button').forEach(b=>b.disabled=true);try{return await mkSave2(d,cv,go,txt);}finally{MK.saving=false;}}
-async function mkSave2(d,cv,go,txt){
+/* any photo or PDF that is not a drawing: the marked picture (this page) is sent as a correction, shared or downloaded — the file and its record stay as they are */
+async function mkAnyGo(go){const cv=document.getElementById('mkCv');if(!cv||!MK.img||MK.saving||!MK.any)return;if(MK.wr)mkWrOk();
+  if(go!=='anysend'&&!MK.shapes.length){toast('Draw or write something first');return;}
+  MK.saving=true;const sel=MK.sel,ms=MK.ms;MK.sel=-1;MK.ms=[];MK.noRef=true;mkDraw();let bl=null;
+  try{bl=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.88));}finally{MK.noRef=false;MK.saving=false;MK.sel=sel;MK.ms=ms;mkDraw();}
+  if(!bl){toast('Could not make the marked picture');return;}
+  const base=String(MK.file.name||'Photo').replace(/\.[a-z0-9]{2,5}$/i,''),nm=(base+' marked'+(MK.pages>1?' p'+MK.page:'')+'.jpg').replace(/[\\/:*?"<>|]/g,'-');
+  if(go==='anysend'){if(MK.anySend)return;MK.anySend=true;const a=MK.any;let ok=false;try{ok=typeof pmkOpen==='function'&&await pmkOpen(a.fid,{blob:bl,name:nm});}finally{MK.anySend=false;}if(ok){mkGReset();MK.shapes=[];MK.saved='[]';MK.fv=null;mkRefDrop();MK.any=null;}else toast('Could not open the send form — try again');return;}
+  const file=new File([bl],nm,{type:'image/jpeg'});
+  if(go==='anyshare'&&navigator.canShare&&navigator.share){let ok=false;try{ok=navigator.canShare({files:[file]});}catch(_){}
+    if(ok){try{await navigator.share({files:[file],title:base});MK.saved=JSON.stringify(MK.shapes);return;}catch(e){if(e&&e.name==='AbortError')return;}}}   // sharing refused (e.g. Safari after a slow picture): downloaded instead
+  const u=URL.createObjectURL(bl),el=document.createElement('a');el.href=u;el.download=nm;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);
+  MK.saved=JSON.stringify(MK.shapes);toast(go==='anyshare'?'Sharing is not available on this device — the marked picture was downloaded':'Marked picture downloaded'+(MK.pages>1?' (page '+MK.page+')':''));}
+async function mkSave2(d,cv,go,txt){if(MK.any||String(d&&d.id).startsWith('any:'))return false;
   const sel=MK.sel;MK.sel=-1;mkDraw();
   const auto=go==='auto',prev=MK.autoRv,snap=JSON.stringify(MK.shapes);
-  const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));const n=((d.rv||[]).filter(x=>x.k==='mark'&&(!prev||String(x.at)!==String(prev.at))).length)+1;
+  MK.noRef=true;mkDraw();let blob;try{blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));}finally{MK.noRef=false;mkDraw();}const n=((d.rv||[]).filter(x=>x.k==='mark'&&(!prev||String(x.at)!==String(prev.at))).length)+1;
   const name=MK.reName&&prev&&/\.jpe?g$/i.test(MK.reName)?MK.reName:mkCopyName(d,'jpg',prev);void n;
   const btns=document.querySelectorAll('#mkForm button');btns.forEach(b=>b.disabled=true);toast(auto?'Saving your marks…':'Saving the marked-up drawing…');
   try{const r=await A.upload(new File([blob],name,{type:'image/jpeg'}),{type:'image/jpeg'});const img={id:r.id,name,type:'image/jpeg'};
@@ -340,12 +359,13 @@ async function mkUndoSave(did,ent,prev){const d=(D.documents||[]).find(x=>x.id==
   if(MK.copyCur&&ent.img&&MK.copyCur.id===ent.img.id)MK.copyCur=prev&&prev.img||null;
   if(MK.doc&&MK.doc.id===did&&MK.autoRv&&String(MK.autoRv.at)===String(ent.at)){MK.doc.rv=rv;MK.autoRv=prev||null;MK.saved=prev?'__prev__':'[]';MK.noAuto=true;}   // not saved again by itself until something new is drawn
   if(!document.querySelector('.mk'))render();}
-function mkLeave(){mkGReset();MK.base=null;MK.baseImg=null;MK.baseKey='';if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
+function mkLeave(){mkGReset();mkRefDrop();MK.any=null;MK.base=null;MK.baseImg=null;MK.baseKey='';if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}const fv=MK.fv;MK.fv=null;MK.view=false;if(fv){openFile(...fv);return;}closeLayer();render();}
 async function mkClose(){if(MK.penBusy||MK.saving){toast('Saving your marks…');return;}
-  if(!MK.ret&&mkDirty()&&mkCanAuto()){if(MK.closing)return;MK.closing=true;try{const ok=await mkAuto();if(ok){MK.shapes=[];mkGReset();closeLayer();MK.fv=null;render();return;}}finally{MK.closing=false;}}
-  if(!MK.ret&&!mkDirty()){mkGReset();MK.shapes=[];MK.fv=null;closeLayer();return;}
+  if(MK.any){if(mkDirty()&&MK.shapes.length&&!MK.okClose){MK.okClose=true;toast('Marks not sent — tap ✕ again to close without them');setTimeout(()=>MK.okClose=false,4000);return;}MK.okClose=false;MK.shapes=[];mkLeave();return;}   // any photo / PDF: back to the file viewer
+  if(!MK.ret&&mkDirty()&&mkCanAuto()){if(MK.closing)return;MK.closing=true;try{const ok=await mkAuto();if(ok){MK.shapes=[];mkGReset();mkRefDrop();closeLayer();MK.fv=null;render();return;}}finally{MK.closing=false;}}
+  if(!MK.ret&&!mkDirty()){mkGReset();MK.shapes=[];MK.fv=null;mkRefDrop();closeLayer();return;}
   if(MK.shapes.length&&!MK.okClose){MK.okClose=true;toast(`Marks not saved — tap ${MK.ret?'←':'✕'} again to ${MK.ret?'go back':'close'} without saving`);setTimeout(()=>MK.okClose=false,4000);return;}
-  mkGReset();MK.okClose=false;MK.shapes=[];const ret=MK.ret;MK.ret=null;if(ret)sbaReopen(ret.ret);else closeLayer();}
+  mkGReset();mkRefDrop();MK.okClose=false;MK.shapes=[];const ret=MK.ret;MK.ret=null;if(ret)sbaReopen(ret.ret);else closeLayer();}
 function finForm(src,id,date,pick){
   const t=src==='cal'?(D.cal||[]).find(x=>x.id===id):(D[src]||[]).find(x=>x.id===id);if(!t)return;
   const pid=t.project||pick||'';   // work with no project: the person picks the project here (never the one that happens to be selected)
@@ -364,4 +384,113 @@ function finForm(src,id,date,pick){
   </div><div class="pane-f"><button class="btn pri" ${pid?'':'disabled'}>${ico('upload')}<span>Upload & mark done</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;
   finNew();}
 function finNew(){const k=document.getElementById('finKey'),l=document.getElementById('finNewL');if(k&&l)l.hidden=k.value!=='__new';}
+/* ================= Task pins on drawings (R4): tap a spot → a task for someone, its pin stays on the drawing =================
+   A pin is a normal task (Tasks, My day, bell, review) with pin:{d:document id,f:file id,pg:page,x,y} — x/y are 0…1 across the
+   upright page, so the pin stays on its spot at any zoom, turn or print size. Pins are never drawn into saved copies. Open pins of
+   EARLIER revisions of the same sheet show (dashed) on a newer revision until they are done. */
+const MKP={new:null,open:null,focus:null,key:'',bkey:'',all:[],down:null,last:[],draft:null};
+const PIN_ST={'Not started':'#dc2626','In progress':'#d97706','Changes requested':'#ea580c','For review':'#2563eb','Completed':'#16a34a','On hold':'#6b7280'};
+const pinCanAdd=()=>!!(MK.doc&&!MK.any&&!MK.ret&&!String(MK.doc.id).startsWith('any:')&&MK.doc.project&&CANW0&&canEditView('tasks'));
+/* this sheet and its earlier revisions (same project + drawing number, or the same title when there is no number) — never later ones */
+function pinSheet(d){if(!d||!d.project)return [d].filter(Boolean);const k=String(d.dkey||'').trim().toLowerCase(),t=String(d.title||'').trim().toLowerCase(),at=+d.at||0;
+  return (D.documents||[]).filter(x=>x.id===d.id||(x.project===d.project&&(+x.at||0)<at&&(k?String(x.dkey||'').trim().toLowerCase()===k:!!t&&!String(x.dkey||'').trim()&&String(x.title||'').trim().toLowerCase()===t)));}
+const pinPrints=d=>((d&&d.files)||[]).filter(f=>/pdf|^image\//.test(f.type||fileType(f.name||''))).length;
+function pinAll(d){if(!d||MK.any||String(d.id).startsWith('any:'))return [];const ids=new Set(pinSheet(d).map(x=>x.id));ids.add(d.id);
+  const fs=new Set([MK.file&&MK.file.id,MK.sameBase&&MK.sameBase.id,MK.copyBase&&MK.copyBase.id].filter(Boolean)),many=pinPrints(d)>1;
+  return (D.tasks||[]).filter(t=>t&&t.pin&&ids.has(t.pin.d)&&isFinite(+t.pin.x)&&isFinite(+t.pin.y)&&(t.pin.d===d.id?(!many||!t.pin.f||fs.has(t.pin.f)):!trIsDone('tasks',t)))   // a sheet with several prints: each pin on the print it was put on
+    .sort((a,b)=>(+a.at||0)-(+b.at||0)||String(a.id).localeCompare(String(b.id)));}
+const pinNo=(t,all)=>all.indexOf(t)+1;
+/* upright page (0…1) ⇄ the turned canvas: one quarter turn clockwise maps (u,v) → (1−v,u) */
+function pinToCv(u,v){for(let i=0;i<(MK.rot||0);i++)[u,v]=[1-v,u];return [u,v];}
+function pinFromCv(u,v){for(let i=0;i<(MK.rot||0);i++)[u,v]=[v,1-u];return [u,v];}
+/* fast=1 (every zoom / pinch frame): only the overlay follows the canvas; the pins are rebuilt when the data or the page changes */
+function pinLay(fast){const cv=document.getElementById('mkCv'),st=document.getElementById('mkStage');let L=document.getElementById('mkPins');
+  if(!cv||!st||cv.hidden||!MK.img||!MK.doc||MK.any){if(L)L.remove();return;}
+  if(!L){L=document.createElement('div');L.id='mkPins';L.className='mk-pins';st.appendChild(L);MKP.key='';MKP.bkey='';}
+  L.style.left=cv.offsetLeft+'px';L.style.top=cv.offsetTop+'px';L.style.width=cv.offsetWidth+'px';L.style.height=cv.offsetHeight+'px';
+  const bkey=MK.doc.id+'|'+(MK.file&&MK.file.id)+'|'+MK.page+'|'+(MK.rot||0)+'|'+(MKP.new?MKP.new.x+','+MKP.new.y:'')+'|'+MKP.focus+'|'+(MKP.open||'');
+  if(fast&&bkey===MKP.bkey&&MKP.key)return;MKP.bkey=bkey;
+  const all=pinAll(MK.doc),here=all.filter(t=>(+t.pin.pg||1)===MK.page);MKP.all=all;
+  const offN=MKP.new&&(MKP.new.d!==MK.doc.id||MKP.new.pg!==MK.page),offO=MKP.open&&!here.some(t=>t.id===MKP.open);
+  if(offN||offO){pinKeepDraft();const b=document.getElementById('mkPinBar');if(b){b.hidden=true;b.innerHTML='';}MKP.new=null;MKP.open=null;MKP.bkey='';try{mkFitSoon();}catch(_){}}   // another page / drawing: the box closes (typed text is kept for the next pin); never calls mkFit from here
+  const key=bkey+'|'+here.map(t=>[t.id,t.status,t.pin.x,t.pin.y,t.title,t.who,(t.who2||[]).join(','),t.due].join('~')).join('/')+'|'+all.length;
+  if(key===MKP.key)return;MKP.key=key;
+  const one=(t,n)=>{const [u,v]=pinToCv(+t.pin.x,+t.pin.y),st0=t.status||'Not started',old=t.pin.d!==MK.doc.id,PD=old?(D.documents||[]).find(x=>x.id===t.pin.d):null,od=PD?(PD.rev?'Rev '+PD.rev:'an earlier revision'):'';
+    return `<button type="button" class="mk-pin${old?' old':''}${trIsDone('tasks',t)?' done':''}${MKP.focus===t.id||MKP.open===t.id?' hot':''}" data-pin="${esc(t.id)}" style="left:${(u*100).toFixed(3)}%;top:${(v*100).toFixed(3)}%;--c:${PIN_ST[st0]||'#dc2626'}" aria-label="Task ${n}: ${esc(t.title||'')} — ${esc(st0)}" title="${n}. ${esc(t.title||'')} — ${esc(st0)}${whoNm(t)?' · '+esc(whoNm(t)):''}${old?' · from '+esc(od):''}">${n}</button>`;};
+  let h=here.map(t=>one(t,pinNo(t,all))).join('');
+  if(MKP.new){const [u,v]=pinToCv(MKP.new.x,MKP.new.y);h+=`<span class="mk-pin ghost" style="left:${(u*100).toFixed(3)}%;top:${(v*100).toFixed(3)}%" aria-hidden="true">+</span>`;}
+  L.innerHTML=h;
+  if(MKP.focus){const b=L.querySelector(`[data-pin="${CSS.escape(MKP.focus)}"]`);const id=MKP.focus;MKP.focus=null;MKP.key='';MKP.bkey='';
+    if(b){requestAnimationFrame(()=>{try{const r=b.getBoundingClientRect(),s=st.getBoundingClientRect();st.scrollLeft+=r.left+r.width/2-(s.left+s.width/2);st.scrollTop+=r.top+r.height/2-(s.top+s.height/2);}catch(_){}pinShow(id);});}
+    else toast('This task\'s pin is not on this page');}}
+function pinWho(sel){S._whoPid=MK.doc&&MK.doc.project||null;try{return whoChecks(sel,'mkpw');}finally{S._whoPid=null;}}
+function pinBar(){let b=document.getElementById('mkPinBar');if(b)return b;const m=document.querySelector('.mk'),o=document.getElementById('mkOpt');if(!m)return null;
+  b=document.createElement('div');b.id='mkPinBar';b.className='mk-pinbar';b.hidden=true;if(o)m.insertBefore(b,o);else m.appendChild(b);return b;}
+/* typed text in the new-task box is kept when the box closes by itself (page change, tapping another pin) */
+function pinKeepDraft(){const t=document.getElementById('mkPinT');if(!MKP.new||!t)return;const w=whoPicked(document.getElementById('mkPinBar'),'mkpw');
+  if(t.value.trim())MKP.draft={d:MKP.new.d,t:t.value,w,due:(document.getElementById('mkPinD')||{}).value||''};}
+function pinClose(drop){if(drop)MKP.draft=null;else pinKeepDraft();const b=document.getElementById('mkPinBar');if(b){b.hidden=true;b.innerHTML='';}const was=MKP.new||MKP.open;MKP.new=null;MKP.open=null;MKP.key='';MKP.bkey='';if(was){try{mkFit();}catch(_){}}}
+/* a new pin: where it goes, what needs doing, who, by when */
+function pinNew(p){if(!pinCanAdd()){toast('You cannot give tasks here');return;}const cv=document.getElementById('mkCv');if(!cv||!cv.width)return;
+  if(MK.wr)mkWrOk();mkCalClose();const [x,y]=pinFromCv(Math.min(1,Math.max(0,p[0]/cv.width)),Math.min(1,Math.max(0,p[1]/cv.height)));
+  const live=MKP.new&&document.getElementById('mkPinT')?{t:document.getElementById('mkPinT').value,w:whoPicked(document.getElementById('mkPinBar'),'mkpw'),due:(document.getElementById('mkPinD')||{}).value}:null;   // tapping again only moves the pin
+  const keep=live||(MKP.draft&&MKP.draft.d===MK.doc.id?MKP.draft:null);MKP.draft=null;
+  MKP.open=null;MKP.new={d:MK.doc.id,pg:MK.page,x:+x.toFixed(4),y:+y.toFixed(4)};const b=pinBar();if(!b)return;
+  const due=keep&&keep.due?keep.due:addDays(today(),3),who=keep?keep.w:MKP.last;
+  b.innerHTML=`<form id="mkPinF" class="mk-pinf" autocomplete="off"><div class="mk-pinh">${ico('map-pin')}<b>New task at this spot</b><span class="code mk-pinhint">tap the drawing again to move the pin</span></div>
+    <input id="mkPinT" maxlength="200" required placeholder="What needs doing? (e.g. shift column 150 mm left)" aria-label="What needs doing" value="${esc(keep?keep.t:'')}">
+    <div class="mk-pinw" aria-label="Who does it">${pinWho(who)}</div>
+    <div class="mk-pinr"><label class="code">Due <input type="date" id="mkPinD" value="${esc(due||'')}" aria-label="Due date"></label><span style="flex:1"></span>
+     <span class="mk-pinbtn"><button type="button" class="btn sm ghost" data-pinx="new">Cancel</button><button class="btn sm pri" id="mkPinGo">${ico('check')}<span>Give task</span></button></span></div></form>`;
+  b.hidden=false;MKP.key='';MKP.bkey='';mkFit();const t=document.getElementById('mkPinT');if(t&&!live){t.focus();}}
+async function pinSave(){const N=MKP.new,d=MK.doc,t=document.getElementById('mkPinT'),b=document.getElementById('mkPinBar');if(!N||!d||!t||MKP.busy)return;
+  const title=t.value.trim().replace(/\s+/g,' ');if(!title){toast('Write what needs doing');t.focus();return;}
+  if(!pinCanAdd()){toast('You cannot give tasks here');return;}
+  const who=whoPicked(b,'mkpw'),due=(document.getElementById('mkPinD')||{}).value||'',now=Date.now(),d0=today(),fid=(MK.sameBase&&MK.sameBase.id)||(MK.file&&MK.file.id)||'';
+  const rec={project:d.project,title,...whoSet(who),start:d0,due:due&&due<d0?d0:due,progress:0,status:'Not started',source:'Drawing '+(d.dkey||d.title||'')+(d.rev?' '+d.rev:''),notes:'',pin:{d:d.id,...(fid?{f:fid}:{}),pg:N.pg,x:N.x,y:N.y},by:ME.id,at:now,log:[{k:'new',by:ME.id,at:now,t:'Pinned on '+(d.dkey||d.title||'the drawing')+(d.rev?' '+d.rev:'')+(MK.pages>1?', page '+N.pg:'')}]};
+  if(d.disc)rec.disc=d.disc;
+  MKP.busy=true;const go=document.getElementById('mkPinGo');if(go)go.disabled=true;let nid='';
+  try{const ok=await write(async()=>{const r=await db.collection('tasks').add(rec);nid=r&&r.id||'';},who.length?`Task given to ${who.map(pnm).join(', ')} — pinned on the drawing`:'Task pinned on the drawing');
+    if(ok===false)return;
+    try{if(nid&&!(D.tasks||[]).some(x=>x.id===nid))(D.tasks=D.tasks||[]).push({id:nid,...rec});NTF.mine['tasks|'+nid]=now;}catch(_){}
+    MKP.last=who;pinClose(true);pinLay();}
+  finally{MKP.busy=false;if(go&&document.body.contains(go))go.disabled=false;}}
+/* an existing pin: what it is, and Mark done / Open task */
+function pinShow(id){const t=(D.tasks||[]).find(x=>x.id===id);if(!t||!t.pin||!MK.doc){toast('This task is no longer there');return;}const b=pinBar();if(!b)return;
+  if(MKP.new){pinKeepDraft();MKP.new=null;}MKP.open=id;MKP.key='';MKP.bkey='';const all=pinAll(MK.doc),n=pinNo(t,all),st0=t.status||'Not started',od=t.pin.d!==MK.doc.id?(D.documents||[]).find(x=>x.id===t.pin.d):null;
+  const late=t.due&&t.due<today()&&!trIsDone('tasks',t),tick=trTickable('tasks',t)&&t.status!=='Changes requested';
+  b.innerHTML=`<div class="mk-pinf"><div class="mk-pinh"><span class="mk-pin sm" style="--c:${PIN_ST[st0]||'#dc2626'}">${n||'•'}</span><b class="mk-pint">${esc(t.title||'')}</b></div>
+    <div class="code">${esc(st0)}${whoTxt(t)?' · '+esc(whoTxt(t)):' · not given to anyone yet'}${t.due?` · <span style="${late?'color:#f87171;font-weight:700':''}">due ${esc(fd(t.due))}</span>`:''}${t.by?' · from '+esc(pnm(t.by)):''}${od?' · pinned on '+esc(od.rev?'Rev '+od.rev:'an earlier revision'):''}</div>
+    <div class="mk-pinr"><span style="flex:1"></span><span class="mk-pinbtn"><button type="button" class="btn sm ghost" data-pinx>Close</button><button type="button" class="btn sm" data-pintask="${esc(t.id)}">${ico('message-square')}<span>Open task</span></button>
+     ${tick?`<button type="button" class="btn sm ${trTicked('tasks',t)?'':'pri'}" data-pindone="${esc(t.id)}">${ico(trTicked('tasks',t)?'rotate-ccw':'check')}<span>${trTicked('tasks',t)?'Open again':'Mark done'}</span></button>`:''}</span></div></div>`;
+  b.hidden=false;mkFit();}
+async function pinDone(id){const t=(D.tasks||[]).find(x=>x.id===id);if(!t||MKP.busy)return;
+  if(!(trTickable('tasks',t)&&t.status!=='Changes requested')){toast('You cannot change this task');if(MKP.open===id)pinShow(id);return;}
+  const on=!trTicked('tasks',t);
+  if(on){const miss=gateMissing(t);if(miss.length){toast('Approve the checklist first: '+miss.join(', '));return;}}
+  MKP.busy=true;try{await trTick('tasks',id,on);}finally{MKP.busy=false;}MKP.key='';MKP.bkey='';pinLay();if(MKP.open===id)pinShow(id);}
+async function pinOpenTask(id){await mkClose();if(document.querySelector('.mk'))return;MKP.new=null;MKP.open=null;trOpen('tasks',id);}   // the drawing stays open (and the box with it) when it could not close
+/* from Tasks: open the drawing at the pin */
+async function pinGo(id){const t=(D.tasks||[]).find(x=>x.id===id);if(!t||!t.pin){toast('This task has no pin');return;}
+  const d=(D.documents||[]).find(x=>x.id===t.pin.d);if(!d){toast('The drawing of this pin is no longer in the library');return;}const pg=+t.pin.pg||1;
+  if(document.querySelector('.mk')){if(MK.doc&&MK.doc.id===d.id){if(MK.page!==pg&&MK.pdf){await mkPage(pg);if(MK.page!==pg)return;}MKP.focus=id;MKP.key='';MKP.bkey='';pinLay();return;}toast('Close the drawing that is open first');return;}
+  const f=t.pin.f&&(d.files||[]).some(x=>x.id===t.pin.f)?t.pin.f:null;
+  mkOpen(d.id,f,null,{page:pg,pin:id});}
+/* a tap on a pin. The drawing's own touch code stops clicks (and, in view / hand / Pencil mode, the pointer events too), so
+   taps are read from the pointer on the window, before that code — pinches and a resting palm never open a pin */
+window.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.mk-pin[data-pin]');if(!p){if(MKP.down&&e.pointerType==='touch')MKP.down.multi=true;return;}
+  if(e.pointerType==='touch'&&typeof MKG!=='undefined'&&(MKG.pen||(MKG.pts&&MKG.pts.size))){MKP.down=null;return;}   // a second finger, or a hand while the Pencil writes
+  MKP.down={id:p.dataset.pin,x:e.clientX,y:e.clientY,pid:e.pointerId,at:Date.now()};if(e.pointerType!=='touch')e.preventDefault();},true);
+window.addEventListener('pointerup',e=>{const D0=MKP.down;if(!D0||D0.pid!==e.pointerId)return;MKP.down=null;if(D0.multi||Math.hypot(e.clientX-D0.x,e.clientY-D0.y)>12||Date.now()-D0.at>900)return;
+  if(typeof MKG!=='undefined'&&MKG.g&&!MKG.g.one)return;   // a pinch went on
+  if(!document.querySelector(`.mk-pin[data-pin="${CSS.escape(D0.id)}"]`))return;   // the browser chose the pin for this tap (touch targeting): trust it
+  if(MKP.open===D0.id){pinClose();pinLay();return;}pinShow(D0.id);pinLay();},true);
+window.addEventListener('pointercancel',()=>{MKP.down=null;},true);
+document.addEventListener('keydown',e=>{const k=e.target&&e.target.closest&&e.target.closest('.mk-pin[data-pin]');if(k&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const id=k.dataset.pin;if(MKP.open===id){pinClose();pinLay();}else{pinShow(id);pinLay();}return;}
+  if(e.key==='Escape'&&(MKP.new||MKP.open)&&document.getElementById('mkPinBar')&&!document.getElementById('mkPinBar').hidden){e.stopPropagation();pinClose(!!MKP.new);pinLay();}},true);
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='mkPinF'){e.preventDefault();pinSave();}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pinx],[data-pintask],[data-pindone]');if(!b)return;const d=b.dataset;
+  if(d.pinx!==undefined){pinClose(d.pinx==='new');pinLay();return;}
+  if(d.pintask){pinOpenTask(d.pintask);return;}
+  if(d.pindone){pinDone(d.pindone);}});
 PK.done("drawings");

@@ -1,4 +1,4 @@
-/* bm-build:739b017ee20d */
+/* bm-build:ed33a4cbd170 */
 /* BuildMitr page code: estimates */
 function estModeBtns(){return `<div class="seg">${[['detail','Detailed template'],['quick','Quick (package rate)']].map(([k,l])=>`<button type="button" class="btn sm ${(EST.mode||'detail')===k?'pri':''}" data-estmode="${k}">${l}</button>`).join('')}</div>`;}
 function vEstDetailed(){
@@ -270,7 +270,7 @@ async function docUpShow(){const d=DM&&DM.d,u=d&&d.up;const t=d&&docTotals(d),s=
     box.outerHTML=`<iframe class="dm-upprev" title="${esc(u.name)}" src="${url}"></iframe><div class="code" style="text-align:center;padding:6px">PDF not showing on this phone? Use Download.</div>`;}catch(e){box.textContent='Could not open the preview — use Download.';}}
 async function docUpBlob(){const u=DM.d.up;if(!u)throw new Error('Upload the file first.');const r=await bmBlob(u.id,false);const b=await r.blob();return new File([b],u.name||'document',{type:u.type||b.type||'application/octet-stream'});}
 async function docUpFile(file){
-  if(!file)return;if(!A||!CANW){toast('Uploading needs permission to add entries.');return;}{const lim=/^image\//.test(file.type||'')?30:10;if(file.size>lim*1048576){toast(`The file is over ${lim} MB.`);return;}}
+  if(!file)return;if(!A||!CANW){toast('Uploading needs permission to add entries.');return;}{if(file.size>BM_UPMAX){toast('The file is over 200 MB.');return;}}
   const ty=file.type||fileType(file.name)||'application/octet-stream';
   toast('Uploading…');try{const r=await A.upload(file,{type:ty});DM.d.up={id:r.id,name:file.name||'document',type:ty,size:file.size};
     if(!DM.d.no||DM.d.no===docNextNo(DM.d.kind)){const base=String(file.name||'').replace(/\.[^.]+$/,'');const m=/(?:^|[^A-Za-z])((?:QT|INV|PI|RA)[\s\-_#:]?\d[\w\-\/]*)/i.exec(base);   // e.g. QT-77, INV_2026_14
