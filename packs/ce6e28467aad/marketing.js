@@ -1,4 +1,4 @@
-/* bm-build:8a2872a8cca5 */
+/* bm-build:ce6e28467aad */
 /* BuildMitr page code: marketing */
 function vPipeline(){
   const q=S.q.toLowerCase();

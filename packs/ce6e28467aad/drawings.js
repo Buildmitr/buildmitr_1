@@ -1,4 +1,4 @@
-/* bm-build:8a2872a8cca5 */
+/* bm-build:ce6e28467aad */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
@@ -69,14 +69,14 @@ function vDrawLib(){
   const tabs=LIB.map(T=>{const d=T.k,it=dlItems(pid,d);const n=it.filter(x=>x.has).length;return `<button type="button" class="btn ${DL.disc===d?'pri':''}" data-dldisc="${esc(d)}">${esc(T.l||d)}${dlHasDrop(T)?' ▾':''} <span class="pill ${n===it.length?'p-green':'p-grey'}">${n}/${it.length}</span>${(()=>{const k=dlNewIn(pid,d).length;return k?` <span class="pill dl-new">${k} new</span>`:'';})()}</button>`;}).join('');
   const TT=LIB.find(t=>t.k===DL.disc),G=dlHasDrop(TT),grps=G?[...TT.groups.map(x=>x.g||'General'),...(dlItems(pid,DL.disc).some(x=>x.grp==='Other')?['Other']:[])]:[];
   if(!grps.includes(DL.grp))DL.grp='';
-  const allItems=dlItems(pid,DL.disc),items=DL.grp?allItems.filter(x=>x.grp===DL.grp):allItems,n=items.filter(x=>x.has).length,canUp=CANW&&canEditView('documents')&&!['Site engineer','Supervisor','Client'].includes(curRole());
+  const allItems=dlItems(pid,DL.disc),items0=DL.grp?allItems.filter(x=>x.grp===DL.grp):allItems,items=DL.offOnly?items0.filter(x=>x.cur&&(x.cur.files||[]).some(f=>offHas(f.id))):items0,n=items.filter(x=>x.has).length,canUp=CANW&&canEditView('documents')&&!['Site engineer','Supervisor','Client'].includes(curRole());
   const grpSel=G?`<div class="srow" style="padding-top:0"><label class="code" for="dlGrp">${DL.disc==='3D views'?'Show 3D views of':DL.disc==='Interiors'?'Show interior drawings for':'Sub-folder'}</label><select id="dlGrp" data-dlgrp style="max-width:320px">${['',...grps].map(g=>{const it=g?allItems.filter(x=>x.grp===g):allItems;return `<option value="${esc(g)}" ${DL.grp===g?'selected':''}>${g?esc(g):'All'} (${it.filter(x=>x.has).length}/${it.length})</option>`;}).join('')}</select></div>`:'';
   let flN=0,subN=0;
   const rows=items.map((x,i)=>{const c=x.cur,f=(c&&c.files)||[],st=!x.has?'Pending':apStatus(c);
     const newG=G&&!DL.grp&&(i===0||items[i-1].grp!==x.grp),newF=x.fl&&(newG||i===0||items[i-1].fl!==x.fl);
     if(newG||(x.fl&&i&&!items[i-1].fl))flN=0;if(newF){flN++;subN=0;}if(x.fl)subN++;
     return `${newG?`<div class="dl-grp">${esc(x.grp)}</div>`:''}${newF?`<div class="dl-fl">${flN}. ${esc(x.fl)}</div>`:''}<div class="dl-row ${x.has?'':'dl-miss'}${x.fl?' dl-sub':''}"><div class="dl-main"><div class="dl-t"><span class="dl-chk">${x.has?'✓':''}</span><b>${x.fl?`<span class="code">${flN}.${subN}</span> ${esc(x.sub)}`:esc(x.k)}</b>${c&&c.rev?` <span class="code">${esc(c.rev)}</span>`:''}${x.has?dlNewPill(c):''} <span class="pill ${apPill(st)}">${esc(st)}</span>${x.has?' '+relBadge(c):''}${x.has&&c.capp?` <span class="pill ${c.capp==='Approved'?'p-green':c.capp==='Waiting'?'':'p-amber'}" title="${esc(c.cnote||'')}">${c.capp==='Approved'?'Client approved':c.capp==='Waiting'?'Waiting for client':'Client asked for changes'}</span>${c.cnote&&c.capp!=='Waiting'?` <span class="code">“${esc(String(c.cnote).slice(0,140))}”</span>`:''}`:''}${x.all.length>1?` <details class="dl-revs"><summary class="code">${x.all.length} revisions</summary>${x.all.filter(o=>o.id!==(c&&c.id)).sort((a,b)=>(b.at||0)-(a.at||0)).map(o=>`<div class="dl-rev"><span class="code">${esc(o.rev||'—')} · ${esc(apStatus(o))}${o.at?' · '+esc(fdAtT(o.at)):''}${o.fu?' · '+esc(upWho(o)):''}</span>${trFiles(o.files)}${safeUrl(o.link)?`<a class="code" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener noreferrer">link</a>`:''}</div>`).join('')}</details>`:''}</div>
-      ${f.length||c&&c.link||x.has&&mkCopyL(c).length?`<div class="dl-files">${f.map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)}">${ico(fileIco(ff))}${esc(ff.name)}</a><button type="button" class="btn sm ghost" data-fshare="${esc(ff.id)}|${esc(ff.name)}|${esc(ff.type||'')}|${esc(x.k)}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button></span>`).join('')}${c&&safeUrl(c.link)?`<a class="btn sm ghost" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${ico('external-link')}Link</a>`:''}${x.has?mkCopyFiles(c,x.k):''}</div>`:''}
+      ${f.length||c&&c.link||x.has&&mkCopyL(c).length?`<div class="dl-files">${f.map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)}${offHas(ff.id)?' — on this phone':''}">${ico(fileIco(ff))}${esc(ff.name)}${offHas(ff.id)?`<span class="dl-off" title="On this phone — opens with no network">${ico('smartphone')}</span>`:''}</a><button type="button" class="btn sm ghost" data-fshare="${esc(ff.id)}|${esc(ff.name)}|${esc(ff.type||'')}|${esc(x.k)}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button></span>`).join('')}${c&&safeUrl(c.link)?`<a class="btn sm ghost" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${ico('external-link')}Link</a>`:''}${x.has?mkCopyFiles(c,x.k):''}</div>`:''}
       ${(e0=>e0?`<div class="dl-err" role="alert">${ico('alert-triangle')} ${esc(e0.msg)}</div>`:'')(DLERR[pid+'|'+DL.disc+'|'+x.k])}
       ${c&&c.fu?`<div class="code">Uploaded ${esc(fdAtT(c.at))}${curRole()==='Client'?'':` by ${esc(upWho(c))}`}</div>`:''}
       ${x.has?apChips(c):''}${x.has?apLog(c,x.all):''}${x.all.length?trLibLine(pid,x):''}</div>
@@ -86,8 +86,8 @@ function vDrawLib(){
         ${c&&canUp?`<button type="button" class="btn sm ghost" data-edit="documents:${esc(c.id)}" aria-label="Edit">${ico('pencil')}</button>`:''}</div></div>`;}).join('');
   const nMiss=dlMissing(pid).reduce((a,g)=>a+g.items.length,0);
   return header('Drawings library',`${offBtn(pid)}${dlNewIn(pid).length?`<button type="button" class="btn" data-dlseenall="${esc(pid)}">${ico('check')}<span>Mark ${dlNewIn(pid).length} new as seen</span></button>`:''}<button type="button" class="btn ${nMiss?'warn':''}" data-dlmiss="1">${ico('alert-triangle')}<span>Missing drawings · ${nMiss}</span></button>`+(canView('designsched')?`<button class="btn" data-go="designsched">${ico('pen-tool')}Design schedule</button>`:canView('schedule')?`<button class="btn" data-go="schedule">${ico('gantt-chart')}Construction schedule</button>`:''))+
-   dlFloorBox(pid)+`<div class="box">${relCan()?`<div class="dl-edit-row"><button type="button" class="btn sm" data-dledit>${ico('pencil')}<span>Edit list</span></button></div>`:''}<div class="srow">${tabs}</div>${grpSel}
-    <div class="dl-prog"><div class="prog"><i style="width:${items.length?Math.round(n/items.length*100):0}%"></i></div><span class="code">${n} of ${items.length} ${esc(DL.grp||(TT&&TT.l)||DL.disc)} ${DL.disc==='3D views'?'views':'drawings'} uploaded</span>
+   offNote(pid)+dlFloorBox(pid)+`<div class="box">${relCan()?`<div class="dl-edit-row"><button type="button" class="btn sm" data-dledit>${ico('pencil')}<span>Edit list</span></button></div>`:''}<div class="srow">${tabs}</div>${grpSel}
+    <div class="dl-prog"><div class="prog"><i style="width:${items.length?Math.round(n/items.length*100):0}%"></i></div><span class="code">${DL.offOnly?`${items.length} on this phone · `:''}${n} of ${items.length} ${esc(DL.grp||(TT&&TT.l)||DL.disc)} ${DL.disc==='3D views'?'views':'drawings'} uploaded</span>
       ${relCan()&&items.some(x=>x.has&&x.cur&&!x.cur.rel&&apStage(x.cur)>=3&&x.cur.status!=='Superseded')?`<button type="button" class="btn sm pri" data-dlrelall>${ico('send')}<span>Release all approved</span></button>`:''}${n?`<button type="button" class="btn sm" data-dlshareall>${ico('share-2')}<span>Share all ${esc(DL.grp||(TT&&TT.l)||DL.disc)}</span></button>`:''}</div>
     <div class="dl-list">${rows}</div>
     ${canUp?`<form id="dlAdd" class="srow"><input name="t" placeholder="${DL.disc==='3D views'?'Add another 3D view, e.g. Balcony 3D':DL.disc==='Interiors'?'Add another interior drawing, e.g. Bar unit details':`Add another ${esc((TT&&TT.l)||DL.disc)} drawing${DL.disc==='Architecture'||DL.disc==='Structure'?', e.g. Lift shaft details':''}`}" style="flex:1;min-width:200px"><button class="btn sm">${ico('plus')}<span>Add to list</span></button></form>`:''}
@@ -161,7 +161,7 @@ async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset(
   if(!d||!f){toast('Upload a PDF or image print of this drawing to mark it up — DWG files cannot be drawn on in a phone or browser.');return;}
   if(typeof mkRefDrop==='function')mkRefDrop();Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null,base:null,baseImg:null,baseKey:'',quiet:false,reCopy:null,reName:'',any:an,ref:null,refMove:false,noRef:false,refDrag:null,refBusy:false,refTok:(MK.refTok||0)+1});
   if(reCp){const mine=mkCopyMine(reCp);MK.reCopy=reCp;MK.copyBase=f;MK.copyCur=mine?f:null;MK.autoRv=mine?reCp:null;MK.reName=mine?reCp.img.name:'';}   // own copy (or admin / PM): saved back into the same copy; otherwise a new copy
-  if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';if(MK.tool==='pin'&&!pinCanAdd()||MK.tool==='photo'&&!spCanAdd())MK.tool='pen';MKP.new=null;MKP.open=null;MKP.key='';MKP.focus=o.pin||null;   // a pin box never carries over to another drawing
+  if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';MK.offKept=false;MK.offKey=null;MK.offViaQ=false;MK.offSit=null;if(MK.tool==='pin'&&!pinCanAdd()||MK.tool==='photo'&&!spCanAdd())MK.tool='pen';MKP.new=null;MKP.open=null;MKP.key='';MKP.focus=o.pin||null;   // a pin box never carries over to another drawing
   const back=!ret&&!an&&mkCanBack(d);
   document.getElementById('layer').innerHTML=`<div class="mk" role="dialog" aria-label="Mark up drawing">
    <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="${ret?'Back to the form':'Close'}">${ico(ret?'chevron-left':'x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>${ret||an?'':`<button type="button" class="btn sm mk-pen on" data-mkpen aria-pressed="true" title="Finished marking — your marks save by themselves">${ico('check')}<span>Done</span></button>`}
@@ -296,9 +296,9 @@ function mkGestStart(){if(MK.xf&&MK.xf.pt==='touch'){MK.shapes=JSON.parse(MK.xf.
   if(MK.drag){if(MK.drag.moved)MK.shapes=JSON.parse(MK.drag.snap);MK.drag=null;mkDraw();}}
 function mkRecent(c){if(!c||MK_COLORS.includes(c))return;MK.recent=[c,...MK.recent.filter(x=>x!==c)].slice(0,4);const r=document.getElementById('mkRecent');if(r)r.innerHTML=MK.recent.map(x=>`<button type="button" class="mk-col" data-mkcol="${esc(x)}" style="background:${esc(x)}" aria-label="Colour ${esc(x)}"></button>`).join('');}
 async function mkAuto(){if(MK.wr)mkWrOk();if(!mkDirty())return true;if(!mkCanAuto())return false;const cv=document.getElementById('mkCv');if(!cv||MK.saving)return false;
-  MK.saving=true;const sel=MK.sel,ms=MK.ms;MK.sel=-1;MK.ms=[];mkDraw();try{if(!MK.shapes.length)return await mkUnsave();if(MK.saveMode==='same'&&mkSameOk()&&!MK.autoRv){if(await mkSaveSame(MK.doc,true))return true;if(MK.sameCur)return false;toast('Could not save into the drawing — saving a marked-up copy instead');}
+  MK.saving=true;const sel=MK.sel,ms=MK.ms;MK.sel=-1;MK.ms=[];mkDraw();try{if(!MK.shapes.length)return await mkUnsave();if(navigator.onLine===false&&A&&!MK.ret)return await mkOffSave(MK.doc,cv,'',true);if(MK.saveMode==='same'&&mkSameOk()&&!MK.autoRv){if(await mkSaveSame(MK.doc,true))return true;if(MK.sameCur)return false;toast('Could not save into the drawing — saving a marked-up copy instead');}
   if(MK.pdf&&!MK.ret&&!MK.sameCur)return !!(await mkSaveCopyPdf(MK.doc,true));return await mkSave2(MK.doc,cv,'auto','');}
-  catch(e){toast('Could not save: '+(e.message||e));return false;}finally{MK.saving=false;MK.sel=sel;MK.ms=ms;mkDraw();}}
+  catch(e){if(mkNetErr(e)&&!MK.ret&&MK.shapes.length){try{return await mkOffSave(MK.doc,cv,'',true);}catch(_){}}toast('Could not save: '+(e.message||e));return false;}finally{MK.saving=false;MK.sel=sel;MK.ms=ms;mkDraw();}}
 async function mkUnsave(){const d=MK.doc;
   if(MK.sameCur){const base=MK.sameBase||MK.file,files=(d.files||[]).map(f=>f.id===MK.sameCur?base:f),fp=(d.fprev||[]).filter((x,i,a)=>!(i===a.length-1&&x.id===MK.fpAdd));const ok=await write(()=>db.doc('documents/'+d.id).update({files,fprev:fp}),null);   // every mark taken off: the drawing file goes back as it was
     if(ok){d.files=files;d.fprev=fp;const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec){rec.files=files;rec.fprev=fp;}if(MK.fv)MK.fv[0]=base.id;MK.sameCur=null;MK.saved='[]';}return ok;}
@@ -308,6 +308,10 @@ async function mkUnsave(){const d=MK.doc;
 async function mkSave(go,txt){const d=MK.doc,cv=document.getElementById('mkCv');if(!d||!cv||!MK.img||MK.saving)return;if(MK.wr)mkWrOk();
   if(MK.any)return mkAnyGo(go);
   if(go==='save'&&!txt&&(MK.autoRv||MK.sameCur)&&!mkDirty()){mkGReset();MK.shapes=[];toast('Marked-up drawing saved');mkLeave();return;}   // already saved by itself
+  if(navigator.onLine===false&&!MK.ret){if(go!=='save'){toast('This needs internet — tap Save to keep the marks on this phone for now');return;}   // no network: the marked page waits on this phone
+    if(!MK.shapes.length&&!txt){toast(MK.autoRv?'Your marks are saved':'Draw or write something on the drawing first');if(MK.autoRv)mkLeave();return;}if(!A){toast('Saving needs Contributor access.');return;}
+    if(!mkDirty()&&!txt&&MK.offKept){mkGReset();MK.shapes=[];mkLeave();return;}
+    MK.saving=true;let ok=false;try{ok=await mkOffSave(d,cv,txt,false);}finally{MK.saving=false;}if(ok){mkGReset();MK.shapes=[];MK.saved='[]';mkLeave();}return;}
   if(go==='share'&&!txt&&MK.saveMode==='same'&&mkSameOk()&&!MK.autoRv&&(MK.shapes.length||MK.sameCur)){if(!A){toast('Saving needs Contributor access.');return;}MK.saving=true;MK.sel=-1;MK.ms=[];mkDraw();let ok=true;   // share the drawing with the marks written in, no extra copy
     try{if(mkDirty())ok=await mkSaveSame(d,false);}catch(e){ok=false;toast('Could not save: '+(e.message||e));}finally{MK.saving=false;}if(!ok)return;
     const cf=((D.documents||[]).find(x=>x.id===d.id)||d).files.find(f=>f.id===MK.sameCur);mkGReset();MK.shapes=[];MK.fv=null;mkLeave();if(cf)shareFiles([cf],(d.dkey||d.title||'Drawing')+(d.rev?' '+d.rev:''));return;}
@@ -352,7 +356,7 @@ async function mkSave2(d,cv,go,txt){if(MK.any||String(d&&d.id).startsWith('any:'
     if(go==='att'&&ret){const st=sbaState(ret.k);st.marks[img.id]=true;if(txt){st.form=st.form||{};if(!String(st.form.t||'').trim())st.form.t=txt;}sbaReopen(ret.ret);return;}
     if(go==='back'){const k='ap_'+d.id;const st=sbaState(k,true);st.marks[img.id]=true;st.form={t:txt};apDialog(d.id,'back',0,{keep:true});return;}
     if(go==='share'){MK.fv=null;mkLeave();shareFiles([img],name.replace(/\.jpg$/,''));}else mkLeave();}   // sharing opens the share sheet, not the viewer
-  catch(e){btns.forEach(b=>b.disabled=false);toast('Could not save: '+(e.message||e));return false;}}
+  catch(e){btns.forEach(b=>b.disabled=false);if(mkNetErr(e)&&(auto||go==='save')&&!MK.ret){MK.sel=sel;const k=await mkOffSave(d,cv,txt,auto);if(k&&!auto){mkGReset();MK.shapes=[];MK.saved='[]';mkLeave();}return k;}toast('Could not save: '+(e.message||e));return false;}}   // the network says online but nothing gets through: kept on this phone
 async function mkUndoSave(did,ent,prev){const d=(D.documents||[]).find(x=>x.id===did);if(!d)return;
   const rv=[...(d.rv||[]).filter(x=>String(x.at)!==String(ent.at)),...(prev&&!(d.rv||[]).some(x=>String(x.at)===String(prev.at))?[prev]:[])];
   const ok=await write(()=>db.doc('documents/'+d.id).update({rv,rvDel:[String(ent.at)]}),'Save undone — the marks are not saved');if(!ok)return;d.rv=rv;
@@ -554,4 +558,30 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(d.spvx!==undefined){spViewClose();return;}
   if(d.spvgo){spView(SPV.id,SPV.i+(+d.spvgo));return;}
   if(d.spedit){(async()=>{const id=d.spedit;await mkClose();if(document.querySelector('.mk'))return;MKP.open=null;openForm('sitephotos',id);})();}},true);
+/* ---- R7: no network — the marked page is kept on this phone (bm-mkq) and saved by itself when online (mkqFlush in app.js) ---- */
+async function mkOffSave(d,cv,txt,auto){if(!d||!cv)return false;const sel=MK.sel;MK.sel=-1;MK.ms=[];MK.noRef=true;mkDraw();let blob=null;
+  try{blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85));}finally{MK.noRef=false;MK.sel=sel;mkDraw();}
+  if(!blob){toast('Could not keep the marks — try again');return false;}
+  if(!MK.offSit)MK.offSit=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const fid=(MK.file&&MK.file.id)||'',k=['mk',CLOUD.org||'',ME.id,d.id,fid,MK.page,MK.offSit].join('|');   // one waiting copy per page per sitting: saving again in the same sitting replaces it; a later sitting (marks drawn fresh) is a new copy, like online
+  let prev=null;try{prev=(await mkqAll()).find(x=>x.k===k)||null;}catch(_){}
+  const it={k,org:CLOUD.org||'',uid:ME.id,d:d.id,f:fid,pg:MK.page,name:(prev&&prev.name)||mkCopyName(d,'jpg',null),blob,t:txt||(prev&&prev.t)||'',at:(prev&&prev.at)||Date.now(),upd:Date.now(),prevAt:(prev&&prev.prevAt)||(MK.autoRv&&MK.autoRv.img&&/jpe?g/i.test(MK.autoRv.img.type||MK.autoRv.img.name||'')?MK.autoRv.at:null)||null};   // a PDF copy (all pages) is never replaced by one page
+  try{await mkqPut(it);}catch(e){toast('Could not keep the marks on this phone'+(/full|quota/i.test(String(e&&e.message||e))?' — the phone is full':'')+'. They are still on the screen.');return false;}
+  MK.saved=JSON.stringify(MK.shapes);MK.offKept=true;MK.offKey=k;MK.offViaQ=true;mkqCount();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(_){}
+  const how=MK.pdf||MK.saveMode==='same'?' (as a marked-up picture of this page)':'';toast(auto?'No network — marks kept on this phone'+how+'. They save by themselves when you are online — open the app with network soon.':'No network — the marked-up drawing is kept on this phone'+how+' and saves by itself when you are back online.');return true;}
+/* ---- R7: the library with no network — what is on this phone, and marks waiting to save ---- */
+function offNote(pid){const on=navigator.onLine!==false,q=(MKQ.list||[]).filter(x=>(D.documents||[]).some(d=>d.id===x.d&&d.project===pid)).length;
+  const here=(D.documents||[]).filter(d=>d.project===pid&&d.status!=='Superseded'&&(d.files||[]).some(f=>offHas(f.id))).length;
+  if(Date.now()-OFFH.at>60e3)setTimeout(offHasLoad,0);const lost=(MKQ.list||[]).filter(x=>!(D.documents||[]).some(d=>d.id===x.d)).length;
+  if(on&&!q&&!lost&&!DL.offOnly)return '';
+  return `<div class="box off-note"><div class="srow" style="gap:10px;align-items:flex-start">${ico(on?'smartphone':'wifi-off')}<div style="flex:1;min-width:200px" role="status">
+    ${on?'':`<b>No network.</b> ${here?`${here} drawing${here>1?'s':''} of this project ${here>1?'are':'is'} on this phone (marked ${ico('smartphone')}) and open without network.`:'No drawings of this project are on this phone yet — tap “Keep this project offline” next time you have network.'} Marks you save now wait on this phone.`}
+    ${q?`<div${on?'':' style="margin-top:4px"'}><b>${q} marked-up drawing${q>1?'s':''} waiting to save</b> — ${on?'saving now…':'they save by themselves when you are back online.'}</div>`:''}${lost?`<div class="code" style="margin-top:4px">${lost} kept marked-up page${lost>1?'s are':' is'} for a drawing not in this list — kept on this phone.</div>`:''}</div>
+    ${here||DL.offOnly?`<button type="button" class="btn sm ${DL.offOnly?'pri':''}" data-dloffonly aria-pressed="${!!DL.offOnly}">${ico('smartphone')}<span>${DL.offOnly?'Show all drawings':'Only on this phone'}</span></button>`:''}</div></div>`;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dloffonly]');if(!b)return;DL.offOnly=!DL.offOnly;render();});
+const mkNetErr=e=>navigator.onLine===false||e instanceof TypeError||/network|failed to fetch|load failed|timed? ?out|offline|internet/i.test(String(e&&(e.message||e)||''));
+/* marks kept offline earlier in this session, then saved (or all erased) online: the kept copy is out of date and goes */
+{const A0=mkAuto,S0=mkSave;
+  mkAuto=async function(){MK.offViaQ=false;const k=MK.offKey,r=await A0();if(r&&k&&!MK.offViaQ&&navigator.onLine!==false&&!mkDirty()){MK.offKey=null;try{await mkqDel(k);mkqCount();}catch(_){}}return r;};
+  mkSave=async function(go,txt){MK.offViaQ=false;const k=MK.offKey,r=await S0(go,txt);if(k&&!MK.offViaQ&&navigator.onLine!==false&&(!document.querySelector('.mk')||!mkDirty())&&MK.offKey===k&&go==='save'){MK.offKey=null;try{await mkqDel(k);mkqCount();}catch(_){}}return r;};}
 PK.done("drawings");

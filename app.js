@@ -1,10 +1,10 @@
-/* bm-build:69c7ecf01b09 */
+/* bm-build:ce6e28467aad */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='69c7ecf01b09';
+const BM_BUILD='ce6e28467aad';
 const PK=(()=>{
   const P={"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -2896,7 +2896,7 @@ async function cloudAfterLoad(){
     else if(!t&&ME.isOwner)await db.collection('team').add({name:ME.name,email:me.email,phone:'',role:'Admin',access:'Full access',projects:['all'],account:me.id,status:'Active',by:me.id,at:Date.now()});
     try{await db.doc('members/'+me.id).update({email:me.email});}catch(_){await db.doc('members/'+me.id).set({joined:Date.now(),email:me.email});}}catch(_){}   // update: keeps what else is in your profile (cleared alerts…)
 }
-function cloudForget(){CLOUD.token='';bmClearCache();try{Object.keys(localStorage).filter(k=>k.startsWith('bm-off-')).forEach(k=>localStorage.removeItem(k));}catch(_){}try{caches.delete('bm-files');}catch(_){}try{localStorage.removeItem('bm-token');localStorage.removeItem('bm-org');}catch(_){}}
+function cloudForget(){CLOUD.token='';bmClearCache();try{Object.keys(localStorage).filter(k=>k.startsWith('bm-off-')).forEach(k=>localStorage.removeItem(k));}catch(_){}try{caches.delete('bm-files');}catch(_){}try{OFFH.set=new Set();MKQ.list=[];MKQ.n=0;}catch(_){}try{localStorage.removeItem('bm-token');localStorage.removeItem('bm-org');}catch(_){}}
 async function cloudSignOut(){cloudForget();try{await idbClear('bm-c-');}catch(_){}location.reload();}
 /* ---- data layer: same interface the app already uses (collection / doc / onSnapshot) ---- */
 function gasDb(org,pre){
@@ -3088,7 +3088,7 @@ async function bmBlob(id,thumb){
   return (await BMQ[key]).clone();}
 async function bmBlob1(id,thumb,key){
   let cache=null;try{cache=await caches.open('bm-files');const hit=await cache.match(key)||(thumb?await cache.match('/f/'+id):null);if(hit)return hit;}catch(_){}
-  const r=thumb?await bmThumbNet(id):await bmBlobNet(id,thumb);try{if(cache)await cache.put(key,r.clone());}catch(_){}return r;
+  const r=thumb?await bmThumbNet(id):await bmBlobNet(id,thumb);try{if(cache){await cache.put(key,r.clone());if(!thumb)OFFH.set.add(id);}}catch(_){}return r;
 }
 const BMN={q:[],t:0,single:false};
 /* Drive's own preview is a big PNG (300–500 KB): make the small JPEG here, show and keep that, and send it to the server so everyone gets the small one next time */
@@ -5056,6 +5056,48 @@ async function dlFileTo0(pid,disc,key,up,extra){extra=extra||{};
     await trPatch(c,t.id,{status:trGate(c,t,TR_DONE(c)),progress:100,doneFile:key,log:[...(t.log||[]),{k:'done',by:ME.id,at:Date.now(),t:`Uploaded the corrected drawing (R${revN})`,key,rev:'R'+revN}]});}catch(_){}}
   render();return ok?{id:nid,rev:'R'+revN,files:up}:false;
 }
+/* ---- R7: which drawing files are on this phone (marks in the library, the "on this phone" filter) ---- */
+const OFFH={set:new Set(),at:0,busy:false};
+const offHas=id=>!!id&&OFFH.set.has(id);
+async function offHasLoad(){if(OFFH.busy||typeof caches==='undefined')return;OFFH.busy=true;let ch=false;
+  try{const c=await caches.open('bm-files'),ks=await c.keys(),s=new Set();ks.forEach(r=>{try{const u=new URL(r.url);const m=/\/f\/([^/]+)$/.exec(u.pathname);if(m&&u.search!=='?t')s.add(decodeURIComponent(m[1]));}catch(_){}});
+    ch=s.size!==OFFH.set.size||[...s].some(x=>!OFFH.set.has(x));OFFH.set=s;OFFH.at=Date.now();}catch(_){}finally{OFFH.busy=false;}
+  if(ch&&S.view==='drawlib'&&!document.querySelector('#layer .drawer,.mk'))render();}
+/* the libraries that open and mark up PDFs, kept by the app's offline store (fetched once while online) */
+function offWarmLibs(){if(!navigator.onLine)return;['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js']
+  .forEach(u=>{try{fetch(u,{mode:'cors',credentials:'omit'}).catch(()=>{});}catch(_){}});}   // cdnjs allows CORS, so the kept copies are not padded opaque responses
+/* ---- R7: marks made with no network wait on this phone and are saved by themselves when it is back online ----
+   Each waiting item is the marked page as a picture (as "Save a marked-up copy" makes online). One item per drawing page: the latest marks. */
+const MKQ={db:null,n:0,list:[],run:false};
+function mkqDb(){if(!MKQ.db)MKQ.db=new Promise((ok,no)=>{const r=indexedDB.open('bm-mkq',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('q'))r.result.createObjectStore('q',{keyPath:'k'});};r.onsuccess=()=>ok(r.result);r.onerror=()=>{MKQ.db=null;no(r.error);};});return MKQ.db;}
+async function mkqTx(mode,fn){let db;try{db=await mkqDb();}catch(e){MKQ.db=null;throw e;}return new Promise((ok,no)=>{let t;try{t=db.transaction('q',mode);}catch(e){MKQ.db=null;no(e);return;}const q=fn(t.objectStore('q'));t.oncomplete=()=>ok(q&&'result' in q?q.result:undefined);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error||new Error('Not kept — the phone may be full'));});}
+const mkqAll=()=>mkqTx('readonly',s=>s.getAll());
+const mkqPut=it=>mkqTx('readwrite',s=>s.put(it));
+const mkqDel=k=>mkqTx('readwrite',s=>s.delete(k));
+const mkqMine=x=>x&&x.org===(CLOUD.org||'')&&x.uid===((typeof ME!=='undefined'&&ME&&ME.id)||'');
+async function mkqCount(){try{MKQ.list=(await mkqAll()).filter(mkqMine);}catch(_){MKQ.list=[];}const n0=MKQ.n;MKQ.n=MKQ.list.length;if(n0!==MKQ.n&&S.view==='drawlib'&&!document.querySelector('#layer .drawer,.mk'))render();return MKQ.n;}
+/* after an upload: the item goes only if it was not saved again meanwhile (then the newer one stays, now replacing this copy) */
+const mkqDone=(it,entAt)=>mkqTx('readwrite',s=>{const g=s.get(it.k);g.onsuccess=()=>{const cur=g.result;if(!cur)return;if(cur.upd===it.upd)s.delete(it.k);else s.put({...cur,prevAt:entAt});};return g;});
+async function mkqFlush(){if(MKQ.run||navigator.onLine===false||!A||!S.ready||S.demo)return;
+  const go=async()=>{MKQ.run=true;let done=0,bad=0;const tok=CLOUD.token,org=CLOUD.org||'',uid=ME&&ME.id;const same=()=>CLOUD.token===tok&&(CLOUD.org||'')===org&&ME&&ME.id===uid;   // signed out or switched company: stop at once
+    try{const all=(await mkqAll()).filter(mkqMine).sort((a,b)=>(a.at||0)-(b.at||0));
+      for(const it of all){if(navigator.onLine===false||!same()||!mkqMine(it))break;const d=(D.documents||[]).find(x=>x.id===it.d);
+        if(!d){bad++;continue;}   // the drawing is not here (yet, or it was removed): the copy stays on the phone
+        if((d.rv||[]).some(x=>x&&x.k==='mark'&&x.off&&x.by===it.uid&&String(x.at)===String(it.at)&&!(it.upd>(x.upd||0)))){await mkqDone(it,it.at);done++;continue;}   // already up (the app closed after sending it)
+        try{const r=await A.upload(new File([it.blob],it.name,{type:'image/jpeg'}),{type:'image/jpeg'});if(!same())break;
+          const ent={k:'mark',by:it.uid,at:it.at,upd:it.upd,t:it.t||'',img:{id:r.id,name:it.name,type:'image/jpeg'},st:apStage(d),off:1};
+          const old=(d.rv||[]).filter(x=>x&&x.k==='mark'&&x.by===it.uid&&((it.prevAt&&String(x.at)===String(it.prevAt))||(x.off&&String(x.at)===String(it.at))));   // the copy this one replaces (an earlier auto-save of the same page)
+          const rv=[...(d.rv||[]).filter(x=>!old.includes(x)),ent],dels=old.map(x=>String(x.at)).filter(a=>a!==String(it.at));
+          const ok=await write(()=>db.doc('documents/'+d.id).update(dels.length?{rv,rvDel:dels}:{rv}),null);
+          if(ok===false){bad++;continue;}d.rv=rv;await mkqDone(it,ent.at);done++;}
+        catch(e){bad++;if(navigator.onLine===false)break;}}}
+    catch(_){}finally{MKQ.run=false;}
+    await mkqCount();if(done)toast(`${done} marked-up drawing${done>1?'s':''} saved from this phone${bad?` · ${bad} still waiting`:''}`);if(done&&S.view==='drawlib'&&!document.querySelector('#layer .drawer,.mk'))render();};
+  if(navigator.locks&&navigator.locks.request){try{await navigator.locks.request('bm-mkq',{ifAvailable:true},async l=>{if(l)await go();});}catch(_){}}   // one tab at a time
+  else await go();}
+window.addEventListener('online',()=>{setTimeout(mkqFlush,2500);setTimeout(offHasLoad,3000);});
+window.addEventListener('offline',()=>{if(S.view==='drawlib'&&!document.querySelector('#layer .drawer,.mk'))render();});
+setTimeout(()=>{mkqCount();offHasLoad();mkqFlush();},12000);setInterval(()=>{if(navigator.onLine!==false)mkqFlush();},120e3);
 /* ================= Plan B: keep a project on this phone (no network at site) =================
    Saves every current drawing file of the project (and the last 2 weeks' site-photo previews) on this device, so they open with no
    network. The records themselves are already kept on the device. Once kept, new drawings are added by themselves when online. */
@@ -5078,12 +5120,12 @@ async function offRun(pid,quiet){if(!A)return;if(OFF.run){if(!quiet)toast('Alrea
   if(!list.length){try{if(k0)localStorage.setItem(offK(pid),JSON.stringify({...k0,at:Date.now()}));}catch(_){}if(!quiet)toast('No drawings in this project yet');return;}
   const tok=CLOUD.token,org=CLOUD.org;Object.assign(OFF,{run:true,pid,done:0,tot:list.length,tok});
   let note='';if(!quiet){try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persist()))note=' Open the app at least once a week so the phone keeps them.';}catch(_){}render();}
-  let c=null;try{c=await caches.open('bm-files');}catch(_){}let fail=0,full=false;
+  offWarmLibs();let c=null;try{c=await caches.open('bm-files');}catch(_){}let fail=0,full=false;
   for(const f of list){if(CLOUD.token!==tok||CLOUD.org!==org)break;   // signed out or changed company: stop
     const key='/f/'+f.id+(f.thumb?'?t':'');
     try{if(!(c&&await c.match(key))){await (await bmBlob(f.id,f.thumb)).blob();if(c&&!(await c.match(key)||(f.thumb&&await c.match('/f/'+f.id)))){full=true;break;}}}catch(_){fail++;}   // not in the store after saving = the phone is full
     OFF.done++;const b=document.querySelector('[data-offbar]');if(b)b.textContent=`Saving offline ${OFF.done}/${OFF.tot}`;}
-  OFF.run=false;if(CLOUD.token!==tok||CLOUD.org!==org)return;
+  OFF.run=false;offHasLoad();if(CLOUD.token!==tok||CLOUD.org!==org)return;
   const ok=OFF.done-fail;if(full)fail=list.length-ok;
   try{localStorage.setItem(offK(pid),JSON.stringify({n:ok,fail,day:today(),at:Date.now()}));}catch(_){}
   if(!quiet){toast(full?`Phone storage is full — ${ok} of ${list.length} files saved. Free some space and tap again.`:fail?`${ok} of ${list.length} files saved — ${fail} could not be saved (try again with network)`:`Done — ${ok} files of ${pname(pid)} open on this device with no network.${note}`);render();}
