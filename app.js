@@ -1,10 +1,10 @@
-/* bm-build:8e33ebb56a07 */
+/* bm-build:14c66edcf3e3 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='8e33ebb56a07';
+const BM_BUILD='14c66edcf3e3';
 const PK=(()=>{
   const P={"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -1221,7 +1221,7 @@ function fieldInput(f,v){
     case 'equipment':return sel(D.equipment.map(x=>[x.id,`${x.name}${x.own?' · '+x.own:''}`]),v);
     case 'url':return `<input id="${id}" type="url" placeholder="https://…" value="${esc(v||'')}" ${req}>`;
     case 'files':return `<div id="fl-list" data-fllist="${f.k}" style="display:grid;gap:4px">${flChips(f.k)}</div>
-      ${A?`<label class="btn sm" style="width:max-content">${ico('upload')}Add files<input type="file" accept=".pdf,image/*,.dwg,.dxf,.dwf,.skp,.xlsx,.xls,.docx,.doc,.zip,.rvt,.ifc" multiple hidden data-files="${f.k}"></label>`:'<span class="code">File upload needs Contributor access.</span>'}`;
+      ${A?`<label class="btn sm" style="width:max-content">${ico('upload')}Add files<input type="file" multiple hidden data-files="${f.k}"></label>`:'<span class="code">File upload needs Contributor access.</span>'}`;
     case 'material':{const mats=[...new Set([...MAT_KEYS].flatMap(k=>D[k].map(r=>(r.material||'').trim())).filter(Boolean))].sort();
       return `<input id="${id}" list="matlist" value="${esc(v||'')}" placeholder="e.g. Cement OPC 53" ${req}><datalist id="matlist">${mats.map(m=>`<option value="${esc(m)}">`).join('')}</datalist>`;}
     case 'photos':return `<div id="ph-list" data-phlist="${f.k}" style="display:flex;gap:6px;flex-wrap:wrap">${phChips(f.k)}</div>
@@ -1350,14 +1350,14 @@ async function addFiles(files,fk){
   if(!A){toast('File upload needs Contributor access.');return;}
   for(const file of [...files]){
     const ext=(file.name.split('.').pop()||'').toLowerCase();
-    const type=fileType(file.name);
-    if(!type){toast(`${ext.toUpperCase()} files can't be uploaded here. Use the link box instead.`);continue;}
+    const type=fileType(file.name)||file.type||'application/octet-stream';   // any kind of file (the server refuses only web pages, scripts and programs)
+    if(/\.(html?|xht(ml)?|svgz?|js|mjs|exe|msi|bat|cmd|com|scr|ps1|vbs|jar|sh|php|hta)$/i.test(file.name)||/html|javascript|ecmascript|svg|x-msdownload|x-sh|php|x-msdos/i.test(file.type||'')){toast(`${ext.toUpperCase()} files can't be uploaded (web pages, scripts and programs). Zip it first.`);continue;}
     if(file.size>BM_UPMAX){toast(`${file.name} is over 200 MB. Zip it, split it, or use the link box.`);continue;}
     toast(`Uploading ${file.name}…`);
     try{const r=await A.upload(file,{type});DRAFT.files[fk].push({id:r.id,name:file.name,type});DRAFT.fresh&&DRAFT.fresh.add(r.id);flDraw();
       
       toast(`${file.name} added`);}
-    catch(e){toast({too_large:'File is too large.',quota_or_state:'Storage is full.',rate_limited:'Too many uploads. Wait a moment.'}[e&&e.code]||'Upload failed.');}
+    catch(e){toast({too_large:'File is too large.',quota_or_state:'Storage is full.',rate_limited:'Too many uploads. Wait a moment.'}[e&&e.code]||`${file.name}: ${(e&&e.message)||'Upload failed.'}`);}
   }
 }
 
@@ -2944,7 +2944,7 @@ function gasDb(org,pre){
   /* Saving is instant: a change shows at once and goes into an outbox that is sent in order in the background.
      The outbox is kept on the device, so nothing is lost if the network drops or the app is closed; it is sent when back online. */
   const OK='bm-c-out:'+org+':'+(((typeof CLOUD!=='undefined'&&CLOUD.user)||{}).id||'');let out=(()=>{let o=bmGet(OK);if(!Array.isArray(o)||!o.length){const o0=bmGet('bm-c-out:'+org);if(Array.isArray(o0)&&o0.length){o=o0;try{localStorage.removeItem('bm-c-out:'+org);}catch(_){}}}return Array.isArray(o)?o:[];})(),flushing=false,resync=false;
-  const saveOut=()=>{bmSet(OK,out);pend=out.length;saveChip(out.length?(navigator.onLine===false?'offline':'saving'):'');};
+  const saveOut=()=>{bmSet(OK,out);pend=out.length;window.BM_PEND=out.length;saveChip(out.length?(navigator.onLine===false?'offline':'saving'):'');};
   const opIds=o=>o.a==='putMany'||o.a==='delMany'||o.a==='mergeMany'?o.args.items.map(([c,id])=>c+'|'+id):[o.args.col+'|'+o.args.id];
   const pendingIds=()=>new Set(out.flatMap(opIds));
   const WR={},sent=ops=>{const t=Date.now();ops.forEach(o=>opIds(o).forEach(k=>{WR[k]=t;}));};   // when each change reached the server
@@ -3040,13 +3040,15 @@ function gasDb(org,pre){
 }
 function gasAssets(org){
   CLOUD.blob='drive';
-  return {upload:async(file,{type}={})=>{
+  return {upload:async(file,o)=>{BM_UPN++;try{return await gasUp1(file,o);}finally{BM_UPN--;}}};}   // BM_UPN: uploads on their way (the app never refreshes itself during one)
+var BM_UPN=0;
+async function gasUp1(file,{type}={}){{
     file=await bmShrink(file);
     if(file.size>BM_UPMAX)throw new Error('The file is larger than 200 MB. Zip it, split it, or put it on Google Drive and add the link.');
     const ty=type||file.type||'application/octet-stream',th=/^image\//.test(ty)?await bmThumbOf(file):null;
     if(file.size>9.5*1048576){const rb=await bmUpBig(file,ty,th);if(rb)return rb;}   // a big file goes in 8 MB pieces
     const args={b64:await bmB64(file),name:file.name||'file',type:ty};if(th&&th.size<300e3)args.t64=await bmB64(th);
-    const j=await gasApi('upload',args);bmKeepLocal(j.id,file,th);return {id:j.id};}};   // a file attached to a shared project moves to the owner company when the entry is saved (server)
+    const j=await gasApi('upload',args);bmKeepLocal(j.id,file,th);return {id:j.id};}   // a file attached to a shared project moves to the owner company when the entry is saved (server)
 }
 /* photos & files are PRIVATE: each one comes through the server only for a signed-in member who may see it.
    /_blob/<id> pictures load as private copies (small preview in lists, full size when opened); links open in the app viewer. */
@@ -5052,6 +5054,8 @@ async function dlUploadTo0(pid,disc,key,files,extra){
 async function dlUploadTo1(pid,disc,key,files,extra){
   const prev=dlItems(pid,disc).find(x=>x.k===key);const up=[];
   const big=[...files].find(f=>f.size>BM_UPMAX);   // one file too big or one upload failing: nothing is filed (no revision with files missing, the task is not finished)
+  const bad0=[...files].find(f=>/\.(html?|xht(ml)?|svgz?|js|mjs|exe|msi|bat|cmd|com|scr|ps1|vbs|jar|sh|php|hta)$/i.test(f.name||''));   // web pages, scripts and programs: never uploaded (the server refuses them too)
+  if(bad0){const m=`${bad0.name}: this kind of file can't be uploaded (web pages, scripts and programs) — nothing was uploaded. Zip it first.`;toast(m);dlErr(pid,disc,key,m);return false;}
   if(big){const m=`${big.name} is over 200 MB — nothing was uploaded. Save it as PDF, zip it, or put it on Drive and add the link.`;toast(m);dlErr(pid,disc,key,m);return false;}
   const fl=[...files],got=new Array(fl.length);let bad=null,i=0,dn=0;   // a set of drawings: up to 3 at once on Wi-Fi / a computer (one by one on mobile data); the order is kept
   const cn=navigator.connection||{},par=fl.length>1&&(cn.type==='wifi'||cn.type==='ethernet'||(!cn.type&&matchMedia('(pointer:fine)').matches))?3:1;
@@ -6635,14 +6639,27 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
    Every phone, PC and installed app loads BuildMitr from the website, so a new version reaches everyone without
    reinstalling. This checks for a new version when the app comes back to the screen (and every 30 min), then
    refreshes by itself if nothing is being typed, or shows a "Refresh" button. */
-let BM_UPD=false;
+let BM_UPD=false,BM_UPD_T=0;
 function bmSwReg(){try{if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
   let had=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').then(reg=>{const chk=()=>{try{const u=reg.update();if(u&&u.catch)u.catch(()=>{});}catch(_){}};setInterval(chk,30*60e3);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){chk();if(BM_UPD)bmUpdNow(true);}});}).catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return;}if(BM_UPD)return;BM_UPD=true;bmUpdNow(document.visibilityState!=='visible');});}catch(_){}}
 function bmBusy(){const a=document.activeElement;return !!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)||!!document.querySelector('#layer .drawer,#layer .modal,#layer [role=dialog]');}
-function bmUpdNow(quiet){if(quiet&&!bmBusy()){location.reload();return;}
+let BM_LASTIN=Date.now(),BM_MM=0;['pointerdown','keydown','wheel','touchstart','input'].forEach(ev=>{try{addEventListener(ev,()=>{BM_LASTIN=Date.now();},{passive:true,capture:true});}catch(_){}});
+try{addEventListener('mousemove',()=>{const t=Date.now();if(t-BM_MM>5000){BM_MM=t;BM_LASTIN=t;}},{passive:true,capture:true});}catch(_){}
+/* safe to load the new version now? Never while something would be lost: typing, a form or window open, uploads, a recording,
+   marking up a drawing, or changes still waiting to reach the server */
+function bmCanReload(){if(bmBusy()||BM_UPN||(window.BM_PEND|0)>0||document.querySelector('.mk'))return false;
+  try{if(typeof PUP!=='undefined'&&PUP.jobs.some(j=>j.state==='up'||j.state==='wait'))return false;}catch(_){}
+  try{if(typeof DL_UPB!=='undefined'&&DL_UPB.size)return false;}catch(_){}
+  try{if(typeof MR!=='undefined'&&(MR.rec||MR.starting))return false;}catch(_){}
+  try{if(typeof MN!=='undefined'&&(MN.rec||MN.starting))return false;}catch(_){}
+  try{for(const el of document.querySelectorAll('input,textarea')){const ty=(el.type||'').toLowerCase();if(['file','hidden','button','submit','search','range','color'].includes(ty)||el.id==='mnQ')continue;
+    if(ty==='checkbox'||ty==='radio'?el.checked!==el.defaultChecked:el.value!==el.defaultValue)return false;}}catch(_){}   // something typed and not saved yet
+  return true;}
+function bmUpdNow(quiet){if(quiet&&bmCanReload()){location.reload();return;}
+  if(!BM_UPD_T)BM_UPD_T=setInterval(()=>{if(Date.now()-BM_LASTIN>120000&&bmCanReload())location.reload();},30000);   // an app left open (e.g. the Windows app): the new version loads by itself after 2 idle minutes
   if(document.getElementById('bmUpd'))return;const d=document.createElement('div');d.id='bmUpd';d.className='note';d.setAttribute('role','status');
   d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;max-width:min(92vw,460px);box-shadow:0 8px 24px rgba(0,0,0,.18);background:var(--panel)';
   d.innerHTML=`${ico('sparkles')}<span style="flex:1">A new version of BuildMitr is ready.</span><button type="button" class="btn sm pri" id="bmUpdGo">Refresh</button><button type="button" class="btn sm ghost" id="bmUpdX" aria-label="Later">${ico('x')}</button>`;
