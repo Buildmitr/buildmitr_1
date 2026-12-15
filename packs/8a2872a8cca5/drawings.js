@@ -1,4 +1,4 @@
-/* bm-build:ed33a4cbd170 */
+/* bm-build:8a2872a8cca5 */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
@@ -161,7 +161,7 @@ async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset(
   if(!d||!f){toast('Upload a PDF or image print of this drawing to mark it up — DWG files cannot be drawn on in a phone or browser.');return;}
   if(typeof mkRefDrop==='function')mkRefDrop();Object.assign(MK,{doc:d,file:f,img:null,shapes:[],zoom:1,page:1,pages:1,pdf:null,draw:null,sel:-1,hist:[],redo:[],ret:ret||null,wr:null,drag:null,erasing:false,fv:o.fv||null,view:false,autoRv:null,saved:'[]',tool0:null,noAuto:false,ms:[],xf:null,rot:0,sameBase:f,sameCur:null,calLine:null,calNext:false,imgSmall:false,copyBase:null,copyCur:null,base:null,baseImg:null,baseKey:'',quiet:false,reCopy:null,reName:'',any:an,ref:null,refMove:false,noRef:false,refDrag:null,refBusy:false,refTok:(MK.refTok||0)+1});
   if(reCp){const mine=mkCopyMine(reCp);MK.reCopy=reCp;MK.copyBase=f;MK.copyCur=mine?f:null;MK.autoRv=mine?reCp:null;MK.reName=mine?reCp.img.name:'';}   // own copy (or admin / PM): saved back into the same copy; otherwise a new copy
-  if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';if(MK.tool==='pin'&&!pinCanAdd())MK.tool='pen';MKP.new=null;MKP.open=null;MKP.key='';MKP.focus=o.pin||null;   // a pin box never carries over to another drawing
+  if(MK.tool==='hand'&&!o.keepHand)MK.tool='pen';if(MK.tool==='pin'&&!pinCanAdd()||MK.tool==='photo'&&!spCanAdd())MK.tool='pen';MKP.new=null;MKP.open=null;MKP.key='';MKP.focus=o.pin||null;   // a pin box never carries over to another drawing
   const back=!ret&&!an&&mkCanBack(d);
   document.getElementById('layer').innerHTML=`<div class="mk" role="dialog" aria-label="Mark up drawing">
    <div class="mk-bar"><button type="button" class="btn sm ghost" data-mkx aria-label="${ret?'Back to the form':'Close'}">${ico(ret?'chevron-left':'x')}</button><b class="mk-t">${esc(d.dkey||d.title)}${d.rev?' '+esc(d.rev):''}</b>${ret||an?'':`<button type="button" class="btn sm mk-pen on" data-mkpen aria-pressed="true" title="Finished marking — your marks save by themselves">${ico('check')}<span>Done</span></button>`}
@@ -180,7 +180,7 @@ async function mkOpen(id,fileId,ret,o){if(typeof mkGReset==='function')mkGReset(
     <button type="button" class="btn sm ghost" data-mkcal="x">Cancel</button><button type="button" class="btn sm pri" data-mkcal="ok">${ico('check')}<span>Set scale</span></button></div>
    <div class="mk-refbar" id="mkRefBar" hidden></div><div class="mk-refpick" id="mkRefPick" hidden></div>
    <div class="mk-opt" id="mkOpt"></div>
-   <div class="mk-tools mk-row1">${MK_TOOLS.filter(t=>t[0]!=='pin'||pinCanAdd()).map(([k,i,l])=>`<button type="button" class="btn sm mk-tool" data-mktool="${k}" aria-label="${esc(l)}" title="${esc(l)}">${ico(i)}</button>`).join('')}</div>
+   <div class="mk-tools mk-row1">${MK_TOOLS.filter(t=>t[0]==='pin'?pinCanAdd():t[0]==='photo'?spCanAdd():true).map(([k,i,l])=>`<button type="button" class="btn sm mk-tool" data-mktool="${k}" aria-label="${esc(l)}" title="${esc(l)}">${ico(i)}</button>`).join('')}</div>
    <div class="mk-tools mk-row2">${MK_COLORS.map(c=>`<button type="button" class="mk-col" data-mkcol="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}<span id="mkRecent">${MK.recent.filter(c=>!MK_COLORS.includes(c)).map(c=>`<button type="button" class="mk-col" data-mkcol="${esc(c)}" style="background:${esc(c)}" aria-label="Colour ${esc(c)}"></button>`).join('')}</span><label class="mk-col mk-colpick" title="Any colour" aria-label="Pick any colour"><input type="color" id="mkColPick" value="${MK.color}"></label>
     <span class="mk-sep"></span>${[1,2,3,5].map(s=>`<button type="button" class="btn sm mk-sz" data-mksz="${s}" aria-label="Line ${s}"><i style="height:${s+1}px"></i></button>`).join('')}
     <span class="mk-sep"></span><button type="button" class="btn sm" data-mkundo aria-label="Undo" title="Undo (Ctrl+Z)">${ico('undo-2')}</button><button type="button" class="btn sm" data-mkredo aria-label="Redo" title="Redo (Ctrl+Y)">${ico('redo-2')}</button>
@@ -395,7 +395,7 @@ const pinCanAdd=()=>!!(MK.doc&&!MK.any&&!MK.ret&&!String(MK.doc.id).startsWith('
 function pinSheet(d){if(!d||!d.project)return [d].filter(Boolean);const k=String(d.dkey||'').trim().toLowerCase(),t=String(d.title||'').trim().toLowerCase(),at=+d.at||0;
   return (D.documents||[]).filter(x=>x.id===d.id||(x.project===d.project&&(+x.at||0)<at&&(k?String(x.dkey||'').trim().toLowerCase()===k:!!t&&!String(x.dkey||'').trim()&&String(x.title||'').trim().toLowerCase()===t)));}
 const pinPrints=d=>((d&&d.files)||[]).filter(f=>/pdf|^image\//.test(f.type||fileType(f.name||''))).length;
-function pinAll(d){if(!d||MK.any||String(d.id).startsWith('any:'))return [];const ids=new Set(pinSheet(d).map(x=>x.id));ids.add(d.id);
+function pinAll(d){if(!d||MK.any||String(d.id).startsWith('any:')||!canView('tasks'))return [];const ids=new Set(pinSheet(d).map(x=>x.id));ids.add(d.id);
   const fs=new Set([MK.file&&MK.file.id,MK.sameBase&&MK.sameBase.id,MK.copyBase&&MK.copyBase.id].filter(Boolean)),many=pinPrints(d)>1;
   return (D.tasks||[]).filter(t=>t&&t.pin&&ids.has(t.pin.d)&&isFinite(+t.pin.x)&&isFinite(+t.pin.y)&&(t.pin.d===d.id?(!many||!t.pin.f||fs.has(t.pin.f)):!trIsDone('tasks',t)))   // a sheet with several prints: each pin on the print it was put on
     .sort((a,b)=>(+a.at||0)-(+b.at||0)||String(a.id).localeCompare(String(b.id)));}
@@ -410,19 +410,20 @@ function pinLay(fast){const cv=document.getElementById('mkCv'),st=document.getEl
   L.style.left=cv.offsetLeft+'px';L.style.top=cv.offsetTop+'px';L.style.width=cv.offsetWidth+'px';L.style.height=cv.offsetHeight+'px';
   const bkey=MK.doc.id+'|'+(MK.file&&MK.file.id)+'|'+MK.page+'|'+(MK.rot||0)+'|'+(MKP.new?MKP.new.x+','+MKP.new.y:'')+'|'+MKP.focus+'|'+(MKP.open||'');
   if(fast&&bkey===MKP.bkey&&MKP.key)return;MKP.bkey=bkey;
-  const all=pinAll(MK.doc),here=all.filter(t=>(+t.pin.pg||1)===MK.page);MKP.all=all;
-  const offN=MKP.new&&(MKP.new.d!==MK.doc.id||MKP.new.pg!==MK.page),offO=MKP.open&&!here.some(t=>t.id===MKP.open);
+  const all=pinAll(MK.doc),here=all.filter(t=>(+t.pin.pg||1)===MK.page);MKP.all=all;const sps=spAll(MK.doc).filter(r=>(+r.pin.pg||1)===MK.page);
+  const offN=MKP.new&&(MKP.new.d!==MK.doc.id||MKP.new.pg!==MK.page),offO=MKP.open&&!here.some(t=>t.id===MKP.open)&&!sps.some(r=>'sp:'+r.id===MKP.open);
   if(offN||offO){pinKeepDraft();const b=document.getElementById('mkPinBar');if(b){b.hidden=true;b.innerHTML='';}MKP.new=null;MKP.open=null;MKP.bkey='';try{mkFitSoon();}catch(_){}}   // another page / drawing: the box closes (typed text is kept for the next pin); never calls mkFit from here
-  const key=bkey+'|'+here.map(t=>[t.id,t.status,t.pin.x,t.pin.y,t.title,t.who,(t.who2||[]).join(','),t.due].join('~')).join('/')+'|'+all.length;
+  const key=bkey+'|'+sps.map(r=>[r.id,r.pin.x,r.pin.y,(r.photos||[]).length,r.caption,r.date].join('~')).join('/')+'|'+here.map(t=>[t.id,t.status,t.pin.x,t.pin.y,t.title,t.who,(t.who2||[]).join(','),t.due].join('~')).join('/')+'|'+all.length;
   if(key===MKP.key)return;MKP.key=key;
   const one=(t,n)=>{const [u,v]=pinToCv(+t.pin.x,+t.pin.y),st0=t.status||'Not started',old=t.pin.d!==MK.doc.id,PD=old?(D.documents||[]).find(x=>x.id===t.pin.d):null,od=PD?(PD.rev?'Rev '+PD.rev:'an earlier revision'):'';
     return `<button type="button" class="mk-pin${old?' old':''}${trIsDone('tasks',t)?' done':''}${MKP.focus===t.id||MKP.open===t.id?' hot':''}" data-pin="${esc(t.id)}" style="left:${(u*100).toFixed(3)}%;top:${(v*100).toFixed(3)}%;--c:${PIN_ST[st0]||'#dc2626'}" aria-label="Task ${n}: ${esc(t.title||'')} — ${esc(st0)}" title="${n}. ${esc(t.title||'')} — ${esc(st0)}${whoNm(t)?' · '+esc(whoNm(t)):''}${old?' · from '+esc(od):''}">${n}</button>`;};
-  let h=here.map(t=>one(t,pinNo(t,all))).join('');
+  let h=(sps.map(r=>{const [u,v]=pinToCv(+r.pin.x,+r.pin.y),n=(r.photos||[]).length,old=r.pin.d!==MK.doc.id,lab=(r.caption||r.location||'Site photo')+' — '+(r.date?fd(r.date):'')+(old?' · taken on another revision':'');
+    return `<button type="button" class="mk-pin ph${old?' old':''}${MKP.open==='sp:'+r.id?' hot':''}" data-sp="${esc(r.id)}" style="left:${(u*100).toFixed(3)}%;top:${(v*100).toFixed(3)}%" aria-label="Site photos: ${esc(lab)}" title="${esc(lab)}">${ico('camera')}${n>1?`<i>${n}</i>`:''}</button>`;}).join(''))+here.map(t=>one(t,pinNo(t,all))).join('');
   if(MKP.new){const [u,v]=pinToCv(MKP.new.x,MKP.new.y);h+=`<span class="mk-pin ghost" style="left:${(u*100).toFixed(3)}%;top:${(v*100).toFixed(3)}%" aria-hidden="true">+</span>`;}
   L.innerHTML=h;
-  if(MKP.focus){const b=L.querySelector(`[data-pin="${CSS.escape(MKP.focus)}"]`);const id=MKP.focus;MKP.focus=null;MKP.key='';MKP.bkey='';
+  if(MKP.focus){const b=String(MKP.focus).startsWith('sp:')?L.querySelector(`[data-sp="${CSS.escape(MKP.focus.slice(3))}"]`):L.querySelector(`[data-pin="${CSS.escape(MKP.focus)}"]`);const id=MKP.focus;MKP.focus=null;MKP.key='';MKP.bkey='';
     if(b){requestAnimationFrame(()=>{try{const r=b.getBoundingClientRect(),s=st.getBoundingClientRect();st.scrollLeft+=r.left+r.width/2-(s.left+s.width/2);st.scrollTop+=r.top+r.height/2-(s.top+s.height/2);}catch(_){}pinShow(id);});}
-    else toast('This task\'s pin is not on this page');}}
+    else toast(String(id).startsWith('sp:')?'This photo spot is not on this page':'This task\'s pin is not on this page');}}
 function pinWho(sel){S._whoPid=MK.doc&&MK.doc.project||null;try{return whoChecks(sel,'mkpw');}finally{S._whoPid=null;}}
 function pinBar(){let b=document.getElementById('mkPinBar');if(b)return b;const m=document.querySelector('.mk'),o=document.getElementById('mkOpt');if(!m)return null;
   b=document.createElement('div');b.id='mkPinBar';b.className='mk-pinbar';b.hidden=true;if(o)m.insertBefore(b,o);else m.appendChild(b);return b;}
@@ -456,7 +457,7 @@ async function pinSave(){const N=MKP.new,d=MK.doc,t=document.getElementById('mkP
     MKP.last=who;pinClose(true);pinLay();}
   finally{MKP.busy=false;if(go&&document.body.contains(go))go.disabled=false;}}
 /* an existing pin: what it is, and Mark done / Open task */
-function pinShow(id){const t=(D.tasks||[]).find(x=>x.id===id);if(!t||!t.pin||!MK.doc){toast('This task is no longer there');return;}const b=pinBar();if(!b)return;
+function pinShow(id){if(String(id).startsWith('sp:'))return spShow(id.slice(3));const t=(D.tasks||[]).find(x=>x.id===id);if(!t||!t.pin||!MK.doc){toast('This task is no longer there');return;}const b=pinBar();if(!b)return;
   if(MKP.new){pinKeepDraft();MKP.new=null;}MKP.open=id;MKP.key='';MKP.bkey='';const all=pinAll(MK.doc),n=pinNo(t,all),st0=t.status||'Not started',od=t.pin.d!==MK.doc.id?(D.documents||[]).find(x=>x.id===t.pin.d):null;
   const late=t.due&&t.due<today()&&!trIsDone('tasks',t),tick=trTickable('tasks',t)&&t.status!=='Changes requested';
   b.innerHTML=`<div class="mk-pinf"><div class="mk-pinh"><span class="mk-pin sm" style="--c:${PIN_ST[st0]||'#dc2626'}">${n||'•'}</span><b class="mk-pint">${esc(t.title||'')}</b></div>
@@ -478,19 +479,79 @@ async function pinGo(id){const t=(D.tasks||[]).find(x=>x.id===id);if(!t||!t.pin)
   mkOpen(d.id,f,null,{page:pg,pin:id});}
 /* a tap on a pin. The drawing's own touch code stops clicks (and, in view / hand / Pencil mode, the pointer events too), so
    taps are read from the pointer on the window, before that code — pinches and a resting palm never open a pin */
-window.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.mk-pin[data-pin]');if(!p){if(MKP.down&&e.pointerType==='touch')MKP.down.multi=true;return;}
+window.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.mk-pin[data-pin],.mk-pin[data-sp]');if(!p){if(MKP.down&&e.pointerType==='touch')MKP.down.multi=true;return;}
   if(e.pointerType==='touch'&&typeof MKG!=='undefined'&&(MKG.pen||(MKG.pts&&MKG.pts.size))){MKP.down=null;return;}   // a second finger, or a hand while the Pencil writes
-  MKP.down={id:p.dataset.pin,x:e.clientX,y:e.clientY,pid:e.pointerId,at:Date.now()};if(e.pointerType!=='touch')e.preventDefault();},true);
+  MKP.down={id:p.dataset.pin||('sp:'+p.dataset.sp),x:e.clientX,y:e.clientY,pid:e.pointerId,at:Date.now()};if(e.pointerType!=='touch')e.preventDefault();},true);
 window.addEventListener('pointerup',e=>{const D0=MKP.down;if(!D0||D0.pid!==e.pointerId)return;MKP.down=null;if(D0.multi||Math.hypot(e.clientX-D0.x,e.clientY-D0.y)>12||Date.now()-D0.at>900)return;
   if(typeof MKG!=='undefined'&&MKG.g&&!MKG.g.one)return;   // a pinch went on
-  if(!document.querySelector(`.mk-pin[data-pin="${CSS.escape(D0.id)}"]`))return;   // the browser chose the pin for this tap (touch targeting): trust it
+  if(!document.querySelector(D0.id.startsWith('sp:')?`.mk-pin[data-sp="${CSS.escape(D0.id.slice(3))}"]`:`.mk-pin[data-pin="${CSS.escape(D0.id)}"]`))return;   // the browser chose the pin for this tap (touch targeting): trust it
   if(MKP.open===D0.id){pinClose();pinLay();return;}pinShow(D0.id);pinLay();},true);
 window.addEventListener('pointercancel',()=>{MKP.down=null;},true);
-document.addEventListener('keydown',e=>{const k=e.target&&e.target.closest&&e.target.closest('.mk-pin[data-pin]');if(k&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const id=k.dataset.pin;if(MKP.open===id){pinClose();pinLay();}else{pinShow(id);pinLay();}return;}
+document.addEventListener('keydown',e=>{const k=e.target&&e.target.closest&&e.target.closest('.mk-pin[data-pin],.mk-pin[data-sp]');if(k&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const id=k.dataset.pin||('sp:'+k.dataset.sp);if(MKP.open===id){pinClose();pinLay();}else{pinShow(id);pinLay();}return;}
   if(e.key==='Escape'&&(MKP.new||MKP.open)&&document.getElementById('mkPinBar')&&!document.getElementById('mkPinBar').hidden){e.stopPropagation();pinClose(!!MKP.new);pinLay();}},true);
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='mkPinF'){e.preventDefault();pinSave();}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pinx],[data-pintask],[data-pindone]');if(!b)return;const d=b.dataset;
   if(d.pinx!==undefined){pinClose(d.pinx==='new');pinLay();return;}
   if(d.pintask){pinOpenTask(d.pintask);return;}
   if(d.pindone){pinDone(d.pindone);}});
+/* ================= Site photos on the plan (R5) =================
+   A "Site photos" entry (its own section) can carry pin:{d,f,pg,x,y} — where on which drawing the photos were taken. The 📷 tool in
+   Mark up asks for the spot, then opens the normal Site photos form (photos upload in the background, also offline), then brings the
+   person back to the drawing at that spot. Photos taken on any revision of the same sheet show on every revision of it. */
+const spCanAdd=()=>!!(MK.doc&&!MK.any&&!MK.ret&&!String(MK.doc.id).startsWith('any:')&&MK.doc.project&&CANW0&&canEditView('sitephotos'));
+function spSheet(d){if(!d||!d.project)return [d].filter(Boolean);const k=String(d.dkey||'').trim().toLowerCase(),t=String(d.title||'').trim().toLowerCase();
+  return (D.documents||[]).filter(x=>x.id===d.id||(x.project===d.project&&(k?String(x.dkey||'').trim().toLowerCase()===k:!!t&&!String(x.dkey||'').trim()&&String(x.title||'').trim().toLowerCase()===t)));}
+function spAll(d){if(!d||MK.any||String(d.id).startsWith('any:')||!canView('sitephotos'))return [];const ids=new Set(spSheet(d).map(x=>x.id));ids.add(d.id);
+  const fs=new Set([MK.file&&MK.file.id,MK.sameBase&&MK.sameBase.id,MK.copyBase&&MK.copyBase.id].filter(Boolean)),many=pinPrints(d)>1;
+  return (D.sitephotos||[]).filter(r=>r&&r.pin&&r.project===d.project&&ids.has(r.pin.d)&&isFinite(+r.pin.x)&&isFinite(+r.pin.y)&&(r.pin.d!==d.id||!many||!r.pin.f||fs.has(r.pin.f)))
+    .sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||(+a.at||0)-(+b.at||0));}
+/* the spot is chosen on the drawing; the drawing closes (unsaved marks are handled as on any close) and the photo form opens */
+async function spNew(p){if(!spCanAdd()){toast('You cannot add site photos here');return;}const cv=document.getElementById('mkCv');if(!cv||!cv.width)return;
+  if(mkDirty()){toast('Save or clear your marks first, then tap the spot again');return;}
+  if(S.demo){toast('Exit the demo to add site photos.');return;}   // the photo form replaces the drawing — marks are never thrown away for it
+  const [x,y]=pinFromCv(Math.min(1,Math.max(0,p[0]/cv.width)),Math.min(1,Math.max(0,p[1]/cv.height)));const d=MK.doc,pg=MK.page,f=(MK.sameBase&&MK.sameBase.id)||(MK.file&&MK.file.id)||'';
+  const pin={d:d.id,...(f?{f}:{}),pg,x:+x.toFixed(4),y:+y.toFixed(4)};
+  MKP.new={d:d.id,pg,x:pin.x,y:pin.y};MKP.key='';pinLay();   // the spot shows while the drawing closes
+  MK.tool='pen';await mkClose();if(document.querySelector('.mk')){MKP.new=null;MKP.key='';pinLay();return;}MKP.new=null;   // back on the drawing, a stray tap never starts another photo entry
+  openForm('sitephotos',null,{project:d.project,date:today(),location:'',caption:'',_keep:{pin},_back:nid=>{setTimeout(()=>{if(!document.querySelector('.mk')&&(D.documents||[]).some(x=>x.id===d.id))mkOpen(d.id,pin.f&&(d.files||[]).some(x=>x.id===pin.f)?pin.f:null,null,{page:pg,pin:'sp:'+nid});},60);}});
+  const h=document.querySelector('.drawer .pane-h h2, .drawer h2');if(h)h.textContent='Site photos at the marked spot — '+(d.dkey||d.title||'drawing')+(d.rev?' '+d.rev:'')+(MK.pages>1||pg>1?' · page '+pg:'');}
+/* a photo spot: its photos, what they show, when and who */
+function spShow(id){const r=(D.sitephotos||[]).find(x=>x.id===id);if(!r||!r.pin||!MK.doc){toast('These photos are no longer there');return;}const b=pinBar();if(!b)return;
+  if(MKP.new){pinKeepDraft();MKP.new=null;}MKP.open='sp:'+id;MKP.key='';MKP.bkey='';const ph=(r.photos||[]).filter(x=>!String(x).startsWith('pend_')),od=r.pin.d!==MK.doc.id?(D.documents||[]).find(x=>x.id===r.pin.d):null;
+  const can=canEditView('sitephotos')&&CANW0;
+  b.innerHTML=`<div class="mk-pinf"><div class="mk-pinh"><span class="mk-pin ph sm">${ico('camera')}</span><b class="mk-pint">${esc(r.caption||r.location||'Site photos')}</b></div>
+    <div class="code">${r.date?esc(fd(r.date)):''}${r.location&&r.caption?' · '+esc(r.location):''}${r.by?' · by '+esc(pnm(r.by)):''}${od?' · taken on '+esc(od.rev?'Rev '+od.rev:'another revision'):''}${ph.length?' · '+ph.length+' photo'+(ph.length>1?'s':''):' · photos still going up'}</div>
+    ${ph.length?`<div class="mk-sph" role="list">${ph.map((x,i)=>`<button type="button" class="mk-spt" role="listitem" data-spv="${esc(id)}|${i}" aria-label="Photo ${i+1} of ${ph.length} — open"><img src="/_blob/${esc(x)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+    ${r.notes?`<div class="mk-pint" style="font-size:13px">${esc(String(r.notes).slice(0,400))}</div>`:''}
+    <div class="mk-pinr"><span style="flex:1"></span><span class="mk-pinbtn"><button type="button" class="btn sm ghost" data-pinx>Close</button>${can?`<button type="button" class="btn sm" data-spedit="${esc(id)}">${ico('pencil')}<span>Edit / add photos</span></button>`:''}</span></div></div>`;
+  b.hidden=false;mkFit();}
+/* a photo, big, over the drawing (the drawing stays open underneath) */
+const SPV={id:null,i:0};
+function spView(id,i){const r=(D.sitephotos||[]).find(x=>x.id===id);const ph=r?(r.photos||[]).filter(x=>!String(x).startsWith('pend_')):[];if(!ph.length)return;i=Math.max(0,Math.min(ph.length-1,i|0));SPV.id=id;SPV.i=i;
+  const m=document.querySelector('.mk');if(!m)return;let v=document.getElementById('mkPhv');if(!v){v=document.createElement('div');v.id='mkPhv';v.className='mk-phv';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');m.appendChild(v);}
+  v.setAttribute('aria-label','Site photo '+(i+1)+' of '+ph.length);
+  v.innerHTML=`<div class="mk-phvb"><span class="code" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.caption||r.location||'Site photo')}${r.date?' · '+esc(fd(r.date)):''} · ${i+1} / ${ph.length}</span>
+    <button type="button" class="btn sm ghost" data-spfull="${esc(ph[i])}" aria-label="Open full size (closes the drawing)" title="Open full size">${ico('maximize')}</button><button type="button" class="btn sm ghost" data-spvx aria-label="Close photo">${ico('x')}</button></div>
+    <div class="mk-phvi">${ph.length>1?`<button type="button" class="fv-nav fv-prev" data-spvgo="-1" aria-label="Previous photo" ${i===0?'disabled':''}>${ico('chevron-left')}</button>`:''}<img src="/_blob/${esc(ph[i])}" alt="Site photo ${i+1}">${ph.length>1?`<button type="button" class="fv-nav fv-next" data-spvgo="1" aria-label="Next photo" ${i===ph.length-1?'disabled':''}>${ico('chevron-right')}</button>`:''}</div>`;
+  const x=v.querySelector('[data-spvx]');if(x)x.focus();}
+function spViewClose(){const v=document.getElementById('mkPhv');const id=SPV.id,i=SPV.i;if(v)v.remove();SPV.id=null;const t=id&&document.querySelector(`[data-spv="${CSS.escape(id+'|'+i)}"]`);if(t)t.focus();}
+/* while a photo is shown, the drawing's own keys (undo, delete, tools…) do nothing; arrows go to the next / previous photo; Tab stays in the photo */
+window.addEventListener('keydown',e=>{const v=document.getElementById('mkPhv');if(!v)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();spViewClose();return;}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();spView(SPV.id,SPV.i+(e.key==='ArrowRight'?1:-1));return;}
+  if(e.key==='Tab'){const f=[...v.querySelectorAll('button:not([disabled])')];if(f.length){const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}e.stopImmediatePropagation();return;}
+  if(!(e.target&&e.target.closest&&e.target.closest('#mkPhv')&&(e.key==='Enter'||e.key===' ')))e.stopImmediatePropagation();},true);
+/* from the Site photos list: open the drawing at the spot */
+async function spGo(id,fresh){const r=(D.sitephotos||[]).find(x=>x.id===id);if(!r||!r.pin){if(!fresh)toast('These photos have no spot on a plan');return;}
+  const d=(D.documents||[]).find(x=>x.id===r.pin.d);if(!d){toast('The drawing of this spot is no longer in the library');return;}const pg=+r.pin.pg||1;
+  if(document.querySelector('.mk')){if(MK.doc&&MK.doc.id===d.id){if(MK.page!==pg&&MK.pdf){await mkPage(pg);if(MK.page!==pg)return;}MKP.focus='sp:'+id;MKP.key='';MKP.bkey='';pinLay();return;}toast('Close the drawing that is open first');return;}
+  if(document.querySelector('#layer .drawer'))closeLayer();
+  const f=r.pin.f&&(d.files||[]).some(x=>x.id===r.pin.f)?r.pin.f:null;
+  mkOpen(d.id,f,null,{page:pg,pin:'sp:'+id});}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-spv],[data-spvx],[data-spvgo],[data-spedit],[data-spfull]');if(!b)return;const d=b.dataset;
+  if(d.spfull){const id=d.spfull;spViewClose();(async()=>{await mkClose();if(!document.querySelector('.mk'))openFile(id,true,'Site photo');})();return;}
+  if(d.spv){const [id,i]=d.spv.split('|');spView(id,+i);return;}
+  if(d.spvx!==undefined){spViewClose();return;}
+  if(d.spvgo){spView(SPV.id,SPV.i+(+d.spvgo));return;}
+  if(d.spedit){(async()=>{const id=d.spedit;await mkClose();if(document.querySelector('.mk'))return;MKP.open=null;openForm('sitephotos',id);})();}},true);
 PK.done("drawings");
