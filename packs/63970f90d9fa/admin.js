@@ -1,4 +1,4 @@
-/* bm-build:ce6e28467aad */
+/* bm-build:63970f90d9fa */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -170,14 +170,14 @@ function orgLinkShare(id,name){
   OLT={text,link,name};
   loadJs('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',()=>window.qrcode).then(()=>{const b=document.getElementById('olQR');if(!b)return;const q=window.qrcode(0,'M');q.addData(link);q.make();b.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true});}).catch(()=>{});
 }
-function dlCanDel(c){if(!c||!CANW||S.viewAs)return false;const up=c.upby||(c.upco?'':c.by);if(up&&up===ME.id)return true;if(!canDelFiles())return false;
-  const p=proj(c.project);if(!p||!p.shared)return true;return !!c.upco&&typeof CLOUD!=='undefined'&&c.upco===CLOUD.org;}
-function dlDelBtn(c){return dlCanDel(c)?`<button type="button" class="btn sm ghost warn" data-dldel="${esc(c.id)}" title="Delete this revision" aria-label="Delete this revision">${ico('trash-2')}</button>`:'';}
+function dlCanDel(c){if(!c||!CANW||S.viewAs||!isBoss())return false;   // the admin or project manager, one revision at a time (the server checks the same)
+  const p=proj(c.project);if(!p||!p.shared)return true;const up=c.upby||(c.upco?'':c.by);if(up&&up===ME.id)return true;return isAdmin()&&!!c.upco&&typeof CLOUD!=='undefined'&&c.upco===CLOUD.org;}
+function dlDelBtn(c,old){return dlCanDel(c)?`<button type="button" class="btn sm ghost warn" data-dldel="${esc(c.id)}" title="Delete ${old?'this older':'this'} revision (can be restored for 30 days)" aria-label="Delete revision ${esc(c.rev||'')}">${ico('trash-2')}</button>`:'';}
 async function dlDelete(id){const d=D.documents.find(x=>x.id===id);if(!d)return;
-  const prev=D.documents.filter(x=>x.id!==id&&x.project===d.project&&(x.dkey||x.title)===(d.dkey||d.title)&&(x.disc||'')===(d.disc||'')).sort((a,b)=>(b.at||0)-(a.at||0))[0];
+  const sibs=D.documents.filter(x=>x.id!==id&&x.project===d.project&&(x.dkey||x.title)===(d.dkey||d.title)&&(x.disc||'')===(d.disc||'')).sort((a,b)=>(b.at||0)-(a.at||0)),isCur=!sibs.some(x=>(x.at||0)>(d.at||0)),prev=isCur?sibs[0]:null;   // an older revision: the current one is not touched
   const files=recFileIds(d);const ok=await write(async()=>{await db.doc('documents/'+id).delete();
     if(prev&&prev.status==='Superseded'){const a=prev.appr||{};await db.doc('documents/'+prev.id).update({status:a.s3?'Approved':a.s2?'For approval':a.s1?'For checking':'Draft'});}},
-    prev?`${d.rev||'Revision'} deleted — ${prev.rev||'the previous revision'} is current again`:'Drawing deleted');
+    (prev?`${d.rev||'Revision'} deleted — ${prev.rev||'the previous revision'} is current again`:!isCur?`Older revision ${d.rev||''} deleted`:'Drawing deleted')+' · restore it from “Deleted drawings” within 30 days');
   if(ok){audit('deleted','documents',id,`${d.dkey||d.title} ${d.rev||''}`);void files;render();}}
 async function dlMarkDel(id,at){const d=D.documents.find(x=>x.id===id);if(!d)return;const x=(d.rv||[]).find(v=>String(v.at)===String(at));if(!x)return;
   const ok=await write(()=>db.doc('documents/'+id).update({rv:(d.rv||[]).filter(v=>v!==x),rvDel:[String(x.at)]}),x.k==='mark'?'Mark-up removed':'Comment removed');if(ok)render();}

@@ -1,10 +1,10 @@
-/* bm-build:79e4786c7ef7 */
+/* bm-build:63970f90d9fa */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='79e4786c7ef7';
+const BM_BUILD='63970f90d9fa';
 const PK=(()=>{
   const P={"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -2968,6 +2968,7 @@ function gasDb(org,pre){
       (j.rows||[]).forEach(([c,id,s])=>{if(COLS.includes(c)&&!pi.has(c+'|'+id))put(c,id,parse(s));});(j.gone||[]).forEach(([c,id])=>{if(!pi.has(c+'|'+id))drop(c,id);});
       if(!skip)cursor=Math.max(cursor,(j.now||Date.now())-15000);if((j.rows||[]).length||(j.gone||[]).length)saveCache();}catch(_){}   // rows skipped: asked again next time
     polling=false;};
+  window.bmPollNow=()=>poll();   // fetch the latest changes now (e.g. right after a restore)
   const tick=()=>{const hidden=document.visibilityState==='hidden';setTimeout(async()=>{await poll();tick();},hidden?30000:(S.view==='messages'?4000:8000));};
   try{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll();});}catch(_){}
   let cached=pre?null:bmGet(CK);
@@ -5044,7 +5045,7 @@ async function dlFileTo0(pid,disc,key,up,extra){extra=extra||{};
       await trPatch(c,t.id,{status:trGate(c,t,TR_DONE(c)),progress:100,doneFile:key,log:[...(t.log||[]),{k:'done',by:ME.id,at:Date.now(),t:`Uploaded the corrected drawing (R${revN})`,key,rev:'R'+revN}]});}catch(_){}
     render();return {id:nid,rev:'R'+revN,files:up};}
   const prev=dlItems(pid,disc).find(x=>x.k===key);
-  const cur=prev&&prev.cur;const revN=prev?prev.all.filter(d=>(d.files||[]).length||d.link).length:0;
+  const cur=prev&&prev.cur;const revN=prev?prev.all.filter(d=>(d.files||[]).length||d.link).reduce((a,d)=>{const k=/^R(\d+)$/.exec(String(d.rev||''));return Math.max(a+1,k?+k[1]+1:0);},0):0;   // after the highest R number (an older revision may have been deleted)
   const list=[],sup=[];
   let nid='';
   if(cur&&!(cur.files||[]).length&&!cur.link){nid=cur.id;list.push(['documents',cur.id,{...recOf(cur),...extra,files:up,rev:'R'+revN,status:'For checking',appr:{s1:{by:ME.id,at:Date.now()}},rv:[],fu:1,at:Date.now(),by:ME.id,upby:ME.id,upname:ME.name||''}]);}
@@ -6474,15 +6475,16 @@ async function delRecord(k,id){const r=(D[k]||[]).find(x=>x.id===id);if(!r)retur
   const ok=await write(()=>db.doc(k+'/'+id).delete(),'Deleted');if(ok){audit('deleted',k,id,lb);trashFiles(files);render();}return ok;}
 
 /* ---- Drawings library: delete the current revision (the one before becomes current again) and mark-ups ---- */
-/* who may delete a drawing (the server checks the same): the uploader; the admin — in a project shared by another company, only what their own company uploaded */
+/* who may delete a drawing (the server checks the same): the admin or project manager — in a project shared by another company, only what their own company uploaded; a deleted revision can be restored for 30 days (Deleted drawings) */
 /* → admin: dlCanDel */
 /* → admin: dlDelBtn */
-/* → admin: dlDelete */   // the file itself is kept in Drive (BuildMitr never trashes drawings)
+/* → admin: dlDelete */   // the file stays in Drive for 30 days; after that the server moves it to Drive's trash (unless still used)
 /* → admin: dlMarkDel */   // the file itself stays in Drive
 document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
-  if((b=e.target.closest('[data-dldel]'))){const id=b.dataset.dldel;const d=D.documents.find(x=>x.id===id);if(!d)return;   // a real question that names the revision (a second tap on a list that moved can not delete one by mistake)
-    if(!confirm(`Delete ${d.rev||'this revision'} of “${d.dkey||d.title||'this drawing'}”?\n\nThe revision before it becomes current again. Its file is kept in Google Drive.`))return;S.confirm='dl'+id;
-    S.confirm=null;dlDelete(id);return;}
+  if((b=e.target.closest('[data-dldel]'))){const id=b.dataset.dldel;const d=D.documents.find(x=>x.id===id);if(!d||window.__dlDelBusy===id)return;   // a real question that names the revision (a second tap on a list that moved can not delete one by mistake)
+    const newer=D.documents.some(x=>x.id!==id&&x.project===d.project&&(x.dkey||x.title)===(d.dkey||d.title)&&(x.disc||'')===(d.disc||'')&&(x.at||0)>(d.at||0));
+    if(!confirm(`Delete ${newer?'the older revision ':''}${d.rev||'this revision'} of “${d.dkey||d.title||'this drawing'}”?\n\n${newer?'The current revision is not changed.':'The revision before it becomes current again.'} It goes to “Deleted drawings”, where the admin or project manager can restore it for 30 days. After that it is removed for good.`))return;S.confirm='dl'+id;
+    S.confirm=null;if(window.__dlDelBusy===id)return;window.__dlDelBusy=id;Promise.resolve(dlDelete(id)).finally(()=>{window.__dlDelBusy=null;});return;}
   if((b=e.target.closest('[data-rvdel]'))){const [id,at]=b.dataset.rvdel.split('|');if(S.confirm!=='rv'+at){S.confirm='rv'+at;b.textContent='Tap again';setTimeout(()=>{if(S.confirm==='rv'+at)S.confirm=null;},5000);return;}
     S.confirm=null;dlMarkDel(id,at);return;}
   if((b=e.target.closest('[data-ntdel]'))){const id=b.dataset.ntdel;if((D.noticesign||[]).some(s=>s.notice===id)){toast('Staff have answered this notice — it is kept as a record. Withdraw it instead.');return;}
@@ -8672,7 +8674,7 @@ document.addEventListener('click',e=>{
   if(d.fback){S.leaveOk=false;FORM=null;S.view='forms';render();scrollTo(0,0);return;}
   if(d.fproj){S.proj=d.fproj;try{localStorage.setItem('bm-proj',S.proj)}catch(_){}S.view='forms';render();scrollTo(0,0);return;}
   if(d.fpick){S.proj='all';S.view='forms';render();scrollTo(0,0);return;}
-  if(d.go){S.leaveOk=false;S.view=d.go;S.q='';S.fstat='';S.dprT='';S.fwho='';try{DL.miss=false;}catch(_){}if(typeof matchMedia!=='undefined'&&matchMedia(SMALL_MQ).matches)COLLAPSED=true;render();scrollTo(0,0);return;}
+  if(d.go){S.leaveOk=false;S.view=d.go;S.q='';S.fstat='';S.dprT='';S.fwho='';try{DL.miss=false;DL.bin=false;}catch(_){}if(typeof matchMedia!=='undefined'&&matchMedia(SMALL_MQ).matches)COLLAPSED=true;render();scrollTo(0,0);return;}
   if(d.proj){S.proj=d.proj;try{localStorage.setItem('bm-proj',S.proj)}catch(_){}S.view='project';render();scrollTo(0,0);return;}
   if(d.add){openForm(d.add);return;}
   if(d.edit){const[k,id]=d.edit.split(':');openForm(k,id);return;}
