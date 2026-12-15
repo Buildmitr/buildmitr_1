@@ -1,8 +1,8 @@
 // BuildMitr offline support: keeps the app and its helper libraries on the phone
-const VER='buildmitr-v108',BUILD='8a2872a8cca5';   // BUILD is written by the website build on every deploy
+const VER='buildmitr-v108',BUILD='69c7ecf01b09';   // BUILD is written by the website build on every deploy
 const CACHE=VER+'-'+BUILD;
-const PACKS=["./packs/8a2872a8cca5/admin.js", "./packs/8a2872a8cca5/ai.js", "./packs/8a2872a8cca5/cameras.js", "./packs/8a2872a8cca5/chat.js", "./packs/8a2872a8cca5/drawings.js", "./packs/8a2872a8cca5/estimates.js", "./packs/8a2872a8cca5/extras.js", "./packs/8a2872a8cca5/forms.js", "./packs/8a2872a8cca5/library.js", "./packs/8a2872a8cca5/marketing.js", "./packs/8a2872a8cca5/meetings.js", "./packs/8a2872a8cca5/office.js", "./packs/8a2872a8cca5/planning.js", "./packs/8a2872a8cca5/reports.js"];   // the other pages' code files — written by the website build
-const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./reports.js','./manifest.json'].concat(PACKS);
+const PACKS=["./packs/69c7ecf01b09/admin.js", "./packs/69c7ecf01b09/ai.js", "./packs/69c7ecf01b09/cameras.js", "./packs/69c7ecf01b09/chat.js", "./packs/69c7ecf01b09/drawings.js", "./packs/69c7ecf01b09/estimates.js", "./packs/69c7ecf01b09/extras.js", "./packs/69c7ecf01b09/forms.js", "./packs/69c7ecf01b09/library.js", "./packs/69c7ecf01b09/marketing.js", "./packs/69c7ecf01b09/meetings.js", "./packs/69c7ecf01b09/office.js", "./packs/69c7ecf01b09/planning.js", "./packs/69c7ecf01b09/reports.js"];   // the other pages' code files — written by the website build
+const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./coach.js','./reports.js','./manifest.json'].concat(PACKS);
 const CORE_SET=new Set(CORE.map(p=>new URL(p,self.location).pathname));
 // a new version is saved only when the page, the app code and every page file are from the same build (checked by their build mark)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))

@@ -1,4 +1,4 @@
-/* bm-build:764dac71ad6c */
+/* bm-build:69c7ecf01b09 */
 /* BuildMitr page code: office */
 async function ntHash(n){const t=`${n.title||''}\n${n.body||''}\n${(n.file&&n.file.id)||''}\n${n.ver||1}`;
   try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(_){return wtHash(t);}}
