@@ -1,4 +1,4 @@
-/* bm-build:761b96ef1cd7 */
+/* bm-build:3d643a792ff2 */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
@@ -88,6 +88,28 @@ document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-dlbin]'))){DL.bin=b.dataset.dlbin==='1'&&dlBinCan();DL.miss=false;if(DL.bin){const pid=S.proj!=='all'?S.proj:'';if(pid)dlBinLoad(pid,true);}render();scrollTo(0,0);return;}
   if((b=e.target.closest('[data-dlbinre]'))){const pid=S.proj!=='all'?S.proj:'';if(pid)dlBinLoad(pid,true);render();return;}
   if((b=e.target.closest('[data-dlbinrs]'))){dlBinRestore(b.dataset.dlbinrs);return;}});
+/* ---- one file of a revision (e.g. two files uploaded, one wrong): the admin / project manager removes just that file.
+   It is kept on the drawing as "removed" and can be put back for 30 days. An approved revision keeps its signed files
+   (the server refuses a change) — upload a new revision instead. ---- */
+const DLF_DAYS=30;
+function dlFCan(c){return !!(c&&(c.files||[]).length>1&&c.status!=='Approved'&&!(typeof apStage==='function'&&apStage(c)>=2)&&typeof dlCanDel==='function'&&dlCanDel(c));}   // once checked, the checked set of files stays (upload a new revision)
+function dlFDelBtn(c,f){return dlFCan(c)?`<button type="button" class="btn sm ghost warn" data-dlfdel="${esc(c.id)}|${esc(f.id)}" title="Remove only this file (can be put back for ${DLF_DAYS} days)" aria-label="Remove ${esc(f.name)}">${ico('x')}</button>`:'';}
+function dlFRemoved(c){const L=((c&&c.filesDel)||[]).filter(f=>f&&f.id&&Date.now()-(+f.delAt||0)<DLF_DAYS*864e5);if(!L.length||!(typeof dlCanDel==='function'&&dlCanDel(c))||c.status==='Approved'||(typeof apStage==='function'&&apStage(c)>=2))return '';
+  return L.map(f=>{const left=Math.max(1,Math.ceil(((+f.delAt||0)+DLF_DAYS*864e5-Date.now())/864e5));return `<span class="dl-f dl-frm code" title="Removed ${esc(fdAtT(+f.delAt||0))}${f.by?' by '+esc(nm(f.by)):''}">${ico('trash-2')}<s>${esc(f.name||'file')}</s> <button type="button" class="btn sm ghost" data-dlfres="${esc(c.id)}|${esc(f.id)}" title="Put this file back (${left} day${left>1?'s':''} left)">${ico('rotate-ccw')}<span>Put back</span></button></span>`;}).join('');}
+const dlFFresh=async()=>{try{if(window.bmPollNow)await Promise.race([window.bmPollNow(),new Promise(r=>setTimeout(r,4000))]);}catch(_){}};   // the latest copy from the server before changing the file list
+async function dlFDel(id,fid){let d=(D.documents||[]).find(x=>x.id===id);if(!d||!dlFCan(d))return;const f=(d.files||[]).find(x=>x.id===fid);if(!f)return;
+  if(!confirm(`Remove “${f.name||'this file'}” from ${d.dkey||d.title||'this drawing'}${d.rev?' '+d.rev:''}?\n\nThe other file${(d.files.length>2)?'s stay':' stays'}. You can put it back for ${DLF_DAYS} days.`))return;
+  await dlFFresh();d=(D.documents||[]).find(x=>x.id===id);if(!d||!dlFCan(d)||!(d.files||[]).some(x=>x.id===fid)){toast('This drawing changed meanwhile — nothing was removed. Check it and try again.');render();return;}
+  const now=Date.now(),at=(d.files||[]).findIndex(x=>x.id===fid),files=(d.files||[]).filter(x=>x.id!==fid),gone=[...((d.filesDel||[]).filter(x=>x&&x.id!==fid&&now-(+x.delAt||0)<DLF_DAYS*864e5)),{...f,delAt:now,by:ME.id,at}];
+  if(await write(()=>db.doc('documents/'+id).update({files,filesDel:gone}),`${f.name||'File'} removed — put it back within ${DLF_DAYS} days`)){try{audit('removed file','documents',id,`${d.dkey||d.title||''} ${d.rev||''}: ${f.name||''}`);}catch(_){}render();}}
+async function dlFRes(id,fid){await dlFFresh();const d=(D.documents||[]).find(x=>x.id===id);if(!d||!(typeof dlCanDel==='function'&&dlCanDel(d)))return;const f=(d.filesDel||[]).find(x=>x.id===fid);if(!f){render();return;}
+  if(Date.now()-(+f.delAt||0)>=DLF_DAYS*864e5){toast(`It is more than ${DLF_DAYS} days since this file was removed — it can no longer be put back.`);render();return;}
+  if(d.status==='Approved'||(typeof apStage==='function'&&apStage(d)>=2)){toast('This revision is checked or approved — its files can not change now. Upload a new revision instead.');return;}
+  const g={...f},now=Date.now();delete g.delAt;delete g.by;delete g.at;const fs=(d.files||[]).filter(x=>x.id!==fid),pos=Math.max(0,Math.min(fs.length,Number.isFinite(+f.at)?+f.at:fs.length));fs.splice(pos,0,g);   // back in its old place
+  if(await write(()=>db.doc('documents/'+id).update({files:fs,filesDel:(d.filesDel||[]).filter(x=>x&&x.id!==fid&&now-(+x.delAt||0)<DLF_DAYS*864e5)}),`${f.name||'File'} put back`)){try{audit('restored file','documents',id,`${d.dkey||d.title||''} ${d.rev||''}: ${f.name||''}`);}catch(_){}render();}}
+document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
+  if((b=e.target.closest('[data-dlfdel]'))){const [id,fid]=b.dataset.dlfdel.split('|');dlFDel(id,fid);return;}
+  if((b=e.target.closest('[data-dlfres]'))){const [id,fid]=b.dataset.dlfres.split('|');dlFRes(id,fid);return;}});
 function vDrawLib(){
   const pid=S.proj!=='all'?S.proj:'';if(pid&&DL.bin&&dlBinCan(pid))return vDlBin(pid);if(pid&&DL.miss)return vDlMissing(pid);
   if(!pid)return header('Drawings library')+`<div class="box hero-empty">${ico('library')}<h2>Choose a project</h2><p>Pick a project at the top to see its Architecture, Structure, MEP, 3D views and Interior drawings.</p></div>`;
@@ -102,7 +124,7 @@ function vDrawLib(){
     const newG=G&&!DL.grp&&(i===0||items[i-1].grp!==x.grp),newF=x.fl&&(newG||i===0||items[i-1].fl!==x.fl);
     if(newG||(x.fl&&i&&!items[i-1].fl))flN=0;if(newF){flN++;subN=0;}if(x.fl)subN++;
     return `${newG?`<div class="dl-grp">${esc(x.grp)}</div>`:''}${newF?`<div class="dl-fl">${flN}. ${esc(x.fl)}</div>`:''}<div class="dl-row ${x.has?'':'dl-miss'}${x.fl?' dl-sub':''}"><div class="dl-main"><div class="dl-t"><span class="dl-chk">${x.has?'✓':''}</span><b>${x.fl?`<span class="code">${flN}.${subN}</span> ${esc(x.sub)}`:esc(x.k)}</b>${c&&c.rev?` <span class="code">${esc(c.rev)}</span>`:''}${x.has?dlNewPill(c):''} <span class="pill ${apPill(st)}">${esc(st)}</span>${x.has?' '+relBadge(c):''}${x.has&&c.capp?` <span class="pill ${c.capp==='Approved'?'p-green':c.capp==='Waiting'?'':'p-amber'}" title="${esc(c.cnote||'')}">${c.capp==='Approved'?'Client approved':c.capp==='Waiting'?'Waiting for client':'Client asked for changes'}</span>${c.cnote&&c.capp!=='Waiting'?` <span class="code">“${esc(String(c.cnote).slice(0,140))}”</span>`:''}`:''}${x.all.length>1?` <details class="dl-revs"><summary class="code">${x.all.length} revisions</summary>${x.all.filter(o=>o.id!==(c&&c.id)).sort((a,b)=>(b.at||0)-(a.at||0)).map(o=>`<div class="dl-rev"><span class="code">${esc(o.rev||'—')} · ${esc(apStatus(o))}${o.at?' · '+esc(fdAtT(o.at)):''}${o.fu?' · '+esc(upWho(o)):''}</span>${trFiles(o.files)}${safeUrl(o.link)?`<a class="code" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener noreferrer">link</a>`:''}${dlDelBtn(o,1)}</div>`).join('')}</details>`:''}</div>
-      ${f.length||c&&c.link||x.has&&mkCopyL(c).length?`<div class="dl-files">${f.map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)}${offHas(ff.id)?' — on this phone':''}">${ico(fileIco(ff))}${esc(ff.name)}${offHas(ff.id)?`<span class="dl-off" title="On this phone — opens with no network">${ico('smartphone')}</span>`:''}</a><button type="button" class="btn sm ghost" data-fshare="${esc(ff.id)}|${esc(ff.name)}|${esc(ff.type||'')}|${esc(x.k)}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button></span>`).join('')}${c&&safeUrl(c.link)?`<a class="btn sm ghost" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${ico('external-link')}Link</a>`:''}${x.has?mkCopyFiles(c,x.k):''}</div>`:''}
+      ${f.length||c&&c.link||x.has&&mkCopyL(c).length?`<div class="dl-files">${f.map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)}${offHas(ff.id)?' — on this phone':''}">${ico(fileIco(ff))}${esc(ff.name)}${offHas(ff.id)?`<span class="dl-off" title="On this phone — opens with no network">${ico('smartphone')}</span>`:''}</a><button type="button" class="btn sm ghost" data-fshare="${esc(ff.id)}|${esc(ff.name)}|${esc(ff.type||'')}|${esc(x.k)}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button>${dlFDelBtn(c,ff)}</span>`).join('')}${dlFRemoved(c)}${c&&safeUrl(c.link)?`<a class="btn sm ghost" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">${ico('external-link')}Link</a>`:''}${x.has?mkCopyFiles(c,x.k):''}</div>`:''}
       ${(e0=>e0?`<div class="dl-err" role="alert">${ico('alert-triangle')} ${esc(e0.msg)}</div>`:'')(DLERR[pid+'|'+DL.disc+'|'+x.k])}
       ${c&&c.fu?`<div class="code">Uploaded ${esc(fdAtT(c.at))}${curRole()==='Client'?'':` by ${esc(upWho(c))}`}</div>`:''}
       ${x.has?apChips(c):''}${x.has?apLog(c,x.all):''}${x.all.length?trLibLine(pid,x):''}</div>
@@ -287,6 +309,7 @@ async function mkSaveSame(d,auto){const base=MK.sameBase||MK.file,cur=MK.sameCur
   const nm=type==='image/jpeg'&&!/\.jpe?g$/i.test(base.name)?base.name.replace(/\.[a-z0-9]{2,5}$/i,'')+'.jpg':base.name;
   const r=await A.upload(new File([blob],nm,{type}),{type});const nf={id:r.id,name:nm,type};d=(D.documents||[]).find(x=>x.id===d.id)||d;   // the latest copy of the record
   const repl=cur?cur.id:base.id,files=(d.files||[]).map(f=>f.id===repl?nf:f);
+  if(!(d.files||[]).some(f=>f.id===repl)){toast('This file was removed from the revision meanwhile — your marks were not saved into it. Use “Save a marked-up copy”.');return false;}
   const fprev=MK.sameCur?(d.fprev||[]):[...(d.fprev||[]),{id:base.id,name:base.name,at:Date.now(),by:ME.id}].slice(-30);   // the drawing as it was before the marks (kept in Drive)
   const ok=await write(()=>db.doc('documents/'+d.id).update({files,fprev}),auto?null:'Marks saved into the drawing');if(!ok)return false;
   const rec=(D.documents||[]).find(x=>x.id===d.id);if(rec){rec.files=files;rec.fprev=fprev;}d.files=files;d.fprev=fprev;BMF.name[nf.id]=nf.name;if(MK.doc&&MK.doc.id===d.id){MK.doc.files=files;MK.doc.fprev=fprev;}MK.fpAdd=!MK.sameCur?base.id:MK.fpAdd;
@@ -427,7 +450,7 @@ function pinSheet(d){if(!d||!d.project)return [d].filter(Boolean);const k=String
 const pinPrints=d=>((d&&d.files)||[]).filter(f=>/pdf|^image\//.test(f.type||fileType(f.name||''))).length;
 function pinAll(d){if(!d||MK.any||String(d.id).startsWith('any:')||!canView('tasks'))return [];const ids=new Set(pinSheet(d).map(x=>x.id));ids.add(d.id);
   const fs=new Set([MK.file&&MK.file.id,MK.sameBase&&MK.sameBase.id,MK.copyBase&&MK.copyBase.id].filter(Boolean)),many=pinPrints(d)>1;
-  return (D.tasks||[]).filter(t=>t&&t.pin&&ids.has(t.pin.d)&&isFinite(+t.pin.x)&&isFinite(+t.pin.y)&&(t.pin.d===d.id?(!many||!t.pin.f||fs.has(t.pin.f)):!trIsDone('tasks',t)))   // a sheet with several prints: each pin on the print it was put on
+  return (D.tasks||[]).filter(t=>t&&t.pin&&ids.has(t.pin.d)&&isFinite(+t.pin.x)&&isFinite(+t.pin.y)&&(t.pin.d===d.id?((!many||!t.pin.f||fs.has(t.pin.f))&&!(t.pin.f&&(d.filesDel||[]).some(z=>z&&z.id===t.pin.f))):!trIsDone('tasks',t)))   // a sheet with several prints: each pin on the print it was put on
     .sort((a,b)=>(+a.at||0)-(+b.at||0)||String(a.id).localeCompare(String(b.id)));}
 const pinNo=(t,all)=>all.indexOf(t)+1;
 /* upright page (0…1) ⇄ the turned canvas: one quarter turn clockwise maps (u,v) → (1−v,u) */
@@ -533,7 +556,7 @@ function spSheet(d){if(!d||!d.project)return [d].filter(Boolean);const k=String(
   return (D.documents||[]).filter(x=>x.id===d.id||(x.project===d.project&&(k?String(x.dkey||'').trim().toLowerCase()===k:!!t&&!String(x.dkey||'').trim()&&String(x.title||'').trim().toLowerCase()===t)));}
 function spAll(d){if(!d||MK.any||String(d.id).startsWith('any:')||!canView('sitephotos'))return [];const ids=new Set(spSheet(d).map(x=>x.id));ids.add(d.id);
   const fs=new Set([MK.file&&MK.file.id,MK.sameBase&&MK.sameBase.id,MK.copyBase&&MK.copyBase.id].filter(Boolean)),many=pinPrints(d)>1;
-  return (D.sitephotos||[]).filter(r=>r&&r.pin&&r.project===d.project&&ids.has(r.pin.d)&&isFinite(+r.pin.x)&&isFinite(+r.pin.y)&&(r.pin.d!==d.id||!many||!r.pin.f||fs.has(r.pin.f)))
+  return (D.sitephotos||[]).filter(r=>r&&r.pin&&r.project===d.project&&ids.has(r.pin.d)&&isFinite(+r.pin.x)&&isFinite(+r.pin.y)&&(r.pin.d!==d.id||((!many||!r.pin.f||fs.has(r.pin.f))&&!(r.pin.f&&(d.filesDel||[]).some(z=>z&&z.id===r.pin.f)))))
     .sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||(+a.at||0)-(+b.at||0));}
 /* the spot is chosen on the drawing; the drawing closes (unsaved marks are handled as on any close) and the photo form opens */
 async function spNew(p){if(!spCanAdd()){toast('You cannot add site photos here');return;}const cv=document.getElementById('mkCv');if(!cv||!cv.width)return;
