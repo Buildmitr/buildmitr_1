@@ -1,10 +1,10 @@
-/* bm-build:17a7c0b566f4 */
+/* bm-build:761b96ef1cd7 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='17a7c0b566f4';
+const BM_BUILD='761b96ef1cd7';
 const PK=(()=>{
   const P={"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -500,10 +500,11 @@ function syncMenuLock(){try{const small=matchMedia('(max-width:1024px)').matches
   else if(!open&&h.classList.contains('menu-open')){h.classList.remove('menu-open');b.style.top='';window.scrollTo(0,MENU_Y);}}catch(_){}}
 /* ---- Simple view (Dec 2026): each person gets a short menu and a short Home for their daily work; everything else stays one tap away
    ("All features" in the menu, "Show full dashboard" on Home). Nothing is removed or hidden for good. Chosen per person on this device. */
-const SIMPLE_NAV={owner:['myday','dashboard','projects','tasks','drawlib','dpr','payments','messages','calendar'],
-  design:['myday','desk','drawlib','designsched','dtasks','tasks','messages','calendar'],
-  site:['myday','sitehome','dpr','tasks','issues','attbulk','requests','sitephotos','messages']};
-const SIMPLE_ROLE={'Accountant':['myday','dashboard','projects','payments','invoices','balances','messages','calendar'],
+const SIMPLE_NAV={owner:['myday','dashboard','projects','tasks','designsched','drawlib','dpr','payments','messages','calendar'],
+  design:['myday','desk','projects','drawlib','designsched','dtasks','tasks','messages','calendar'],
+  site:['myday','sitehome','drawlib','dpr','tasks','issues','attbulk','requests','sitephotos','messages','calendar']};
+const SIMPLE_ROLE={'Admin':['myday','dashboard','orgs','projects','tasks','designsched','drawlib','dpr','messages','calendar','worktime','adminpanel'],   // what the admins used most in Dec 2026 (payments: under All features)
+  'Accountant':['myday','dashboard','projects','payments','invoices','balances','messages','calendar'],
   'Marketing':['myday','mktdash','leads','pipeline','followups','messages','calendar'],
   'Storekeeper':['myday','sitehome','inventory','received','requests','issue','po','messages']};   // roles whose daily work is elsewhere
 const SIMPLE_MKT=['myday','dashboard','projects','designsched','tasks','mktdash','leads','messages','calendar'];   // a digital-marketing agency
@@ -512,7 +513,7 @@ let SIMPLE=true,SIMPLE_K=null,SIMPLE_VA;   // per person on this device
 const simpleGet=()=>{const k='bm-simple-'+((typeof ME!=='undefined'&&ME&&ME.id)||'');if(SIMPLE_K!==k){SIMPLE_K=k;try{const v=localStorage.getItem(k);SIMPLE=v===null?localStorage.getItem('bm-simple')!=='0':v!=='0';}catch(_){SIMPLE=true;}}return SIMPLE;};
 let NAVALL=false,HOMEALL=false;   // opened for this visit only
 const simpleOn=()=>{if(S.viewAs!==SIMPLE_VA){SIMPLE_VA=S.viewAs;NAVALL=false;HOMEALL=false;}return simpleGet()&&uiOf()!=='client';};
-const simpleList=()=>SIMPLE_ROLE[curRole()]||(uiOf()==='owner'&&isMkt()&&!TP().types.some(t=>t!=='mkt')?SIMPLE_MKT:SIMPLE_NAV[uiOf()]||SIMPLE_NAV.owner);
+const simpleList=()=>{const r=curRole();if(uiOf()==='owner'&&mktOnly()&&!['Accountant','Marketing'].includes(r))return SIMPLE_MKT;return SIMPLE_ROLE[r]||SIMPLE_NAV[uiOf()]||SIMPLE_NAV.owner;};
 function setSimple(v){simpleGet();SIMPLE=!!v;try{localStorage.setItem(SIMPLE_K,v?'1':'0');}catch(_){}NAVALL=false;HOMEALL=false;side();render();toast(v?'Simple view: only the main things. The rest is under “All features”.':'Full menu: every section is shown.');}
 document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
   if((b=e.target.closest('[data-navall]'))){NAVALL=!NAVALL;side();try{const x=document.querySelector('[data-navall]');x&&x.focus();}catch(_){}return;}
