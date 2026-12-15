@@ -1,4 +1,4 @@
-/* bm-build:79e4786c7ef7 */
+/* bm-build:17a7c0b566f4 */
 /* BuildMitr page code: meetings */
 function momText(m){const P=m.project?pname(m.project):'';const L=[`*Minutes of meeting — ${m.title||m.kind||'Meeting'}*`,`${P?P+' · ':''}${fd(m.date)}${m.time?' '+m.time:''}${m.place?' · '+m.place:''}`,`Type: ${m.kind||'—'}`];
   const att=[...(m.att||[]).map(pnm),...momLines(m.others)];if(att.length)L.push('','*Present:* '+att.join(', '));
@@ -128,7 +128,10 @@ async function mrText(id,btn){try{btn.disabled=true;const u=await bmFileUrl(id);
    Record a meeting or a thought → "Write it out" (transcript in the language spoken) or "Make minutes" (in the language chosen).
    While recording, each 10-second piece is also kept on this device (IndexedDB, per recording and per person), so a closed app,
    a dead battery or no signal never loses the meeting. A device copy is removed only after the note is safely saved. */
-const MN={list:null,err:'',old:false,busy:false,q:'',open:'',edit:'',work:{},rec:null,starting:false,lost:[],lostBusy:{},showHidden:false,mem:{},url:''};
+const MN={list:null,err:'',old:false,busy:false,q:'',open:'',edit:'',work:{},rec:null,starting:false,lost:[],lostBusy:{},showHidden:false,showDel:false,cf:'',mem:{},url:''};
+const MN_BIN=30;   // a deleted note or recording can be restored for 30 days (the server removes it after that)
+const mnLeft=t=>Math.max(0,Math.ceil(((+t||0)+MN_BIN*864e5-Date.now())/864e5));
+const mnLeftTxt=t=>{const ms=(+t||0)+MN_BIN*864e5-Date.now(),d=Math.ceil(ms/864e5),h=Math.ceil(ms/36e5);return ms<=0?'today only':ms>=864e5?d+' more days':h+' more hour'+(h>1?'s':'');};
 const MN_LANG=[['te','Telugu'],['en','English'],['hi','Hindi'],['kn','Kannada'],['ta','Tamil'],['orig','Same as spoken']];
 const MN_MAXS=90*60;   // one recording part: 90 minutes (the transcriber's limit is 95); a longer meeting goes on in a new part by itself
 const mnLang=()=>{try{const v=localStorage.getItem('bm-mnlang');if(MN_LANG.some(x=>x[0]===v))return v;}catch(_){}return 'en';};
@@ -137,9 +140,9 @@ const mnLocal=()=>!!(S.demo||!S.cloud);   // the web demo (no team server): note
 const mnMay=()=>{if(S.viewAs)return false;if(mnLocal())return true;if(ME.isOwner)return true;const t=typeof myTeamRec==='function'?myTeamRec():null;return !!(t&&t.role==='Admin');};
 const mnOwner=()=>(mnLocal()?'demo':(typeof CLOUD!=='undefined'&&CLOUD.org||''))+'|'+(ME.id||'');
 const mnRedraw=()=>{if(S.view==='meetings'&&MM.tab==='mine')refresh();};   // refresh() keeps what is being typed
-function mnReset(){MN.list=null;MN.err='';MN.old=false;MN.q='';MN.open='';MN.edit='';MN.work={};MN.lost=[];MN.lostChecked=false;MN.mem={};}
+function mnReset(){MN.showDel=false;MN.showHidden=false;MN.cf='';MN.list=null;MN.err='';MN.old=false;MN.q='';MN.open='';MN.edit='';MN.work={};MN.lost=[];MN.lostChecked=false;MN.mem={};}
 async function mnLoad(force){if(MN.busy||(MN.list&&!force))return;if(mnLocal()){MN.list=MN.list||[];MN.err='';return;}
-  MN.busy=true;try{const j=await gasApi('myNotes',{op:'list'});MN.list=(j.notes||[]).map(mnNorm);MN.err='';MN.old=false;}
+  MN.busy=true;try{const j=await gasApi('myNotes',{op:'list',bin:1});MN.list=(j.notes||[]).map(mnNorm);MN.err='';MN.old=false;}
   catch(e){MN.old=/Unknown request|unknown action/i.test(String(e&&e.message||''));MN.err=MN.old?'My notes need the server update — ask for it to be deployed. Recordings made now are kept on this device until then.':/fetch|network|offline/i.test(String(e&&e.message||''))?'No internet — your notes will show when you are back online.':'Could not load your notes: '+((e&&e.message)||e);if(!MN.list)MN.list=[];}
   finally{MN.busy=false;mnRedraw();}}
 const mnArr=a=>Array.isArray(a)?a.map(x=>String(x==null?'':x)).filter(Boolean).slice(0,200):[];
@@ -148,12 +151,19 @@ function mnNorm(n){const m=n.mom&&typeof n.mom==='object'&&n.mom.d&&typeof n.mom
     audio:n.audio&&n.audio.id?{id:String(n.audio.id),name:String(n.audio.name||'Recording'),dur:Math.max(0,+n.audio.dur||0),mime:String(n.audio.mime||''),size:+n.audio.size||0}:null,
     wavs:Array.isArray(n.wavs)?n.wavs.map(String).slice(0,40):[],transcript:String(n.transcript||''),
     mom:m?{lang:String(m.lang||'en'),d:{title:String(m.d.title||''),team:mnArr(m.d.team),others:mnArr(m.d.others),points:mnArr(m.d.points),decisions:mnArr(m.d.decisions),actions:(Array.isArray(m.d.actions)?m.d.actions:[]).slice(0,100).map(a=>({t:String(a&&a.t||''),who:String(a&&a.who||''),due:String(a&&a.due||'')})),next:String(m.d.next||'')},h:m.h&&typeof m.h==='object'?m.h:null,cut:!!m.cut,txt:String(m.txt||'')}:null,
-    momPrev:Array.isArray(n.momPrev)?n.momPrev.slice(-3):[],hidden:!!n.hidden,at:+n.at||0,upd:+n.upd||+n.at||0};}
+    momPrev:Array.isArray(n.momPrev)?n.momPrev.slice(-3):[],hidden:!!n.hidden,at:+n.at||0,upd:+n.upd||+n.at||0,
+    del:+n.del||0,audioDel:n.audioDel&&n.audioDel.id?{id:String(n.audioDel.id),name:String(n.audioDel.name||'Recording'),dur:Math.max(0,+n.audioDel.dur||0),mime:String(n.audioDel.mime||''),size:+n.audioDel.size||0,delAt:+n.audioDel.delAt||0,wavs:Array.isArray(n.audioDel.wavs)?n.audioDel.wavs.map(String).slice(0,40):[]}:null};}
 async function mnPut(n){   // save one note (new or changed); the server refuses a save made on an older copy (base)
   const clean={id:n.id||'',t:String(n.t||'').slice(0,200),body:String(n.body||'').slice(0,20000),project:n.project||'',pin:!!n.pin,audio:n.audio||null,wavs:n.wavs||[],transcript:String(n.transcript||'').slice(0,200000),mom:n.mom||null,momPrev:(n.momPrev||[]).slice(-3),hidden:!!n.hidden};
-  if(mnLocal()){const id=clean.id||'mn'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const x=mnNorm({...clean,id,at:n.at||Date.now(),upd:Date.now()});const i=MN.list.findIndex(y=>y.id===id);if(i>=0)MN.list[i]=x;else MN.list.unshift(x);return id;}
+  if(mnLocal()){const id=clean.id||'mn'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const x=mnNorm({...clean,audioDel:n.audioDel||null,del:n.del||0,id,at:n.at||Date.now(),upd:Date.now()});const i=MN.list.findIndex(y=>y.id===id);if(i>=0)MN.list[i]=x;else MN.list.unshift(x);return id;}
   const j=await gasApi('myNotes',{op:'save',note:clean,base:n.id?n.upd||0:0,at:n.at||0});
-  const x=mnNorm({...clean,id:j.id,at:j.at||n.at||Date.now(),upd:j.upd||Date.now()});const i=MN.list.findIndex(y=>y.id===x.id);if(i>=0)MN.list[i]=x;else MN.list.unshift(x);return x.id;}
+  const x=mnNorm({...clean,audioDel:n.audioDel&&!(clean.audio&&clean.audio.id===n.audioDel.id)?n.audioDel:null,id:j.id,at:j.at||n.at||Date.now(),upd:j.upd||Date.now()});const i=MN.list.findIndex(y=>y.id===x.id);if(i>=0)MN.list[i]=x;else MN.list.unshift(x);return x.id;}
+/* delete / restore a note, or only its recording — kept for 30 days (Deleted), then removed by the server */
+async function mnBin(n,op){const now=Date.now();
+  if(mnLocal()){if(op==='del')n.del=now;else if(op==='restore')n.del=0;else if(op==='delAudio'&&n.audio){n.audioDel={...n.audio,delAt:now,wavs:n.wavs||[]};n.audio=null;n.wavs=[];}else if(op==='restoreAudio'&&n.audioDel&&!n.audio){const a={...n.audioDel};n.wavs=[...(a.wavs||[]),...(n.wavs||[])];delete a.delAt;delete a.wavs;n.audio=a;n.audioDel=null;}n.upd=now;return;}
+  const j=await gasApi('myNotes',{op,id:n.id});n.upd=+j.upd||now;
+  if(op==='del')n.del=+j.del||now;else if(op==='restore')n.del=0;else{n.audio=j.audio&&j.audio.id?mnNorm({audio:j.audio}).audio:null;n.audioDel=j.audioDel&&j.audioDel.id?mnNorm({audioDel:j.audioDel}).audioDel:null;if(Array.isArray(j.wavs))n.wavs=j.wavs.map(String).slice(0,40);}
+  if(op==='restore'&&j.hidden!==undefined)n.hidden=!!j.hidden;}
 function mnText(n){const m=n.mom&&n.mom.d;return [n.t,n.body,n.transcript,n.mom&&n.mom.txt,m?[m.title,m.points.join(' '),m.decisions.join(' '),m.actions.map(a=>a.t+' '+a.who).join(' ')].join(' '):'',n.project?pname(n.project):''].join(' ').toLowerCase();}
 /* minutes as plain text — for copy, share, and the note itself */
 function mnMomTxt(n){if(!n.mom)return '';if(n.mom.txt)return n.mom.txt;const m=n.mom.d,H=n.mom.h||{},L=[],sec=(h,a)=>{if(a&&a.length){L.push('',h);a.forEach(x=>L.push('• '+x));}};
@@ -165,7 +175,7 @@ const mnTitle=n=>n.t||(n.body||n.transcript||'').split('\n').find(x=>x.trim())||
 function vMyNotes(tabs){if(!mnMay())return header(label('meetings'))+tabs+`<div class="box"><div class="hero-empty">${ico('lock')}<h2>For the owner and admins</h2><p>My notes are private notes for the owner and admins.</p></div></div>`;
   if(MN.list===null){mnLoad();return header(label('meetings'))+tabs+`<div class="box"><p class="code" style="padding:16px">Loading your notes…</p></div>`;}
   mnLostCheck();const q=(MN.q||'').trim().toLowerCase(),R=MN.rec;
-  const xs=MN.list.filter(n=>(MN.showHidden?n.hidden:!n.hidden)&&(!q||mnText(n).includes(q))).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.upd||b.at)-(a.upd||a.at)),nh=MN.list.filter(n=>n.hidden).length;
+  const xs=MN.list.filter(n=>(MN.showDel?n.del:!n.del&&(MN.showHidden?n.hidden:!n.hidden))&&(!q||mnText(n).includes(q))).sort((a,b)=>MN.showDel?b.del-a.del:(b.pin?1:0)-(a.pin?1:0)||(b.upd||b.at)-(a.upd||a.at)),nh=MN.list.filter(n=>n.hidden&&!n.del).length,nd=MN.list.filter(n=>n.del).length;
   return header(label('meetings'))+tabs+`${mnLocal()?`<div class="mn-ban" role="note">${ico('info')}<span>Demo: notes here are not kept after the page is reloaded. In the team version they are saved and private to you.</span></div>`:''}${MN.err?`<div class="mn-ban" role="status">${ico('alert-triangle')}<span>${esc(MN.err)}</span>${MN.old?'':`<button type="button" class="btn sm" data-mnretry>Try again</button>`}</div>`:''}
    <div class="box mn">
     <div class="mn-new">${MN.lost.map(L=>`<div class="mn-ban mn-lost" role="status">${ico('alert-triangle')}<span>${L.up?'A recording':'An unsaved recording'} from ${esc(trWhen(L.at))} (${mrFmt(L.dur||0)}) ${L.why==='up'?'could not be uploaded':L.why==='save'?'was uploaded but not yet saved as a note':'was not saved — the app closed while it ran'}.</span>
@@ -177,25 +187,28 @@ function vMyNotes(tabs){if(!mnMay())return header(label('meetings'))+tabs+`<div 
 </div>
     <div class="al-bar"><label class="al-q">${ico('search')}<input type="search" id="mnQ" placeholder="Search my notes, transcripts and minutes" value="${esc(MN.q||'')}" aria-label="Search my notes"></label>
      <label class="mn-lg">${ico('languages')}<select id="mnLang" aria-label="Language for minutes">${MN_LANG.map(([k,v])=>`<option value="${k}" ${mnLang()===k?'selected':''}>${k==='orig'?'Minutes in the language spoken':'Minutes in '+v}</option>`).join('')}</select></label>
-     ${nh||MN.showHidden?`<button type="button" class="btn sm ghost" data-mnshowh aria-pressed="${MN.showHidden}">${MN.showHidden?'Back to my notes':`Hidden (${nh})`}</button>`:''}</div>
-    ${xs.length?xs.map(mnCard).join(''):`<div class="hero-empty">${ico('notebook-pen')}<h2>${q?'No note matches':MN.showHidden?'No hidden notes':'No notes yet'}</h2><p>${q?'Try other words.':'Write anything, or tap Record for a meeting or discussion — then let the app write it out, or make the minutes in Telugu, English, Hindi and more.'}</p></div>`}
+     ${!MN.showDel&&(nh||MN.showHidden)?`<button type="button" class="btn sm ghost" data-mnshowh aria-pressed="${MN.showHidden}">${MN.showHidden?'Back to my notes':`Hidden (${nh})`}</button>`:''}${nd||MN.showDel?`<button type="button" class="btn sm ghost" data-mnshowd aria-pressed="${MN.showDel}">${MN.showDel?'Back to my notes':`${ico('trash-2')}<span>Deleted (${nd})</span>`}</button>`:''}</div>
+    ${MN.showDel?`<p class="code mn-delnote" style="padding:8px 16px 0;margin:0">Deleted notes and recordings can be restored for ${MN_BIN} days. After that they are removed for good.</p>`:''}
+    ${xs.length?xs.map(mnCard).join(''):`<div class="hero-empty">${ico(MN.showDel?'trash-2':'notebook-pen')}<h2>${q?'No note matches':MN.showDel?'No deleted notes':MN.showHidden?'No hidden notes':'No notes yet'}</h2><p>${q?'Try other words.':'Write anything, or tap Record for a meeting or discussion — then let the app write it out, or make the minutes in Telugu, English, Hindi and more.'}</p></div>`}
    </div>`;}
-function mnCard(n){const w=MN.work[n.id]||'',open=MN.open===n.id,ed=MN.edit===n.id,m=n.mom;
-  const head=`<div class="mn-h"><span class="al-ic">${ico(n.audio?'mic':n.pin?'pin':'notebook-pen')}</span><button type="button" class="mn-tt" data-mnopen="${esc(n.id)}" aria-expanded="${open}"><b>${esc(mnTitle(n).slice(0,90))}</b><small class="code">${n.project?esc(pname(n.project))+' · ':''}${esc(trWhen(n.at))}${n.audio&&n.audio.dur?' · '+mrFmt(n.audio.dur):''}${m?' · minutes in '+esc(mnLangName(m.lang)):''}${n.pin?' · pinned':''}</small></button>
-    ${n.hidden?'':`<button type="button" class="btn sm ghost" data-mnpin="${esc(n.id)}" aria-pressed="${n.pin}" aria-label="${n.pin?'Unpin':'Pin to top'}" title="${n.pin?'Unpin':'Pin to top'}">${ico('pin')}</button>`}</div>`;
+const mnDelBtn=n=>`<button type="button" class="btn sm ghost warn" data-mnbin="del" data-id="${esc(n.id)}" title="Delete the note and its recording — restorable for ${MN_BIN} days">${ico('trash-2')}<span>${MN.cf==='del|'+n.id?'Tap again to delete':'Delete note'}</span></button>`;
+function mnCard(n){const w=MN.work[n.id]||'',open=MN.open===n.id,ed=MN.edit===n.id&&!n.del,m=n.mom;
+  const head=`<div class="mn-h"><span class="al-ic">${ico(n.audio?'mic':n.pin?'pin':'notebook-pen')}</span><button type="button" class="mn-tt" data-mnopen="${esc(n.id)}" aria-expanded="${open}"><b>${esc(mnTitle(n).slice(0,90))}</b><small class="code">${n.project?esc(pname(n.project))+' · ':''}${esc(trWhen(n.at))}${n.audio&&n.audio.dur?' · '+mrFmt(n.audio.dur):''}${m?' · minutes in '+esc(mnLangName(m.lang)):''}${n.pin&&!n.del?' · pinned':''}${n.del?' · deleted '+esc(trWhen(n.del))+' — can be restored for '+mnLeftTxt(n.del):''}</small></button>
+    ${n.del?`<button type="button" class="btn sm" data-mnbin="restore" data-id="${esc(n.id)}">${ico('rotate-ccw')}<span>Restore</span></button>`:n.hidden?'':`<button type="button" class="btn sm ghost" data-mnpin="${esc(n.id)}" aria-pressed="${n.pin}" aria-label="${n.pin?'Unpin':'Pin to top'}" title="${n.pin?'Unpin':'Pin to top'}">${ico('pin')}</button>`}</div>`;
   if(!open)return `<div class="al-row mn-row ${n.pin?'sev-med':''}">${head}</div>`;
   const mt=m?mnMomTxt(n):'';
   const body=ed?`<form class="tr-f mn-ed" data-mnedf="${esc(n.id)}"><input name="t" maxlength="200" value="${esc(n.t)}" aria-label="Title"><textarea name="body" rows="5" maxlength="20000" aria-label="Note">${esc(n.body)}</textarea>
       ${m?`<label>Minutes (edit freely)<textarea name="mom" rows="12" maxlength="20000">${esc(mt)}</textarea></label>`:''}
       <div class="srow" style="padding:0;border:0;gap:8px"><button type="button" class="btn ghost" data-mnedx>Cancel</button><button class="btn pri">Save</button></div></form>`
    :`${n.body?`<div class="mn-b">${esc(n.body)}</div>`:''}
-    ${n.audio?`<div class="mn-au"><button type="button" class="btn sm" data-mnplay="${esc(n.id)}">${ico('play')}<span>Play recording</span></button></div>`:''}
-    ${w?`<div class="mn-work" role="status"><span class="mn-spin" aria-hidden="true"></span><span>${esc(w)}</span></div>`:n.audio&&!n.hidden?`<div class="srow mn-act" style="padding:0;border:0;flex-wrap:wrap;gap:6px">
+    ${n.audio&&!n.del?`<div class="mn-au"><button type="button" class="btn sm" data-mnplay="${esc(n.id)}">${ico('play')}<span>Play recording</span></button>${w?'':`<button type="button" class="btn sm ghost warn" data-mnbin="delAudio" data-id="${esc(n.id)}" title="Delete only the recording — the note, transcript and minutes stay">${ico('trash-2')}<span>${MN.cf==='delAudio|'+n.id?'Tap again to delete the recording':'Delete recording'}</span></button>`}</div>`:''}
+    ${n.audioDel&&!n.audio&&!n.del?`<div class="mn-au code">${ico('mic')} Recording deleted ${esc(trWhen(n.audioDel.delAt))} — can be restored for ${mnLeftTxt(n.audioDel.delAt)}. <button type="button" class="btn sm" data-mnbin="restoreAudio" data-id="${esc(n.id)}">${ico('rotate-ccw')}<span>Restore recording</span></button></div>`:''}
+    ${n.del?'':w?`<div class="mn-work" role="status"><span class="mn-spin" aria-hidden="true"></span><span>${esc(w)}</span></div>`:n.audio&&!n.hidden?`<div class="srow mn-act" style="padding:0;border:0;flex-wrap:wrap;gap:6px">
        <button type="button" class="btn sm" data-mngo="text" data-id="${esc(n.id)}">${ico('file-text')}<span>${n.transcript?'Write it out again':'Write it out'}</span></button>
        <button type="button" class="btn sm pri" data-mngo="mom" data-id="${esc(n.id)}">${ico('list-checks')}<span>${m?'Make minutes again':'Make minutes'} — ${esc(mnLang()==='orig'?'language spoken':mnLangName(mnLang()))}</span></button></div>`:''}
     ${m?`<div class="mn-mom"><div class="mn-sh"><b>${ico('list-checks')} Minutes</b><span><button type="button" class="btn sm ghost" data-mncopy="mom" data-id="${esc(n.id)}">${ico('copy')}<span>Copy</span></button><button type="button" class="btn sm ghost" data-mnshare="${esc(n.id)}">${ico('message-circle')}<span>Share</span></button></span></div><pre class="mn-pre">${esc(mt)}</pre>${m.cut?`<p class="code">The recording was very long — these minutes cover the first part only.</p>`:''}</div>`:''}
     ${n.transcript?`<details class="mn-tr"><summary>Transcript</summary><div class="mn-sh"><span></span><button type="button" class="btn sm ghost" data-mncopy="tr" data-id="${esc(n.id)}">${ico('copy')}<span>Copy</span></button></div><pre class="mn-pre">${esc(n.transcript)}</pre></details>`:''}
-    <div class="srow" style="padding:0;border:0;gap:6px;justify-content:flex-end">${n.hidden?`<button type="button" class="btn sm" data-mnunhide="${esc(n.id)}">Show again</button>`:`<button type="button" class="btn sm ghost" data-mned="${esc(n.id)}">${ico('pencil')}<span>Edit</span></button><button type="button" class="btn sm ghost" data-mnhide="${esc(n.id)}" title="Hide this note (kept, not deleted)">${ico('archive')}<span>Hide</span></button>`}</div>`;
+    <div class="srow" style="padding:0;border:0;gap:6px;justify-content:flex-end;flex-wrap:wrap">${n.del?`<button type="button" class="btn sm pri" data-mnbin="restore" data-id="${esc(n.id)}">${ico('rotate-ccw')}<span>Restore note</span></button>`:n.hidden?`<button type="button" class="btn sm" data-mnunhide="${esc(n.id)}">Show again</button>${w?'':mnDelBtn(n)}`:`<button type="button" class="btn sm ghost" data-mned="${esc(n.id)}">${ico('pencil')}<span>Edit</span></button><button type="button" class="btn sm ghost" data-mnhide="${esc(n.id)}" title="Hide this note (kept, not deleted)">${ico('archive')}<span>Hide</span></button>${w?'':mnDelBtn(n)}`}</div>`;
   return `<div class="al-row mn-row mn-open ${n.pin?'sev-med':''}">${head}<div class="mn-body">${body}</div></div>`;}
 /* ---------- recorder ---------- */
 function mnRecPanel(){const R=MN.rec;
@@ -299,17 +312,26 @@ async function mnGo(id,what){const n=(MN.list||[]).find(x=>x.id===id);if(!n||!n.
     delete MN.work[id];MN.open=id;mnRedraw();toast(what==='mom'?'Minutes ready — check and edit them':'Written out');}
   catch(e){delete MN.work[id];mnRedraw();toast((MN.old||/Unknown request/i.test(String(e.message||'')))?'This needs the server update':'Could not finish: '+((e&&e.message)||e));}}
 /* ---------- clicks, forms ---------- */
-document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-mnrec],[data-mnrc],[data-mnopen],[data-mnpin],[data-mnplay],[data-mngo],[data-mncopy],[data-mnshare],[data-mned],[data-mnedx],[data-mnhide],[data-mnunhide],[data-mnlost],[data-mnback],[data-mnretry],[data-mnshowh]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-mnrec],[data-mnrc],[data-mnopen],[data-mnpin],[data-mnplay],[data-mngo],[data-mncopy],[data-mnshare],[data-mned],[data-mnedx],[data-mnhide],[data-mnunhide],[data-mnlost],[data-mnback],[data-mnretry],[data-mnshowh],[data-mnshowd],[data-mnbin]');if(!b)return;const d=b.dataset;
   if(b.hasAttribute('data-mnrec')){mnRecStart();return;}
   if(d.mnrc){if(d.mnrc==='pause')mnRecPause();else if(d.mnrc==='resume')mnRecResume();else if(d.mnrc==='stop')mnRecStop(true);else if(d.mnrc==='cancel'){if(confirm('Throw this recording away? It cannot be brought back.'))mnRecStop(false);}return;}
   if(b.hasAttribute('data-mnback')){S.view='meetings';MM.tab='mine';render();return;}
   if(b.hasAttribute('data-mnretry')){MN.err='';mnLoad(true);return;}
-  if(b.hasAttribute('data-mnshowh')){MN.showHidden=!MN.showHidden;MN.open='';render();return;}
+  if(b.hasAttribute('data-mnshowh')){MN.showHidden=!MN.showHidden;MN.showDel=false;MN.open='';render();return;}
+  if(b.hasAttribute('data-mnshowd')){MN.showDel=!MN.showDel;MN.showHidden=false;MN.open='';MN.edit='';render();return;}
   if(d.mnlost){mnLostAct(d.mnlost,d.rid);return;}
   if(b.hasAttribute('data-mnedx')){MN.edit='';render();return;}
   const n=(MN.list||[]).find(x=>x.id===(d.mnopen||d.mnpin||d.id||d.mned||d.mnhide||d.mnunhide||d.mnplay||d.mnshare));
   if(d.mnopen){MN.open=MN.open===d.mnopen?'':d.mnopen;MN.edit='';render();return;}
   if(!n)return;
+  if(d.mnbin){const op=d.mnbin,key=op+'|'+n.id;if(b.disabled)return;
+    if((op==='del'||op==='delAudio')&&MN.cf!==key){MN.cf=key;b.innerHTML=`${ico('trash-2')}<span>Tap again to delete${op==='delAudio'?' the recording':''}</span>`;setTimeout(()=>{if(MN.cf===key){MN.cf='';mnRedraw();}},5000);return;}
+    if((op==='del'||op==='delAudio')&&MN.work[n.id]){MN.cf='';toast('Wait until the writing out / minutes finish');return;}
+    MN.cf='';b.disabled=true;
+    try{await mnBin(n,op);if(op==='del'||op==='restore'){MN.open='';MN.edit='';}if(op==='delAudio'&&MN.url){try{URL.revokeObjectURL(MN.url);}catch(_){}MN.url='';}render();
+      toast(op==='del'?`Note deleted — restore it from “Deleted” within ${MN_BIN} days`:op==='delAudio'?`Recording deleted — you can restore it here within ${MN_BIN} days`:op==='restore'?'Note restored':'Recording restored');}
+    catch(err){b.disabled=false;toast(MN.old||/Unknown request|Bad request/i.test(String(err.message||''))?'Delete needs the server update — nothing was changed':'Could not '+(op.indexOf('restore')===0?'restore':'delete')+': '+(err.message||err));}return;}
+  if(n.del&&(d.mnpin||d.mned||d.mnhide||d.mnunhide||d.mngo||d.mnplay))return;   // a deleted note: only Restore (copy and share still work)
   if(d.mnplay){try{b.disabled=true;const bl=await mnBlob(n);if(MN.url)URL.revokeObjectURL(MN.url);MN.url=URL.createObjectURL(bl);const a=document.createElement('audio');a.controls=true;a.src=MN.url;a.style.width='100%';b.replaceWith(a);a.play().catch(()=>{});}catch(_){b.disabled=false;toast('Could not load the recording — try again');}return;}
   if(d.mnpin){n.pin=!n.pin;try{await mnPut(n);render();}catch(err){n.pin=!n.pin;toast('Could not save: '+(err.message||err));}return;}
   if(d.mngo){mnGo(n.id,d.mngo);return;}
