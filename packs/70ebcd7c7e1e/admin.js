@@ -1,4 +1,4 @@
-/* bm-build:3d643a792ff2 */
+/* bm-build:70ebcd7c7e1e */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -170,7 +170,8 @@ function orgLinkShare(id,name){
   OLT={text,link,name};
   loadJs('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',()=>window.qrcode).then(()=>{const b=document.getElementById('olQR');if(!b)return;const q=window.qrcode(0,'M');q.addData(link);q.make();b.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true});}).catch(()=>{});
 }
-function dlCanDel(c){if(!c||!CANW||S.viewAs||!isBoss())return false;   // the admin or project manager, one revision at a time (the server checks the same)
+function dlCanDel(c){if(!c||!CANW||S.viewAs)return false;   // the admin or project manager, one revision at a time; or the person who uploaded it, until it is checked (the server checks the same)
+  const upr=c.upby||(c.upco?'':c.by);if(!isBoss())return !!upr&&String(upr)===String(ME&&ME.id)&&curRole()!=='Client'&&c.status!=='Approved'&&!(typeof apStage==='function'&&apStage(c)>=2);
   const p=proj(c.project);if(!p||!p.shared)return true;const up=c.upby||(c.upco?'':c.by);if(up&&up===ME.id)return true;return isAdmin()&&!!c.upco&&typeof CLOUD!=='undefined'&&c.upco===CLOUD.org;}
 function dlDelBtn(c,old){return dlCanDel(c)?`<button type="button" class="btn sm ghost warn" data-dldel="${esc(c.id)}" title="Delete ${old?'this older':'this'} revision (can be restored for 30 days)" aria-label="Delete revision ${esc(c.rev||'')}">${ico('trash-2')}</button>`:'';}
 async function dlDelete(id){const d=D.documents.find(x=>x.id===id);if(!d)return;
