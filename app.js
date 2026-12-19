@@ -1,12 +1,12 @@
-/* bm-build:e8ef326b885e */
+/* bm-build:4938e7688980 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='e8ef326b885e';
+const BM_BUILD='4938e7688980';
 const PK=(()=>{
-  const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -546,12 +546,12 @@ function side(){
     h+=`<button class="gh sup ${open?'open':''} ${active?'has':''}" data-grp="${esc(sp.name)}" aria-expanded="${open}" title="${esc(trG(sp.name))}">${ico(sp.icon)}<span class="lbl">${esc(trG(sp.name))}</span>${ico('chevron-down','i chev')}</button>`;
     if(open)h+=`<div class="subs supsubs">${kids.map(k=>grpHtml(k,'sub2')).join('')}</div>`;
   });
-  h+=`<div class="grow"></div>${S.web?'':`<button class="nav" data-demo="${S.demo?'off':'on'}" title="Demo">${ico('flask-conical')}<span class="lbl">${S.demo?'Exit demo':'View demo'}</span></button>`}<button class="nav" id="langBtn" title="Language">${ico('languages')}<span class="lbl">${(LANGS.find(l=>l[0]===LANG)||LANGS[0])[1]}</span></button>${uiOf()!=='client'?`<button class="nav" data-simple="${SIMPLE?0:1}" title="${SIMPLE?'Show every section in the menu and on Home, always':'Show only the main things (the rest under “All features”)'}">${ico(SIMPLE?'layout-grid':'list')}<span class="lbl">${SIMPLE?'Full menu always':'Simple view'}</span></button>`:''}${S.cloud?`<button class="nav" id="signOut" title="Sign out">${ico('log-in')}<span class="lbl">Sign out</span></button>`:''}`;
+  h+=`<div class="grow"></div>${S.web?(S.cloud&&S.ready&&ME&&ME.isOwner&&!S.viewAs?`<button class="nav" id="bmPractice" title="Practice with a sample company — nothing touches your real data">${ico('flask-conical')}<span class="lbl">Practice mode</span></button>`:''):`<button class="nav" data-demo="${S.demo?'off':'on'}" title="Demo">${ico('flask-conical')}<span class="lbl">${S.demo?'Exit demo':'View demo'}</span></button>`}<button class="nav" id="langBtn" title="Language">${ico('languages')}<span class="lbl">${(LANGS.find(l=>l[0]===LANG)||LANGS[0])[1]}</span></button>${uiOf()!=='client'?`<button class="nav" data-simple="${SIMPLE?0:1}" title="${SIMPLE?'Show every section in the menu and on Home, always':'Show only the main things (the rest under “All features”)'}">${ico(SIMPLE?'layout-grid':'list')}<span class="lbl">${SIMPLE?'Full menu always':'Simple view'}</span></button>`:''}${S.cloud?`<button class="nav" id="signOut" title="Sign out">${ico('log-in')}<span class="lbl">Sign out</span></button>`:''}`;
   document.getElementById('side').innerHTML=h;
 }
 function header(title,actions=''){
   const opts=PJ().sort((a,b)=>(b.created||0)-(a.created||0)).map(p=>`<option value="${p.id}" ${S.proj===p.id?'selected':''}>${esc(pname(p.id))}</option>`).join('');
-  return `${S.web&&!S.cloud?`<div class="note" style="background:var(--amber);color:var(--amber-ink)">${ico('globe')}<span style="flex:1"><b>Web demo.</b> Sample data is loaded and everything you add is saved only in this browser. Photo and file uploads work in the team version.</span>${cloudCfg()?`<button class="btn sm pri" id="lgExitDemo">Sign in</button>`:''}<button class="btn sm" data-reset="1">Reset demo</button></div>`:''}${S.demo?`<div class="note" style="background:var(--amber);color:var(--amber-ink)">${ico('flask-conical')}<span style="flex:1"><b>Demo mode.</b> Sample projects to show how BuildMitr works. Nothing here is saved.</span><button class="btn sm" data-demo="off">Exit demo</button></div>`:''}${S.viewAs?previewBar():''}<div class="bar">${backBtn()}<h1>${title}</h1>${S.ready?`<button class="btn qs-btn" data-qs aria-label="Search (Ctrl+K)" title="Search everything (Ctrl+K)">${ico('search')}</button>`:''}${S.ready&&canView('alerts')?(()=>{const c=bellCount(S.proj);return `<button class="btn bell" data-go="alerts" aria-label="Alerts">${ico('bell')}${c?`<span class="bell-n">${c}</span>`:''}</button>`;})():''}
+  return `${S.web&&!S.cloud?`<div class="note" style="background:var(--amber);color:var(--amber-ink)">${ico(S.practice?'flask-conical':'globe')}<span style="flex:1">${S.practice?'<b>Practice mode.</b> A sample company to try anything — saves work here, stay only on this device and never reach your real company. File uploads are off in practice.':'<b>Web demo.</b> Sample data is loaded and everything you add is saved only in this browser. Photo and file uploads work in the team version.'}</span>${cloudCfg()?`<button class="btn sm pri" id="lgExitDemo">${S.practice?'Back to my company':'Sign in'}</button>`:''}<button class="btn sm" data-reset="1">Reset demo</button></div>`:''}${S.demo?`<div class="note" style="background:var(--amber);color:var(--amber-ink)">${ico('flask-conical')}<span style="flex:1"><b>Demo mode.</b> Sample projects to show how BuildMitr works. Nothing here is saved.</span><button class="btn sm" data-demo="off">Exit demo</button></div>`:''}${S.viewAs?previewBar():''}<div class="bar">${backBtn()}<h1>${title}</h1>${S.ready?`<button class="btn qs-btn" data-qs aria-label="Search (Ctrl+K)" title="Search everything (Ctrl+K)">${ico('search')}</button>`:''}${S.ready&&canView('alerts')?(()=>{const c=bellCount(S.proj);return `<button class="btn bell" data-go="alerts" aria-label="Alerts">${ico('bell')}${c?`<span class="bell-n">${c}</span>`:''}</button>`;})():''}
     <label class="psw">${ico('building-2')}<select id="projSel" aria-label="Project"><option value="all">All projects</option>${opts}</select></label>${actions}</div>`;
 }
 const isAdmin=()=>ME.isOwner||ME.canEdit;
@@ -1849,6 +1849,7 @@ const projLive=pid=>{if(!pid)return true;const p=proj(pid);return !p||!!p.start;
 function computeAlerts(){
   const t=today(),A_=[];const add=(sev,txt,view,pid,d,who,ref)=>{if(canView(view)&&(!pid||projOK(pid)))A_.push({sev,txt,view,pid,d:d||'',who:who||'',ref:ref||''});};
   const bossA=isAdmin()||curRole()==='Project manager';
+  try{const lib=(D.stdlib||[]).filter(x=>x.review&&x.review<=t&&(bossA||x.by===ME.id)&&stdCanSee(stdF(x.folder)));if(lib.length)add('med',lib.length===1?`Review due: “${lib[0].title}” in the Common library`:`${lib.length} Common library files are due for review`,'stdlib','',lib[0].review);}catch(_){}
   try{if(S.cloud&&curRole()!=='Client'){shpLoad();if(SHP.d&&(SHP.d.list||[]).length&&bossA){const me=SHP.d.me;[['tasks','schedule'],['dtasks','designsched']].forEach(([c,v])=>(D[c]||[]).filter(x=>x.forOrg===me&&!whoAll(x).length&&x.status!=='Completed').forEach(x=>{const sh=shpOf(x.project)[0];if(!sh||sh.owner===me)return;   // only tasks the other company gave to us
       add('med',`Assign someone: “${x.title}” — ${orgNm(sh.owner)} gave it to your company`,canView(v)?v:'myday',x.project,x.start||'');}));}}}catch(_){}
   try{if(isAdmin()&&S.cloud){if(!SHR.data)setTimeout(()=>shrLoad(),0);((SHR.data||{}).invites||[]).forEach(x=>A_.push({sev:'med',txt:`${x.from} wants to share project ${x.name} with you — accept on Projects`,view:'projects',pid:'',d:'',who:''}));}}catch(_){}
@@ -4493,14 +4494,15 @@ async function openFile(id,isImg,name,gal){
   let pre='';if(isImg){try{const c=await caches.open('bm-files');const h=await c.match('/f/'+id+'?t');if(h){OPENF.pu&&URL.revokeObjectURL(OPENF.pu);pre=OPENF.pu=URL.createObjectURL(await h.blob());}}catch(_){}}
   if(OPENF.t!==tok)return;
   L.innerHTML=shell(pre?`<div class="fv-img">${nav}<img src="${pre}" alt="" style="max-width:100%;max-height:calc(100vh - 150px);display:block;margin:auto;border-radius:6px;filter:blur(1px)"><div class="fv-msg">${ico('loader')}<span>Loading full size…</span></div></div>`:`<div class="fv-msg">${ico('loader')}<span>Opening ${esc(name||'the file')}…</span></div>`);
-  if(!isImg&&pdfName&&CLOUD.blob)fvWaitPdf(id,tok,name||BMF.name[id]||'the drawing');   // a quick preview + a seconds count while a big drawing downloads
+  if(!isImg&&pdfName&&CLOUD.blob&&!(typeof stdOpenRecOf==='function'&&stdOpenRecOf(id)))fvWaitPdf(id,tok,name||BMF.name[id]||'the drawing');   // a quick preview + a seconds count while a big drawing downloads
   let blob;try{blob=await (await bmBlob(id)).blob();}catch(e){if(OPENF.t===tok)L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>${esc(e.message||'Could not open this file.')}</span></div>`);return;}
   if(OPENF.t!==tok)return;
   const nm=name||BMF.name[id]||'File',type=blob.type||'',img=/^image\//.test(type),pdf=/pdf/.test(type)||/\.pdf$/i.test(nm);
   const fname=/\.[a-z0-9]{2,5}$/i.test(nm)?nm:(BMF.name[id]&&/\.[a-z0-9]{2,5}$/i.test(BMF.name[id])?BMF.name[id]:nm+(img?'.jpg':pdf?'.pdf':''));
+  const lkF=typeof stdOpenRecOf==='function'&&!!stdOpenRecOf(id);if(lkF&&(pdf||img)){const st=await stdStamp(id,blob,pdf,img);if(OPENF.t!==tok)return;if(!st){L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>This locked file could not get your name stamp (check the internet connection, or the file type is not supported), so it is not shown. Try again, or ask the admin.</span></div>`);return;}blob=st;}
   if(pdf&&type!=='application/pdf')blob=new Blob([blob],{type:'application/pdf'});const tabOk=pdf||/^image\/(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(type);
   if(OPENF.u)URL.revokeObjectURL(OPENF.u);const u=OPENF.u=URL.createObjectURL(blob);OPENF.blob=blob;OPENF.fname=fname;
-  const acts=`<button type="button" class="btn sm" data-fshare="${esc(id)}|${esc(nm)}|${esc(type)}|${esc(nm)}" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>
+  const acts=`${lkF?'':`<button type="button" class="btn sm" data-fshare="${esc(id)}|${esc(nm)}|${esc(type)}|${esc(nm)}" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>`}
     <button type="button" class="btn sm" data-fvdl aria-label="Download" title="Download">${ico('file-down')}<span>Download</span></button>${tabOk?`<a class="btn sm ghost fv-tab" href="${u}" target="_blank" rel="noopener" aria-label="Open in a new tab">${ico('external-link')}</a>`:''}`;
   const acts2=(img||pdf?fvTools():'')+acts;
   const body=img?`<div class="fv-img">${nav}<div class="fv-rw"><img src="${u}" alt="${esc(nm)}" class="fv-z" data-img="1" style="max-width:100%;max-height:calc(100vh - 150px);display:block;margin:auto;border-radius:6px"></div></div>`
@@ -7277,7 +7279,7 @@ function lbBar(){let bar=document.getElementById('lbBar');const show=lbTodayDue(
   if(!show){if(bar)bar.remove();return;}
   if(!bar){bar=document.createElement('div');bar.id='lbBar';bar.className='lb-bar';bar.setAttribute('role','status');document.body.appendChild(bar);}
   bar.innerHTML=`${ico('notebook-pen')}<span>Daily log book not filled — fill it before you close.</span><button type="button" class="btn sm pri" data-lbfill="${today()}">Fill now</button>`;}
-function lbDesk(){if(!DESK||typeof DESK.logDue!=='function')return;let v=false;try{v=!!(ME&&ME.id&&lbBlock());}catch(_){}if(v!==LB.dsent||Date.now()-(LB.dat||0)>5*60e3){LB.dsent=v;LB.dat=Date.now();try{DESK.logDue(v);}catch(_){}}}   // the Windows app holds closing / shutdown while this is true
+function lbDesk(){if(!DESK||typeof DESK.logDue!=='function')return;let v=false;try{v=!S.practice&&!!(ME&&ME.id&&lbBlock());}catch(_){}if(v!==LB.dsent||Date.now()-(LB.dat||0)>5*60e3){LB.dsent=v;LB.dat=Date.now();try{DESK.logDue(v);}catch(_){}}}   // the Windows app holds closing / shutdown while this is true
 function lbTick(){try{lbDesk();if(typeof ME==='undefined'||!ME||!ME.id||!document.getElementById('layer'))return;lbBar();if(!lbMine())return;const lay=document.getElementById('layer');
   const busy=(lay&&lay.innerHTML.trim())||document.querySelector('.mk')||(typeof bmBusy==='function'&&bmBusy());
   const m=lbMissed();
@@ -8103,6 +8105,7 @@ const stdKids=(id,L)=>(L||stdFolders()).filter(f=>f.parent===id);
 function stdDesc(id,L){L=L||stdFolders();const out=[],q=[id],seen=new Set([id]);while(q.length){const k=q.shift();L.filter(f=>f.parent===k&&!seen.has(f.id)).forEach(f=>{seen.add(f.id);out.push(f.id);q.push(f.id);});}return out;}   // every folder inside
 const stdCanSee=f=>{if(!f)return false;const e=stdEff(f);return stdOk(e.view,e.adm)||stdOk(e.up,e.adm);};
 const stdCanUp=f=>{if(!f)return false;const e=stdEff(f);return !!(CANW0&&stdOk(e.up,e.adm)&&A);};
+const stdCanEd=f=>{if(!f)return false;const e=stdEff(f);return !!(CANW0&&stdOk(e.up,e.adm));};   // change a library entry without uploading (restore, move, review date)
 /* PIN locks: a file's own lock ("r:<id>"), else the nearest locked folder above it ("f:<id>"). The server keeps the PINs and sends a locked
    file's attachments only after the PIN is entered (open for 10 minutes on this device). */
 const STDL={open:{},pins:{}};   // open: key → {until, recs:{id:{files,old}}}; pins: only in the demo / local mode (no server)
@@ -8113,7 +8116,29 @@ function stdFilesOf(x){const k=stdLockKey(x);if(!k)return {files:x.files||[],old
   return r?{files:r.files||[],old:r.old||[],locked:true,open:true,key:k}:{files:[],old:[],locked:true,open:false,key:k};}
 const stdLocal=()=>!S.cloud||S.demo;
 async function stdHash(pin){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bm-std|'+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(_){return 'p'+pin;}}
-const STD={f:'',q:''};
+const STD={f:'',q:'',due:false,pick:false,sel:new Set()};
+/* named people for a lock: when the admin ticks people, only they (and the admin) may open it with the PIN */
+function stdWhoOf(k){k=String(k||'');if(k.startsWith('r:')){const r=(D.stdlib||[]).find(x=>x.id===k.slice(2));return (r&&r.lockWho)||[];}if(k.startsWith('f:')){const f=stdF(k.slice(2));return (f&&f.lockWho)||[];}return [];}
+const stdMayOpen=x=>{const w=stdWhoOf(stdLockKey(x));return !w.length||stdAdmin()||w.includes(ME.id);};
+/* in the demo / practice copy the access log stays on this device */
+let STDLOG=[];try{STDLOG=JSON.parse(localStorage.getItem('bm-stdlog')||'[]')||[];}catch(_){}
+function stdLogLocal(k,what){if(!stdLocal())return;const nm=k.startsWith('f:')?'Folder: '+((stdF(k.slice(2))||{}).name||k):(((D.stdlib||[]).find(x=>'r:'+x.id===k)||{}).title||k);
+  STDLOG.unshift({at:Date.now(),uid:ME.id,name:ME.name||'',role:curRole(),key:k,what,item:nm});STDLOG=STDLOG.slice(0,500);try{localStorage.setItem('bm-stdlog',JSON.stringify(STDLOG));}catch(_){}}
+/* a locked file that is open now: which record it belongs to */
+function stdOpenRecOf(fid){for(const k of Object.keys(STDL.open)){const o=stdOpenK(k);if(!o)continue;for(const [rid,r] of Object.entries(o.recs||{})){if([...(r.files||[]),...(r.old||[]).flatMap(v=>v.files||[])].some(f=>f.id===fid))return {k,rid};}}return null;}
+/* PDF and photo files of a locked library item open with the person's name and the time across every page (a leaked copy can be traced) */
+async function stdStamp(fid,blob,isPdf,isImg){const hit=stdOpenRecOf(fid);if(!hit||(!isPdf&&!isImg))return blob;
+  const who=(ME.name||pnm(ME.id)||ME.email||'').slice(0,60),txt=`${who} · ${new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})} · CONFIDENTIAL`;
+  try{if(isPdf){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',()=>window.PDFLib);const L=window.PDFLib;const doc=await L.PDFDocument.load(await blob.arrayBuffer(),{ignoreEncryption:true});const font=await doc.embedFont(L.StandardFonts.HelveticaBold);
+      doc.getPages().forEach(pg=>{const {width:w,height:h}=pg.getSize(),sz=Math.max(10,Math.min(w,h)/28),tw=font.widthOfTextAtSize(txt,sz),ang=Math.atan2(h,w);
+        for(let i=-1;i<=1;i++){const cx=w/2+i*w*0.32,cy=h/2+i*h*0.32;pg.drawText(txt,{x:cx-Math.cos(ang)*tw/2,y:cy-Math.sin(ang)*tw/2,size:sz,font,color:L.rgb(0.75,0.1,0.1),opacity:0.18,rotate:L.radians(ang)});}
+        pg.drawText(txt,{x:12,y:8,size:Math.max(7,sz*0.45),font,color:L.rgb(0.6,0.1,0.1),opacity:0.8});});
+      return new Blob([await doc.save()],{type:'application/pdf'});}
+    const bm=await createImageBitmap(blob),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const x=c.getContext('2d');x.drawImage(bm,0,0);const sz=Math.max(14,Math.min(c.width,c.height)/22);
+    x.font=`bold ${sz}px sans-serif`;x.fillStyle='rgba(190,25,25,.22)';x.textAlign='center';x.textBaseline='middle';x.save();x.translate(c.width/2,c.height/2);x.rotate(-Math.atan2(c.height,c.width));for(let i=-2;i<=2;i++)x.fillText(txt,0,i*sz*3.2);x.restore();
+    x.font=`bold ${Math.max(10,sz*.5)}px sans-serif`;x.textAlign='left';x.fillStyle='rgba(160,20,20,.85)';x.fillText(txt,10,c.height-10);
+    return await new Promise(ok=>c.toBlob(b=>ok(b||null),'image/jpeg',0.9));}
+  catch(_){return null;}}   // could not stamp it (no network for the PDF tool, a protected PDF, a photo type the browser cannot read): the viewer then refuses to show it
 /* → library: stdAccTxt */
 /* → library: vStdLib */
 /* upload / new version */
@@ -8121,9 +8146,28 @@ const STD={f:'',q:''};
 /* folders & access (admin / PM) */
 /* → library: stdFolderForm */
 let STD_EDIT=null;
-document.addEventListener('input',e=>{if(e.target.id==='stdQ'){STD.q=e.target.value;clearTimeout(STD.t);STD.t=setTimeout(()=>{render();const i=document.getElementById('stdQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250);}});
-document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-stdf],[data-stdup],[data-stddel],[data-stdproj],#stdFolders,#stdFAdd,[data-sfdel],[data-stdsub],[data-stdunlock],[data-stdlockf],[data-stdunlockrm],[data-stdpinf],[data-stdpinback]');if(!b)return;const ds=b.dataset;
-  if(ds.stdf){STD.f=ds.stdf;STD.q='';render();return;}
+document.addEventListener('input',e=>{if(e.target.id==='stdQ'){STD.q=e.target.value;STD.due=false;clearTimeout(STD.t);STD.t=setTimeout(()=>{render();const i=document.getElementById('stdQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250);}});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-stdf],[data-stdup],[data-stddel],[data-stdproj],#stdFolders,#stdFAdd,[data-sfdel],[data-stdsub],[data-stdunlock],[data-stdlockf],[data-stdunlockrm],[data-stdpinf],[data-stdpinback],#stdLogB,#stdDueB,#stdPickB,#stdSelNone,#stdPickDone,#stdMoveB,[data-stdrestore],[data-stdrev]');if(!b)return;const ds=b.dataset;
+  if(ds.stdf){if(STD.f!==ds.stdf)STD.sel.clear();STD.f=ds.stdf;STD.q='';STD.due=false;render();return;}
+  if(b.id==='stdDueB'){STD.due=!STD.due;STD.q='';STD.sel.clear();render();return;}
+  if(b.id==='stdPickB'){STD.pick=!STD.pick;STD.sel.clear();render();return;}
+  if(b.id==='stdSelNone'){STD.sel.clear();render();return;}
+  if(b.id==='stdPickDone'){STD.pick=false;STD.sel.clear();render();return;}
+  if(b.id==='stdLogB'){if(!stdAdmin())return;if(stdLocal()){stdLogView(STDLOG);return;}stdLogView(null);try{const r=await gasApi('stdLog',{org:CLOUD.org});if(document.getElementById('stdLogD'))stdLogView(r.list||[]);}catch(er){if(document.getElementById('stdLogD'))stdLogView(null,/Unknown request/i.test(er.message||'')?'The access log needs the server update.':(er.message||'Could not load the log'));}return;}
+  if(b.id==='stdMoveB'){const to=document.getElementById('stdMoveTo').value,fo=stdF(to);if(!fo||!stdCanEd(fo))return;
+    const vis=new Set([...document.querySelectorAll('[data-stdsel]')].map(c=>c.dataset.stdsel)),ids=[...STD.sel].filter(id=>vis.has(id)),recs=ids.map(id=>(D.stdlib||[]).find(r=>r.id===id)).filter(Boolean).filter(x=>x.folder!==to);
+    const bad=recs.filter(x=>!stdAdmin()&&(stdLockKey(x)||stdLockKey({...x,folder:to})));if(bad.length){toast(`“${bad[0].title}” is PIN-locked or would become locked — only the admin can move it.`);return;}
+    if(!recs.length){toast('Already in that folder.');return;}
+    if(b.dataset.sure!==to){b.dataset.sure=to;b.querySelector('span').textContent=`Move ${recs.length} to “${fo.name}”?`;setTimeout(()=>{if(b.isConnected&&b.dataset.sure===to){b.dataset.sure='';b.querySelector('span').textContent='Move here';}},6000);return;}
+    const e2=stdEff(fo),acc={view:e2.view,up:e2.up,...(e2.adm?{adm:1}:{})};b.disabled=true;
+    const ok=await write(async()=>{for(const x of recs)await db.doc('stdlib/'+x.id).update({folder:to,acc});},`Moved ${recs.length} file${recs.length>1?'s':''} to ${fo.name}`);
+    if(ok){STD.sel.clear();STD.pick=false;STD.f=to;}render();return;}
+  if(ds.stdrestore){const [id,oi]=ds.stdrestore.split('|'),x=(D.stdlib||[]).find(r=>r.id===id);if(!x)return;const xf=stdFilesOf(x),o=xf.old[+oi];if(!o||!(o.files||[]).length||(xf.locked&&!xf.open)||!stdCanEd(stdF(x.folder)))return;
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.querySelector('span').textContent='Tap again to restore';return;}
+    const cur={files:xf.files||[],rev:x.rev||'',at:x.at||0,by:x.by||''},old=xf.locked?[cur,...xf.old].slice(0,10):[cur,...xf.old.filter((_,i)=>i!==+oi)].slice(0,10);   // a locked file: the server keeps its history itself
+    const ok=await write(()=>db.doc('stdlib/'+id).update({files:o.files,rev:o.rev||'',at:Date.now(),by:ME.id,...(xf.locked?{}:{old})}),`Restored ${o.rev||'the older version'}`);
+    if(ok){const k=stdLockKey(x),op=k&&stdOpenK(k);if(op)op.recs[id]={files:o.files,old};}render();return;}
+  if(ds.stdrev){const x=(D.stdlib||[]).find(r=>r.id===ds.stdrev);if(x)stdRevForm(x);return;}
   if(ds.stdup!==undefined){const [f,id]=ds.stdup.split('|');stdUpForm(f,id);return;}
   if(b.id==='stdFolders'){STD_PIN={};STD_EDIT=JSON.parse(JSON.stringify(stdFolders()));stdFolderForm2();return;}
   if(b.id==='stdFAdd'){stdCollect();STD_EDIT.push({id:'f'+Date.now().toString(36),name:'New folder',parent:'',view:['all'],up:STD_UP0.slice()});stdFolderForm2(STD_EDIT.length-1);return;}
@@ -8151,7 +8195,7 @@ document.addEventListener('submit',async e=>{const f=e.target;
       STD_EDIT=STD_EDIT.concat(before.filter(o=>stdEff(o,before).adm&&!STD_EDIT.some(x=>x.id===o.id)));}   // folders the project manager does not see stay as they are
     const need=STD_EDIT.filter(x=>x.lock&&!(before.find(y=>y.id===x.id)||{}).lock&&!STD_PIN['f:'+x.id]);
     if(need.length){toast(`Set a PIN for “${need[0].name}” first (Set PIN).`);return;}
-    const list=STD_EDIT.map(x=>{const e2=stdEff(x,STD_EDIT);const o={...x,view:e2.view,up:e2.up};if(!o.adm)delete o.adm;if(!o.lock)delete o.lock;if(!o.inh)delete o.inh;return o;});   // each folder keeps its resolved access, so the server reads it directly
+    const list=STD_EDIT.map(x=>{const e2=stdEff(x,STD_EDIT);const o={...x,view:e2.view,up:e2.up};if(!o.adm)delete o.adm;if(!o.lock)delete o.lock;if(!o.inh)delete o.inh;if(!o.lock||!(o.lockWho||[]).length)delete o.lockWho;return o;});   // each folder keeps its resolved access, so the server reads it directly
     for(const k of Object.keys(STD_PIN)){if(!await stdPinSave(k,STD_PIN[k]))return;}STD_PIN={};
     const ok=await write(()=>db.doc('org/main').update({stdFolders:list}),'Folders & access saved');
     if(ok){   // each file carries its folder's access
@@ -8163,7 +8207,11 @@ document.addEventListener('submit',async e=>{const f=e.target;
     if(pin!==String(f.elements.pin2.value||'').trim()){toast('The two PINs are not the same.');return;}
     if(f.dataset.later){STD_PIN[k]=pin;const fx=STD_EDIT&&STD_EDIT.find(x=>'f:'+x.id===k);if(fx)fx.lock=true;toast('PIN will be set when you save the folders');stdFolderForm2(STD.pinI);return;}
     const sb=f.querySelector('.btn.pri');if(sb.disabled)return;sb.disabled=true;const okp=await stdPinSave(k,pin);sb.disabled=false;if(!okp)return;
-    if(k.startsWith('r:')){const id=k.slice(2);if(await write(()=>db.doc('stdlib/'+id).update({lock:1}),'Locked with a PIN')){closeLayer();render();}}else{toast('PIN changed');closeLayer();render();}return;}
+    if(k.startsWith('r:')){const id=k.slice(2),lw=[...f.querySelectorAll('[name=lw]:checked')].map(c=>c.value);if(await write(()=>db.doc('stdlib/'+id).update({lock:1,...(stdAdmin()?{lockWho:lw}:{})}),'Locked with a PIN')){closeLayer();render();}}else{toast('PIN changed');closeLayer();render();}return;}
+  if(f.id==='stdRevF'){e.preventDefault();const x=(D.stdlib||[]).find(r=>r.id===f.dataset.id);if(!x)return;let rv=f.elements.review.value||'';const done=f.elements.done.checked;
+    if(done){const d=new Date();d.setFullYear(d.getFullYear()+1);if(!rv||rv<=today())rv=d.toISOString().slice(0,10);}
+    const sb=f.querySelector('.btn.pri');if(sb.disabled)return;sb.disabled=true;
+    const ok=await write(()=>db.doc('stdlib/'+x.id).update({review:rv,...(done?{revd:{at:Date.now(),by:ME.id}}:{})}),done?'Marked as reviewed':'Review date saved');sb.disabled=false;if(ok){closeLayer();render();}return;}
   if(f.id!=='stdUpForm')return;e.preventDefault();
   const fid=f.elements.folder.value,fo=stdF(fid),id=f.dataset.id,old=id?(D.stdlib||[]).find(r=>r.id===id):null;if(!fo||!stdCanUp(fo))return;
   const btn=f.querySelector('.btn.pri');btn.disabled=true;btn.querySelector('span').textContent='Uploading…';
@@ -8173,7 +8221,7 @@ document.addEventListener('submit',async e=>{const f=e.target;
   const fe=stdEff(fo),of=old?stdFilesOf(old):null;   // a locked file's earlier versions are kept by the server itself
   if(of&&of.locked&&!of.open){btn.disabled=false;btn.querySelector('span').textContent='Upload';toast('The PIN time ran out — unlock it again, then upload.');return;}
   if(old&&stdLockKey({...old,folder:fid})!==stdLockKey(old)&&!stdAdmin()){btn.disabled=false;btn.querySelector('span').textContent='Upload';toast('A locked file stays in its folder — ask the admin to move it.');return;}
-  const rec={folder:fid,title:f.elements.title.value.trim(),rev:f.elements.rev.value.trim()||(old&&old.rev?'':''),notes:f.elements.notes.value.trim(),files:up,at:Date.now(),by:ME.id,acc:{view:fe.view,up:fe.up,...(fe.adm?{adm:1}:{})},...(old&&old.lock?{lock:1}:{}),
+  const rec={folder:fid,title:f.elements.title.value.trim(),rev:f.elements.rev.value.trim()||(old&&old.rev?'':''),notes:f.elements.notes.value.trim(),...(f.elements.review&&f.elements.review.value?{review:f.elements.review.value}:{}),...(old&&old.lockWho?{lockWho:old.lockWho}:{}),...(old&&old.revd?{revd:old.revd}:{}),files:up,at:Date.now(),by:ME.id,acc:{view:fe.view,up:fe.up,...(fe.adm?{adm:1}:{})},...(old&&old.lock?{lock:1}:{}),
     old:old?[{files:of.files||[],rev:old.rev||'',at:old.at||0,by:old.by||''},...(of.old||[])].slice(0,10):[]};
   const nid=id||`s${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}`;
   const ok=await write(()=>db.doc('stdlib/'+nid).set(rec),old?'New version uploaded':'Uploaded to '+fo.name);
@@ -8183,7 +8231,9 @@ try{STDL.pins=JSON.parse(localStorage.getItem('bm-stdpins')||'{}')||{};}catch(_)
 async function stdPinSave(k,pin){if(stdLocal()){STDL.pins[k]=await stdHash(pin);try{localStorage.setItem('bm-stdpins',JSON.stringify(STDL.pins));}catch(_){}return true;}
   try{await gasApi('stdPinSet',{org:CLOUD.org,key:k,pin});return true;}catch(er){toast(/Unknown request/i.test(er.message||'')?'PIN locks need the server update — ask the admin.':(er.message||'Could not set the PIN'));return false;}}
 async function stdUnlock(k,pin){
-  if(stdLocal()){if(!STDL.pins[k]||STDL.pins[k]!==await stdHash(pin)){toast(STDL.pins[k]?'Wrong PIN.':'No PIN is set for this yet — ask the admin.');return false;}
+  if(stdLocal()){const w=stdWhoOf(k);if(w.length&&!stdAdmin()&&!w.includes(ME.id)){stdLogLocal(k,'Not allowed');toast('Only the people the admin named can open this — ask the admin.');return false;}
+    if(!STDL.pins[k]||STDL.pins[k]!==await stdHash(pin)){if(STDL.pins[k])stdLogLocal(k,'Wrong PIN');toast(STDL.pins[k]?'Wrong PIN.':'No PIN is set for this yet — ask the admin.');return false;}
+    stdLogLocal(k,'Unlocked');
     const recs={};(D.stdlib||[]).filter(x=>stdLockKey(x)===k).forEach(x=>recs[x.id]={files:x.files||[],old:x.old||[]});STDL.open[k]={until:Date.now()+10*60e3,recs};toast('Unlocked for 10 minutes');return true;}
   try{const r=await gasApi('stdUnlock',{org:CLOUD.org,key:k,pin});STDL.open[k]={until:Date.now()+9.5*60e3,recs:r.recs||{}};toast('Unlocked for 10 minutes');setTimeout(()=>{if(S.view==='stdlib')render();},10*60e3+500);return true;}
   catch(er){toast(er.message||'Could not unlock');return false;}}
@@ -8191,6 +8241,8 @@ async function stdUnlock(k,pin){
 /* → library: stdToProj */
 /* → library: stdPjDisc */
 document.addEventListener('change',e=>{if(e.target.id==='stdPj')stdPjDisc();
+  if(e.target.id==='stdMoveTo'){const mb=document.getElementById('stdMoveB');if(mb&&mb.dataset.sure){mb.dataset.sure='';mb.querySelector('span').textContent='Move here';}}
+  if(e.target.dataset&&e.target.dataset.stdsel){const id=e.target.dataset.stdsel;if(e.target.checked)STD.sel.add(id);else STD.sel.delete(id);render();return;}
   const t=e.target,k=t.dataset&&(t.dataset.sinh!==undefined?t.dataset.sinh:t.dataset.sp);   // "Same access" ticked/unticked or folder moved: redraw that folder so its access ticks unlock (or follow the new parent)
   if(k!==undefined&&t.closest('#stdFForm')&&typeof stdFolderForm2==='function'){const pb=t.closest('.pane-b'),y=pb?pb.scrollTop:0;stdCollect();stdFolderForm2(+k);const nb=document.querySelector('#stdFForm .pane-b');if(nb)nb.scrollTop=y;}});
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='stdPjForm')return;e.preventDefault();const x=(D.stdlib||[]).find(r=>r.id===f.dataset.id);if(!x)return;
@@ -8983,7 +9035,9 @@ document.addEventListener('click',e=>{
   if(el.id==='lgResend'){const w=Math.ceil((60000-(Date.now()-(LG.sentAt||0)))/1000);if(w>0){lgSet('code',`Please wait ${w} seconds, then tap Resend code.`);return;}if(LG.signup)lgResendSignup();else lgSend();return;}
   if(el.id==='lgRecheck'||el.id==='lgRetry'){cloudEnter(CLOUD.user);return;}
   if(el.id==='lgDemo'){try{sessionStorage.setItem('bm-forcedemo','1');}catch(_){}location.reload();return;}
-  if(el.id==='lgExitDemo'){try{sessionStorage.removeItem('bm-forcedemo');localStorage.removeItem('bm-forcedemo');}catch(_){}location.reload();return;}
+  if(el.id==='bmPractice'){if(el.dataset.sure!=='1'){el.dataset.sure='1';const l=el.querySelector('.lbl');if(l)l.textContent='Tap again to open practice';setTimeout(()=>{if(el.isConnected){el.dataset.sure='';if(l)l.textContent='Practice mode';}},5000);return;}
+    try{sessionStorage.setItem('bm-forcedemo','1');sessionStorage.setItem('bm-practice','1');}catch(_){}location.reload();return;}   // a sample company in this tab: you stay signed in, your real data is not touched
+  if(el.id==='lgExitDemo'){try{sessionStorage.removeItem('bm-forcedemo');sessionStorage.removeItem('bm-practice');localStorage.removeItem('bm-forcedemo');}catch(_){}location.reload();return;}
   if(d.lgorg){cloudEnter(CLOUD.user,d.lgorg);return;}
   if(el.id==='orgPick'){try{localStorage.removeItem('bm-org');}catch(_){}bmClearCache();idbClear('bm-c-').finally(()=>location.reload());return;}
   if(d.jrok){joinReqAct(d.jrok,true);return;}
@@ -9225,7 +9279,7 @@ document.addEventListener('submit',async e=>{
        S.authStep='loading';render();
        if(CLOUD.token)await cloudEnter({id:'',email:''});else lgSet('email');
        return;}}
-    S.web=true;db=localDb();bmSwReg();{const f=document.getElementById('aiFab');f.hidden=false;document.getElementById('aiFabIco').innerHTML=ico('sparkles');}ME={id:'dm1',name:'Bala Krishna',isOwner:true,canEdit:true,avatarUrl:''};CANW=CANW0=true;
+    S.web=true;try{S.practice=sessionStorage.getItem('bm-practice')==='1';}catch(_){}db=localDb();bmSwReg();{const f=document.getElementById('aiFab');f.hidden=false;document.getElementById('aiFabIco').innerHTML=ico('sparkles');}ME={id:'dm1',name:'Bala Krishna',isOwner:true,canEdit:true,avatarUrl:''};CANW=CANW0=true;
     const loaded=new Set();
     COLS.forEach(c=>db.collection(c).onSnapshot(snap=>{REAL[c]=snap.docs.map(x=>({id:x.id,...x.data()})).filter(x=>!x.mergedInto);D[c]=REAL[c];loaded.add(c);if(loaded.size===COLS.length)S.ready=true;refresh();}));
     return;}
