@@ -1,10 +1,10 @@
-/* bm-build:e343f6f19261 */
+/* bm-build:d18bd3545059 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='e343f6f19261';
+const BM_BUILD='d18bd3545059';
 const PK=(()=>{
   const P={"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -7215,7 +7215,9 @@ function lbTodayDue(){return lbMine()&&!LB.fail&&today()>=lbCfg().since&&lbDayDu
 function lbBlock(){if(!lbMine()||!lbCfg().must)return false;return !!lbMissed()||(lbTodayDue()&&lbNowMin()>=toMin(hrCfg().end)-120);}
 function lbStopOut(){if(!S.ready||!lbBlock())return false;if(lbOtherForm()){toast('Finish or close the open form, then fill the daily log book.');return true;}const d=lbMissed()||today();toast(d===today()?'Fill today’s daily log book before you sign out.':'Fill your daily log book for '+fd(d)+' first.');lbOpen(d,{why:'close'});return true;}
 const lbOtherForm=()=>{const l=document.getElementById('layer');return !!(l&&l.innerHTML.trim()&&!document.getElementById('lbForm')&&l.querySelector('form,input,textarea'));};
-window.bmLogBlock=()=>{try{if(!lbBlock())return false;if(lbOtherForm()){toast('Finish or close the open form, then fill the daily log book.');return true;}setTimeout(()=>lbOpen(lbMissed()||today(),{why:'close'}),0);return true;}catch(_){return false;}};   // the Windows app asks this before it closes
+window.bmLogBlock=()=>{try{if(!lbBlock())return false;if(lbOtherForm()){toast('Finish or close the open form, then fill the daily log book.');return true;}const d=lbMissed()||today(),cur=document.getElementById('lbForm');
+  if(cur&&cur.dataset.lbdate===d){const x=cur.querySelector('textarea,input:not([type=time])');try{(x||cur).focus();}catch(_){}toast('Fill the daily log book before you close for the day.');return true;}   // already open: keep what is typed
+  setTimeout(()=>lbOpen(d,{why:'close'}),0);return true;}catch(_){return false;}};   // the Windows app asks this before it closes
 
 function lbField(f,v,i){const nm=`lb_${i}`,rq=f.req?' required':'',lab=`<span>${esc(f.l)}${f.req?' <span class="lb-req">*</span>':''}</span>`;v=v==null?'':String(v);
   if(f.t==='long')return `<label class="code">${lab}<textarea name="${nm}" rows="3"${rq}>${esc(v||'')}</textarea></label>`;
@@ -7260,7 +7262,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='lbForm'
   const ok=await write(()=>db.doc(`eod/${ME.id}_${d}`).set({user:ME.id,name:ME.name||t.name||'',role,date:d,open,close,mins:toMin(close)-toMin(open)+(night?1440:0),...(night?{night:1}:{}),done:rec.done||'',block:rec.block||'',next:rec.next||'',ans,lbl,proj:proj_,hrs:proj_.reduce((s,x)=>s+(+x.hrs||0),0),
     rt:tk?(tk.done||[]).length:(old.rt||0),rtOf:d===today()?routineFor(role).length:(old.rtOf||0),mgr:t.mgr||'',at:old.at||Date.now(),...(old.at?{upd:Date.now()}:{}),lb:1}),
     d===today()?(old.at?'Log book updated':'Log book submitted — have a good evening'):'Log book for '+fd(d)+' saved');
-  if(ok){LB.done[d]=1;LB.fail=0;LB.mc=null;LB.open='';LB.must=false;closeLayer();render();setTimeout(lbTick,400);}
+  if(ok){LB.done[d]=1;LB.fail=0;LB.mc=null;LB.open='';LB.must=false;closeLayer();render();lbDesk();setTimeout(lbTick,400);}
   else{LB.fail=1;LB.mc=null;toast('The log book could not be saved — you can close it and try again later.');const m=document.querySelector('.drawer.lb-must');if(m){m.classList.remove('lb-must');lbOpen(d,{});}}});
 
 /* reminders: a bar from the reminder time, the form pops up (Later = 30 min); a missed day opens and stays open until filled */
@@ -7268,7 +7270,8 @@ function lbBar(){let bar=document.getElementById('lbBar');const show=lbTodayDue(
   if(!show){if(bar)bar.remove();return;}
   if(!bar){bar=document.createElement('div');bar.id='lbBar';bar.className='lb-bar';bar.setAttribute('role','status');document.body.appendChild(bar);}
   bar.innerHTML=`${ico('notebook-pen')}<span>Daily log book not filled — fill it before you close.</span><button type="button" class="btn sm pri" data-lbfill="${today()}">Fill now</button>`;}
-function lbTick(){try{if(typeof ME==='undefined'||!ME||!ME.id||!document.getElementById('layer'))return;lbBar();if(!lbMine())return;const lay=document.getElementById('layer');
+function lbDesk(){if(!DESK||typeof DESK.logDue!=='function')return;let v=false;try{v=!!(ME&&ME.id&&lbBlock());}catch(_){}if(v!==LB.dsent||Date.now()-(LB.dat||0)>5*60e3){LB.dsent=v;LB.dat=Date.now();try{DESK.logDue(v);}catch(_){}}}   // the Windows app holds closing / shutdown while this is true
+function lbTick(){try{lbDesk();if(typeof ME==='undefined'||!ME||!ME.id||!document.getElementById('layer'))return;lbBar();if(!lbMine())return;const lay=document.getElementById('layer');
   const busy=(lay&&lay.innerHTML.trim())||document.querySelector('.mk')||(typeof bmBusy==='function'&&bmBusy());
   const m=lbMissed();
   if(m&&lbCfg().must){const cur=document.getElementById('lbForm');if(cur&&cur.dataset.lbdate===m)return;if(!busy)lbOpen(m,{why:'missed'});return;}

@@ -1,7 +1,7 @@
 {
   "name": "buildmitr",
   "productName": "BuildMitr",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "BuildMitr - construction project management",
   "author": "BuildMitr",
   "main": "main.js",
@@ -9,7 +9,7 @@
     "dist": "electron-builder --win --x64 --publish never"
   },
   "devDependencies": {
-    "electron": "33.2.1",
+    "electron": "37.10.3",
     "electron-builder": "25.1.8"
   },
   "build": {
