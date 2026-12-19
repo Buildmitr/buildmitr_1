@@ -6,6 +6,7 @@ const APP_URL = 'https://buildmitr.github.io/buildmitr_1/';
 const ORIGIN = new URL(APP_URL).origin;
 const HIDDEN = process.argv.includes('--hidden');   // started with Windows: stay in the tray
 let win = null, tray = null, tracker = null, quitting = false, who = { user: '', org: '' };
+let logPass = false, logAsking = false, sessionEnd = false;   // daily log book: closing waits until it is filled
 
 if (!app.requestSingleInstanceLock()) { app.quit(); }
 // links from BuildMitr emails / WhatsApp (buildmitr://open/…) open the right page in this app
@@ -48,8 +49,27 @@ function createWindow(show) {
   win.webContents.on('will-navigate', (e, url) => { if (!inApp(url) && !/^file:/.test(url)) { e.preventDefault(); openOutside(url); } });
   // no internet on the very first start: show a retry page (after one visit the app also works offline)
   win.webContents.on('did-fail-load', (e, code, desc, url, isMain) => { if (isMain && code !== -3) win.loadFile(path.join(__dirname, 'offline.html')); });
-  // while work time is recorded, closing the window keeps BuildMitr running in the tray
-  win.on('close', e => { if (!quitting && tracker && tracker.on) { e.preventDefault(); win.hide(); } });
+  // closing for the day: if the company asks for the daily log book and it is not filled, the log book opens instead
+  // (the page decides; no answer within 3 seconds, an error, or Windows shutting down → closing goes ahead)
+  win.on('close', e => {
+    const toTray = !quitting && !sessionEnd && tracker && tracker.on;   // only hides to the tray: the day is not closed
+    if (!logPass && !sessionEnd && !toTray) {
+      e.preventDefault(); if (logAsking) return; logAsking = true;
+      const w = win, q = quitting;
+      Promise.race([w.webContents.executeJavaScript('typeof window.bmLogBlock==="function"?!!window.bmLogBlock():false', true).catch(() => false), new Promise(ok => setTimeout(() => ok(false), 3000))])
+        .then(block => {
+          logAsking = false; if (!win || win.isDestroyed()) return;
+          if (block) { quitting = false; if (win.isMinimized()) win.restore(); win.show(); win.focus(); return; }
+          logPass = true; if (q) app.quit(); else win.close();
+        });
+      return;
+    }
+    logPass = false;
+    // while work time is recorded, closing the window keeps BuildMitr running in the tray
+    if (!quitting && !sessionEnd && tracker && tracker.on) { e.preventDefault(); win.hide(); }
+  });
+  win.on('query-session-end', () => { sessionEnd = true; });
+  win.on('session-end', () => { sessionEnd = true; });
   win.on('closed', () => { win = null; });
   win.loadURL((!linkUsed && linkOf(process.argv)) || APP_URL + '?src=win'); linkUsed = true;
 }
@@ -121,6 +141,7 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb, d) => cb(ok.includes(perm) && (!d || !d.requestingUrl || inApp(d.requestingUrl) || /^file:/.test(d.requestingUrl))));
   createWindow(!HIDDEN);
   app.on('activate', () => showWin());
+  powerMonitor.on('shutdown', () => { sessionEnd = true; });
 });
 app.on('before-quit', () => { quitting = true; try { send(); } catch (_) {} });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
