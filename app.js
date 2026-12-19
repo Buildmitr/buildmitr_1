@@ -1,12 +1,12 @@
-/* bm-build:4f77a2d134c5 */
+/* bm-build:911a38455cb4 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='4f77a2d134c5';
+const BM_BUILD='911a38455cb4';
 const PK=(()=>{
-  const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
+  const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
   const dir='packs/'+(BM_BUILD?BM_BUILD+'/':'');   // each version has its own folder, so an open old version never picks up new page files
   const base=(()=>{try{const s=document.currentScript;return s&&s.src?new URL(dir,s.src).href:dir;}catch(_){return dir;}})();
@@ -3122,7 +3122,8 @@ async function bmBlob(id,thumb){
   return (await BMQ[key]).clone();}
 async function bmBlob1(id,thumb,key){
   let cache=null;try{cache=await caches.open('bm-files');const hit=await cache.match(key)||(thumb?await cache.match('/f/'+id):null);if(hit)return hit;}catch(_){}
-  const r=thumb?await bmThumbNet(id):await bmBlobNet(id,thumb);try{if(cache){await cache.put(key,r.clone());if(!thumb)OFFH.set.add(id);}}catch(_){}return r;
+  const r=thumb?await bmThumbNet(id):await bmBlobNet(id,thumb);const lkd=typeof STDL!=='undefined'&&Object.values(STDL.open).some(o=>Object.values(o.recs||{}).some(x=>[...(x.files||[]),...(x.old||[]).flatMap(v=>v.files||[])].some(f=>f.id===id)));
+  try{if(cache&&!lkd){await cache.put(key,r.clone());if(!thumb)OFFH.set.add(id);}}catch(_){}return r;
 }
 const BMN={q:[],t:0,single:false};
 /* Drive's own preview is a big PNG (300–500 KB): make the small JPEG here, show and keep that, and send it to the server so everyone gets the small one next time */
@@ -6997,7 +6998,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 /* ================= My day, attendance, leave, daily routines, end-of-day reports, interns =================
    eod/leave/rtick/ptask are each person's own records (the server lets only them write, and only them, their
    reporting manager and the admin see them). Office hours, leave quota and routines are set by the admin. */
-Object.assign(ICONS,{'graduation-cap':'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>','book-open':'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'});
+Object.assign(ICONS,{'lock-open':'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>','graduation-cap':'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>','book-open':'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'});
 Object.assign(ICONS,{sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   'user-check':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>',
   plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>'});
@@ -7884,7 +7885,7 @@ function actLog(c,id,prev,next){
       if(toU.length){try{const tl=trTasksOf(next.project,next.dkey||next.title,[id]),tk=next.status==='Approved'?tl.find(([,x])=>x.status==='For review'):tl[0];if(tk&&isWho(tk[1],next.by)&&trCanWrite(tk[0],tk[1]))toU=[];}catch(_){}}   // …unless their task's own message ("Corrections for you" / approved) already tells them
       if(isDrawing(next)&&!(prev.files||[]).length&&(next.files||[]).length)toU=[...new Set([...toU,...team()])];   // a listed drawing gets its first file: the team hears about it
       return add('updated',`Drawing updated: ${next.title||id} — ${what}${tk&&prev.task!==next.task?' (task done: '+tk+')':''}`,toU,next.project);}
-    if(c==='stdlib'){const ch=!prev||JSON.stringify(prev.files)!==JSON.stringify(next.files);if(!ch)return;const fo=(stdFolders().find(f=>f.id===next.folder)||{}).name||'';
+    if(c==='stdlib'){const ch=!prev||JSON.stringify(prev.files)!==JSON.stringify(next.files);if(!ch)return;const ff=stdFolders().find(f=>f.id===next.folder);if((next.acc&&next.acc.adm)||(ff&&stdEff(ff).adm))return;const fo=(ff||{}).name||'';
       return add(prev?'updated':'uploaded',`Common library${fo?' › '+fo:''}: ${next.title}${prev?' — new version':' added'}`,[],'' ,'stdlib');}
     if(TR_COLS.includes(c)&&prev){const ps=prev.status,ns=next.status,L=next.log||[],last=L.length>(prev.log||[]).length?L[L.length-1]:null,tt=next.title||'';
       if(ns!==ps&&ns==='For review'&&next.by&&next.by!==ME.id)return add('review',`${whoNm(next)||pnm(next.who)} finished “${tt}” — please check${next.doneFile?' ('+next.doneFile+')':''}`,[next.by],next.project);
@@ -8088,12 +8089,30 @@ EDIT_TIE.stdlib='stdlib';
 const STD_UP0=['Admin','Project manager'];
 const STD_DEF=[['Standard details',['Footing & column details','Beam & slab details','Staircase details','Sump & septic tank','Waterproofing']],['Typical drawings',[]],['Specifications',[]],
   ['BOQ & estimate formats',[]],['Company forms & templates',[]],['Agreements & letters',[]],['Product catalogues & brochures',[]],['Site checklists',[]],['Codes & references (IS codes)',[]]];
-function stdFolders(){const l=orgMain().stdFolders;if(Array.isArray(l)&&l.length)return l;
+function stdFolders(){const o=orgMain(),l=o.stdFolders;if(Array.isArray(l)&&(l.length||o.stdHid))return l;   // stdHid: the server left out folders this person may not see
   const out=[];STD_DEF.forEach(([n,subs],i)=>{const id='f'+i;out.push({id,name:n,parent:'',view:['all'],up:STD_UP0.slice()});subs.forEach((sn,j)=>out.push({id:id+'_'+j,name:sn,parent:id,view:['all'],up:STD_UP0.slice()}));});return out;}
-const stdOk=(list)=>{if(isAdmin()||curRole()==='Project manager')return true;list=list||[];return list.includes(ME.id)||list.includes(curRole())||(list.includes('all')&&curRole()!=='Client');};
+const stdAdmin=()=>!!ME.isOwner&&!S.viewAs;   // the admin alone (isAdmin() also lets the project manager in)
+const stdOk=(list,adm)=>{if(adm)return stdAdmin();if(isAdmin()||curRole()==='Project manager')return true;list=list||[];return list.includes(ME.id)||list.includes(curRole())||(list.includes('all')&&curRole()!=='Client');};
 const stdF=id=>stdFolders().find(f=>f.id===id);
-const stdCanSee=f=>!!f&&(stdOk(f.view)||stdOk(f.up));
-const stdCanUp=f=>!!f&&CANW0&&stdOk(f.up)&&!!A;
+/* folders can sit inside folders at any depth. A folder may use the same access as the folder it is in (inh); "Admin only" (adm)
+   on a folder covers everything inside it; a PIN lock (lock) on a folder covers its files and every folder inside it. */
+function stdChain(f,L){L=L||stdFolders();const out=[],seen=new Set();let x=f;while(x&&!seen.has(x.id)){out.push(x);seen.add(x.id);x=x.parent?L.find(y=>y.id===x.parent):null;}return out;}   // the folder, its parent, …
+function stdEff(f,L){L=L||stdFolders();const ch=stdChain(f,L);let x=ch.find(y=>!(y.inh&&y.parent&&L.some(z=>z.id===y.parent)))||f;return {view:x.view||[],up:x.up||[],adm:ch.some(y=>y.adm)};}
+const stdPath=(f,L)=>stdChain(f,L).reverse().map(x=>x.name).join(' › ');
+const stdKids=(id,L)=>(L||stdFolders()).filter(f=>f.parent===id);
+function stdDesc(id,L){L=L||stdFolders();const out=[],q=[id],seen=new Set([id]);while(q.length){const k=q.shift();L.filter(f=>f.parent===k&&!seen.has(f.id)).forEach(f=>{seen.add(f.id);out.push(f.id);q.push(f.id);});}return out;}   // every folder inside
+const stdCanSee=f=>{if(!f)return false;const e=stdEff(f);return stdOk(e.view,e.adm)||stdOk(e.up,e.adm);};
+const stdCanUp=f=>{if(!f)return false;const e=stdEff(f);return !!(CANW0&&stdOk(e.up,e.adm)&&A);};
+/* PIN locks: a file's own lock ("r:<id>"), else the nearest locked folder above it ("f:<id>"). The server keeps the PINs and sends a locked
+   file's attachments only after the PIN is entered (open for 10 minutes on this device). */
+const STDL={open:{},pins:{}};   // open: key → {until, recs:{id:{files,old}}}; pins: only in the demo / local mode (no server)
+function stdLockKey(x){if(!x)return '';if(x.lock)return 'r:'+x.id;const f=stdF(x.folder);const l=f?stdChain(f).find(y=>y.lock):null;return l?'f:'+l.id:(x.lkd?'f:?':'');}   // lkd: the server says it is locked
+const stdOpenK=k=>{const o=STDL.open[k];if(o&&o.until>Date.now())return o;if(o){delete STDL.open[k];stdForget(o);}return null;};
+const stdForget=o=>{try{caches.open('bm-files').then(c=>Object.values(o.recs||{}).forEach(r=>[...(r.files||[]),...(r.old||[]).flatMap(v=>v.files||[])].forEach(f=>{c.delete('/f/'+f.id);c.delete('/f/'+f.id+'?t');})));}catch(_){}};   // opened locked files do not stay on the device
+function stdFilesOf(x){const k=stdLockKey(x);if(!k)return {files:x.files||[],old:x.old||[],locked:false};const o=stdOpenK(k),r=o&&o.recs&&o.recs[x.id];
+  return r?{files:r.files||[],old:r.old||[],locked:true,open:true,key:k}:{files:[],old:[],locked:true,open:false,key:k};}
+const stdLocal=()=>!S.cloud||S.demo;
+async function stdHash(pin){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bm-std|'+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(_){return 'p'+pin;}}
 const STD={f:'',q:''};
 /* → library: stdAccTxt */
 /* → library: vStdLib */
@@ -8103,13 +8122,21 @@ const STD={f:'',q:''};
 /* → library: stdFolderForm */
 let STD_EDIT=null;
 document.addEventListener('input',e=>{if(e.target.id==='stdQ'){STD.q=e.target.value;clearTimeout(STD.t);STD.t=setTimeout(()=>{render();const i=document.getElementById('stdQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250);}});
-document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-stdf],[data-stdup],[data-stddel],[data-stdproj],#stdFolders,#stdFAdd,[data-sfdel]');if(!b)return;const ds=b.dataset;
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-stdf],[data-stdup],[data-stddel],[data-stdproj],#stdFolders,#stdFAdd,[data-sfdel],[data-stdsub],[data-stdunlock],[data-stdlockf],[data-stdunlockrm],[data-stdpinf],[data-stdpinback]');if(!b)return;const ds=b.dataset;
   if(ds.stdf){STD.f=ds.stdf;STD.q='';render();return;}
   if(ds.stdup!==undefined){const [f,id]=ds.stdup.split('|');stdUpForm(f,id);return;}
-  if(b.id==='stdFolders'){STD_EDIT=JSON.parse(JSON.stringify(stdFolders()));stdFolderForm2();return;}
+  if(b.id==='stdFolders'){STD_PIN={};STD_EDIT=JSON.parse(JSON.stringify(stdFolders()));stdFolderForm2();return;}
   if(b.id==='stdFAdd'){stdCollect();STD_EDIT.push({id:'f'+Date.now().toString(36),name:'New folder',parent:'',view:['all'],up:STD_UP0.slice()});stdFolderForm2(STD_EDIT.length-1);return;}
+  if(ds.stdsub!==undefined){STD_PIN={};STD_EDIT=JSON.parse(JSON.stringify(stdFolders()));STD_EDIT.push({id:'f'+Date.now().toString(36),name:'New folder',parent:ds.stdsub,inh:true,view:[],up:[]});stdFolderForm2(STD_EDIT.length-1);return;}
+  if(ds.stdunlock){const x=(D.stdlib||[]).find(r=>r.id===ds.stdunlock);if(x)stdPinForm('open',stdLockKey(x),x.title);return;}
+  if(ds.stdlockf){const x=(D.stdlib||[]).find(r=>r.id===ds.stdlockf);if(!x||!stdAdmin())return;const cp=(D.documents||[]).filter(d=>d.std===x.id).length;if(cp&&!x.lock)toast(`${cp} project cop${cp>1?'ies':'y'} of this file will also need the PIN.`);stdPinForm('set','r:'+x.id,x.title);return;}
+  if(ds.stdunlockrm){const x=(D.stdlib||[]).find(r=>r.id===ds.stdunlockrm);if(!x||!stdAdmin())return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.innerHTML=ico('lock-open')+'<span>Tap again to remove the lock</span>';return;}
+    if(await write(()=>db.doc('stdlib/'+x.id).update({lock:0}),'Lock removed'))render();return;}
+  if(ds.stdpinback){stdFolderForm2(STD.pinI);return;}
+  if(ds.stdpinf!==undefined){stdCollect();const f=STD_EDIT[+ds.stdpinf];if(f){STD.pinI=+ds.stdpinf;stdPinForm('set','f:'+f.id,f.name,true);}return;}
   if(ds.sfdel!==undefined){stdCollect();const f=STD_EDIT[+ds.sfdel];const n=(D.stdlib||[]).filter(x=>x.folder===f.id).length;
-    if(n){toast(`Move or delete the ${n} file${n>1?'s':''} in “${f.name}” first`);return;}STD_EDIT=STD_EDIT.filter((x,i)=>i!==+ds.sfdel).map(x=>x.parent===f.id?{...x,parent:''}:x);stdFolderForm2();return;}
+    if(n){toast(`Move or delete the ${n} file${n>1?'s':''} in “${f.name}” first`);return;}if(!stdAdmin()&&stdChain(f,STD_EDIT).some(x=>x.lock||x.adm)){toast('Only the admin can remove a folder that is locked, Admin-only, or inside one.');return;}
+    STD_EDIT=STD_EDIT.filter((x,i)=>i!==+ds.sfdel).map(x=>{if(x.parent!==f.id)return x;const e2=stdEff(x,STD_EDIT);return {...x,parent:f.parent||'',inh:false,view:e2.view,up:e2.up};});stdFolderForm2();return;}   // folders inside move up one level, keeping the access they had
   if(ds.stddel){const x=(D.stdlib||[]).find(r=>r.id===ds.stddel);if(!x)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.innerHTML=ico('trash-2')+'<span>Tap again to delete</span>';return;}
     await write(()=>db.doc('stdlib/'+x.id).delete(),'Deleted');render();return;}
   if(ds.stdproj){const x=(D.stdlib||[]).find(r=>r.id===ds.stdproj);if(!x)return;stdToProj(x);return;}});
@@ -8117,30 +8144,58 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 /* → library: stdFolderForm2 */
 /* → library: stdCollect */
 document.addEventListener('submit',async e=>{const f=e.target;
-  if(f.id==='stdFForm'){e.preventDefault();stdCollect();const list=STD_EDIT;
+  if(f.id==='stdFForm'){e.preventDefault();stdCollect();const before=stdFolders();
+    for(const x of STD_EDIT){if(x.parent&&(x.parent===x.id||stdDesc(x.id,STD_EDIT).includes(x.parent))){toast(`“${x.name}” cannot go inside itself or a folder that is inside it.`);return;}}
+    if(!stdAdmin()){const lk=(L,f)=>{const c=stdChain(f,L),l=c.find(y=>y.lock);return (l?l.id:'')+'|'+(c.some(y=>y.adm)?1:0);};
+      if(STD_EDIT.some(x=>{const o=before.find(y=>y.id===x.id);return o&&(!!o.adm!==!!x.adm||!!o.lock!==!!x.lock||lk(before,o)!==lk(STD_EDIT,x));})){toast('Only the admin can change “Admin only”, PIN locks, or move folders in or out of them.');return;}
+      STD_EDIT=STD_EDIT.concat(before.filter(o=>stdEff(o,before).adm&&!STD_EDIT.some(x=>x.id===o.id)));}   // folders the project manager does not see stay as they are
+    const need=STD_EDIT.filter(x=>x.lock&&!(before.find(y=>y.id===x.id)||{}).lock&&!STD_PIN['f:'+x.id]);
+    if(need.length){toast(`Set a PIN for “${need[0].name}” first (Set PIN).`);return;}
+    const list=STD_EDIT.map(x=>{const e2=stdEff(x,STD_EDIT);const o={...x,view:e2.view,up:e2.up};if(!o.adm)delete o.adm;if(!o.lock)delete o.lock;if(!o.inh)delete o.inh;return o;});   // each folder keeps its resolved access, so the server reads it directly
+    for(const k of Object.keys(STD_PIN)){if(!await stdPinSave(k,STD_PIN[k]))return;}STD_PIN={};
     const ok=await write(()=>db.doc('org/main').update({stdFolders:list}),'Folders & access saved');
     if(ok){   // each file carries its folder's access
-      const out=(D.stdlib||[]).map(x=>{const fo=list.find(o=>o.id===x.folder);if(!fo)return null;const acc={view:fo.view||[],up:fo.up||[]};return JSON.stringify(acc)!==JSON.stringify(x.acc||{})?['stdlib',x.id,{...recOf(x),acc}]:null;}).filter(Boolean);
-      if(out.length)await write(()=>dbBatch(out),null);closeLayer();render();}return;}
+      const out=(D.stdlib||[]).map(x=>{const fo=list.find(o=>o.id===x.folder);if(!fo)return null;const e2=stdEff(fo,list),acc={view:e2.view,up:e2.up,...(e2.adm?{adm:1}:{})};return JSON.stringify(acc)!==JSON.stringify(x.acc||{})?['stdlib',x.id,{acc}]:null;}).filter(Boolean);
+      if(out.length)await write(async()=>{for(const [c,id,d] of out)await db.doc(c+'/'+id).update(d);},null);try{audit('edited','org','main','Common library folders & access');}catch(_){}closeLayer();render();}return;}
+  if(f.id==='stdPinF'){e.preventDefault();const k=f.dataset.key,mode=f.dataset.mode,pin=String(f.elements.pin.value||'').trim();
+    if(!/^\d{4,8}$/.test(pin)){toast('The PIN is 4 to 8 digits.');return;}
+    if(mode==='open'){const btn=f.querySelector('.btn.pri');btn.disabled=true;const r=await stdUnlock(k,pin);btn.disabled=false;if(r){closeLayer();render();}else{f.elements.pin.value='';f.elements.pin.focus();}return;}
+    if(pin!==String(f.elements.pin2.value||'').trim()){toast('The two PINs are not the same.');return;}
+    if(f.dataset.later){STD_PIN[k]=pin;const fx=STD_EDIT&&STD_EDIT.find(x=>'f:'+x.id===k);if(fx)fx.lock=true;toast('PIN will be set when you save the folders');stdFolderForm2(STD.pinI);return;}
+    const sb=f.querySelector('.btn.pri');if(sb.disabled)return;sb.disabled=true;const okp=await stdPinSave(k,pin);sb.disabled=false;if(!okp)return;
+    if(k.startsWith('r:')){const id=k.slice(2);if(await write(()=>db.doc('stdlib/'+id).update({lock:1}),'Locked with a PIN')){closeLayer();render();}}else{toast('PIN changed');closeLayer();render();}return;}
   if(f.id!=='stdUpForm')return;e.preventDefault();
   const fid=f.elements.folder.value,fo=stdF(fid),id=f.dataset.id,old=id?(D.stdlib||[]).find(r=>r.id===id):null;if(!fo||!stdCanUp(fo))return;
   const btn=f.querySelector('.btn.pri');btn.disabled=true;btn.querySelector('span').textContent='Uploading…';
   const up=[];for(const file of [...f.elements.files.files]){if(file.size>BM_UPMAX){toast(file.name+' is over 200 MB');continue;}
     try{const r=await A.upload(file,{type:fileType(file.name)||file.type||'application/octet-stream'});up.push({id:r.id,name:file.name,type:fileType(file.name)||file.type});}catch(er){toast(file.name+': '+(er.message||'upload failed'));}}
   if(!up.length){btn.disabled=false;btn.querySelector('span').textContent='Upload';return;}
-  const rec={folder:fid,title:f.elements.title.value.trim(),rev:f.elements.rev.value.trim()||(old&&old.rev?'':''),notes:f.elements.notes.value.trim(),files:up,at:Date.now(),by:ME.id,acc:{view:fo.view||[],up:fo.up||[]},
-    old:old?[{files:old.files||[],rev:old.rev||'',at:old.at||0,by:old.by||''},...(old.old||[])].slice(0,10):[]};
+  const fe=stdEff(fo),of=old?stdFilesOf(old):null;   // a locked file's earlier versions are kept by the server itself
+  if(of&&of.locked&&!of.open){btn.disabled=false;btn.querySelector('span').textContent='Upload';toast('The PIN time ran out — unlock it again, then upload.');return;}
+  if(old&&stdLockKey({...old,folder:fid})!==stdLockKey(old)&&!stdAdmin()){btn.disabled=false;btn.querySelector('span').textContent='Upload';toast('A locked file stays in its folder — ask the admin to move it.');return;}
+  const rec={folder:fid,title:f.elements.title.value.trim(),rev:f.elements.rev.value.trim()||(old&&old.rev?'':''),notes:f.elements.notes.value.trim(),files:up,at:Date.now(),by:ME.id,acc:{view:fe.view,up:fe.up,...(fe.adm?{adm:1}:{})},...(old&&old.lock?{lock:1}:{}),
+    old:old?[{files:of.files||[],rev:old.rev||'',at:old.at||0,by:old.by||''},...(of.old||[])].slice(0,10):[]};
   const nid=id||`s${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}`;
   const ok=await write(()=>db.doc('stdlib/'+nid).set(rec),old?'New version uploaded':'Uploaded to '+fo.name);
-  if(ok){STD.f=fid;closeLayer();render();}else{btn.disabled=false;btn.querySelector('span').textContent='Upload';}});
+  if(ok){const k=stdLockKey({...rec,id:nid}),o=k&&stdOpenK(k);if(o)o.recs[nid]={files:rec.files,old:rec.old};STD.f=fid;closeLayer();render();}else{btn.disabled=false;btn.querySelector('span').textContent='Upload';}});
+let STD_PIN={};   // PINs typed in the folder editor, set on the server when the folders are saved
+try{STDL.pins=JSON.parse(localStorage.getItem('bm-stdpins')||'{}')||{};}catch(_){}
+async function stdPinSave(k,pin){if(stdLocal()){STDL.pins[k]=await stdHash(pin);try{localStorage.setItem('bm-stdpins',JSON.stringify(STDL.pins));}catch(_){}return true;}
+  try{await gasApi('stdPinSet',{org:CLOUD.org,key:k,pin});return true;}catch(er){toast(/Unknown request/i.test(er.message||'')?'PIN locks need the server update — ask the admin.':(er.message||'Could not set the PIN'));return false;}}
+async function stdUnlock(k,pin){
+  if(stdLocal()){if(!STDL.pins[k]||STDL.pins[k]!==await stdHash(pin)){toast(STDL.pins[k]?'Wrong PIN.':'No PIN is set for this yet — ask the admin.');return false;}
+    const recs={};(D.stdlib||[]).filter(x=>stdLockKey(x)===k).forEach(x=>recs[x.id]={files:x.files||[],old:x.old||[]});STDL.open[k]={until:Date.now()+10*60e3,recs};toast('Unlocked for 10 minutes');return true;}
+  try{const r=await gasApi('stdUnlock',{org:CLOUD.org,key:k,pin});STDL.open[k]={until:Date.now()+9.5*60e3,recs:r.recs||{}};toast('Unlocked for 10 minutes');setTimeout(()=>{if(S.view==='stdlib')render();},10*60e3+500);return true;}
+  catch(er){toast(er.message||'Could not unlock');return false;}}
 /* copy a standard file into a project's Drawings library */
 /* → library: stdToProj */
 /* → library: stdPjDisc */
 document.addEventListener('change',e=>{if(e.target.id==='stdPj')stdPjDisc();});
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='stdPjForm')return;e.preventDefault();const x=(D.stdlib||[]).find(r=>r.id===f.dataset.id);if(!x)return;
   const pid=f.elements.pid.value,disc=f.elements.disc.value,key=f.elements.key.value.trim()||x.title;
-  if(!(x.files||[]).length){toast('This library item has no file to copy.');return;}
-  const ok=await dlFileTo0(pid,disc,key,x.files,{std:x.id});   // like an upload: the next revision, the earlier one superseded
+  const xf=stdFilesOf(x);if(xf.locked){toast('A PIN-locked file stays in the Common library.');return;}
+  if(!(xf.files||[]).length){toast('This library item has no file to copy.');return;}
+  const ok=await dlFileTo0(pid,disc,key,xf.files,{std:x.id});   // like an upload: the next revision, the earlier one superseded
   if(ok){toast(`Copied to ${pname(pid)} — ${disc} (${ok.rev})`);closeLayer();}});
 
 /* Settings: calendar work → tasks on/off, and removing the tasks it already made */
