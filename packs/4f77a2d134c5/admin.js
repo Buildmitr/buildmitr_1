@@ -1,4 +1,4 @@
-/* bm-build:70ebcd7c7e1e */
+/* bm-build:4f77a2d134c5 */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -44,6 +44,7 @@ function vAdminPanel(){
    ${ppl.length?ppl.map(t=>{const me=t.account&&t.account===ME.id;return `<div class="srow"><span style="flex:1;min-width:190px"><b data-notr>${esc(t.name||'—')}</b>${me?' <span class="pill p-green">You</span>':''}<br><span class="code" data-notr>${esc(t.email||'no email')}${t.phone?' · '+esc(t.phone):''}</span><br><span class="code">${esc(pname_(t))} · ${t.account?'signed in':'not signed in yet'}</span></span>
      <select data-adrole="${esc(t.id)}" aria-label="Role" style="width:auto" ${me||(t.role==='Admin'&&curRole()!=='Admin')?'disabled':''}>${roles.map(r=>`<option ${r===t.role?'selected':''}>${esc(r)}</option>`).join('')}</select>
      <button class="btn sm" data-edit="team:${esc(t.id)}">${ico('pencil')}<span>Edit</span></button>${t.role!=='Admin'?`<button class="btn sm ghost" data-raperson="${esc(t.id)}">${ico('shield')}<span>Access</span></button>`:''}</div>`;}).join(''):`<div class="empty">No people yet. Share your invite link — new people create an account and you approve them here.</div>`}</div>`+
+  (typeof lbAdminBox==='function'?lbAdminBox():'')+
   `<div class="box"><div class="box-h">${ico('settings')}<h2>Admin tools</h2></div><div class="srow">
      <button class="btn" data-go="roleaccess">${ico('shield')}<span>Role access — what each role can see</span></button>
      <button class="btn" data-go="team">${ico('users')}<span>Team list</span></button>
