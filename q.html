@@ -32,6 +32,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .svc{display:grid;gap:10px}
 .svcb{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:inherit;background:#fff;border:1.5px solid #cfccc4;border-radius:12px;padding:13px 14px;cursor:pointer;width:100%}
 .svcb b{display:block}.svcb small{color:var(--muted);font-size:13.5px}
+.svcb.pt .tick{border-radius:50%}
 .svcb .tick{width:22px;height:22px;border-radius:6px;border:1.5px solid #aaa59a;flex:none;margin-top:1px;display:grid;place-items:center;color:#fff;font-size:14px}
 .svcb[aria-pressed=true]{border-color:var(--accent);background:var(--accent-2)}.svcb[aria-pressed=true] .tick{background:var(--accent);border-color:var(--accent)}
 .svcb.all{border-style:dashed}
@@ -91,7 +92,7 @@ function api(o,ka){if(!URL_)return Promise.reject(new Error('This form is not se
    .then(function(j){if(!j||!j.ok){var e=new Error((j&&j.error)||'Something went wrong. Please try again.');e.code=j&&j.code;throw e;}return j;});}
 function lsGet(k){try{return localStorage.getItem(k);}catch(_){return null;}}
 function lsSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(_){}}
-function plan(){return qnPlan(ST.d.svc,ST.cfg);}
+function plan(){return qnPlan(ST.d.svc,ST.cfg,A().ptype);}
 function steps(){var p=plan();return p.concat([{id:'_review',title:'Review & submit',qs:[]}]);}
 function svcList(){var h={};(ST.cfg.hide||[]).forEach(function(k){h[k]=1;});return QN_BANK.svc.filter(function(s){return !h['svc:'+s[0]];});}
 function A(){return ST.d.a;}
@@ -103,6 +104,7 @@ function setSV(t){SV.textContent=t||'';}
 
 /* ---------- start ---------- */
 function boot(){
+  if(T0&&!PV)firstSeen();
   if(!T0){fatal('This link is not complete.','Please open the full link that was sent to you.');return;}
   api({action:'qnGet',t:T0}).then(function(j){
     ST.org=j.org||'';ST.cfg=j.cfg||{};ST.kind=j.kind;
@@ -121,7 +123,11 @@ function load(j){var d=j.d||{};ST.d={svc:Array.isArray(d.svc)?d.svc:[],a:d.a&&ty
   var loc=null;try{loc=JSON.parse(lsGet('bmq-d-'+ST.t)||'null');}catch(_){}
   if(loc&&loc.a&&!ST.locked&&JSON.stringify({svc:loc.svc||[],a:loc.a})!==JSON.stringify({svc:ST.d.svc,a:ST.d.a})){ST.d.svc=Array.isArray(loc.svc)?loc.svc:ST.d.svc;ST.d.a=loc.a;ST.dirty=true;setTimeout(function(){save(false).catch(function(){});},500);}
   else lsSet('bmq-d-'+ST.t,null);
+  var st=+(lsGet('bmq-s-'+ST.t)||0);if(!ST.done&&st>0&&st<steps().length)ST.step=st;
   render();}
+function exitPreview(){/* opened inside the app: the app closes it; opened on its own: go back, or to the app */
+  try{if(window.parent&&window.parent!==window){window.parent.postMessage({bmq:'closePreview'},location.origin);return;}}catch(_){}
+  if(history.length>1){history.back();return;}try{window.close();}catch(_){}setTimeout(function(){location.href=location.pathname.replace(/[^/]*$/,'')+'index.html';},150);}
 function fatal(t,s){NAV.hidden=true;M.innerHTML='<div class="done"><h1>'+esc(t)+'</h1><p class="lead">'+esc(s||'')+'</p></div>';document.getElementById('orgN').textContent=document.getElementById('orgN').textContent==='Loading…'?'Project questionnaire':document.getElementById('orgN').textContent;}
 
 /* ---------- drawing ---------- */
@@ -132,7 +138,10 @@ function qHtml(q){var a=A(),v=a[q.id],id='q_'+q.id,bad=ST.bad[q.id];
   if(q.t==='svc'){var on=ST.d.svc,all=ALL.every(function(k){return on.indexOf(k)>=0;})&&svcList().length===ALL.length;
     body='<div class="svc" role="group" aria-label="'+esc(q.l)+'">'+svcList().map(function(s){var p=on.indexOf(s[0])>=0;return '<button type="button" class="svcb" data-svc="'+s[0]+'" aria-pressed="'+p+'"'+ro+'><span class="tick">'+(p?'✓':'')+'</span><span><b>'+esc(s[1])+'</b><small>'+esc(s[2])+'</small></span></button>';}).join('')+
       (svcList().length>1?'<button type="button" class="svcb all" data-svc="*" aria-pressed="'+(svcList().every(function(s){return on.indexOf(s[0])>=0;}))+'"'+ro+'><span class="tick">'+(svcList().every(function(s){return on.indexOf(s[0])>=0;})?'✓':'')+'</span><span><b>All services</b><small>Design, construction and interiors — everything</small></span></button>':'')+'</div>';
-    return '<div class="q'+(bad?' bad':'')+'" id="w_'+q.id+'"><span class="ql">'+esc(q.l)+' <span class="req">*</span></span>'+(q.help?'<p class="help">'+esc(q.help)+'</p>':'')+body+'</div>';}
+    return '<div class="q'+(bad?' bad':'')+'" id="w_'+q.id+'"><span class="ql">'+esc(q.l)+' <span class="req">*</span></span>'+(q.help?'<p class="help">'+esc(q.help)+'</p>':'')+body+(bad?'<div class="err" role="alert">'+esc(bad)+'</div>':'')+'</div>';}
+  if(q.t==='ptype'){var cur=A().ptype||'';
+    body='<div class="svc" role="radiogroup" aria-label="'+esc(q.l)+'">'+QN_BANK.ptype.map(function(o){var p=cur===o[0];return '<button type="button" class="svcb pt" role="radio" data-pt="'+o[0]+'" aria-pressed="'+p+'" aria-checked="'+p+'"'+ro+'><span class="tick">'+(p?'✓':'')+'</span><span><b>'+esc(o[1])+'</b><small>'+esc(o[2])+'</small></span></button>';}).join('')+'</div>';
+    return '<div class="q'+(bad?' bad':'')+'" id="w_'+q.id+'"><span class="ql">'+esc(q.l)+' <span class="req">*</span></span>'+(q.help?'<p class="help">'+esc(q.help)+'</p>':'')+body+(bad?'<div class="err" role="alert">'+esc(bad)+'</div>':'')+'</div>';}
   if(q.t==='text'||q.t==='phone'||q.t==='email')body='<input id="'+id+'" data-q="'+q.id+'" type="'+(q.t==='phone'?'tel':q.t==='email'?'email':'text')+'"'+(q.t==='phone'?' inputmode="tel" autocomplete="tel"':q.t==='email'?' inputmode="email" autocomplete="email"':q.id==='name'?' autocomplete="name"':'')+' maxlength="'+(q.t==='text'?200:80)+'" value="'+esc(v||'')+'" placeholder="'+esc(q.ph||'')+'"'+ro+'>';
   else if(q.t==='textarea')body='<textarea id="'+id+'" data-q="'+q.id+'" maxlength="2000" placeholder="'+esc(q.ph||'')+'"'+ro+'>'+esc(v||'')+'</textarea>';
   else if(q.t==='date'||q.t==='month')body='<input id="'+id+'" data-q="'+q.id+'" type="'+q.t+'" value="'+esc(v||'')+'"'+ro+'>';
@@ -166,23 +175,26 @@ function render(){
   if(ST.done&&!ST.editing){NAV.hidden=true;var nm=String(A().name||'').split(' ')[0];
     M.innerHTML=(ST.status!=='done'?'<div class="done"><h1>'+(nm?esc(nm)+', y':'Y')+'our answers are saved</h1><p class="lead">This form is closed for changes. '+esc(ST.org||'Our team')+' will contact you.</p></div>':'<div class="done"><div class="ok">✓</div><h1>Thank you'+(nm?', '+esc(nm):'')+'!</h1><p class="lead">We have received your details. '+esc(ST.org||'Our team')+' will contact you soon.</p>'+
       (ST.locked?'<p class="lead">Your answers are with our team now. To change something, please call or WhatsApp us.</p>':'<button type="button" class="btn" id="editAg">Edit my answers</button><p class="help" style="margin-top:12px">Open this same link any time to add photos or change an answer.</p>')+
-      (ST.fromPub?'<p style="margin-top:18px"><button type="button" class="btn sm" id="newEnq">Start a new enquiry</button></p>':'')+
+      (ST.fromPub&&!PV?'<p style="margin-top:18px"><button type="button" class="btn sm" id="newEnq">Start a new enquiry</button></p>':'')+(PV?'<p style="margin-top:18px"><button type="button" class="btn pri" id="pvExit2">✕ Close preview</button></p>':'')+
       '<p class="foot">Your details are shared only with '+esc(ST.org||'this company')+'.</p></div>');
     var eb=document.getElementById('editAg');if(eb)eb.onclick=function(){ST.editing=true;ST.step=0;render();};
+    var px=document.getElementById('pvExit2');if(px)px.onclick=exitPreview;
     var ne=document.getElementById('newEnq');if(ne)ne.onclick=function(){if(!confirm('Start a new enquiry? Your earlier answers stay with '+(ST.org||'the team')+'.'))return;lsSet('bmq-'+T0,null);ST.t='';ST.done=false;ST.editing=false;ST.status='';ST.locked=false;ST.up={};fresh();};scrollTo(0,0);return;}
   var s=ss[ST.step],n=ss.length;
-  var head=(PV?'<div class="pv">Preview — this is what your clients see. Nothing you type here is saved.</div>':'')+(ST.locked?'<div class="pv">This form is closed for changes. To change something, please contact '+esc(ST.org||'us')+'.</div>':'')+
+  var head=(PV?'<div class="pv" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:180px">Preview — this is what your clients see. Nothing you type here is saved.</span><button type="button" class="btn sm" id="pvExit">✕ Close preview</button></div>':'')+(ST.locked?'<div class="pv">This form is closed for changes. To change something, please contact '+esc(ST.org||'us')+'.</div>':'')+
     '<div class="stepno">Step '+(ST.step+1)+' of '+n+'</div><h1>'+esc(s.id==='start'&&ST.step===0?(ST.cfg.title||'Tell us about your project'):s.title)+'</h1>'+
     (ST.step===0?'<p class="lead">'+esc(ST.cfg.intro||('Thank you for your interest in '+(ST.org||'us')+'. This takes about 5 minutes. You can stop any time and come back to the same link.'))+'</p>':(s.intro?'<p class="lead">'+esc(s.intro)+'</p>':''));
   var body='';
   if(s.id==='_review')body=review();
   else body=s.qs.map(qHtml).join('')+(ST.step===0?'<div class="hp" aria-hidden="true"><label>Leave this empty<input id="hpw" name="hp_x7" tabindex="-1" autocomplete="new-password" value="'+esc(ST.hp||'')+'"></label></div>':'');
   M.innerHTML=head+(ST.err?'<div class="err" role="alert">'+esc(ST.err)+'</div>':'')+body+'<p class="foot">Your details are shared only with '+esc(ST.org||'this company')+'.<br>Powered by BuildMitr</p>';
+  var pe=document.getElementById('pvExit');if(pe)pe.onclick=exitPreview;
   NAV.hidden=false;var bk=document.getElementById('back'),nx=document.getElementById('next');
   bk.style.display=ST.step===0?'none':'';nx.disabled=ST.busy;
   nx.innerHTML=ST.busy?'<span class="spin"></span>':(s.id==='_review'?(ST.locked?'Close':ST.done?'Save changes':'Submit'):'Next');
 }
 function ansTxt(q){var v=A()[q.id];
+  if(q.t==='ptype')return qnPtName(v)||'';
   if(q.t==='svc')return ST.d.svc.map(function(k){var s=QN_BANK.svc.filter(function(x){return x[0]===k;})[0];return s?s[1]:k;}).join(', ');
   if(q.t==='files'){var fs=ST.d.files[q.id]||[];return fs.length?fs.length+' file'+(fs.length>1?'s':'')+': '+fs.map(function(f){return f.name;}).join(', '):'';}
   if(q.t==='dims'){var d=v||{};var p=['front','back','left','right'].filter(function(k){return d[k]!==''&&d[k]!=null;}).map(function(k){return k[0].toUpperCase()+k.slice(1)+' '+d[k]+' ft';});return p.length?p.join(' · ')+(areaTxt(d)?' — '+areaTxt(d):''):'';}
@@ -195,6 +207,7 @@ function review(){return plan().map(function(s,i){return '<section class="rv"><d
 function check(s){var b={};
   s.qs.forEach(function(q){var v=A()[q.id];
     if(q.t==='svc'){if(!ST.d.svc.length)b[q.id]='Pick at least one service.';return;}
+    if(q.t==='ptype'){if(!v)b[q.id]='Pick the type of project.';return;}
     if(q.req&&!shown(v)){b[q.id]='Please fill this in.';return;}
     if(q.t==='phone'&&v&&!phoneOk(v))b[q.id]='Enter a valid mobile number.';
     if(q.t==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))b[q.id]='Enter a valid email address.';
@@ -205,20 +218,28 @@ function check(s){var b={};
 function payload(){return {svc:ST.d.svc.slice(),a:ST.d.a};}
 function draftLocal(){if(PV)return;var o=payload();if(ST.t){o.at=Date.now();lsSet('bmq-d-'+ST.t,JSON.stringify(o));}else lsSet('bmq-draft-'+T0,JSON.stringify(o));}
 var tmr=0,retry=0,rtTmr=0;
-function changed(){ST.dirty=true;draftLocal();if(!ST.t||PV||ST.locked)return;clearTimeout(tmr);setSV('Saving…');tmr=setTimeout(function(){save(false).catch(function(){});},2000);}
+var bgT=0;
+function changed(){ST.dirty=true;draftLocal();
+  if(!ST.t&&!PV&&ST.fromPub&&String(A().name||'').trim()&&phoneOk(A().phone||'')){clearTimeout(bgT);bgT=setTimeout(function(){if(!ST.t)begin().catch(function(){});},2500);}
+  if(!ST.t||PV||ST.locked)return;clearTimeout(tmr);setSV('Saving…');tmr=setTimeout(function(){save(false).catch(function(){});},2000);}
 function retryLater(){clearTimeout(rtTmr);var w=[5000,15000,60000][Math.min(retry,2)];retry++;rtTmr=setTimeout(function(){if(ST.dirty&&ST.t&&!PV&&!ST.locked)save(false).catch(function(){});},w);}
 window.addEventListener('online',function(){if(ST.dirty&&ST.t&&!PV&&!ST.locked)save(false).catch(function(){});});
 function save(done){if(PV){return Promise.resolve();}if(!ST.t)return Promise.resolve();clearTimeout(tmr);
   var p=(ST.saving||Promise.resolve()).then(function(){ST.dirty=false;return api({action:'qnSave',t:ST.t,d:payload(),done:done?1:0});})
    .then(function(j){if(j.status)ST.status=j.status;if(j.locked){ST.locked=true;}retry=0;if(!ST.dirty){lsSet('bmq-d-'+ST.t,null);setSV('Saved ✓');}return j;},function(e){ST.dirty=true;if(e.code==='locked'){ST.locked=true;setSV('');render();}else if(e.code==='gone'){setSV('');}else{setSV('Not saved yet — trying again…');retryLater();}throw e;});
   ST.saving=p.catch(function(){});return p;}
+function firstSeen(){/* when this person first opened the open link (kept across reloads) */
+  var k='bmq-t0-'+T0,v=+(lsGet(k)||0);if(!v){v=T_LOAD;lsSet(k,String(v));}return v;}
 function begin(){/* first save of an open (Instagram / website) link: makes this person's own form */
-  if(ST.t||PV)return Promise.resolve();
+  if(ST.t||PV)return Promise.resolve();if(ST.beginning)return ST.beginning;
   var hp=document.getElementById('hpw');if(hp&&hp.value)ST.hp=hp.value;
-  return api({action:'qnNew',t:T0,d:payload(),s:SRC,hp:ST.hp||'',ms:Date.now()-T_LOAD}).then(function(j){ST.t=j.t;lsSet('bmq-'+T0,j.t);lsSet('bmq-draft-'+T0,null);ST.status=j.status||'draft';setSV('Saved ✓');});}
+  var sent=JSON.stringify(payload());
+  ST.beginning=api({action:'qnNew',t:T0,d:payload(),s:SRC,hp:ST.hp||'',ms:Date.now()-firstSeen()}).then(function(j){ST.t=j.t;ST.beginning=null;lsSet('bmq-'+T0,j.t);lsSet('bmq-draft-'+T0,null);ST.status=j.status||'draft';setSV('Saved ✓');
+    if(JSON.stringify(payload())!==sent){ST.dirty=true;draftLocal();save(false).catch(function(){});}else ST.dirty=false;},function(e){ST.beginning=null;throw e;});
+  return ST.beginning;}
 
 /* ---------- navigation ---------- */
-function go(i){ST.step=i;ST.err='';ST.bad={};render();scrollTo(0,0);}
+function go(i){ST.step=i;ST.err='';ST.bad={};if(ST.t&&!PV)lsSet('bmq-s-'+ST.t,String(i));render();scrollTo(0,0);}
 function next(){var ss=steps(),s=ss[ST.step];if(ST.busy)return;
   if(s.id==='_review'){if(ST.locked){ST.done=true;ST.editing=false;render();return;}return submit();}
   if(!ST.locked&&!check(s)){ST.err='';render();var f=document.querySelector('.q.bad');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return;}
@@ -262,6 +283,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     if(d.svc==='*'){ST.d.svc=vis.every(function(k){return on.indexOf(k)>=0;})?[]:vis.slice();}
     else ST.d.svc=on.indexOf(d.svc)>=0?on.filter(function(k){return k!==d.svc;}):on.concat([d.svc]);
     delete ST.bad.svc;changed();render();return;}
+  if(d.pt){A().ptype=d.pt;delete ST.bad.ptype;changed();render();return;}
   if(d.chip){var a=A(),v=d.v;if(d.m==='1'){var arr=Array.isArray(a[d.chip])?a[d.chip].slice():[];var i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);a[d.chip]=arr;}else a[d.chip]=a[d.chip]===v?'':v;
     delete ST.bad[d.chip];changed();var g=b.parentNode;Array.prototype.forEach.call(g.querySelectorAll('.chip'),function(c){var cv=c.dataset.v;c.setAttribute('aria-pressed',String(d.m==='1'?(a[d.chip]||[]).indexOf(cv)>=0:a[d.chip]===cv));});
     var w=document.getElementById('w_'+d.chip);if(w)w.classList.remove('bad');return;}

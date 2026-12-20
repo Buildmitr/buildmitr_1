@@ -81,6 +81,12 @@ async function qnPubOpen(){
     <span class="code">Auto-reply for DMs and Reel comments (e.g. when someone comments "HOUSE"):</span><div class="qn-txt">${esc(dm)}</div><div><button type="button" class="btn sm" data-qncopy="${esc(dm)}">${ico('copy')}<span>Copy reply</span></button></div></div>
    <div class="qn-row"><button type="button" class="btn" data-qnprev>${ico('eye')}<span>Preview the form</span></button>${isAdmin()?`<button type="button" class="btn" data-qncfg>${ico('settings')}<span>Edit questions</span></button>`:''}${isAdmin()?`<button type="button" class="btn ghost warn" data-qnpubstop style="margin-left:auto">${ico('x')}<span>Stop this link</span></button>`:''}</div></div>`;}
 
+/* preview: the client's form inside the app, with a Close button (never leaves the app) */
+function qnPreview(){const d=document.createElement('div');d.className='qn-big';d.id='qnPv';d.setAttribute('role','dialog');d.setAttribute('aria-label','Preview of the client form');
+  d.innerHTML=`<div style="display:flex;flex-direction:column;gap:8px;width:min(440px,100%);height:100%"><div style="display:flex;align-items:center;gap:8px;color:#fff"><b style="flex:1">Preview — what your clients see</b><button type="button" class="btn" data-qnpvx>${ico('x')}<span>Close preview</span></button></div><iframe title="Client form preview" src="${esc(qnUrl(QN.pub)+'&pv=1')}" style="flex:1;width:100%;border:0;border-radius:12px;background:#fff"></iframe></div>`;
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-qnpvx]'))d.remove();});document.body.appendChild(d);}
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.bmq==='closePreview'){const p=document.getElementById('qnPv');if(p)p.remove();}});
+
 /* ---------- one lead's own link ---------- */
 async function qnLeadOpen(id){const l=(D.leads||[]).find(x=>x.id===id);if(!l)return;
   const f=forLead(id),org=orgName();
@@ -115,7 +121,8 @@ function qnBoxDraw(){const b=document.getElementById('qnBox');if(!b)return;
 
 /* ---------- answers ---------- */
 function ansVal(q,d,files,t){const v=(d.a||{})[q.id];
-  if(q.t==='svc')return esc(svcTxt(d.svc));
+  if(q.t==='svc')return svcTxt(d.svc);
+  if(q.t==='ptype')return esc(qnPtName(v)||'');
   if(q.t==='files'){const fs=(files||{})[q.id]||[];if(!fs.length)return '';
     return `<div class="qn-pics">${fs.map(f=>`<button type="button" data-qnpic="${esc(t)}|${esc(f.id)}" title="${esc(f.name)}" aria-label="Open ${esc(f.name)}">${/^image\//.test(f.type)?(QN.pics[f.id]?`<img alt="" src="${QN.pics[f.id]}">`:`<span data-qnthumb="${esc(t)}|${esc(f.id)}">Photo</span>`):'PDF'}</button>`).join('')}</div>`;}
   if(q.t==='dims'){const x=v||{};const p=['front','back','left','right'].filter(k=>x[k]!==''&&x[k]!=null).map(k=>`${k[0].toUpperCase()+k.slice(1)} ${esc(x[k])} ft`);if(!p.length)return '';
@@ -130,7 +137,7 @@ function ansVal(q,d,files,t){const v=(d.a||{})[q.id];
   if(q.t==='month'&&/^\d{4}-\d{2}$/.test(v))return esc(new Date(v+'-01').toLocaleDateString('en-IN',{month:'long',year:'numeric'}));
   if(q.t==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(v))return esc(fd(v));
   return esc(String(v)).replace(/\n/g,'<br>');}
-function ansHtml(j,t){const cfg=QN.cfg||{},d=j.d||{},plan=qnPlan(d.svc||[],cfg),seen={};
+function ansHtml(j,t){const cfg=QN.cfg||{},d=j.d||{},plan=qnPlan(d.svc||[],cfg,(d.a||{}).ptype),seen={};
   let h=plan.map(s=>{const rows=s.qs.map(q=>{seen[q.id]=1;const v=ansVal(q,d,j.files,t);return v?`<dt>${esc(q.l)}</dt><dd>${v}</dd>`:'';}).join('');return rows?`<h3>${esc(s.title)}</h3><dl>${rows}</dl>`:'';}).join('');
   const extra=Object.keys(d.a||{}).filter(k=>!seen[k]&&(d.a[k]!==''&&d.a[k]!=null));   // answers to questions no longer shown
   const lab=k=>{const c=(cfg.add||[]).find(x=>x.id===k);if(c)return c.l;for(const s of QN_BANK.sections){const q=s.qs.find(x=>x.id===k);if(q)return q.l;}return k;};
@@ -166,10 +173,10 @@ function qnPrint(){if(!QN.cur)return;const {j,t}=QN.cur;const org=orgName();
 function leadBits(j){const a=(j.d&&j.d.a)||{},svc=(j.d&&j.d.svc)||[],x=a.dims||{};
   const need=svc.includes('con')?'House construction':svc.length===1&&svc[0]==='int'?'Interiors':svc.length===1&&svc[0]==='str'?'Structural design':svc.length?'Design only':'';
   const dims=['front','left'].every(k=>x[k])?`${x.front} × ${x.left} ft`:'';
-  const size=[dims,a.floors||a.sfloors||'',a.bhk?a.bhk+' bedrooms':''].filter(Boolean).join(', ');
+  const size=[qnPtName(a.ptype),dims||a.land||a.indsize||a.iarea||'',a.floors||a.sfloors||'',a.bhk?a.bhk+' bedrooms':a.ibhk||'',a.units||'',a.plots||''].filter(Boolean).join(', ');
   const place=String(a.addr||a.city||'').split('\n')[0].slice(0,150);
   const src=/^ig-/.test(j.src||'')?'Instagram':j.src==='web'?'Website':'Other';
-  const notes=[`Questionnaire: ${svcTxt(svc)||'—'}`,a.budget?'Budget: '+a.budget:'',a.ibudget?'Interior budget: '+a.ibudget:'',a.start?'Start: '+a.start:'',a.loc&&a.loc.lat!=null?`Site pin: https://www.google.com/maps?q=${a.loc.lat},${a.loc.lng}`:a.loc&&a.loc.link?'Site map: '+a.loc.link:'',a.note||''].filter(Boolean).join('\n');
+  const notes=[`Questionnaire: ${a.ptype?qnPtName(a.ptype)+' — ':''}${(svc||[]).map(k=>SVCN[k]||k).join(', ')||'—'}`,a.budget?'Budget: '+a.budget:'',a.ibudget?'Interior budget: '+a.ibudget:'',a.start?'Start: '+a.start:'',a.loc&&a.loc.lat!=null?`Site pin: https://www.google.com/maps?q=${a.loc.lat},${a.loc.lng}`:a.loc&&a.loc.link?'Site map: '+a.loc.link:'',a.note||''].filter(Boolean).join('\n');
   return {name:String(a.name||j.name||'').slice(0,120),phone:String(a.phone||j.phone||''),need,size,place,src,notes};}
 async function qnAdd(t){if(QN.adding)return;QN.adding=1;
   try{const j=(QN.cur&&QN.cur.t===t)?QN.cur.j:await gasApi('qnRead',{t});const b=leadBits(j);if(!b.name||!b.phone){toast('This form has no name or phone yet.');return;}
@@ -226,7 +233,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   if(d.qnprint!==undefined)return qnPrint();
   if(d.qnadd)return qnAdd(d.qnadd);
   if(d.qnfill)return qnFill(d.qnfill);
-  if(d.qnprev!==undefined){if(QN.pub)openUrl(qnUrl(QN.pub)+'&pv=1');return;}
+  if(d.qnprev!==undefined){if(QN.pub)qnPreview();return;}
   if(d.qncfg!==undefined)return qnCfgOpen();
   if(d.qntab){QN.box=d.qntab;qnBoxDraw();return;}
   if(d.qnreload!==undefined){qnLoad(true);return;}
