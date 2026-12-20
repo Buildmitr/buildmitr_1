@@ -1,8 +1,8 @@
 // BuildMitr offline support: keeps the app and its helper libraries on the phone
-const VER='buildmitr-v108',BUILD='4938e7688980';   // BUILD is written by the website build on every deploy
+const VER='buildmitr-v109',BUILD='5383c3873449';   // BUILD is written by the website build on every deploy
 const CACHE=VER+'-'+BUILD;
-const PACKS=["./packs/4938e7688980/admin.js", "./packs/4938e7688980/people.js", "./packs/4938e7688980/ai.js", "./packs/4938e7688980/cameras.js", "./packs/4938e7688980/chat.js", "./packs/4938e7688980/drawings.js", "./packs/4938e7688980/estimates.js", "./packs/4938e7688980/extras.js", "./packs/4938e7688980/forms.js", "./packs/4938e7688980/library.js", "./packs/4938e7688980/marketing.js", "./packs/4938e7688980/meetings.js", "./packs/4938e7688980/office.js", "./packs/4938e7688980/planning.js", "./packs/4938e7688980/reports.js"];   // the other pages' code files — written by the website build
-const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./coach.js','./reports.js','./manifest.json'].concat(PACKS);
+const PACKS=["./packs/5383c3873449/admin.js", "./packs/5383c3873449/people.js", "./packs/5383c3873449/ai.js", "./packs/5383c3873449/cameras.js", "./packs/5383c3873449/chat.js", "./packs/5383c3873449/drawings.js", "./packs/5383c3873449/estimates.js", "./packs/5383c3873449/extras.js", "./packs/5383c3873449/forms.js", "./packs/5383c3873449/library.js", "./packs/5383c3873449/marketing.js", "./packs/5383c3873449/meetings.js", "./packs/5383c3873449/office.js", "./packs/5383c3873449/planning.js", "./packs/5383c3873449/reports.js"];   // the other pages' code files — written by the website build
+const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./coach.js','./qbank.js','./qn.js','./reports.js','./manifest.json'].concat(PACKS);
 const CORE_SET=new Set(CORE.map(p=>new URL(p,self.location).pathname));
 // a new version is saved only when the page, the app code and every page file are from the same build (checked by their build mark)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))
