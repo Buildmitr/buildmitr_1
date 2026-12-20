@@ -1,10 +1,10 @@
-/* bm-build:c2abac34c018 */
+/* bm-build:dcf92f17c6c0 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='c2abac34c018';
+const BM_BUILD='dcf92f17c6c0';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -665,7 +665,8 @@ function vModule(k){
   const sumF=cols.filter(f=>['qty','amount','count'].includes(f.k));
   if(rows.length&&sumF.length&&(k!=='received'&&k!=='issue'&&k!=='returned'&&k!=='consumed'&&k!=='requests'&&k!=='po'&&k!=='equiplog'&&k!=='workupd'||new Set(rows.map(r=>r.material)).size===1))
     foot=`<tr>${cols.map((f,i)=>`<td class="${isNum(f)?'num':''}"><b>${i===0?'Total':sumF.includes(f)?(f.t==='money'?inr(rows.reduce((s,r)=>s+(+r[f.k]||0),0)):num(rows.reduce((s,r)=>s+(+r[f.k]||0),0))):''}</b></td>`).join('')}${(m.extra||[]).map(()=>'<td></td>').join('')}<td></td></tr>`;
-  const intro=k==='team'?joinReqBox()+teamIntro():k==='wtpl'?wtplIntro():'';
+  const intro=k==='dpr'&&lbShowTab()?lbTabs():k==='team'?joinReqBox()+teamIntro():k==='wtpl'?wtplIntro():'';
+  if(k==='dpr'&&S.dprTab==='lb')return header(esc(label(k)))+lbTabs()+lbReview();
   return header(esc(label(k)),(k==='dpr'&&CANW?`<button class="btn" data-quick="dprauto">${ico('sparkles')}Build today's report</button>`:'')+(k==='attendance'&&CANW?`<button class="btn" data-go="attbulk">${ico('calendar-plus')}Mark for whole gang</button>`:'')+(k==='tasks'&&CANW?`<button class="btn" data-import="1">${ico('file-up')}Import schedule</button>`:'')+(k==='team'&&canView('roleaccess')?`<button class="btn" data-go="roleaccess">${ico('shield')}Role access</button>`:'')+(k==='leads'?`<button class="btn" data-go="pipeline">${ico('kanban')}Pipeline board</button>`:'')+(k==='leads'&&typeof qnHeadBtn==='function'?qnHeadBtn():'')+addBtn(k))+intro+(k==='leads'&&typeof qnIntro==='function'?qnIntro():'')+
   `<div class="box"><div class="filters"><input id="q" placeholder="Search" value="${esc(S.q)}" aria-label="Search">
     ${k==='dpr'?`<select id="fdprt" aria-label="Work type" style="width:auto"><option value="">All work types</option>${[...DPR_WTYPES,'Labour','Material'].map(o=>`<option ${S.dprT===o?'selected':''}>${o}</option>`).join('')}</select>`:''}
@@ -1892,7 +1893,7 @@ function alItems(){const t=today();
     meta:a.d?(a.d<t?'Since '+fd(a.d):fd(a.d)):'',btn:`<button class="btn sm" data-alertgo="${a.view}|${a.pid||''}">Open</button>`}));
   const go=a=>a.col==='stdlib'?'stdlib':a.col==='documents'?'documents':a.col==='dtasks'?'designsched':a.col==='tasks'?'tasks':a.col==='cal'?'calendar':'dashboard';
   const upd=bellActs().filter(a=>S.proj==='all'||!a.project||a.project===S.proj).map(a=>({k:alKeyU(a),ref:a.col&&a.ref?a.col+'|'+a.ref:'',sev:a.action==='returned'?'high':a.action==='review'?'med':'low',txt:a.summary,pid:a.project||'',cat:alUpdCat(a),at:a.at,isNew:a.at>AL.snap,who:a.by||'',
-    meta:pnm(a.by)+' · '+alAgo(a.at),btn:TR_COLS.includes(a.col)&&a.ref&&trRec(a.col,a.ref)?`<button class="btn sm" data-tropen="${a.col}|${esc(a.ref)}">Open</button>`:canView(go(a))?`<button class="btn sm" data-alertgo="${go(a)}|${esc(a.project||'')}">Open</button>`:''}));
+    meta:pnm(a.by)+' · '+alAgo(a.at),btn:a.action==='lbremind'?(myEod(a.ref)?'<span class="pill p-green">Filled</span>':`<button class="btn sm pri" data-lbfill="${esc(a.ref)}">Fill now</button>`):TR_COLS.includes(a.col)&&a.ref&&trRec(a.col,a.ref)?`<button class="btn sm" data-tropen="${a.col}|${esc(a.ref)}">Open</button>`:canView(go(a))?`<button class="btn sm" data-alertgo="${go(a)}|${esc(a.project||'')}">Open</button>`:''}));
   return {act,upd};}
 function alRow(x){AL.vis.push(x.k);const can=alCanSel();return `<div class="al-row sev-${x.sev} ${x.isNew?'new':''} ${can&&AL.sel.has(x.k)?'sel':''}">${can?`<input type="checkbox" class="al-ck" data-alsel="${esc(x.k)}" ${AL.sel.has(x.k)?'checked':''} aria-label="Select">`:''}${x.isNew?'<i class="bell-dot" aria-label="New"></i>':''}<span class="al-ic">${ico(AL_ICO[x.cat]||'bell')}</span>
   <div class="al-tx"><div>${esc(x.txt)}</div><div class="code">${x.cat}${x.pid?' · '+esc(pname(x.pid)):''}${x.meta?' · '+esc(x.meta):''}</div></div>${x.btn}</div>`;}
@@ -7202,13 +7203,14 @@ document.addEventListener('submit',async e=>{const f=e.target;
 const LB_TYPES=[['short','Short answer'],['long','Long answer'],['number','Number'],['yesno','Yes / No'],['choice','Choice'],['time','Time']];
 const LB_NOROLE=['Client','Sub-contractor'];   // clients and vendors never fill it
 const LB_START='2026-12-19';   // days before the log book started are never asked for
-const LB_DEF_FIELDS=[{id:'done',l:'What did you finish today?',t:'long',req:true},{id:'block',l:'Anything blocking you?',t:'long'},{id:'next',l:'Plan for tomorrow',t:'long'},
+const LB_DEF_FIELDS=[{id:'done',l:'What did you finish today?',t:'long',req:true},{id:'block',l:'Anything blocking you?',t:'long'},{id:'next',l:'Plan for tomorrow',t:'long'},{id:'meet',l:'Meetings, calls or site visits today',t:'long'},{id:'mood',l:'How did today go?',t:'choice',o:'On track, Some delay, Need help'},
   {id:'labour',l:'Labour on site today (number of people)',t:'number',roles:['Site engineer','Supervisor']},{id:'matl',l:'Material received today',t:'long',roles:['Site engineer','Supervisor','Storekeeper']}];
 const LB_BUILTIN=['done','block','next'];   // kept as the report's own fields (older screens and the server updates read them)
 const LB={snooze:0,lastPop:0,open:'',must:false,done:{},fail:0,mc:null};
 function lbCfg(){const c=orgMain().logbook||{},h=hrCfg();
   return {on:c.on!==undefined?!!c.on:h.eodReq!==false,must:c.must!==undefined?!!c.must:true,remind:c.remind!==undefined?Math.max(0,Math.min(240,+c.remind||0)):30,proj:c.proj!==undefined?!!c.proj:true,
-    roles:Array.isArray(c.roles)?c.roles.filter(r=>!LB_NOROLE.includes(r)):STAFF_ROLES(),
+    all:c.all!==false,roles:c.all!==false||!Array.isArray(c.roles)?STAFF_ROLES():c.roles.filter(r=>!LB_NOROLE.includes(r)),   // every staff member (new roles too) unless the admin picks roles
+    view:Array.isArray(c.view)?c.view.filter(r=>!LB_NOROLE.includes(r)):[],   // roles that may check everyone's log book (admin, project manager and reporting managers always can)
     fields:Array.isArray(c.fields)&&c.fields.length?c.fields:LB_DEF_FIELDS,since:String(c.since||LB_START)};}
 const lbFieldsFor=(role,c)=>(c||lbCfg()).fields.filter(f=>f&&f.l&&(!(f.roles||[]).length||f.roles.includes(role)));
 function lbMine(){if(typeof ME==='undefined'||!ME||!ME.id||S.viewAs)return false;if(typeof uiOf==='function'&&uiOf()==='client')return false;
@@ -7244,17 +7246,21 @@ function lbOpen(d,o){o=o||{};d=d||today();const c=lbCfg(),h=hrCfg(),e=myEod(d)||
   LB.open=d;LB.must=must;LB.lastPop=Date.now();
   document.getElementById('layer').innerHTML=`<div class="drawer${must?' lb-must':''}"><form class="pane" id="lbForm" data-lbdate="${esc(d)}"><div class="pane-h"><h2>${ico('notebook-pen')} Daily log book · ${fd(d)}</h2>${must?'':`<button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button>`}</div>
   <div class="pane-b" style="display:grid;gap:12px">
+    ${o.why==='asked'?`<div class="note warn">${ico('bell')}<span>${esc(pnm(o.by)||'Your manager')} asked you to fill your daily log book for ${fd(d)}.</span></div>`:''}
     ${o.why==='missed'?`<div class="note warn">${ico('alert-triangle')}<span>You worked on ${fd(d)} but did not fill the log book. Fill it now to continue.</span></div>`
       :o.why==='close'?`<div class="note warn">${ico('alert-triangle')}<span>The daily log book must be filled before you close for the day.</span></div>`:''}
     <div class="lb-times"><label class="code"><span>Open time <span class="lb-req">*</span></span><input type="time" name="lb_open" required value="${esc(open)}"></label><label class="code"><span>Close time <span class="lb-req">*</span></span><input type="time" name="lb_close" required value="${esc(close)}"></label></div>
     ${ci?`<div class="code">BuildMitr first opened ${tmOfDay(ci.start)}${ci.last?' · last used '+tmOfDay(ci.last):''} — write your real start and finish times.</div>`:''}
+    ${(()=>{const A=lbActs(d);return A.length?`<details class="lb-act"${e.done?'':' open'}><summary class="code">${ico('list-checks')} Your work in BuildMitr on ${fd(d)} (${A.length})</summary><ul>${A.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" class="btn sm" data-lbact="1">${ico('plus')}<span>Add these to “${esc((F.find(f=>f.id==='done')||{}).l||'What did you finish today?')}”</span></button></details>`:'';})()}
     ${F.map((f,i)=>lbField(f,LB_BUILTIN.includes(f.id)?e[f.id]:(e.ans||{})[f.id],i)).join('')}
     ${c.proj?`<div><div class="code" style="margin-bottom:6px">Hours by project</div><div id="eodRows">${rows.map((r,i)=>eodRow(r,i,PS)).join('')}</div><button type="button" class="btn sm" id="eodAddRow">${ico('plus')}<span>Add project</span></button></div>`:''}
   </div><div class="pane-f"><button class="btn pri">${ico('send')}<span>${myEod(d)?'Save changes':'Submit log book'}</span></button>${must?'':o.why==='remind'?`<button type="button" class="btn ghost" data-lblater="1">Later — still working</button>`:`<button type="button" class="btn ghost" data-close>Cancel</button>`}</div></form></div>`;}
 mdEodForm=function(){lbOpen(today(),{});};   // My day → "End my day" opens the log book
 
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lblater],[data-lbfill]');if(!b)return;
-  if(b.dataset.lblater){LB.snooze=Date.now()+30*60e3;LB.open='';closeLayer();render();return;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lblater],[data-lbfill],[data-lbact]');if(!b)return;
+  if(b.dataset.lbact){const f=document.getElementById('lbForm');if(!f)return;const F=lbFieldsFor(meRole()),i=F.findIndex(x=>x.id==='done'),ta=i>=0?f.elements['lb_'+i]:f.querySelector('textarea');if(!ta)return;
+    const add=lbActs(f.dataset.lbdate||today()).filter(x=>!ta.value.includes(x));ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+add.map(x=>'• '+x).join('\n');ta.focus();toast(add.length?`Added ${add.length} line${add.length>1?'s':''} — edit them as you like`:'Already added');return;}
+  if(b.dataset.lblater){LB.snooze=Date.now()+30*60e3;LB.open='';closeLayer();render();try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();}catch(_){}return;}
   if(b.dataset.lbfill){const d=b.dataset.lbfill;lbOpen(d,{why:d!==today()?'missed':''});}});
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='lbForm')return;e.preventDefault();
   const d=f.dataset.lbdate||today(),c=lbCfg(),role=meRole(),F=lbFieldsFor(role,c),g=n=>(f.elements[n]||{}).value||'';
@@ -7269,7 +7275,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='lbForm'
   const proj_=[];if(c.proj){const n=document.querySelectorAll('[data-eodp]').length;for(let i=0;i<n;i++){const pid=(document.querySelector(`[data-eodp="${i}"]`)||{}).value||'',hrs=+((document.querySelector(`[data-eodh="${i}"]`)||{}).value||0),what=((document.querySelector(`[data-eodw="${i}"]`)||{}).value||'').trim();if(hrs||what||pid)proj_.push({pid,hrs,what});}}
   const t=myTeamRec()||{},old=myEod(d)||{},tk=d===today()?myTick():null;
   const ok=await write(()=>db.doc(`eod/${ME.id}_${d}`).set({user:ME.id,name:ME.name||t.name||'',role,date:d,open,close,mins:toMin(close)-toMin(open)+(night?1440:0),...(night?{night:1}:{}),done:rec.done||'',block:rec.block||'',next:rec.next||'',ans,lbl,proj:proj_,hrs:proj_.reduce((s,x)=>s+(+x.hrs||0),0),
-    rt:tk?(tk.done||[]).length:(old.rt||0),rtOf:d===today()?routineFor(role).length:(old.rtOf||0),mgr:t.mgr||'',at:old.at||Date.now(),...(old.at?{upd:Date.now()}:{}),lb:1}),
+    act:lbActs(d).slice(0,25),rt:tk?(tk.done||[]).length:(old.rt||0),rtOf:d===today()?routineFor(role).length:(old.rtOf||0),mgr:t.mgr||'',at:old.at||Date.now(),...(old.at?{upd:Date.now()}:{}),lb:1}),
     d===today()?(old.at?'Log book updated':'Log book submitted — have a good evening'):'Log book for '+fd(d)+' saved');
   if(ok){LB.done[d]=1;LB.fail=0;LB.mc=null;LB.open='';LB.must=false;closeLayer();render();lbDesk();setTimeout(lbTick,400);}
   else{LB.fail=1;LB.mc=null;toast('The log book could not be saved — you can close it and try again later.');const m=document.querySelector('.drawer.lb-must');if(m){m.classList.remove('lb-must');lbOpen(d,{});}}});
@@ -7285,7 +7291,14 @@ function lbTick(){try{lbDesk();if(typeof ME==='undefined'||!ME||!ME.id||!documen
   const m=lbMissed();
   if(m&&lbCfg().must){const cur=document.getElementById('lbForm');if(cur&&cur.dataset.lbdate===m)return;if(!busy)lbOpen(m,{why:'missed'});return;}
   if(busy||LB.open)return;
-  if(lbTodayDue()&&lbNowMin()>=toMin(hrCfg().end)-lbCfg().remind&&Date.now()>LB.snooze&&Date.now()-LB.lastPop>30*60e3)lbOpen(today(),{why:'remind'});}catch(_){}}
+  const ask=lbAsked();if(ask){lbAskSeen(ask.id);lbNotify(`${pnm(ask.by)||'Your manager'} asked you to fill your daily log book for ${fd(ask.ref)}.`);lbOpen(ask.ref,{why:'asked',by:ask.by});return;}
+  if(lbTodayDue()&&lbNowMin()>=toMin(hrCfg().end)-lbCfg().remind&&Date.now()>LB.snooze&&Date.now()-LB.lastPop>30*60e3){lbNotify('Fill your daily log book before you close for the day.');lbOpen(today(),{why:'remind'});}}catch(_){}}
+/* a reminder the admin / manager sent ("Remind" on the log book check page) */
+const LBASK_K=()=>'bm-lbask-'+(ME&&ME.id||'');
+function lbAskSeen(id){try{const a=JSON.parse(localStorage.getItem(LBASK_K())||'[]');a.push(id);localStorage.setItem(LBASK_K(),JSON.stringify(a.slice(-50)));}catch(_){}}
+function lbAsked(){if(!lbMine()||LB.fail)return null;let seen=[];try{seen=JSON.parse(localStorage.getItem(LBASK_K())||'[]');}catch(_){}const c=lbCfg(),wk=Date.now()-3*864e5;
+  return (D.audit||[]).filter(a=>a.action==='lbremind'&&(a.to||[]).includes(ME.id)&&a.at>wk&&!seen.includes(a.id)&&/^\d{4}-\d{2}-\d{2}$/.test(a.ref||'')&&a.ref>=c.since&&a.ref<=today()&&!myEod(a.ref)&&!onLeave(ME.id,a.ref)).sort((x,y)=>y.at-x.at)[0]||null;}
+function lbNotify(msg){try{if(document.hidden&&'Notification' in window&&Notification.permission==='granted')new Notification('BuildMitr — daily log book',{body:msg,icon:'icon-192.png',tag:'bm-logbook'});}catch(_){}}
 setInterval(lbTick,60e3);
 {const _r=render;render=function(){const o=_r.apply(this,arguments);if(!document.getElementById('lbForm'))LB.open='';setTimeout(lbTick,0);return o;};}
 window.addEventListener('beforeunload',e=>{if(DESK||window.__bmReload)return;try{if(lbBlock()){e.preventDefault();e.returnValue='';}}catch(_){}});
@@ -7296,10 +7309,11 @@ function lbAdminBox(){const c=lbCfg(),n=c.fields.length;
    <div class="srow"><span class="code" style="flex:1;min-width:220px;white-space:normal">Open time, close time and ${n} question${n>1?'s':''} for ${c.roles.length} role${c.roles.length>1?'s':''} — clients and vendors never see it.${c.must?' People must fill it before closing the day.':''}</span>
    <button type="button" class="btn" data-lbsetup="1">${ico('sliders-horizontal')}<span>Set up log book</span></button></div></div>`;}
 let LBS=null;   // the admin's working copy while editing
-function lbSetup(){const c=lbCfg();LBS={...c,fields:c.fields.map(f=>({...f,roles:[...(f.roles||[])]})),roles:[...c.roles]};lbSetupDraw();}
+function lbSetup(){const c=lbCfg();LBS={...c,fields:c.fields.map(f=>({...f,roles:[...(f.roles||[])]})),roles:[...c.roles],view:[...c.view]};lbSetupDraw();}
 function lbsRead(){const f=document.getElementById('lbsForm');if(!f||!LBS)return;const E=f.elements;
   LBS.on=E.lbs_on.checked;LBS.must=E.lbs_must.checked;LBS.proj=E.lbs_proj.checked;LBS.remind=Math.max(0,Math.min(240,+E.lbs_remind.value||0));
-  LBS.roles=[...f.querySelectorAll('[data-lbsrole]')].filter(x=>x.checked).map(x=>x.dataset.lbsrole);
+  LBS.all=!!(E.lbs_all&&E.lbs_all.checked);if(f.querySelector('[data-lbsrole]'))LBS.roles=[...f.querySelectorAll('[data-lbsrole]')].filter(x=>x.checked).map(x=>x.dataset.lbsrole);
+  LBS.view=[...f.querySelectorAll('[data-lbsview]')].filter(x=>x.checked).map(x=>x.dataset.lbsview);
   LBS.fields.forEach((x,i)=>{const g=k=>f.querySelector(`[data-lbsf="${i}|${k}"]`);x.l=(g('l')||{}).value||'';x.t=(g('t')||{}).value||'short';x.req=!!(g('req')||{}).checked;x.o=(g('o')||{}).value||'';
     x.roles=[...f.querySelectorAll(`[data-lbsfr^="${i}|"]`)].filter(y=>y.checked).map(y=>y.dataset.lbsfr.split('|')[1]);});}
 function lbSetupDraw(){const R=[...new Set([...STAFF_ROLES(),...LBS.roles])],c=LBS;
@@ -7314,7 +7328,9 @@ function lbSetupDraw(){const R=[...new Set([...STAFF_ROLES(),...LBS.roles])],c=L
     <label class="pl-chk"><input type="checkbox" name="lbs_on" ${c.on?'checked':''}> Ask for the daily log book</label>
     <label class="pl-chk"><input type="checkbox" name="lbs_must" ${c.must?'checked':''}> Must be filled before closing the day — sign-out and closing the Windows app wait for it, and a missed day must be filled before the app opens</label>
     <label class="code">Remind from (minutes before closing time ${esc(hrCfg().end)})<input type="number" name="lbs_remind" min="0" max="240" value="${c.remind}" style="max-width:110px"></label>
-    <div><div class="code" style="margin-bottom:4px">Roles that fill it (clients and vendors never do)</div><div class="srow" style="flex-wrap:wrap;gap:4px 14px;padding:0">${R.map(r=>`<label class="pl-chk"><input type="checkbox" data-lbsrole="${esc(r)}" ${c.roles.includes(r)?'checked':''}> ${esc(r)}</label>`).join('')}</div></div>
+    <label class="pl-chk"><input type="checkbox" name="lbs_all" ${c.all?'checked':''} data-lbsallsw="1"> Every staff member must fill it — new roles and new people too (clients and vendors never do)</label>
+    ${c.all?'':`<div><div class="code" style="margin-bottom:4px">Roles that fill it</div><div class="srow" style="flex-wrap:wrap;gap:4px 14px;padding:0">${R.map(r=>`<label class="pl-chk"><input type="checkbox" data-lbsrole="${esc(r)}" ${c.roles.includes(r)?'checked':''}> ${esc(r)}</label>`).join('')}</div></div>`}
+    <div><div class="code" style="margin-bottom:4px">Who can check everyone's log book — the admin, project managers and each person's reporting manager always can</div><div class="srow" style="flex-wrap:wrap;gap:4px 14px;padding:0">${STAFF_ROLES().filter(r=>!['Admin','Project manager'].includes(r)).map(r=>`<label class="pl-chk"><input type="checkbox" data-lbsview="${esc(r)}" ${(c.view||[]).includes(r)?'checked':''}> ${esc(r)}</label>`).join('')}</div></div>
     <div class="note">${ico('timer')}<span>Open time and close time are always asked — each person writes them.</span></div>
     <div><div class="code" style="margin-bottom:6px">Questions</div><div style="display:grid;gap:8px">${c.fields.map(fr).join('')}</div>
       <div class="srow" style="padding:6px 0 0"><button type="button" class="btn sm" data-lbsadd="1">${ico('plus')}<span>Add question</span></button><button type="button" class="btn sm ghost" data-lbsdef="1">${ico('rotate-ccw')}<span>Default questions</span></button></div></div>
@@ -7327,13 +7343,117 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(ds.lbsdel){LBS.fields.splice(+ds.lbsdel,1);lbSetupDraw();return;}
   if(ds.lbsmv){const [i,s]=ds.lbsmv.split('|').map(Number),j=i+s;if(j<0||j>=LBS.fields.length)return;const t=LBS.fields[i];LBS.fields[i]=LBS.fields[j];LBS.fields[j]=t;lbSetupDraw();return;}
   if(ds.lbsdef){LBS.fields=LB_DEF_FIELDS.map(f=>({...f,roles:[...(f.roles||[])]}));lbSetupDraw();}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.lbsf&&/\|t$/.test(t.dataset.lbsf)&&LBS){lbsRead();lbSetupDraw();}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&(t.dataset.lbsallsw||t.dataset.lbsf&&/\|t$/.test(t.dataset.lbsf))&&LBS){lbsRead();lbSetupDraw();}});
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='lbsForm')return;e.preventDefault();if(!isAdmin()||!LBS)return;lbsRead();
   const fields=LBS.fields.map(x=>({id:String(x.id||('q'+Math.random().toString(36).slice(2,8))),l:String(x.l||'').trim().slice(0,200),t:LB_TYPES.some(([k])=>k===x.t)?x.t:'short',req:!!x.req,...(x.t==='choice'?{o:String(x.o||'').slice(0,500)}:{}),...((x.roles||[]).length?{roles:x.roles}:{})})).filter(x=>x.l);
   if(fields.some(x=>x.t==='choice'&&!String(x.o||'').split(',').some(y=>y.trim()))){toast('Write the choices for each “Choice” question.');return;}
-  if(LBS.on&&!LBS.roles.length){toast('Tick at least one role, or switch the log book off.');return;}
-  const lb={on:!!LBS.on,must:!!LBS.must,remind:LBS.remind,proj:!!LBS.proj,roles:LBS.roles,fields,since:(()=>{const o=orgMain().logbook||{};return (!o.since||(LBS.on&&o.on===false)||(LBS.must&&o.must===false))?today():o.since;})()};
+  if(LBS.on&&!LBS.all&&!LBS.roles.length){toast('Tick at least one role, or switch the log book off.');return;}
+  const lb={on:!!LBS.on,must:!!LBS.must,remind:LBS.remind,proj:!!LBS.proj,all:!!LBS.all,roles:LBS.all?STAFF_ROLES():LBS.roles,view:LBS.view||[],fields,since:(()=>{const o=orgMain().logbook||{};return (!o.since||(LBS.on&&o.on===false)||(LBS.must&&o.must===false))?today():o.since;})()};
   if(await write(()=>db.doc('org/main').update({logbook:lb}),'Daily log book saved')){try{audit('edited','org','main','Daily log book settings');}catch(_){}LBS=null;closeLayer();render();}});
+
+/* ---------- Checking the daily log book (Daily reports → Log book, and Attendance → Daily reports) ----------
+   The admin, project managers, reporting managers (their team) and any roles the admin ticks can check everyone's log book;
+   everyone else sees their own. Sort, filter, one-day view or one person over a period, Remind, Excel. */
+const LBR={tab:'day',date:today(),sort:'status',filt:'all',q:'',person:'',from:'',to:'',full:false};
+const LB_SORTS=[['status','Not filled first'],['name','Name A–Z'],['role','Role'],['open','Open time — earliest'],['close','Close time — latest'],['worked','Hours worked — most'],['sent','Submitted — latest first']];
+const LB_FILTS=[['all','Everyone'],['filled','Filled'],['missing','Not filled'],['late','Filled late'],['block','Has a problem / needs help']];
+/* this person's own work in BuildMitr on a day — offered as lines for "What did you finish today?" and kept with the log */
+function lbActs(d){if(!ME||!ME.id)return [];const me=ME.id,on=t=>!!t&&isoD(new Date(t))===d,out=[];
+  try{['dtasks','tasks'].forEach(c=>(D[c]||[]).forEach(t=>{const L=(t.log||[]).filter(l=>l.by===me&&on(l.at));if(!L.length)return;const l=L[L.length-1];
+      out.push(`${c==='dtasks'?'Design':'Task'}: ${t.title||'—'}${t.project?' ('+pname(t.project)+')':''} — ${l.k==='done'?'done':l.k==='reopen'?'reopened':String(l.t||'updated').slice(0,80)}`);}));
+    (D.documents||[]).filter(x=>(x.upby===me||(!x.upby&&x.by===me))&&on(x.at)&&((x.files||[]).length||x.link)).forEach(x=>out.push(`Drawing uploaded: ${x.title||x.dkey||'—'}${x.rev?' '+x.rev:''}${x.project?' ('+pname(x.project)+')':''}`));
+    (D.dpr||[]).filter(x=>x.by===me&&x.date===d).forEach(x=>out.push(`Site report: ${x.project?pname(x.project):'—'}`));
+    (D.cal||[]).filter(x=>(x.who||[]).includes(me)&&x.start===d).forEach(x=>out.push(`Scheduled: ${x.title||'—'}${x.time?' '+x.time:''}`));}catch(_){}
+  return [...new Set(out)].slice(0,25);}
+const lbCanReview=()=>!!(ME&&ME.id)&&!S.viewAs&&(isAdmin()||curRole()==='Project manager'||myTeamIds().length>0||lbCfg().view.includes(curRole()));
+const lbShowTab=()=>lbCfg().on&&(lbCanReview()||lbMine());
+function lbPeople(){const c=lbCfg(),all=isAdmin()||curRole()==='Project manager'||c.view.includes(curRole()),team=new Set(myTeamIds()),seen=new Set();
+  return (D.team||[]).filter(t=>t.account&&t.status!=='Removed'&&c.roles.includes(t.role)&&(all||team.has(t.account)||t.account===ME.id)&&!seen.has(t.account)&&seen.add(t.account));}
+const lbLate=e=>{const at=e.at||e.srv;return !!at&&isoD(new Date(at))>e.date;};   // written on a later day
+const lbHelp=e=>!!(e&&(String(e.block||'').trim()||Object.values(e.ans||{}).some(v=>/need help|some delay/i.test(String(v)))));
+function lbRow(t,d){const e=(D.eod||[]).find(x=>x.user===t.account&&x.date===d),ci=checkIn(t.account,d),lv=onLeave(t.account,d),c=lbCfg();
+  let st;if(e)st=lbLate(e)?'Filled late':'Filled';else if(lv)st='Leave';else if(!workDays(d,d).length)st='Holiday';else if(d<c.since)st='Before log book';else if(d>today())st='Later';
+  else if(!ci)st='Not in';else if(d===today()&&minOfDay(Date.now())<toMin(hrCfg().end))st='Due today';else st='Not filled';
+  return {t,d,e,ci,lv,st,worked:e?(+e.mins||0):0,ph:e?(+e.hrs||0):0};}
+const LB_PILL={'Filled':'p-green','Filled late':'p-amber','Not filled':'p-red','Due today':'p-amber','Leave':'p-blue','Not in':'p-grey','Holiday':'p-grey','Before log book':'p-grey','Later':'p-grey'};
+const lbHm=m=>m>0?`${Math.floor(m/60)} h ${m%60} m`:'—';
+function lbSortRows(rows){const k=LBR.sort,rank={'Not filled':0,'Due today':1,'Filled late':2,'Filled':3,'Not in':4,'Leave':5,'Holiday':6,'Before log book':7,'Later':8};
+  const nm=r=>String(r.t.name||pnm(r.t.account)).toLowerCase(),tm=(r,f)=>r.e&&r.e[f]?r.e[f]:'';
+  return rows.sort((a,b)=>k==='name'?nm(a).localeCompare(nm(b)):k==='role'?String(a.t.role).localeCompare(String(b.t.role))||nm(a).localeCompare(nm(b))
+    :k==='open'?(tm(a,'open')||'99').localeCompare(tm(b,'open')||'99')||nm(a).localeCompare(nm(b)):k==='close'?(tm(b,'close')||'').localeCompare(tm(a,'close')||'')||nm(a).localeCompare(nm(b))
+    :k==='worked'?b.worked-a.worked||nm(a).localeCompare(nm(b)):k==='sent'?((b.e&&(b.e.upd||b.e.at))||0)-((a.e&&(a.e.upd||a.e.at))||0)
+    :(rank[a.st]??9)-(rank[b.st]??9)||nm(a).localeCompare(nm(b)));}
+function lbFiltRows(rows){const f=LBR.filt,q=LBR.q.trim().toLowerCase();
+  return rows.filter(r=>(f==='all'||f==='filled'&&/^Filled/.test(r.st)||f==='missing'&&['Not filled','Due today'].includes(r.st)||f==='late'&&r.st==='Filled late'||f==='block'&&lbHelp(r.e))
+    &&(!q||[r.t.name,r.t.role,r.e&&r.e.done,r.e&&r.e.block,r.e&&r.e.next,...Object.values((r.e&&r.e.ans)||{})].some(v=>String(v||'').toLowerCase().includes(q))));}
+function lbTabs(){const rv=lbCanReview(),T=[['site','Site reports'],...(rv?[['lb','Team log book']]:lbMine()?[['lb','My log book']]:[])];
+  return `<div class="box"><div class="srow" style="flex-wrap:wrap;gap:6px">${T.map(([k,l])=>`<button type="button" class="btn sm ${(S.dprTab||'site')===k?'pri':''}" data-dprtab="${k}">${ico(k==='lb'?'notebook-pen':'hard-hat')}<span>${l}</span></button>`).join('')}</div></div>`;}
+function lbEntryHtml(x,o){o=o||{};return `<div style="display:grid;gap:6px">
+  ${o.head?`<div class="code"><b>${esc(x.name||pnm(x.user))}</b> · ${esc(x.role||'')} · ${fd(x.date)}</div>`:''}
+  <div class="code">${x.open&&x.close?`<b>${esc(x.open)} – ${esc(x.close)}</b> (${lbHm(+x.mins||0)})`:''} · sent ${x.at?fdAt(x.at):'—'}${lbLate(x)?' <span class="pill p-amber">filled late</span>':''}${x.upd?' · edited '+fdAt(x.upd):''}${x.hrs?' · '+(+x.hrs||0)+' h on projects':''}${x.rtOf?` · routine ${+x.rt||0}/${+x.rtOf||0}`:''}</div>
+  ${x.done?`<div><span class="code">Finished:</span><div style="white-space:pre-wrap">${esc(x.done)}</div></div>`:''}
+  ${Object.keys(x.ans||{}).map(k=>`<div><span class="code">${esc((x.lbl||{})[k]||k)}:</span> <span style="white-space:pre-wrap">${esc(x.ans[k])}</span></div>`).join('')}
+  ${(x.proj||[]).length?`<div class="code">${x.proj.map(p=>`${esc(p.pid?pname(p.pid):'Office')}: ${p.hrs||0} h${p.what?' — '+esc(p.what):''}`).join(' · ')}</div>`:''}
+  ${x.block?`<div class="note warn">${ico('alert-triangle')}<span>${esc(x.block)}</span></div>`:''}${x.next?`<div class="code">Tomorrow: ${esc(x.next)}</div>`:''}
+  ${(x.act||[]).length?`<details><summary class="code">Work recorded in BuildMitr that day (${x.act.length})</summary><ul class="code">${x.act.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details>`:''}</div>`;}
+function lbReview(){const c=lbCfg(),rv=lbCanReview();
+  if(!c.on)return `<div class="box hero-empty">${ico('notebook-pen')}<h2>The daily log book is off</h2><p>${isAdmin()?`Switch it on in Admin panel → Daily log book. <button type="button" class="btn sm" data-lbsetup="1">${ico('sliders-horizontal')}<span>Set up</span></button>`:'Ask the admin to switch it on.'}</p></div>`;
+  if(!rv){LBR.tab='person';LBR.person=ME.id;}
+  const ppl=lbPeople();if(LBR.tab==='person'&&!ppl.some(t=>t.account===LBR.person))LBR.person=rv?(ppl[0]||{}).account||'':ME.id;
+  const tb=rv?`<div class="srow" style="flex-wrap:wrap;gap:6px;padding:0 0 10px">${[['day','One day — everyone'],['person','One person — history']].map(([k,l])=>`<button type="button" class="btn sm ${LBR.tab===k?'pri':''}" data-lbrtab="${k}">${l}</button>`).join('')}${isAdmin()?`<button type="button" class="btn sm ghost" data-lbsetup="1" style="margin-left:auto">${ico('sliders-horizontal')}<span>Log book settings</span></button>`:''}</div>`:'';
+  const ctl=`<div class="filters lb-ctl">${LBR.tab==='day'?`<label class="code">Day<input type="date" id="lbrDate" value="${esc(LBR.date)}" max="${today()}"></label>`
+      :`${rv?`<label class="code">Person<select id="lbrPerson">${ppl.map(t=>`<option value="${esc(t.account)}" ${t.account===LBR.person?'selected':''}>${esc(t.name||pnm(t.account))} — ${esc(t.role)}</option>`).join('')}</select></label>`:''}<label class="code">From<input type="date" id="lbrFrom" value="${esc(LBR.from||lbDaysAgo(29))}" max="${today()}"></label><label class="code">To<input type="date" id="lbrTo" value="${esc(LBR.to||today())}" max="${today()}"></label>`}
+    ${LBR.tab==='day'?`<label class="code">Sort by<select id="lbrSort">${LB_SORTS.map(([k,l])=>`<option value="${k}" ${LBR.sort===k?'selected':''}>${l}</option>`).join('')}</select></label>`:`<label class="code">Sort by<select id="lbrSort">${[['new','Newest day first'],['old','Oldest day first']].map(([k,l])=>`<option value="${k}" ${(LBR.psort||'new')===k?'selected':''}>${l}</option>`).join('')}</select></label>`}
+    <label class="code">Show<select id="lbrFilt">${LB_FILTS.filter(([k])=>LBR.tab==='day'||k!=='all'||true).map(([k,l])=>`<option value="${k}" ${LBR.filt===k?'selected':''}>${LBR.tab==='person'&&k==='all'?'Every day':l}</option>`).join('')}</select></label>
+    <input id="lbrQ" placeholder="Search names and answers" value="${esc(LBR.q)}" aria-label="Search log books">
+    <button type="button" class="btn sm" id="lbrXls">${ico('file-down')}<span>Excel</span></button></div>`;
+  let body='';
+  if(LBR.tab==='day'){const d=LBR.date||today(),all=ppl.map(t=>lbRow(t,d)),rows=lbSortRows(lbFiltRows(all)),n=k=>all.filter(r=>k.includes(r.st)).length,miss=all.filter(r=>['Not filled','Due today'].includes(r.st)&&r.t.account!==ME.id);
+    body=`<div class="tiles lb-tiles"><div class="tile"><b>${n(['Filled','Filled late'])}/${all.filter(r=>!['Leave','Holiday','Before log book','Later','Not in'].includes(r.st)).length}</b><span>Filled</span></div><div class="tile"><b style="color:${n(['Not filled'])?'var(--red-ink)':'inherit'}">${n(['Not filled','Due today'])}</b><span>Not filled yet</span></div><div class="tile"><b>${n(['Filled late'])}</b><span>Filled late</span></div><div class="tile"><b>${all.filter(r=>lbHelp(r.e)).length}</b><span>Problem / needs help</span></div><div class="tile"><b>${n(['Leave'])}</b><span>On leave</span></div></div>
+    ${miss.length&&CANW?`<div class="srow lb-miss"><span class="code" style="flex:1">${miss.length} ${miss.length>1?'people have':'person has'} not filled the log book for ${fd(d)}.</span><button type="button" class="btn sm pri" data-lbremall="${esc(d)}">${ico('bell')}<span>Remind all ${miss.length}</span></button></div>`:''}
+    <div class="tbl-wrap"><table class="lb-tbl"><thead><tr><th>Person</th><th>Status</th><th>Open – close</th><th class="num">Worked</th><th class="num">Project h</th><th>Submitted</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr${LBR.open===r.t.account+'|'+d?' class="on"':''}>
+      <td><b>${esc(r.t.name||pnm(r.t.account))}</b><div class="code">${esc(r.t.role)}</div></td><td><span class="pill ${LB_PILL[r.st]||'p-grey'}">${esc(r.st)}</span>${lbHelp(r.e)?` <span class="pill p-red" title="${esc((r.e.block||'').slice(0,200))}">${ico('alert-triangle')}help</span>`:''}${!r.e&&r.ci?`<div class="code">opened ${tmOfDay(r.ci.start)}</div>`:''}</td>
+      <td>${r.e&&r.e.open?esc(r.e.open)+' – '+esc(r.e.close||''):'—'}</td><td class="num">${r.e?lbHm(r.worked):'—'}</td><td class="num">${r.e&&r.ph?r.ph:'—'}</td><td class="code">${r.e&&r.e.at?fdAt(r.e.at):'—'}</td>
+      <td class="lb-acts">${r.e?`<button type="button" class="btn sm" data-lbview="${esc(r.e.id)}">${ico('eye')}<span>View</span></button>`:['Not filled','Due today'].includes(r.st)&&r.t.account!==ME.id&&CANW?`<button type="button" class="btn sm" data-lbrem="${esc(r.t.account)}|${esc(d)}">${ico('bell')}<span>Remind</span></button>`:''}<button type="button" class="btn sm ghost" data-lbhist="${esc(r.t.account)}" title="This person's log book history">${ico('history')}</button></td></tr>`).join('')||`<tr><td colspan="7"><div class="empty">Nobody matches.</div></td></tr>`}</tbody></table></div>
+    <label class="pl-chk" style="padding:10px 0"><input type="checkbox" id="lbrFull" ${LBR.full?'checked':''}> Show every filled log book in full below</label>
+    ${LBR.full?rows.filter(r=>r.e).map(r=>`<div class="box"><div class="box-h"><h2>${esc(r.t.name||pnm(r.t.account))}</h2><span class="code">${esc(r.t.role)}</span></div><div style="padding:0 16px 14px">${lbEntryHtml(r.e)}</div></div>`).join(''):''}`;}
+  else{const t=ppl.find(x=>x.account===LBR.person)||(LBR.person===ME.id?{account:ME.id,name:ME.name,role:meRole()}:null);
+    if(!t)body='<div class="empty">Nobody to show.</div>';
+    else{const a=LBR.from||lbDaysAgo(29),b=LBR.to||today(),days=[];for(let x=new Date(a+'T00:00');isoD(x)<=b&&days.length<400;x.setDate(x.getDate()+1))days.push(isoD(x));
+      let rows=lbFiltRows(days.map(d=>lbRow(t,d)).filter(r=>r.e||['Not filled','Due today'].includes(r.st)||LBR.filt==='all'&&['Leave'].includes(r.st)));
+      if((LBR.psort||'new')==='new')rows.reverse();
+      const fl=rows.filter(r=>r.e),due=days.map(d=>lbRow(t,d)).filter(r=>/^Filled|Not filled/.test(r.st)),avg=fl.length?Math.round(fl.reduce((s,r)=>s+r.worked,0)/fl.length):0;
+      body=`<div class="tiles lb-tiles"><div class="tile"><b>${due.filter(r=>/^Filled/.test(r.st)).length}/${due.length}</b><span>Days filled</span></div><div class="tile"><b>${due.filter(r=>r.st==='Filled late').length}</b><span>Filled late</span></div><div class="tile"><b style="color:${due.filter(r=>r.st==='Not filled').length?'var(--red-ink)':'inherit'}">${due.filter(r=>r.st==='Not filled').length}</b><span>Missed</span></div><div class="tile"><b>${lbHm(avg)}</b><span>Average day</span></div></div>
+      ${rows.map(r=>`<div class="box lb-day"><div class="box-h"><h2>${fd(r.d)}</h2><span class="pill ${LB_PILL[r.st]||'p-grey'}">${esc(r.st)}</span>${lbHelp(r.e)?`<span class="pill p-red">${ico('alert-triangle')}help</span>`:''}${!r.e&&r.t.account!==ME.id&&CANW&&['Not filled','Due today'].includes(r.st)?`<button type="button" class="btn sm" data-lbrem="${esc(r.t.account)}|${esc(r.d)}">${ico('bell')}<span>Remind</span></button>`:''}${!r.e&&r.t.account===ME.id&&lbMine()&&r.d>=lbCfg().since?`<button type="button" class="btn sm pri" data-lbfill="${esc(r.d)}">Fill now</button>`:''}${r.e&&r.t.account===ME.id&&lbMine()?`<button type="button" class="btn sm ghost" data-lbfill="${esc(r.d)}">${ico('pencil')}<span>Edit</span></button>`:''}</div><div style="padding:0 16px 14px">${r.e?lbEntryHtml(r.e):'<span class="code">No log book for this day.</span>'}</div></div>`).join('')||'<div class="box"><div class="empty">Nothing in this period.</div></div>'}`;}}
+  return `<div class="box"><div class="box-h">${ico('notebook-pen')}<h2>${rv?'Daily log book — check':'My daily log book'}</h2>${lbMine()&&!myEod(today())&&lbWork(today())?`<button type="button" class="btn sm pri" data-lbfill="${today()}" style="margin-left:auto">${ico('pencil')}<span>Fill today's</span></button>`:''}</div><div style="padding:0 16px 14px">${tb}${ctl}${body}</div></div>`;}
+const lbDaysAgo=n=>{const x=new Date();x.setDate(x.getDate()-n);return isoD(x);};
+function lbShow(id){const x=(D.eod||[]).find(y=>y.id===id);if(!x)return;
+  document.getElementById('layer').innerHTML=`<div class="drawer"><div class="pane"><div class="pane-h"><h2>${ico('notebook-pen')} ${esc(x.name||pnm(x.user))} · ${fd(x.date)}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+  <div class="pane-b">${lbEntryHtml(x,{head:true})}</div><div class="pane-f"><button type="button" class="btn" data-lbhist="${esc(x.user)}">${ico('history')}<span>All days of ${esc((x.name||pnm(x.user)).split(' ')[0])}</span></button><button type="button" class="btn ghost" data-close>Close</button></div></div></div>`;}
+async function lbRemind(uids,d){uids=[...new Set(uids)].filter(u=>u&&u!==ME.id);if(!uids.length||!CANW)return false;
+  return write(()=>db.collection('audit').add({at:Date.now(),by:ME.id,action:'lbremind',col:'eod',ref:d,summary:`Please fill your daily log book for ${fd(d)}`,to:uids,project:''}),`Reminder sent to ${uids.length>1?uids.length+' people':pnm(uids[0])} — it pops up when they open BuildMitr`);}
+async function lbXls(){try{await loadSheetJS();}catch(_){toast('Could not load the Excel tool');return;}
+  const ppl=lbPeople(),one=LBR.tab==='person',a=one?(LBR.from||lbDaysAgo(29)):LBR.date,b=one?(LBR.to||today()):LBR.date,days=[];for(let x=new Date(a+'T00:00');isoD(x)<=b&&days.length<400;x.setDate(x.getDate()+1))days.push(isoD(x));
+  const who=one?ppl.filter(t=>t.account===LBR.person):ppl,qs=[];(D.eod||[]).forEach(e=>Object.keys(e.lbl||{}).forEach(k=>{if(!qs.some(q=>q[0]===k))qs.push([k,e.lbl[k]]);}));
+  const head=['Date','Person','Role','Status','Open','Close','Worked (h)','Project hours','Finished today','Problem / blocking','Plan for tomorrow',...qs.map(q=>q[1]),'Projects','Submitted'];
+  const rows=[];days.forEach(d=>lbFiltRows(who.map(t=>lbRow(t,d))).forEach(r=>{if(!r.e&&!['Not filled','Due today'].includes(r.st))return;const e=r.e||{};
+    rows.push([d,r.t.name||pnm(r.t.account),r.t.role,r.st,e.open||'',e.close||'',e.mins?Math.round(e.mins/6)/10:'',e.hrs||'',e.done||'',e.block||'',e.next||'',...qs.map(q=>(e.ans||{})[q[0]]||''),(e.proj||[]).map(p=>`${p.pid?pname(p.pid):'Office'} ${p.hrs||0}h${p.what?' '+p.what:''}`).join('; '),e.at?fdAt(e.at):'']);}));
+  const ws=XLSX.utils.aoa_to_sheet([head,...rows]);ws['!cols']=head.map((h,i)=>({wch:i===8||i===9||i===10?40:i<3?16:12}));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Log book');
+  await saveFile(`Daily log book ${a===b?a:a+' to '+b}.xlsx`,new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-dprtab],[data-lbrtab],[data-lbview],[data-lbrem],[data-lbremall],[data-lbhist],#lbrXls');if(!b)return;const ds=b.dataset;
+  if(ds.dprtab){S.dprTab=ds.dprtab;render();return;}
+  if(ds.lbrtab){LBR.tab=ds.lbrtab;LBR.filt='all';render();return;}
+  if(ds.lbview){lbShow(ds.lbview);return;}
+  if(ds.lbhist){LBR.tab='person';LBR.person=ds.lbhist;LBR.filt='all';closeLayer();if(S.view!=='attend'&&S.view!=='dpr'){S.view='dpr';}if(S.view==='dpr')S.dprTab='lb';if(S.view==='attend')AT.tab='eod';render();return;}
+  if(ds.lbrem){const [u,d]=ds.lbrem.split('|');b.disabled=true;await lbRemind([u],d);render();return;}
+  if(ds.lbremall){const d=ds.lbremall,u=lbPeople().map(t=>lbRow(t,d)).filter(r=>['Not filled','Due today'].includes(r.st)).map(r=>r.t.account);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.querySelector('span').textContent=`Tap again to remind ${u.filter(x=>x!==ME.id).length}`;return;}b.disabled=true;await lbRemind(u,d);render();return;}
+  if(b.id==='lbrXls')lbXls();});
+document.addEventListener('change',e=>{const t=e.target;if(!t.id||!/^lbr/.test(t.id))return;
+  if(t.id==='lbrDate')LBR.date=t.value&&t.value<=today()?t.value:today();if(t.id==='lbrPerson')LBR.person=t.value;if(t.id==='lbrFrom')LBR.from=t.value;if(t.id==='lbrTo')LBR.to=t.value;
+  if(t.id==='lbrSort'){if(LBR.tab==='day')LBR.sort=t.value;else LBR.psort=t.value;}if(t.id==='lbrFilt')LBR.filt=t.value;if(t.id==='lbrFull')LBR.full=t.checked;
+  if(LBR.from&&LBR.to&&LBR.from>LBR.to){const x=LBR.from;LBR.from=LBR.to;LBR.to=x;}render();});
+document.addEventListener('input',e=>{if(e.target.id!=='lbrQ')return;LBR.q=e.target.value;clearTimeout(LBR.qt);LBR.qt=setTimeout(()=>{render();const q=document.getElementById('lbrQ');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}},250);});
 
 /* ---------------- Attendance & leave (admin, project manager, reporting managers) ---------------- */
 const AT={tab:'today',month:today().slice(0,7),date:today()};
@@ -7345,7 +7465,7 @@ function vAttend(){
   const pend=(D.leave||[]).filter(l=>l.status==='Pending'&&ids.includes(l.user));
   const tabs=[['today','Today'],['month','Month'],['leave',`Leave requests${pend.length?' ('+pend.length+')':''}`],['eod','Daily reports'],['hours','Project hours'],['interns','Interns'],...(adm?[['setup','Office settings']]:[])];
   const bar=`<div class="box"><div class="srow" style="flex-wrap:wrap;gap:6px">${tabs.map(([k,l])=>`<button type="button" class="btn sm ${AT.tab===k?'pri':''}" data-attab="${k}">${l}</button>`).join('')}
-    ${['month','hours'].includes(AT.tab)?`<input type="month" id="atMonth" value="${esc(AT.month)}" style="margin-left:auto">`:AT.tab==='eod'||AT.tab==='today'?`<input type="date" id="atDate" value="${esc(AT.date)}" style="margin-left:auto">`:''}</div></div>`;
+    ${['month','hours'].includes(AT.tab)?`<input type="month" id="atMonth" value="${esc(AT.month)}" style="margin-left:auto">`:AT.tab==='today'?`<input type="date" id="atDate" value="${esc(AT.date)}" style="margin-left:auto">`:''}</div></div>`;
   let body='';const c=hrCfg();
   if(AT.tab==='today'){const d=AT.date,rows=ppl.map(t=>{const ci=checkIn(t.account,d),lv=onLeave(t.account,d),eod=(D.eod||[]).find(x=>x.user===t.account&&x.date===d),rt=(D.rtick||[]).find(x=>x.user===t.account&&x.date===d),R=routineFor(t.role).length;
       return {t,ci,lv,eod,rt,R,st:lv?'Leave':ci?(isLate(ci.start)?'Late':'On time'):'Not in'};});
@@ -7360,10 +7480,7 @@ function vAttend(){
   if(AT.tab==='leave'){const all=(D.leave||[]).filter(l=>ids.includes(l.user)).sort((x,y)=>(x.status==='Pending'?0:1)-(y.status==='Pending'?0:1)||String(y.from).localeCompare(String(x.from))).slice(0,80);
     body=`<div class="box">${all.length?all.map(l=>`<div class="srow" style="flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>${esc(l.name||pnm(l.user))}</b> · ${esc(l.type)}<div class="code">${fd(l.from)}${l.to&&l.to!==l.from?' → '+fd(l.to):''} · ${l.days||1} day${(l.days||1)>1?'s':''}${l.half?' (half)':''} — ${esc(l.reason||'')}</div></div>
       <span class="pill ${l.status==='Approved'?'p-green':l.status==='Rejected'?'p-red':l.status==='Pending'?'p-amber':'p-grey'}">${esc(l.status)}</span>${l.status==='Pending'&&(CANW||l.mgr===ME.id)&&l.user!==ME.id&&!S.viewAs?`<button type="button" class="btn sm pri" data-atlv="${esc(l.id)}|Approved">Approve</button><button type="button" class="btn sm" data-atlv="${esc(l.id)}|Rejected">Reject</button>`:''}</div>`).join(''):'<div class="empty">No leave requests.</div>'}</div>`;}
-  if(AT.tab==='eod'){const d=AT.date,lc=lbCfg(),lid=[...new Set([...ids,...(isAdmin()?D.team.filter(t=>t.role==='Admin'&&t.status!=='Removed'&&t.account).map(t=>t.account).concat(ME.id):[])])],rs=(D.eod||[]).filter(x=>x.date===d&&lid.includes(x.user));
-    const miss=lc.on&&d>=lc.since&&workDays(d,d).length?D.team.filter(t=>t.status!=='Removed'&&lid.includes(t.account)&&lc.roles.includes(t.role)&&checkIn(t.account,d)&&!rs.some(x=>x.user===t.account)&&!onLeave(t.account,d)):[];
-    body=(miss.length?`<div class="note warn">${ico('alert-triangle')}<span><b>Log book not filled (${miss.length}):</b> ${miss.map(t=>esc(t.name||pnm(t.account))+(checkIn(t.account,d)?' · opened '+tmOfDay(checkIn(t.account,d).start):'')).join(', ')}</span></div>`:'')+(rs.length?rs.map(x=>`<div class="box"><div class="box-h"><h2>${esc(x.name||pnm(x.user))}</h2><span class="code">${esc(x.role||'')}${x.open&&x.close?` · <b>${esc(x.open)} – ${esc(x.close)}</b>${x.mins>0?' ('+Math.floor(x.mins/60)+' h '+(x.mins%60)+' m)':''}`:''} · sent ${tmOfDay(x.at||x.srv)}${x.upd?' · edited '+tmOfDay(x.upd):''}${x.hrs?' · '+(+x.hrs||0)+' h on projects':''}${x.rtOf?` · routine ${+x.rt||0}/${+x.rtOf||0}`:''}</span></div><div style="padding:0 16px 14px;display:grid;gap:6px">
-      <div style="white-space:pre-wrap">${esc(x.done||'')}</div>${Object.keys(x.ans||{}).map(k=>`<div><span class="code">${esc((x.lbl||{})[k]||k)}:</span> <span style="white-space:pre-wrap">${esc(x.ans[k])}</span></div>`).join('')}${(x.proj||[]).length?`<div class="code">${x.proj.map(p=>`${esc(p.pid?pname(p.pid):'Office')}: ${p.hrs||0} h${p.what?' — '+esc(p.what):''}`).join(' · ')}</div>`:''}${x.block?`<div class="note warn">${ico('alert-triangle')}<span>${esc(x.block)}</span></div>`:''}${x.next?`<div class="code">Tomorrow: ${esc(x.next)}</div>`:''}</div></div>`).join(''):`<div class="box hero-empty">${ico('notebook-pen')}<h2>No log book for ${fd(d)}</h2></div>`);}
+  if(AT.tab==='eod'){LBR.date=AT.date;body=lbReview();}
   if(AT.tab==='hours'){const [a,b]=monthRange(AT.month),by={},per={};(D.eod||[]).filter(x=>x.date>=a&&x.date<=b&&ids.includes(x.user)).forEach(x=>(x.proj||[]).forEach(p=>{const k=p.pid||'_office';by[k]=(by[k]||0)+(+p.hrs||0);per[k]=per[k]||{};per[k][x.name||nm(x.user)]=(per[k][x.name||nm(x.user)]||0)+(+p.hrs||0);}));
     const ks=Object.keys(by).sort((x,y)=>by[y]-by[x]),tot=ks.reduce((s,k)=>s+by[k],0);
     body=`<div class="box"><div class="box-h"><h2>Hours by project</h2><span class="code">${tot} h from end-of-day reports</span></div>${ks.length?ks.map(k=>`<div class="srow"><b style="flex:1">${esc(k==='_office'?'Office / general':pname(k))}</b><span class="code" style="flex:2">${Object.entries(per[k]).map(([n,h])=>`${esc(n)} ${h} h`).join(' · ')}</span><b>${by[k]} h</b></div>`).join(''):'<div class="empty">No hours yet — staff add them in their end-of-day report.</div>'}</div>`;}
@@ -7902,7 +8019,7 @@ function actLog(c,id,prev,next){
   }catch(_){}}
 /* what this person should see in the bell */
 function bellActs(){const me=ME&&ME.id;if(!me)return [];const boss=actBoss(),wk=Date.now()-14*864e5;
-  return (D.audit||[]).filter(a=>a.at>wk&&a.by!==me&&['uploaded','updated','assigned','scheduled','review','returned','approved','comment'].includes(a.action)&&(boss?(!a.project||projOK(a.project)):(a.to||[]).includes(me)))
+  return (D.audit||[]).filter(a=>a.at>wk&&a.by!==me&&['uploaded','updated','assigned','scheduled','review','returned','approved','comment','lbremind'].includes(a.action)&&(a.action==='lbremind'?(a.to||[]).includes(me):boss?(!a.project||projOK(a.project)):(a.to||[]).includes(me)))
     .sort((a,b)=>b.at-a.at).slice(0,60);}
 const bellUnread=()=>{const s=actSeen();return bellActs().filter(a=>a.at>s).length;};
 /* the bell number = exactly what the Alerts page shows for the chosen project (or all projects) */
