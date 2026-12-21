@@ -5544,15 +5544,16 @@ async function apSave(id,kind,st,txt,wa,rel,who,due){const d=D.documents.find(x=
   if(!ok)return;
   if(kind!=='back'&&st===3){const tk=trTasksOf(d.project,d.dkey||d.title,[d.id]).find(([c,x])=>x.status==='For review');   // approving the drawing approves the task that made it
     if(tk&&trCanWrite(tk[0],tk[1])&&!(isWho(tk[1],ME.id)&&!trCanReview(tk[1])))await trPatch(tk[0],tk[1].id,{status:TR_DONE(tk[0]),progress:100,log:[...(tk[1].log||[]),{k:'ok',by:ME.id,at:now,t:'Approved in the Drawings library',key:d.dkey||d.title,rev:d.rev||''}]});}
-  if(kind==='back'&&who&&who!=='-'){const key=d.dkey||d.title,all=(D.documents||[]).filter(x=>x.project===d.project&&(x.dkey||x.title)===key),dueX=due||apBackDue();   // the person chosen in the form gets the correction task
+  const bw=kind==='back'&&who&&who!=='-'?backWho(who,d.project):null;if(bw)who=bw.who;
+  if(bw){const key=d.dkey||d.title,all=(D.documents||[]).filter(x=>x.project===d.project&&(x.dkey||x.title)===key),dueX=due||apBackDue();   // the person chosen in the form gets the correction task
     const ex=apBackFind(d,who);void all;
-    const ent={k:'back',by:ME.id,at:now,t:txt,files:up,who,due:dueX,key,rev:d.rev||''};
-    if(ex){const [c,x]=ex;await trPatch(c,x.id,{status:'Changes requested',progress:Math.min(+x.progress||0,90),...(isWho(x,who)?{}:{who}),due:dueX,...(x.start&&x.start>today()?{start:today()}:{}),log:[...(x.log||[]),ent]},`Sent back to ${pnm(who)} — task reopened, on their My day until it is done`);}
+    const ent={k:'back',by:ME.id,at:now,t:txt,files:up,who,...(bw.forOrg&&!who?{co:bw.forOrg}:{}),due:dueX,key,rev:d.rev||''},coX=bw.forOrg?{forOrg:bw.forOrg}:{};
+    if(ex){const [c,x]=ex;await trPatch(c,x.id,{status:'Changes requested',progress:Math.min(+x.progress||0,90),...(who&&isWho(x,who)?{}:who?{who}:{who:'',who2:[]}),...coX,due:dueX,...(x.start&&x.start>today()?{start:today()}:{}),log:[...(x.log||[]),ent]},who?`Sent back to ${bw.name} — task reopened, on their My day until it is done`:`Sent back to ${bw.name} — task reopened`);}
     else{const c=['dtasks','tasks'].find(k=>CANW0&&canEditView(k));
-      if(!c)toast('Sent back, but you cannot give tasks — ask the admin to give it to '+pnm(who)+'.');
+      if(!c)toast('Sent back, but you cannot give tasks — ask the admin to give it to '+bw.name+'.');
       else{const tid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
         const disc=c==='dtasks'&&d.disc&&MOD.dtasks.fields.find(f=>f.k==='disc').o.includes(d.disc)?d.disc:'';NTF.mine[c+'|'+tid]=now;
-        await write(()=>db.doc(c+'/'+tid).set({project:d.project,title:`Update ${key}`,...(disc?{disc}:{}),who,by:ME.id,start:today(),due:dueX,status:'Changes requested',progress:0,dkey:key,doneDisc:d.disc||'',files:up,notes:txt,log:[ent],at:now}),`Task given to ${pnm(who)} — on their My day until it is done`);}}}
+        await write(()=>db.doc(c+'/'+tid).set({project:d.project,title:`Update ${key}`,...(disc?{disc}:{}),who,by:ME.id,start:today(),due:dueX,status:'Changes requested',progress:0,dkey:key,doneDisc:d.disc||'',files:up,notes:txt,log:[ent],at:now,...coX}),who?`Task given to ${bw.name} — on their My day until it is done`:`Task given to ${bw.name}`);}}}
   closeLayer();render();
   if(wa){const next=kind==='back'?'Please update and upload a new revision.':st===1?`Please check it (${apWho(2).filter(r=>r!=='Admin').join(' / ')}).`:st===2?'Ready for final approval by the senior architect.':'Approved — good for construction.';
     const msg=[`*${t}* — ${pname(d.project)}`,kind==='back'?`↩️ Sent back by ${ME.name||'me'}`:`✅ ${AP_STEPS[st-1].n} by ${ME.name||'me'} (stage ${st} of 3)`,txt?`“${txt}”`:'',next,'',...(d.files||[]).map(f=>`${f.name}: ${fileLink(f)}`),'',`— ${orgName()} (BuildMitr)`].filter((x,i,arr)=>x!==''||arr[i-1]!=='').join('\n');
@@ -8543,12 +8544,12 @@ const TRK={done:'finished it',back:'sent it back',ok:'approved it',note:'comment
 function trOpen(c,id,mode,o){const t=trRec(c,id);if(!t){toast('This task is no longer there');return;}const sk='tr_'+c+'_'+id;if(mode==='back')sbaState(sk,!(o&&o.keep));
   const st=t.status||'Not started',done=trIsDone(c,t),rv=trCanReview(t),wk=isWho(t,ME.id),L=[...(t.log||[]),...(t.comments||[]).map(x=>({k:'note',byName:x.by,at:x.at,t:x.t}))].sort((a,b)=>(a.at||0)-(b.at||0));
   const doc=trDoc(t),canW=trCanWrite(c,t),hideF=trRel()&&t.who!==ME.id&&t.by!==ME.id;
-  const ent=x=>`<div class="ap-note ${x.k==='back'?'back':''}"><div><b>${esc(x.byName||pnm(x.by))}</b> <span class="code">${esc(x.ph?'added '+((x.files||[]).length>1?'photos':'a photo'):TRK[x.k]||'')} · ${esc(trWhen(x.at))}${x.k==='back'&&x.who?' → '+esc(pnm(x.who)):''}${x.due?' · due '+esc(fd(x.due)):''}</span>${x.t?`<div>${esc(x.t)}</div>`:''}${x.key?`<div class="code">${ico('file')} ${esc(x.key)}${x.rev?' '+esc(x.rev):''}</div>`:''}${hideF?'':x.ph?trThumbs(x.files):trFiles(x.files)}${x.loc?`<a class="code" href="https://maps.google.com/?q=${+x.loc.lat},${+x.loc.lng}" target="_blank" rel="noopener">${ico('map-pin')} on map</a>`:''}</div></div>`;
+  const ent=x=>`<div class="ap-note ${x.k==='back'?'back':''}"><div><b>${esc(x.byName||pnm(x.by))}</b> <span class="code">${esc(x.ph?'added '+((x.files||[]).length>1?'photos':'a photo'):TRK[x.k]||'')} · ${esc(trWhen(x.at))}${x.k==='back'&&x.who?' → '+esc(pnm(x.who)):x.k==='back'&&x.co?' → 🏢 '+esc(orgNm(x.co)):''}${x.due?' · due '+esc(fd(x.due)):''}</span>${x.t?`<div>${esc(x.t)}</div>`:''}${x.key?`<div class="code">${ico('file')} ${esc(x.key)}${x.rev?' '+esc(x.rev):''}</div>`:''}${hideF?'':x.ph?trThumbs(x.files):trFiles(x.files)}${x.loc?`<a class="code" href="https://maps.google.com/?q=${+x.loc.lat},${+x.loc.lng}" target="_blank" rel="noopener">${ico('map-pin')} on map</a>`:''}</div></div>`;
   const ppl=schPeople();
   const backF=`<form id="trBackForm" class="tr-f" data-c="${c}" data-id="${esc(id)}"><b>${done?'Reopen with corrections':'Send back with corrections'}</b>
     <label>What needs to change (required)<textarea name="t" rows="3" required maxlength="1500" placeholder="e.g. Staircase width 1.2 m, dimension the toilet, update the door schedule"></textarea></label>
     ${sbaBox(sk,doc,'tr|'+c+'|'+id,CANW&&canEditView('documents'))}
-    <div class="e2form" style="padding:0"><label>Give it to<select name="who">${ppl.map(p=>`<option value="${esc(p.account)}" ${p.account===t.who?'selected':''}>${esc(p.name)}${p.account===t.who?' (did this)':''}</option>`).join('')}</select></label>
+    <div class="e2form" style="padding:0"><label>Give it to<select name="who" data-backco="${esc(t.project||'')}">${ppl.map(p=>`<option value="${esc(p.account)}" ${p.account===t.who?'selected':''}>${esc(p.name)}${p.account===t.who?' (did this)':''}</option>`).join('')}${backCoOpts(t.project,t.who||(t.forOrg&&shpOf(t.project).some(x=>x.org===t.forOrg)?'@co:'+t.forOrg:''))}</select></label>
     <label>New due date<input type="date" name="due" value="${esc(t.due&&t.due>=today()?t.due:isoD(new Date(Date.now()+2*864e5)))}"></label></div>
     ${doc&&CANW&&canEditView('documents')&&doc.status!=='Sent back'&&apCan(Math.min(Math.max(apStage(doc),1)+1,3),doc.project)?`<label class="pl-chk"><input type="checkbox" name="doc" checked> Also mark the drawing <b>${esc(doc.dkey||doc.title)}${doc.rev?' '+esc(doc.rev):''}</b> as “Sent back” in the library</label>`:''}
     <div class="srow" style="padding:0;border:0"><button class="btn warn">${ico('corner-up-left')}<span>${done?'Reopen & send':'Send back'}</span></button><button type="button" class="btn ghost" data-tropen="${c}|${esc(id)}">Cancel</button></div></form>`;
@@ -8575,7 +8576,7 @@ function trOpen(c,id,mode,o){const t=trRec(c,id);if(!t){toast('This task is no l
     <div><div class="md-g">History · ${L.length}</div>${L.length?L.map(ent).join(''):`<div class="code">Nothing yet. Finishing, comments and corrections are kept here.</div>`}</div>
     ${(rv||wk)&&canW?noteF:''}
    </div></div></div>`;
-  if(mode==='back'){sbaRestore(sk);setTimeout(()=>{const a=document.querySelector('#trBackForm textarea');if(a)a.focus();},50);}}
+  if(mode==='back'){sbaRestore(sk);backCoLate();setTimeout(()=>{const a=document.querySelector('#trBackForm textarea');if(a)a.focus();},50);}}
 
 async function trApprove(c,id,fs){const t=trRec(c,id);if(!t)return;if(t.status!=='For review'){toast(`This is now “${t.status||'Not started'}” — nothing to approve`);render();return;}
   let doc=trDoc(t),fixed=null;
@@ -8587,11 +8588,21 @@ async function trApprove(c,id,fs){const t=trRec(c,id);if(!t)return;if(t.status!=
   if(doc&&apCan(3,doc.project)&&(fixed||(doc.status!=='Superseded'&&apStage(doc)<3&&doc.status!=='Sent back'))){NTF.mine['documents|'+doc.id]=now;const a={...(doc.appr||{})};for(let i=1;i<=3;i++)if(!a['s'+i])a['s'+i]={by:ME.id,at:now};
     if(await write(()=>db.doc('documents/'+doc.id).update({appr:a,status:'Approved',rv:[...(doc.rv||[]),{k:'go',by:ME.id,at:now,st:3,t:'Approved with the task'}]})))toast(`Approved: ${t.title} — and ${doc.dkey||doc.title}${doc.rev?' '+doc.rev:''} in the library`);}
   closeLayer();render();}
+/* ---- Send back: the other company of a shared project (e.g. the Structures consultant) can be the one who corrects it ----
+   "@co:<org>" gives it to that company (their admin picks the person); one of their people is given it directly (forOrg = their company). */
+function backCoOpts(pid,sel){if(!pid)return '';const xs=shpOf(pid);if(!xs.length)return '';
+  return xs.map(x=>`<optgroup data-co label="${esc(x.orgName||'Other company')} (other company)"><option value="@co:${esc(x.org)}" ${sel==='@co:'+x.org?'selected':''}>🏢 ${esc(x.orgName||'Other company')} — their admin picks the person</option>${(x.people||[]).filter(p=>p&&p.id).map(p=>`<option value="${esc(p.id)}" ${p.id===sel?'selected':''}>${esc(p.name||'—')}${p.role?' — '+esc(p.role):''} · ${esc(x.orgName||'')}</option>`).join('')}</optgroup>`).join('');}
+function backCoLate(){if(!S.cloud)return;const go=()=>document.querySelectorAll('select[data-backco]').forEach(se=>{if(se.querySelector('optgroup[data-co]'))return;const h=backCoOpts(se.dataset.backco,se.value);if(!h)return;const nb=se.querySelector('option[value="-"]');if(nb)nb.insertAdjacentHTML('beforebegin',h);else se.insertAdjacentHTML('beforeend',h);});
+  go();if(!SHP.at||!SHP.d)Promise.resolve(shpLoad(true)).then(go,()=>{});}
+/* what a picked value means: our person, their person, or their company */
+function backWho(v,pid){v=String(v||'');if(v.startsWith('@co:')){const o=v.slice(4);return {who:'',forOrg:o,name:orgNm(o)+' (their admin picks the person)'};}
+  const p=v&&calIsPartner(v)?shpPerson(v):null;if(p)return {who:v,forOrg:p.org,name:pnm(v)};
+  const me=SHP.d&&SHP.d.me;return {who:v,...(pid&&me&&shpOf(pid).length?{forOrg:me}:{}),name:pnm(v)};}
 async function trBack(c,id,f){const t=trRec(c,id);if(!t)return false;const txt=f.elements.t.value.trim();if(!txt){toast('Write what needs to change');return false;}
   const btn=f.querySelector('.btn.warn');if(btn)btn.disabled=true;
   const sk='tr_'+c+'_'+id,up=await sbaUpload(sk,trDoc(t));if(up===null){if(btn)btn.disabled=false;return false;}
-  const who=f.elements.who?f.elements.who.value||t.who:t.who,due=f.elements.due?f.elements.due.value:'';const now=Date.now();
-  const ok=await trPatch(c,id,{status:'Changes requested',progress:Math.min(+t.progress||0,90),who,...(due?{due}:{}),log:[...(t.log||[]),{k:'back',by:ME.id,at:now,t:txt,files:up,who,...(due?{due}:{})}]},`Sent back to ${pnm(who)}`);
+  const bw=backWho(f.elements.who?f.elements.who.value||t.who:t.who,t.project),who=bw.who,due=f.elements.due?f.elements.due.value:'';const now=Date.now();
+  const ok=await trPatch(c,id,{status:'Changes requested',progress:Math.min(+t.progress||0,90),who,...(bw.forOrg?{forOrg:bw.forOrg}:{}),...(!who?{who2:[]}:{}),...(due?{due}:{}),log:[...(t.log||[]),{k:'back',by:ME.id,at:now,t:txt,files:up,who,...(bw.forOrg&&!who?{co:bw.forOrg}:{}),...(due?{due}:{})}]},`Sent back to ${bw.name}`);
   if(!ok){if(btn)btn.disabled=false;return false;}
   const doc=trDoc(t);
   if(doc&&f.elements.doc&&f.elements.doc.checked&&CANW&&canEditView('documents')){NTF.mine['documents|'+doc.id]=now;
