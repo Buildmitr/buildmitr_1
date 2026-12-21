@@ -1,4 +1,4 @@
-/* bm-build:6ea6d70fa3cb */
+/* bm-build:b2d42ca4b197 */
 /* BuildMitr page code: drawings */
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
@@ -190,9 +190,9 @@ function apBackWho(d){const u=d&&(d.upby||d.by);return u&&u!==ME.id&&D.team.some
 function apBackBox(d){const tk=apBackFind(d,''),canT=CANW0&&['dtasks','tasks'].some(k=>canEditView(k));   // who corrects it: always chosen here, so the task never goes to the wrong person (or nobody) silently
   if(!tk&&!canT&&!apBackFind(d,apBackWho(d)))return `<input type="hidden" name="who" value="-"><div class="code" style="margin-top:6px">You cannot give tasks, so the drawing is only marked “Sent back”. Ask the admin to give the correction task.</div>`;
   const inP=p=>p.role==='Admin'||(p.projects||[]).includes('all')||(p.projects||[]).includes(d.project);
-  const ppl=schPeople().filter(p=>p.account!==ME.id),a=ppl.filter(inP),b=ppl.filter(p=>!inP(p));const def=(tk&&tk[1].who!==ME.id&&tk[1].who)||apBackWho(d)||'';const due=tk&&tk[1].due&&tk[1].due>today()?tk[1].due:apBackDue();
+  const ppl=schPeople().filter(p=>p.account!==ME.id),a=ppl.filter(inP),b=ppl.filter(p=>!inP(p));const def=(tk&&tk[1].who!==ME.id&&tk[1].who)||(tk&&!tk[1].who&&tk[1].forOrg&&shpOf(d.project).some(x=>x.org===tk[1].forOrg)?'@co:'+tk[1].forOrg:'')||apBackWho(d)||'';const due=tk&&tk[1].due&&tk[1].due>today()?tk[1].due:apBackDue();
   const opt=p=>`<option value="${esc(p.account)}" ${p.account===def?'selected':''}>${esc(p.name)} — ${esc(p.role||'')}</option>`;
-  return `<label style="display:block;margin-top:10px">Who corrects it<select name="who" required data-backco="${esc(d.project||'')}"><option value="">Choose the person…</option>${b.length?`<optgroup label="On this project">${a.map(opt).join('')}</optgroup><optgroup label="Other team (not on this project)">${b.map(opt).join('')}</optgroup>`:a.map(opt).join('')}${backCoOpts(d.project,def)}<option value="-">No one — only mark it sent back</option></select></label>
+  return `<label style="display:block;margin-top:10px">Who corrects it<select name="who" required data-backco="${esc(d.project||'')}" data-backsel="${esc(def)}"><option value="">Choose the person…</option>${b.length?`<optgroup label="On this project">${a.map(opt).join('')}</optgroup><optgroup label="Other team (not on this project)">${b.map(opt).join('')}</optgroup>`:a.map(opt).join('')}${backCoOpts(d.project,def)}<option value="-">No one — only mark it sent back</option></select></label>
     <label style="display:block;margin-top:8px">Correct by<input type="date" name="due" min="${esc(today())}" value="${esc(due)}"></label>
     <div class="code" style="margin-top:6px">${tk?`The open task “${esc(tk[1].title)}” goes to the person you pick`:`The person you pick gets the task “Update ${esc(d.dkey||d.title)}” (or their earlier task for it reopens)`} — it stays on their My day every day until the corrected drawing is uploaded.</div>`;}
 function sbaAdd(k,fl){const st=sbaState(k);let n=0;

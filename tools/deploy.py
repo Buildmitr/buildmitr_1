@@ -30,6 +30,23 @@ if behind:
     r = subprocess.run(['git', 'merge', '--no-edit', 'origin/main'], capture_output=True, text=True)
     if r.returncode:
         subprocess.run(['git', 'merge', '--abort'])
+        # both sessions gave the app a new build number: the numbers clash although the real edits may not.
+        # Give our copy the other session's number for the merge (packs folder renamed the same way), merge, then make a fresh number.
+        start = run('git', 'rev-parse', 'HEAD')
+        bid = lambda txt: (re.search(r"const BM_BUILD='([0-9a-f]{12})'", txt) or [None, None])[1]
+        mine, theirs = bid(open('app.js', encoding='utf-8').read()), bid(run('git', 'show', 'origin/main:app.js'))
+        if mine and theirs and mine != theirs and os.path.isdir('packs/' + mine) and not os.path.isdir('packs/' + theirs):
+            run('git', 'mv', 'packs/' + mine, 'packs/' + theirs)
+            for f in ['app.js', 'index.html', 'sw.js'] + glob.glob('packs/%s/*' % theirs):
+                t = open(f, encoding='utf-8').read()
+                if mine in t: open(f, 'w', encoding='utf-8').write(t.replace(mine, theirs))
+            run('git', 'add', '-A'); run('git', 'commit', '-q', '-m', 'Use the other session\'s build number for the merge')
+            r = subprocess.run(['git', 'merge', '--no-edit', 'origin/main'], capture_output=True, text=True)
+            if r.returncode:
+                subprocess.run(['git', 'merge', '--abort']); subprocess.run(['git', 'reset', '-q', '--hard', start])
+            else:
+                print('  build numbers lined up - merged')
+    if r.returncode:
         sys.exit('Stopped: the other session changed the same lines. Nothing was published - sort out the merge first.\n' + r.stdout + r.stderr)
     # merged code gets a new build number, so phones load it instead of an older copy with the same number
     rb = subprocess.run([sys.executable, 'tools/rebuild.py'], capture_output=True, text=True)
@@ -46,7 +63,7 @@ if node:
     bad = []
     for f in files:
         r = subprocess.run([node, '-e', "new Function(require('fs').readFileSync(process.argv[1],'utf8'))", f], capture_output=True, text=True)
-        if r.returncode: bad.append(f + ': ' + (r.stderr.strip().splitlines() or ['?'])[-1])
+        if r.returncode: bad.append(f + ': ' + next((l for l in r.stderr.splitlines() if 'Error' in l), (r.stderr.strip().splitlines() or ['?'])[0]).strip())
     if bad: sys.exit('Stopped: syntax errors\n  ' + '\n  '.join(bad))
     print('Scripts checked: %d files OK' % len(files))
 else:
