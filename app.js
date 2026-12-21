@@ -1,10 +1,10 @@
-/* bm-build:b2d42ca4b197 */
+/* bm-build:a7e8a1284ef6 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='b2d42ca4b197';
+const BM_BUILD='a7e8a1284ef6';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -7707,6 +7707,7 @@ const CAL_KINDS=CAL_KINDS0;const calKinds=c=>{const l=(TP().cal||CAL_KINDS).slic
 const CAL_REP=[['','Does not repeat'],['daily','Every day'],['weekdays','Every working day'],['weekly','Every week'],['monthly','Every month'],['yearly','Every year']];
 const CAL_PAL=['#2f7d55','#2563eb','#c2410c','#7c3aed','#0e7490','#b91c1c','#a16207','#be185d','#4d7c0f','#475569'];
 const CAL={m:'',sel:'',mode:'month',who:'all',sched:true,sort:'time'};
+const CAL_DURS=[[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 hour'],[90,'1½ hours'],[120,'2 hours'],[180,'3 hours'],[240,'4 hours'],[360,'6 hours'],[480,'8 hours (full day)']];
 /* rows of one day, in time order or grouped by project */
 function calSortRows(xs,rowFn){const tm=(a,b)=>(a.back?0:1)-(b.back?0:1)||(a.done||a.rv?1:0)-(b.done||b.rv?1:0)||(a.src==='cal'?0:1)-(b.src==='cal'?0:1)||String(a.time||'99').localeCompare(String(b.time||'99'))||String(a.title).localeCompare(String(b.title));
   if(CAL.sort!=='project')return [...xs].sort(tm).map(rowFn).join('');
@@ -7748,7 +7749,7 @@ const calPtOK=t=>S.proj==='all'?(!t.project||(projOK(t.project)&&!projArch(t.pro
 function calItems(from,to){
   const out=[],days=[];for(let d=dOf(from);isoD(d)<=to;d.setDate(d.getDate()+1))days.push(isoD(d));
   const inP=r=>inProj(r)||(r.who||[]).includes(ME.id);
-  (D.cal||[]).filter(c=>inP(c)&&(calWhoOK(c.who)||(!calAll()&&c.by===ME.id))).forEach(c=>days.forEach(d=>{if(calOn(c,d))out.push({src:'cal',id:c.id,c,date:d,title:c.title,project:c.project,who:c.who||[],kind:c.kind,time:c.time});}));
+  (D.cal||[]).filter(c=>inP(c)&&(calWhoOK(c.who)||(!calAll()&&c.by===ME.id))).forEach(c=>days.forEach(d=>{if(calOn(c,d))out.push({src:'cal',id:c.id,c,date:d,title:c.title,project:c.project,who:c.who||[],kind:c.kind,time:c.time,dur:+c.dur||0});}));
   if(CAL.sched){const d0=today(),inR=d0>=from&&d0<=to,big=days.length>62;
     const put=(src,t,a,b,kind,who,st,carry,only)=>{const back=st==='back',done=st==='done',rv=st==='review';
       if(a&&!only&&!(big&&(done||rv))&&b>=from&&a<=to)days.forEach(d=>{if(d>=a&&d<=b)out.push({src,id:t.id,date:d,title:t.title,project:t.project,who,kind,done,rv,back,first:d===a||d===from,last:d===b});});
@@ -7783,8 +7784,8 @@ function calBox(where){
     ${calAll()?`<select data-calwho aria-label="Whose work"><option value="all" ${CAL.who==='all'?'selected':''}>Everyone</option><option value="me" ${CAL.who==='me'?'selected':''}>My work</option>${people.filter(p=>p.account!==ME.id).map(p=>`<option value="${esc(p.account)}" ${CAL.who===p.account?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`:'<span class="pill p-grey">My work</span>'}
     <label class="cal-chk"><input type="checkbox" data-calsched ${CAL.sched?'checked':''}> Tasks</label></div></div>`;
   let body='';
-  if(CAL.mode==='day')body=calDay(CAL.sel||d0);
-  else if(CAL.mode==='week')body=calWeekView(wk0)+calDay(CAL.sel||d0);
+  if(CAL.mode==='day')body=calGrid([CAL.sel||d0])+calDay(CAL.sel||d0);
+  else if(CAL.mode==='week')body=(calNarrow()?calWeekView(wk0):calGrid(wk0))+calDay(CAL.sel||d0);
   else if(CAL.mode==='year')body=calYear(y);
   else if(CAL.mode==='list')body=calList();
   else body=calMonth(y,m)+calDay(CAL.sel);
@@ -7795,6 +7796,44 @@ function calBox(where){
 function calChip(x){const done=x.src==='cal'?x.who.includes(ME.id)&&calDone(x.id,x.date):!!(x.done||x.rv);const col=calColor(x.project);
   const drag=x.src==='cal'&&!x.c.repeat&&calCanEdit(x.c);
   return `<span class="cal-ch ${x.src!=='cal'?'sch':''} ${done?'done':''}" style="--c:${col}" ${drag?`draggable="true" data-caldrag="${esc(x.id)}"`:''} title="${esc(x.title+(x.project?' · '+pname(x.project):''))}">${x.time?`<i>${esc(x.time)}</i> `:''}${x.back?'↩ ':x.carry==='Overdue'?'⚠ ':''}${esc(x.title)}</span>`;}
+/* ---- Teams-style time grid (day and week): each work is a block at its time, as long as it lasts; untimed work, tasks,
+   leave and holidays sit in the "All day" row; a red line shows the time now; tap an empty hour to add work at that time ---- */
+const CALH=48;   // pixels per hour
+const calNarrow=()=>{try{return matchMedia('(max-width:700px)').matches;}catch(_){return false;}};
+const calMin=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?(+m[1])*60+(+m[2]):null;};
+const calHM=m=>{m=Math.max(0,Math.min(1439,Math.round(m)));const h=Math.floor(m/60),mm=m%60,ap=h<12?'AM':'PM',h12=h%12||12;return h12+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap;};
+/* side-by-side columns for work that overlaps, like Teams */
+function calLanes(xs){xs.sort((a,b)=>a.s-b.s||b.e-a.e);let grp=[],end=-1;const out=[];
+  const flush=()=>{const lanes=[];grp.forEach(x=>{let i=lanes.findIndex(e=>e<=x.s);if(i<0){i=lanes.length;lanes.push(0);}lanes[i]=x.e;x.lane=i;});grp.forEach(x=>{x.n=lanes.length;out.push(x);});grp=[];};
+  xs.forEach(x=>{if(grp.length&&x.s>=end){flush();end=-1;}grp.push(x);end=Math.max(end,x.e);});if(grp.length)flush();return out;}
+function calGrid(days){const all=calItems(days[0],days[days.length-1]),hol=plHolidays(),c=hrCfg(),d0=today(),one=days.length===1;
+  const timed={},untimed={};days.forEach(d=>{timed[d]=[];untimed[d]=[];});
+  all.forEach(x=>{const s=calMin(x.time);if(s==null||!timed[x.date]){(untimed[x.date]||[]).push(x);return;}const e=Math.min(1440,s+Math.max(15,x.dur||60));timed[x.date].push({x,s,e});});
+  let lo=8*60,hi=19*60;days.forEach(d=>timed[d].forEach(t=>{lo=Math.min(lo,t.s);hi=Math.max(hi,t.e);}));lo=Math.floor(lo/60)*60;hi=Math.min(1440,Math.ceil(hi/60)*60);if(days.includes(d0)){const nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();if(nm<lo)lo=Math.floor(nm/60)*60;if(nm>hi)hi=Math.min(1440,Math.ceil((nm+1)/60)*60);}
+  const hours=[];for(let h=lo;h<hi;h+=60)hours.push(h);const H=CALH,tall=(hi-lo)/60*H,canAdd=calCanEdit(null),boss=calAll();
+  const head=days.map(d=>{const dt=dOf(d),w=dt.getDay(),off=w===0||(w===6&&!c.sat)||hol[d];return `<button type="button" class="cg-dh ${d===d0?'td':''} ${off?'off':''} ${d===CAL.sel&&!one?'sel':''}" data-calday="${d}"><b>${esc(dt.toLocaleDateString(LOC(),{weekday:one?'long':'short'}))}</b> <span class="cg-dn">${dt.getDate()}</span>${hol[d]?`<em>${esc(hol[d])}</em>`:''}</button>`;}).join('');
+  const chip=x=>{const col=calColor(x.project),dn=x.src==='cal'?x.who.includes(ME.id)&&calDone(x.id,x.date):!!(x.done||x.rv);
+    return `<button type="button" class="cg-ad ${dn?'done':''} ${x.src!=='cal'?'sch':''}" style="--c:${col}" ${x.src==='cal'&&calCanEdit(x.c)?`data-caledit="${esc(x.id)}"`:`data-calday="${x.date}"`} title="${esc(x.title+(calPn(x)?' · '+calPn(x):''))}">${x.back?'↩ ':x.carry==='Overdue'?'⚠ ':''}${esc(x.title)}</button>`;};
+  const allDay=days.map(d=>{const lv=calLeaves(d);const U=untimed[d],cut=!one&&U.length>3?2:U.length;return `<div class="cg-adc">${U.slice(0,cut).map(chip).join('')}${cut<U.length?`<button type="button" class="cg-more" data-calday="${d}" data-calmode2="day">+${U.length-cut} more</button>`:''}${lv.length?`<span class="cg-lv" title="${esc(lv.map(l=>pnm(l.user)+' ('+l.type+')').join(', '))}">🌴 ${lv.length===1?esc(pnm(lv[0].user)):lv.length+' on leave'}</span>`:''}</div>`;}).join('');
+  const block=(t)=>{const x=t.x,col=calColor(x.project),top=(t.s-lo)/60*H,ht=Math.max(18,(t.e-t.s)/60*H-2),dn=x.src==='cal'&&x.who.includes(ME.id)&&calDone(x.id,x.date),ed=x.src==='cal'&&calCanEdit(x.c),w=100/t.n,pn=calPn(x);
+    const ppl=x.who.map(u=>pnm(u)).join(', ');
+    return `<button type="button" class="cg-ev ${dn?'done':''} ${ht<34?'sm':''}" style="--c:${col};top:${top}px;height:${ht}px;left:calc(${t.lane*w}% + 2px);width:calc(${w}% - 4px)" ${ed?`data-caledit="${esc(x.id)}"`:''} title="${esc(calHM(t.s)+' – '+calHM(t.e)+' · '+x.title+(pn?' · '+pn:'')+(ppl?' · '+ppl:'')+(x.c&&x.c.notes?'\n'+x.c.notes:''))}">
+      <b>${dn?'✓ ':''}${esc(x.title)}</b><span class="cg-tm">${esc(calHM(t.s))} – ${esc(calHM(t.e))}</span>${ht>=52&&pn?`<span>${esc(pn)}</span>`:''}${ht>=68&&ppl?`<span>${ico('user')}${esc(ppl)}</span>`:''}${ht>=86&&x.kind?`<span class="cg-k">${esc(x.kind)}</span>`:''}</button>`;};
+  const cols=days.map(d=>{const evs=calLanes(timed[d]),nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();
+    return `<div class="cg-col ${d===d0?'td':''}" data-calcol="${d}" style="height:${tall}px">${hours.map(h=>`<div class="cg-slot" ${canAdd?`data-calslot="${d}|${String(h/60).padStart(2,'0')}:00" title="Add work at ${esc(calHM(h))}"`:''}></div><div class="cg-slot half" ${canAdd?`data-calslot="${d}|${String(h/60).padStart(2,'0')}:30" title="Add work at ${esc(calHM(h+30))}"`:''}></div>`).join('')}
+      ${evs.map(block).join('')}${d===d0&&nm>=lo&&nm<=hi?`<div class="cg-now" style="top:${(nm-lo)/60*H}px"></div>`:''}</div>`;}).join('');
+  setTimeout(calGridScroll,0);
+  return `<div class="cg ${one?'one':''}" style="--n:${days.length}"><div class="cg-hd"><div class="cg-gut"></div>${head}</div>
+    <div class="cg-hd cg-adr"><div class="cg-gut code">All day</div>${allDay}</div>
+    <div class="cg-body" id="cgBody" data-lo="${lo}"><div class="cg-gut">${hours.map(h=>`<div class="cg-hr" style="height:${H}px"><span>${esc(calHM(h))}</span></div>`).join('')}</div>${cols}</div>
+    ${canAdd?`<div class="code cg-tip">${calNarrow()?'Tap':'Click'} an empty time to add ${boss?'work':'your other work'} at that time.</div>`:''}</div>`;}
+/* open at the time now (today) or at the first work of the day, like Teams */
+function calGridScroll(){const b=document.getElementById('cgBody');if(!b||b.dataset.sc)return;b.dataset.sc=1;const lo=+b.dataset.lo||0;const nw=new Date();let m=null;
+  if(b.querySelector('.cg-now'))m=nw.getHours()*60+nw.getMinutes()-60;else{const ev=b.querySelector('.cg-ev');if(ev){b.scrollTop=Math.max(0,parseFloat(ev.style.top)-20);return;}m=8*60;}
+  b.scrollTop=Math.max(0,(m-lo)/60*CALH);}
+setInterval(()=>{const n=document.querySelector('.cg-col.td .cg-now');if(!n)return;const b=document.getElementById('cgBody');const lo=+(b&&b.dataset.lo)||0,nw=new Date();n.style.top=((nw.getHours()*60+nw.getMinutes()-lo)/60*CALH)+'px';},60e3);
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('[data-calslot]');if(!s)return;const [d,t]=s.dataset.calslot.split('|');CAL.sel=d;
+  if(calAll())calForm({start:d,time:t,dur:60},d,true);else calForm({start:d,time:t,dur:60},d,false,true);});
 /* the 7 days (Mon–Sun) of the week a date is in */
 function calWeek(d){const x=dOf(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return [...Array(7)].map((_,i)=>{const y=new Date(x);y.setDate(x.getDate()+i);return isoD(y);});}
 /* week view: one column per day with every work of that day (phone: one row per day) */
@@ -7976,6 +8015,7 @@ function calForm(c,date,task,other){c=c||{};other=!!(other||c.other);if(c.id&&!c
     <label>Date<input type="date" name="start" required value="${esc(c.start||date||today())}"></label>
     <label>Till (for work over many days)<input type="date" name="end" value="${esc(c.end||'')}"></label>
     <label>Time (optional)<input type="time" name="time" value="${esc(c.time||'')}"></label>
+    <label>How long<select name="dur">${CAL_DURS.map(([m,l])=>`<option value="${m}" ${(+c.dur||60)===m?'selected':''}>${l}</option>`).join('')}</select></label>
     <label>Repeat<select name="repeat">${CAL_REP.map(([k,l])=>`<option value="${k}" ${(c.repeat||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>
     <label>Repeat until (blank = no end)<input type="date" name="until" value="${esc(c.until||'')}"></label>
     ${solo?`<div class="wide code">${(c.id&&(c.who||[]).length?c.who:[ME.id]).map(u=>`<input type="checkbox" name="who" value="${esc(u)}" checked hidden>`).join('')}${ico('user')} For: <b>${esc((c.id&&(c.who||[]).length?c.who:[ME.id]).map(u=>pnm(u)).join(', '))}</b>${c.id&&(c.who||[]).length>1?'':' only'}</div>`:`<div class="wide"><div class="code" style="margin-bottom:6px">${other?'Who — it shows in their calendar and My day on each date':'Assign to — it shows in their My day on each date'}</div>
@@ -8028,7 +8068,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   if(ds.caltoday!==undefined){CAL.sel=today();CAL.m=ymOf(CAL.sel);render();return;}
   if(ds.calmode){CAL.mode=ds.calmode;render();return;}
   if(ds.calym){CAL.m=ds.calym;CAL.mode='month';CAL.sel=ds.calym+'-01';render();return;}
-  if(ds.calday){CAL.sel=ds.calday;if(ds.calmode2){CAL.mode='month';CAL.m=ymOf(CAL.sel);}render();return;}
+  if(ds.calday){CAL.sel=ds.calday;if(ds.calmode2){CAL.mode=ds.calmode2==='day'?'day':'month';CAL.m=ymOf(CAL.sel);}render();return;}
   if(ds.caladd!==undefined){calForm(null,ds.caladd||CAL.sel,!!ds.caltask);return;}
   if(ds.calother!==undefined){calForm(null,ds.calother||CAL.sel,false,true);return;}
   if(ds.caledit){const c=(D.cal||[]).find(x=>x.id===ds.caledit);if(c)calForm(c);return;}
@@ -8047,7 +8087,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='calForm
   if(old.id&&!calCanEdit(old)){toast('Only the person who added this can change it');return;}const oth=!!f.dataset.other;
   if(oth&&!calAll()){who.length=0;who.push(...(old.id&&(old.who||[]).length?old.who:[ME.id]));}   // other work of a team member: only for themselves (an entry with several people keeps them)
   const fo=oth?'':f.elements.forOrg?f.elements.forOrg.value:(g('project')===(old.project||'')?(old.forOrg||''):'');   // company list not loaded: keep the company if the project is unchanged
-  const rec={files,mkTask:mk,...(f.dataset.other?{other:1}:{}),by:old.by||ME.id,forOrg:fo,title:g('title'),project:g('project'),pn:g('project')?pname(g('project')):'',kind:g('kind'),start,end:!rep&&end&&end>start?end:'',time:g('time'),repeat:rep,until:rep?g('until'):'',who,notes:g('notes'),skip:old.skip||[]};
+  const rec={files,mkTask:mk,...(f.dataset.other?{other:1}:{}),by:old.by||ME.id,forOrg:fo,title:g('title'),project:g('project'),pn:g('project')?pname(g('project')):'',kind:g('kind'),start,end:!rep&&end&&end>start?end:'',time:g('time'),dur:g('time')?(+g('dur')||60):0,repeat:rep,until:rep?g('until'):'',who,notes:g('notes'),skip:old.skip||[]};
   if(!rec.title)return;
   const ok=await write(()=>db.doc('cal/'+id).set(rec),f.dataset.id?'Saved':`Scheduled${who.length?' — sent to '+who.map(u=>pnm(u)).join(', '):''}`);
   if(ok){CAL.sel=start;CAL.m=ymOf(start);closeLayer();render();const n=await calSyncTasks({...old,...rec,id,by:old.by||ME.id});if(n)toast(`Scheduled — ${n} task${n>1?'s':''} created / updated for ${who.map(u=>pnm(u)).join(', ')}`);}});
