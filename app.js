@@ -3170,6 +3170,8 @@ async function bmThumbPump(){BMT.run=true;while(BMT.q.length){const [id,blob,sma
 try{new MutationObserver(ms=>{if(!CLOUD.blob)return;for(const m of ms)for(const n of m.addedNodes)fixBlobs(n);}).observe(document.body,{childList:true,subtree:true});}catch(_){}
 /* the PDF report reads photo bytes: ask the server for them (Drive pictures cannot be read directly by the page) */
 let SAVEC={t:0};
+/* running from tools/local.py: a chip so a local copy is never mistaken for the live app */
+try{if(window.BM_LOCAL)document.addEventListener('DOMContentLoaded',()=>{const c=document.createElement('div');c.id='bmLocal';c.textContent=window.BM_LOCAL==='live'?'LOCAL COPY · LIVE DATA':'LOCAL COPY · demo data';c.className=window.BM_LOCAL==='live'?'live':'';document.body.appendChild(c);});}catch(_){}
 function saveChip(st,msg){let c=document.getElementById('saveChip');if(!c){c=document.createElement('div');c.id='saveChip';c.setAttribute('role','status');document.body.appendChild(c);c.addEventListener('click',()=>{if(c.classList.contains('failed')){c.className='';c.textContent='';}});}
   clearTimeout(SAVEC.t);if(st!=='failed'&&c.classList.contains('failed'))return;   // a "not saved" message stays until it is tapped
   c.className=st?'on '+st:'';c.textContent=st==='offline'?'Offline — changes will save when you are back online':st==='saving'?'Saving…':st==='saved'?'Saved ✓':st==='failed'?'Not saved: '+String(msg||'a change was refused').slice(0,240)+' — tap to close':'';
