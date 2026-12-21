@@ -1,10 +1,10 @@
-/* bm-build:10280a61250a */
+/* bm-build:6ea6d70fa3cb */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='10280a61250a';
+const BM_BUILD='6ea6d70fa3cb';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -2724,7 +2724,7 @@ async function gasApi(action,args,o){
 }
 /* the same request as fetch, through XMLHttpRequest so the bytes received can be counted (the server sends the file size first) */
 function gasXhr(body,ac,down){return new Promise((ok,no)=>{const x=new XMLHttpRequest();let size=0,head=false,last=0;x.open('POST',CLOUD.url);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
-  x.onprogress=()=>{const n=Date.now();if(n-last<350)return;last=n;const t=x.responseText,L=t.length;   // the text received so far (not the compressed bytes on the wire), checked at most twice a second
+  x.onprogress=()=>{const n=Date.now();if(n-last<350)return;last=n;const t=x.responseText,L=t.length;   // the text received so far (not the compressed bytes on the wire), checked about three times a second
     if(!head){const m=/"size":(\d+)/.exec(t.slice(0,800));if(m)size=+m[1];if(m||t.indexOf('"b64"')>=0)head=true;}
     try{down(size?Math.min(size,Math.round(Math.max(0,L-200)*0.75)):Math.round(L*0.75),size);}catch(_){}};   // the file comes as base64: 4 characters for every 3 bytes
   x.onload=()=>ok(x.responseText);   // an HTTP error page is not JSON: the caller then says "the server did not answer properly", as with fetch
@@ -2940,7 +2940,7 @@ async function cloudAfterLoad(){
     else if(!t&&ME.isOwner)await db.collection('team').add({name:ME.name,email:me.email,phone:'',role:'Admin',access:'Full access',projects:['all'],account:me.id,status:'Active',by:me.id,at:Date.now()});
     try{await db.doc('members/'+me.id).update({email:me.email});}catch(_){await db.doc('members/'+me.id).set({joined:Date.now(),email:me.email});}}catch(_){}   // update: keeps what else is in your profile (cleared alerts…)
 }
-function cloudForget(){CLOUD.token='';bmClearCache();try{Object.keys(localStorage).filter(k=>k.startsWith('bm-off-')).forEach(k=>localStorage.removeItem(k));}catch(_){}try{caches.delete('bm-files');}catch(_){}try{OFFH.set=new Set();MKQ.list=[];MKQ.n=0;}catch(_){}try{localStorage.removeItem('bm-token');localStorage.removeItem('bm-org');}catch(_){}}
+function cloudForget(){CLOUD.token='';bmClearCache();try{Object.keys(localStorage).filter(k=>k.startsWith('bm-off-')||k.startsWith('bm-offm-')).forEach(k=>localStorage.removeItem(k));}catch(_){}try{caches.delete('bm-files');}catch(_){}try{OFFH.set=new Set();MKQ.list=[];MKQ.n=0;}catch(_){}try{localStorage.removeItem('bm-token');localStorage.removeItem('bm-org');}catch(_){}}
 async function cloudSignOut(){window.__bmReload=1;cloudForget();try{await idbClear('bm-c-');}catch(_){}location.reload();}
 /* ---- data layer: same interface the app already uses (collection / doc / onSnapshot) ---- */
 function gasDb(org,pre){
@@ -4807,8 +4807,8 @@ function bmHandoff(){
 bmDeepRec();window.addEventListener('hashchange',bmDeepRec);
 /* a member link (…#f=<id>) opens that file after sign-in */
 /* app shortcuts (long-press the installed icon): #v=calendar opens that page once the app is ready */
-(function bmDeepView(){const m=/#v=([a-z]{2,20})$/.exec(location.hash||'');if(!m)return;let n=0;const t=setInterval(()=>{if(++n>240){clearInterval(t);return;}
-  if(S.ready&&ME&&ME.id){clearInterval(t);try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}try{if(canView(m[1])){S.view=m[1];render();}}catch(_){}}},250);})();
+(function bmDeepView(){const go=()=>{const m=/#v=([a-z]{2,20})$/.exec(location.hash||'');if(!m)return;clearInterval(bmDeepView.t);const t=bmDeepView.t=setInterval(()=>{   // waits for sign-in however long it takes; an app already open gets the new address as a hash change
+  if(S.ready&&ME&&ME.id){clearInterval(t);try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}try{if(canView(m[1])){closeLayer();S.view=m[1];render();}}catch(_){}}},250);};go();window.addEventListener('hashchange',go);})();
 (function bmDeepFile(){const m=/#f=([\w-]{2,200})/.exec(location.hash||'');if(!m)return;let n=0;const t=setInterval(()=>{if(++n>240){clearInterval(t);return;}
   if(S.ready&&CLOUD.blob&&ME&&ME.id){clearInterval(t);try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}openFile(m[1],false,'');}},500);})();
 document.addEventListener('click',e=>{const a0=e.target.closest&&e.target.closest('a[href^="/_blob/"]');if(a0){const fid=a0.getAttribute('href').slice(7);try{const dd=(D.documents||[]).find(d=>(d.files||[]).some(f=>f.id===fid));if(dd&&dlIsNew(dd)){dlSeen(dd.id);setTimeout(()=>{if(!document.querySelector('.drawer'))render();},50);}}catch(_){}}},true);
@@ -5217,7 +5217,8 @@ setTimeout(()=>{mkqCount();offHasLoad();mkqFlush();},12000);setInterval(()=>{if(
    can keep new drawings and photos of your projects on the device by itself — on Wi-Fi only, on any network, or never. */
 const OFM={k:()=>'bm-offm-'+((typeof CLOUD!=='undefined'&&CLOUD&&CLOUD.org)||''),q:'',ty:'all',sure:'',run:false};
 function ofmGet(){try{return JSON.parse(localStorage.getItem(OFM.k())||'{}')||{};}catch(_){return {};}}
-function ofmNote(id,name,size){if(!id||/^pend_/.test(id))return;try{const m=ofmGet(),o=m[id]||{};m[id]={n:name||o.n||'',z:size||o.z||0,at:o.at||Date.now()};localStorage.setItem(OFM.k(),JSON.stringify(m));}catch(_){}}
+function ofmNote(id,name,size){if(!id||/^pend_/.test(id))return;try{const m=ofmGet(),o=m[id]||{};m[id]={n:name||o.n||'',z:size||o.z||0,at:o.at||Date.now()};if(m._rm&&m._rm[id])delete m._rm[id];localStorage.setItem(OFM.k(),JSON.stringify(m));}catch(_){}}   // opening a removed file again keeps it again
+const ofmRemoved=id=>{try{const r=ofmGet()._rm;return !!(r&&r[id]);}catch(_){return false;}};
 /* names, projects and types of files, from the records already on this device */
 function ofmIndex(){const out={};const walk=(o,rec,dep)=>{if(!o||typeof o!=='object'||dep>3)return;if(Array.isArray(o)){o.forEach(x=>walk(x,rec,dep+1));return;}
     if(typeof o.id==='string'&&typeof o.name==='string'&&o.name&&!out[o.id])out[o.id]={n:o.name,ty:o.type||'',p:rec.project||'',d:rec.dkey||rec.title||''};
@@ -5225,49 +5226,65 @@ function ofmIndex(){const out={};const walk=(o,rec,dep)=>{if(!o||typeof o!=='obj
   Object.keys(D).forEach(c=>{const a=D[c];if(!Array.isArray(a)||['team','members','org','nprefs'].includes(c))return;a.forEach(r=>{if(r&&typeof r==='object')for(const k in r){const v=r[k];if(v&&typeof v==='object')walk(v,r,1);}});});return out;}
 const ofmKind=(n,ty)=>/^image\//.test(ty||'')||/\.(jpe?g|png|webp|heic|gif)$/i.test(n||'')?'photo':/\.(pdf|dwg|dxf|rvt|skp)$/i.test(n||'')||/pdf/.test(ty||'')?'drawing':'doc';
 const ofmMB=b=>b>=1048576?(b/1048576).toFixed(b>=104857600?0:1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
-async function ofmList(){const c=await caches.open('bm-files'),ks=await c.keys(),m=ofmGet(),ix=ofmIndex(),out=[];let fix=false;
-  for(const r of ks){let u;try{u=new URL(r.url);}catch(_){continue;}const mm=/\/f\/([^/]+)$/.exec(u.pathname);if(!mm||u.search==='?t')continue;const id=decodeURIComponent(mm[1]);
+async function ofmList(){const c=await caches.open('bm-files'),ks=await c.keys(),m=ofmGet(),ix=ofmIndex(),out=[];let fix=false;OFM.tz=0;
+  for(const r of ks){let u;try{u=new URL(r.url);}catch(_){continue;}const mm=/\/f\/([^/]+)$/.exec(u.pathname);if(mm&&u.search==='?t'){try{const h=await c.match(r);OFM.tz+=+(h.headers.get('content-length')||0)||(await h.clone().blob()).size;}catch(_){}continue;}if(!mm)continue;const id=decodeURIComponent(mm[1]);
     let me=m[id];if(!me||!me.z){const h=await c.match(r);let z=0;try{z=+(h.headers.get('content-length')||0)||(await h.clone().blob()).size;}catch(_){}me={...(me||{}),z,at:(me&&me.at)||0};m[id]=me;fix=true;}
     const x=ix[id]||{};const n=x.n||me.n||BMF.name[id]||'File';out.push({id,n,z:me.z||0,at:me.at||0,p:x.p||'',d:x.d||'',k:ofmKind(n,x.ty)});}
   if(fix)try{localStorage.setItem(OFM.k(),JSON.stringify(m));}catch(_){}
   return out.sort((a,b)=>(b.at||0)-(a.at||0)||b.z-a.z);}
 const ofmAuto=()=>{try{return localStorage.getItem('bm-autodl')||'wifi';}catch(_){return 'wifi';}};
-const ofmOnWifi=()=>{const cn=navigator.connection;if(!cn)return true;if(cn.saveData)return false;if(cn.type)return ['wifi','ethernet','wimax'].includes(cn.type);return true;};   // computers and browsers that do not say: treated as Wi-Fi
-async function ofmOpen(){if(typeof caches==='undefined'){toast('This browser cannot keep files offline');return;}
+const ofmOnWifi=()=>{const cn=navigator.connection;if(cn&&cn.saveData)return false;if(cn&&cn.type)return ['wifi','ethernet','wimax'].includes(cn.type);return devKind()==='PC';};   // a phone or tablet that does not say which network (iPhone, iPad): never treated as Wi-Fi
+async function ofmOpen(){if(typeof caches==='undefined'){toast('This browser cannot keep files offline');return;}OFM.L=null;
   document.getElementById('layer').innerHTML=`<div class="drawer"><div class="pane"><div class="pane-h"><h2>Files on this device</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div><div class="pane-b" id="ofmBody"><div class="empty">${ico('loader')} Reading the files on this device…</div></div></div></div>`;
-  await ofmDraw();}
-async function ofmDraw(){const b=document.getElementById('ofmBody');if(!b)return;let L=[];try{L=await ofmList();}catch(_){}
-  let est=null;try{est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;}catch(_){}
-  const used=L.reduce((a,x)=>a+x.z,0),per={photo:0,drawing:0,doc:0},cnt={photo:0,drawing:0,doc:0};L.forEach(x=>{per[x.k]+=x.z;cnt[x.k]++;});
-  const q=OFM.q.trim().toLowerCase(),xs=L.filter(x=>(OFM.ty==='all'||x.k===OFM.ty)&&(!q||(x.n+' '+(x.p?pname(x.p):'')+' '+x.d).toLowerCase().includes(q)));
-  const free=est&&est.quota?Math.max(0,est.quota-(est.usage||0)):0,au=ofmAuto(),pct=est&&est.quota?Math.min(100,Math.round(100*(est.usage||0)/est.quota)):0;
+  await ofmDraw(true);}
+/* the list is read once when the page opens (and after a removal); search and type only filter it */
+const ofmShown=()=>{const q=OFM.q.trim().toLowerCase();return (OFM.L||[]).filter(x=>(OFM.ty==='all'||x.k===OFM.ty)&&(!q||(x.n+' '+(x.p?pname(x.p):'')+' '+x.d).toLowerCase().includes(q)));};
+const ofmEnc=v=>encodeURIComponent(String(v||''));
+function ofmRows(){const L=OFM.L||[],xs=ofmShown();
   const row=x=>`<div class="ofm-r"><span class="ofm-i">${ico(x.k==='photo'?'image':x.k==='drawing'?'file-text':'file')}</span><div style="flex:1;min-width:0"><a href="/_blob/${esc(x.id)}" aria-label="${esc(x.n)}" ${x.k==='photo'?'data-img':''} class="ofm-n">${esc(x.n)}</a>
       <div class="code">${esc(ofmMB(x.z))}${x.p?' · '+esc(pname(x.p)):''}${x.at?' · saved '+esc(fd(isoD(new Date(x.at)))):''}</div></div>
-      <button type="button" class="btn sm ghost" data-fshare="${esc(x.id)}|${esc(x.n)}||${esc(x.n)}" aria-label="Share ${esc(x.n)}" title="Share">${ico('share-2')}</button>
+      <button type="button" class="btn sm ghost" data-fshare="${esc(ofmEnc(x.id))}|${esc(ofmEnc(x.n))}||${esc(ofmEnc(x.n))}" aria-label="Share ${esc(x.n)}" title="Share">${ico('share-2')}</button>
       <button type="button" class="btn sm ghost" data-ofmdel="${esc(x.id)}" aria-label="Remove ${esc(x.n)} from this device" title="Remove from this device (stays in BuildMitr)">${ico('trash-2')}</button></div>`;
+  const all=xs.length===L.length;
+  return `${xs.length?`<div class="srow" style="padding:4px 0;border:0"><span class="code" style="flex:1">${xs.length} file${xs.length===1?'':'s'}${all?'':' shown'}</span><button type="button" class="btn sm ghost warn" data-ofmall>${ico('trash-2')}<span>${OFM.sure==='all'?`Tap again — remove ${xs.length} from this device`:all?'Remove all':`Remove ${xs.length} shown`}</span></button></div>`:''}
+    ${xs.length?xs.map(row).join(''):`<div class="empty">${L.length?'No file matches.':'No files on this device yet — open a drawing or photo and it is kept here.'}</div>`}`;}
+async function ofmDraw(reload){const b=document.getElementById('ofmBody');if(!b)return;if(reload||!OFM.L){try{OFM.L=await ofmList();}catch(_){OFM.L=[];}}const L=OFM.L;
+  if(!reload&&b.querySelector('.ofm-l')){b.querySelector('.ofm-l').innerHTML=ofmRows();return;}   // search / type / confirm: only the list changes, the search box keeps its keyboard
+  let est=null;try{est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;}catch(_){}
+  const used=L.reduce((a,x)=>a+x.z,0)+(OFM.tz||0),per={photo:0,drawing:0,doc:0},cnt={photo:0,drawing:0,doc:0};L.forEach(x=>{per[x.k]+=x.z;cnt[x.k]++;});
+  const free=est&&est.quota?Math.max(0,est.quota-(est.usage||0)):0,au=ofmAuto(),pct=est&&est.quota?Math.min(100,Math.round(100*(est.usage||0)/est.quota)):0,noNet=!(navigator.connection&&navigator.connection.type)&&devKind()!=='PC';
   b.innerHTML=`<div class="ofm-st"><div class="ofm-bar" role="img" aria-label="Storage used ${pct}%"><i style="width:${pct}%"></i></div>
-      <div class="code"><b>${esc(ofmMB(used))}</b> of BuildMitr files on this device (${L.length} file${L.length===1?'':'s'})${est&&est.quota?` · ${esc(ofmMB(free))} free for the app`:''}</div>
+      <div class="code"><b>${esc(ofmMB(used))}</b> of BuildMitr files on this device (${L.length} file${L.length===1?'':'s'}${OFM.tz?', small previews '+esc(ofmMB(OFM.tz)):''})${est&&est.quota?` · ${esc(ofmMB(free))} free for the app`:''}</div>
       <div class="ofm-k">${[['photo','Photos'],['drawing','Drawings & PDFs'],['doc','Other files']].map(([k,l])=>`<span class="pill p-grey">${l}: ${cnt[k]} · ${esc(ofmMB(per[k]))}</span>`).join('')}</div></div>
     <div class="note">${ico('smartphone')}<span>Every file you open is kept here and opens again with <b>no network</b> — like WhatsApp. Removing a file only frees space on this device; it stays in BuildMitr and downloads again when you open it.</span></div>
-    <label class="code ofm-a">Keep new drawings & photos of my projects on this device by itself<select data-ofmauto><option value="wifi" ${au==='wifi'?'selected':''}>On Wi-Fi only</option><option value="all" ${au==='all'?'selected':''}>On Wi-Fi and mobile data</option><option value="off" ${au==='off'?'selected':''}>Never — only files I open</option></select></label>
-    <div class="ofm-f"><input type="search" data-ofmq placeholder="Search files" value="${esc(OFM.q)}" aria-label="Search files"><select data-ofmty aria-label="Type">${[['all','All files'],['photo','Photos'],['drawing','Drawings & PDFs'],['doc','Other files']].map(([k,l])=>`<option value="${k}" ${OFM.ty===k?'selected':''}>${l}</option>`).join('')}</select>
-      ${L.length?`<button type="button" class="btn sm ghost warn" data-ofmall>${ico('trash-2')}<span>${OFM.sure==='all'?'Tap again — remove all from this device':'Remove all'}</span></button>`:''}</div>
-    <div class="ofm-l">${xs.length?xs.map(row).join(''):`<div class="empty">${L.length?'No file matches.':'No files on this device yet — open a drawing or photo and it is kept here.'}</div>`}</div>`;}
-async function ofmDel(ids){try{const c=await caches.open('bm-files'),m=ofmGet();for(const id of ids){await c.delete('/f/'+id);delete m[id];OFFH.set.delete(id);}localStorage.setItem(OFM.k(),JSON.stringify(m));}catch(_){}}
+    <label class="code ofm-a">Keep new drawings & photos of my projects on this device by itself<select data-ofmauto><option value="wifi" ${au==='wifi'?'selected':''}>On Wi-Fi only</option><option value="all" ${au==='all'?'selected':''}>On Wi-Fi and mobile data</option><option value="off" ${au==='off'?'selected':''}>Never — only files I open</option></select>
+      ${au==='wifi'&&noNet?`<span class="code">This phone does not tell the app which network it is on, so “Wi-Fi only” keeps only the files you open. Choose “Wi-Fi and mobile data” to keep new files by themselves.</span>`:''}<span class="code">At most 300 MB at a time on Wi-Fi, 50 MB on mobile data; stops when the phone is 80% full.</span></label>
+    <div class="ofm-f"><input type="search" data-ofmq placeholder="Search files" value="${esc(OFM.q)}" aria-label="Search files"><select data-ofmty aria-label="Type">${[['all','All files'],['photo','Photos'],['drawing','Drawings & PDFs'],['doc','Other files']].map(([k,l])=>`<option value="${k}" ${OFM.ty===k?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="ofm-l">${ofmRows()}</div>`;}
+/* only this device's copy goes (the file, its small preview, the old-style copy); it is not downloaded again by itself until it is opened */
+async function ofmDel(ids){try{const c=await caches.open('bm-files'),m=ofmGet(),rm=m._rm||{};for(const id of ids){await c.delete('/f/'+id);await c.delete('/f/'+id+'?t');try{await c.delete('/_blob/'+id);}catch(_){}delete m[id];rm[id]=Date.now();OFFH.set.delete(id);}
+    const ks=Object.keys(rm).sort((a,b)=>rm[b]-rm[a]);ks.slice(3000).forEach(k=>delete rm[k]);m._rm=rm;localStorage.setItem(OFM.k(),JSON.stringify(m));}catch(_){}}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-ofmopen],[data-ofmdel],[data-ofmall]');if(!b)return;
   if(b.dataset.ofmopen!==undefined){ofmOpen();return;}
-  if(b.dataset.ofmdel){await ofmDel([b.dataset.ofmdel]);toast('Removed from this device — still in BuildMitr');ofmDraw();return;}
+  if(b.dataset.ofmdel){await ofmDel([b.dataset.ofmdel]);toast('Removed from this device — still in BuildMitr');ofmDraw(true);return;}
   if(b.dataset.ofmall!==undefined){if(OFM.sure!=='all'){OFM.sure='all';ofmDraw();setTimeout(()=>{if(OFM.sure==='all'){OFM.sure='';ofmDraw();}},5000);return;}OFM.sure='';
-    const L=await ofmList();await ofmDel(L.filter(x=>OFM.ty==='all'||x.k===OFM.ty).map(x=>x.id));try{Object.keys(localStorage).filter(k=>k.startsWith('bm-off-')).forEach(k=>localStorage.removeItem(k));}catch(_){}toast('Files removed from this device — still in BuildMitr');ofmDraw();}});
-document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-ofmq]')){OFM.q=t.value;clearTimeout(OFM.t);OFM.t=setTimeout(async()=>{await ofmDraw();const i=document.querySelector('[data-ofmq]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250);}});
-document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches)return;if(t.matches('[data-ofmty]')){OFM.ty=t.value;ofmDraw();}if(t.matches('[data-ofmauto]')){try{localStorage.setItem('bm-autodl',t.value);}catch(_){}toast(t.value==='off'?'Only files you open are kept':'New drawings & photos will be kept '+(t.value==='wifi'?'when on Wi-Fi':'on any network'));if(t.value!=='off')setTimeout(ofmAutoRun,1500);}});
+    const xs=ofmShown(),pids=new Set(xs.map(x=>x.p).filter(Boolean));await ofmDel(xs.map(x=>x.id));
+    try{pids.forEach(pid=>localStorage.removeItem(offK(pid)));}catch(_){}   // those projects are no longer fully kept on this device
+    toast(`${xs.length} file${xs.length===1?'':'s'} removed from this device — still in BuildMitr`);ofmDraw(true);}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-ofmq]')){OFM.q=t.value;OFM.sure='';clearTimeout(OFM.t);OFM.t=setTimeout(()=>ofmDraw(),200);}});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches)return;if(t.matches('[data-ofmty]')){OFM.ty=t.value;OFM.sure='';ofmDraw();}if(t.matches('[data-ofmauto]')){try{localStorage.setItem('bm-autodl',t.value);}catch(_){}toast(t.value==='off'?'Only files you open are kept':'New drawings & photos will be kept '+(t.value==='wifi'?'when on Wi-Fi':'on any network'));ofmDraw(true);if(t.value!=='off')setTimeout(ofmAutoRun,1500);}});
 /* keep new drawings (last 30 days) and photo previews of my projects, a few at a time, in the background */
 async function ofmAutoRun(){const au=ofmAuto();if(au==='off'||OFM.run||!S.cloud||S.demo||!CLOUD.blob||navigator.onLine===false||typeof caches==='undefined')return;if(au==='wifi'&&!ofmOnWifi())return;
-  OFM.run=true;try{const c=await caches.open('bm-files'),since=Date.now()-30*864e5,want=[],lim=ofmOnWifi()?60e6:15e6;const seen=new Set();
-    (D.documents||[]).filter(d=>(d.at||0)>=since&&d.status!=='Superseded'&&projOK(d.project)&&!projArch(d.project)&&(typeof relOK!=='function'||relOK(d))).sort((a,b)=>(b.at||0)-(a.at||0)).forEach(d=>(d.files||[]).forEach(f=>{if(f&&f.id&&!/^pend_/.test(f.id)&&!seen.has(f.id)&&!((f.size||0)>lim)){seen.add(f.id);want.push([f.id,false]);}}));
-    const wk=addD(today(),-7);(D.dpr||[]).filter(r=>(r.date||'')>=wk&&projOK(r.project)).forEach(r=>{try{dprPhotos(r).forEach(x=>{const id=typeof x==='string'?x:x&&x.id;if(id&&!/^pend_/.test(id)&&!seen.has(id+'t')){seen.add(id+'t');want.push([id,true]);}});}catch(_){}});
-    let n=0;for(const [id,th] of want.slice(0,80)){if(navigator.onLine===false||(au==='wifi'&&!ofmOnWifi()))break;if(document.querySelector('.drawer.fv'))await new Promise(r=>setTimeout(r,3000));
-      try{if(!(await c.match('/f/'+id+(th?'?t':'')))){await (await bmBlob(id,th)).blob();n++;await new Promise(r=>setTimeout(r,500));}}catch(_){}}
+  try{const est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;if(est&&est.quota&&(est.usage||0)/est.quota>.8)return;}catch(_){}
+  const tok=CLOUD.token,org=CLOUD.org;OFM.run=true;
+  try{const c=await caches.open('bm-files'),since=Date.now()-30*864e5,want=[],wifi=ofmOnWifi(),lim=wifi?60e6:15e6,cap=wifi?300e6:50e6;const seen=new Set();
+    (D.documents||[]).filter(d=>(d.at||0)>=since&&d.status!=='Superseded'&&projOK(d.project)&&!projArch(d.project)&&(typeof relOK!=='function'||relOK(d))).sort((a,b)=>(b.at||0)-(a.at||0)).forEach(d=>(d.files||[]).forEach(f=>{
+      if(!f||!f.id||/^pend_/.test(f.id)||seen.has(f.id)||ofmRemoved(f.id))return;if(f.size?f.size>lim:!wifi)return;   // size not known (older records): only on Wi-Fi
+      seen.add(f.id);want.push([f.id,false,+f.size||0]);}));
+    const wk=addD(today(),-7);(D.dpr||[]).filter(r=>(r.date||'')>=wk&&projOK(r.project)).forEach(r=>{try{dprPhotos(r).forEach(x=>{const id=typeof x==='string'?x:x&&x.id;if(id&&!/^pend_/.test(id)&&!seen.has(id+'t')){seen.add(id+'t');want.push([id,true,50e3]);}});}catch(_){}});
+    let n=0,got=0;for(const [id,th,z] of want.slice(0,80)){if(CLOUD.token!==tok||CLOUD.org!==org||navigator.onLine===false||(au==='wifi'&&!ofmOnWifi()))break;if(got+(z||5e6)>cap)break;
+      if(document.querySelector('.drawer.fv'))await new Promise(r=>setTimeout(r,3000));
+      try{if(!(await c.match('/f/'+id+(th?'?t':'')))){const bl=await (await bmBlob(id,th)).blob();got+=bl.size;n++;await new Promise(r=>setTimeout(r,500));}}catch(_){}}
     if(n)offHasLoad();}catch(_){}OFM.run=false;}
 setTimeout(ofmAutoRun,45000);setInterval(ofmAutoRun,30*60e3);try{navigator.connection&&navigator.connection.addEventListener('change',()=>setTimeout(ofmAutoRun,5000));}catch(_){}
 /* ================= Plan B: keep a project on this phone (no network at site) =================
@@ -5294,6 +5311,7 @@ async function offRun(pid,quiet){if(!A)return;if(OFF.run){if(!quiet)toast('Alrea
   let note='';if(!quiet){try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persist()))note=' Open the app at least once a week so the phone keeps them.';}catch(_){}render();}
   offWarmLibs();let c=null;try{c=await caches.open('bm-files');}catch(_){}let fail=0,full=false;
   for(const f of list){if(CLOUD.token!==tok||CLOUD.org!==org)break;   // signed out or changed company: stop
+    if(quiet&&ofmRemoved(f.id)){OFF.done++;continue;}   // removed in Files on this device: not brought back by itself
     const key='/f/'+f.id+(f.thumb?'?t':'');
     try{if(!(c&&await c.match(key))){await (await bmBlob(f.id,f.thumb)).blob();if(c&&!(await c.match(key)||(f.thumb&&await c.match('/f/'+f.id)))){full=true;break;}}}catch(_){fail++;}   // not in the store after saving = the phone is full
     OFF.done++;const b=document.querySelector('[data-offbar]');if(b)b.textContent=`Saving offline ${OFF.done}/${OFF.tot}`;}
@@ -5394,7 +5412,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{if(!e.target.closest)return;
   {const b=e.target.closest('[data-fsto]');if(b){shareFilesTo(b.dataset.fsto);return;}}
-  {const b=e.target.closest('[data-fshare]');if(b){e.preventDefault();e.stopPropagation();const [id,name,type,t]=b.dataset.fshare.split('|');shareFiles([{id,name,type}],t||name);return;}}
+  {const b=e.target.closest('[data-fshare]');if(b){e.preventDefault();e.stopPropagation();const [id,name,type,t]=b.dataset.fshare.split('|').map(v=>{try{return /%[0-9A-F]{2}/i.test(v)?decodeURIComponent(v):v;}catch(_){return v;}});shareFiles([{id,name,type}],t||name);return;}}
   {const b=e.target.closest('[data-dldisc]');if(b){if(DL.disc!==b.dataset.dldisc)DL.grp='';DL.disc=b.dataset.dldisc;render();return;}}
   {const b=e.target.closest('[data-dlmiss]');if(b){DL.miss=b.dataset.dlmiss==='1';render();scrollTo(0,0);return;}}
   {const b=e.target.closest('[data-dlmissgo]');if(b){DL.miss=false;DL.disc=b.dataset.dlmissgo;DL.grp='';render();scrollTo(0,0);return;}}
@@ -5609,7 +5627,7 @@ async function apSave(id,kind,st,txt,wa,rel,who,due){const d=D.documents.find(x=
   if(!ok)return;
   if(kind!=='back'&&st===3){const tk=trTasksOf(d.project,d.dkey||d.title,[d.id]).find(([c,x])=>x.status==='For review');   // approving the drawing approves the task that made it
     if(tk&&trCanWrite(tk[0],tk[1])&&!(isWho(tk[1],ME.id)&&!trCanReview(tk[1])))await trPatch(tk[0],tk[1].id,{status:TR_DONE(tk[0]),progress:100,log:[...(tk[1].log||[]),{k:'ok',by:ME.id,at:now,t:'Approved in the Drawings library',key:d.dkey||d.title,rev:d.rev||''}]});}
-  const bw=kind==='back'&&who&&who!=='-'?backWho(who,d.project):null;if(bw)who=bw.who;
+  const bw=kind==='back'&&who&&who!=='-'?backWho(who,d.project):null;if(kind==='back'&&who&&who!=='-'&&!bw){toast('That company is not on this project any more — choose again');return;}if(bw)who=bw.who;
   if(bw){const key=d.dkey||d.title,all=(D.documents||[]).filter(x=>x.project===d.project&&(x.dkey||x.title)===key),dueX=due||apBackDue();   // the person chosen in the form gets the correction task
     const ex=apBackFind(d,who);void all;
     const ent={k:'back',by:ME.id,at:now,t:txt,files:up,who,...(bw.forOrg&&!who?{co:bw.forOrg}:{}),due:dueX,key,rev:d.rev||''},coX=bw.forOrg?{forOrg:bw.forOrg}:{};
@@ -5675,10 +5693,11 @@ const PFH=(()=>{function $(e,t,u,x=h=>h){return e*x(.5-t*(.5-u))}function se(e){
 /* pen presets: one tap sets the pen, colour, size and look (remembered on this device) */
 const MK_PENS={pencil:{l:'Pencil',c:'#374151',w:2,o:1,th:.8,sm:.45,st:.3},fine:{l:'Fine pen',c:'#111827',w:1,o:1,th:.6,sm:.4,st:.3},red:{l:'Red pen',c:'#e11d48',w:2,o:1,th:.65,sm:.4,st:.3},marker:{l:'Marker',c:'#2563eb',w:5,o:.6,th:0,sm:.5,st:.4}};
 function mkPresetOff(){const P=MK_PENS[MK.preset];if(P&&(MK.color!==P.c||MK.size!==P.w)){MK.preset='';try{localStorage.removeItem('bm-mkpen');}catch(_){}}}   // your own colour or size: no preset is shown as chosen
+const mkLen=p=>{let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L;};   // short strokes (dots, ticks) get a short taper so they stay visible
 function mkInk(x,s){if(!s.v)return false;const P=MK_PENS[s.v]||{th:.7,sm:.4,st:.3},pr=s.p.some(q=>q[2]>0);   // the stroke drawn as one smooth shape that thins and thickens like real ink
   const pts=s.p.map(q=>[q[0],q[1],q[2]>0?q[2]:.5]);if(pr&&pts.length>1){const nx=s.p.find((q,i)=>i>0&&q[2]>0);if(nx&&!(s.p[0][2]>0))pts[0][2]=nx[2];}   // the Pencil's first touch often has no pressure: it takes the next point's, so the line never starts with a blob
   const sz=x.lineWidth*(s.v==='marker'||s.v==='pencil'?1:1.35);
-  const o=PFH.getStroke(pts,{size:sz,thinning:pr?P.th:Math.min(P.th,.2),smoothing:P.sm,streamline:P.st,simulatePressure:!pr,last:true,start:{taper:s.v==='marker'?0:sz*2.5,cap:true},end:{taper:0,cap:true}});   // a short taper at the start, like a real pen — no dot where it touches down
+  const o=PFH.getStroke(pts,{size:sz,thinning:pr?P.th:Math.min(P.th,.2),smoothing:P.sm,streamline:P.st,simulatePressure:!pr,last:true,start:{taper:s.v==='marker'?0:Math.min(sz*2.5,.3*mkLen(s.p)),cap:true},end:{taper:0,cap:true}});   // a short taper at the start, like a real pen — no dot where it touches down
   if(o.length<3)return false;x.beginPath();x.moveTo(o[0][0],o[0][1]);for(let i=1;i<o.length;i++){const a=o[i],b=o[(i+1)%o.length];x.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2);}x.closePath();x.fill();return true;}
 const dlMarkFile=d=>((d&&d.files)||[]).find(f=>/pdf|^image\/(jpe?g|png|webp)/.test(f.type||fileType(f.name)))||null;
 const dlMarkable=d=>!!dlMarkFile(d);
@@ -7947,7 +7966,7 @@ function vCalendar(){try{setTimeout(calBackfill,1500);}catch(_){}
     +calBox('page');}
 
 /* ---------------- add / change scheduled work ---------------- */
-function calForm(c,date,task,other){c=c||{};other=!!(other||c.other);const solo=other&&!calAll();if(other&&!c.kind){const ks=calKinds();c={...c,kind:ks.includes('Other')?'Other':ks.includes('Office work')?'Office work':ks[ks.length-1]};}try{Promise.resolve(shpLoad()).then(()=>{const f=document.getElementById('calForm'),box=f&&f.querySelector('#calPpl');if(!box)return;const w=new Set([...f.querySelectorAll('input[name=who]:checked')].map(x=>x.value));box.innerHTML=calPplHtml(f.elements.project.value,w);calShpNote();}).catch(()=>{});}catch(_){}const who=new Set(c.who||(c.id||(isAdmin()&&!other)?[]:[ME.id])),pid=c.project||(S.proj!=='all'?S.proj:'');
+function calForm(c,date,task,other){c=c||{};other=!!(other||c.other);if(c.id&&!calCanEdit(c)){toast('Only the person who added this can change it');return;}const solo=other&&!calAll();if(other&&!c.kind){const ks=calKinds();c={...c,kind:ks.includes('Other')?'Other':ks.includes('Office work')?'Office work':ks[ks.length-1]};}try{Promise.resolve(shpLoad()).then(()=>{const f=document.getElementById('calForm'),box=f&&f.querySelector('#calPpl');if(!box)return;const w=new Set([...f.querySelectorAll('input[name=who]:checked')].map(x=>x.value));box.innerHTML=calPplHtml(f.elements.project.value,w);if(!f.dataset.other)calShpNote();}).catch(()=>{});}catch(_){}const who=new Set(c.who||(c.id||(isAdmin()&&!other)?[]:[ME.id])),pid=c.project||(S.proj!=='all'?S.proj:'');
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="calForm" data-id="${esc(c.id||'')}" data-forg="${esc(c.forOrg||'')}" ${other?'data-other="1"':''}><div class="pane-h"><h2>${other?(c.id?'Change my other work':'Add my other work'):c.id?'Change task':'New task'}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
   <div class="pane-b fhead" style="display:grid;gap:12px">
     <label class="wide">What work<input name="title" required maxlength="120" value="${esc(c.title||'')}" placeholder="${other?'e.g. Bank visit, client meeting at office, material market survey, training':'e.g. First floor slab concreting, Elevation drawings to client'}"></label>${other?`<div class="wide code">${ico('info')} Other work goes only in the calendar (and your My day on that date) — it does not make a task.</div>`:''}
@@ -7958,7 +7977,7 @@ function calForm(c,date,task,other){c=c||{};other=!!(other||c.other);const solo=
     <label>Time (optional)<input type="time" name="time" value="${esc(c.time||'')}"></label>
     <label>Repeat<select name="repeat">${CAL_REP.map(([k,l])=>`<option value="${k}" ${(c.repeat||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>
     <label>Repeat until (blank = no end)<input type="date" name="until" value="${esc(c.until||'')}"></label>
-    ${solo?`<div class="wide code"><input type="checkbox" name="who" value="${esc(c.id&&(c.who||[]).length?c.who[0]:ME.id)}" checked hidden>${ico('user')} For: <b>${esc(pnm(c.id&&(c.who||[]).length?c.who[0]:ME.id))}</b> only</div>`:`<div class="wide"><div class="code" style="margin-bottom:6px">${other?'Who — it shows in their calendar and My day on each date':'Assign to — it shows in their My day on each date'}</div>
+    ${solo?`<div class="wide code">${(c.id&&(c.who||[]).length?c.who:[ME.id]).map(u=>`<input type="checkbox" name="who" value="${esc(u)}" checked hidden>`).join('')}${ico('user')} For: <b>${esc((c.id&&(c.who||[]).length?c.who:[ME.id]).map(u=>pnm(u)).join(', '))}</b>${c.id&&(c.who||[]).length>1?'':' only'}</div>`:`<div class="wide"><div class="code" style="margin-bottom:6px">${other?'Who — it shows in their calendar and My day on each date':'Assign to — it shows in their My day on each date'}</div>
       <div class="cal-ppl" id="calPpl">${calPplHtml(pid,who)}</div><div class="code" id="calShp" style="margin-top:4px"></div></div>`}
     ${other?`<input type="checkbox" name="mktask" hidden>`:`<label class="wide qa-ck"><input type="checkbox" name="mktask" ${c.id?(calWantsTask(c)?'checked':''):'checked'}> Also add to Tasks — each person gets a task (shows in Tasks and Work to do first)</label>`}
     <label class="wide">Notes<textarea name="notes" rows="3" maxlength="1000">${esc(c.notes||'')}</textarea></label>
@@ -7966,7 +7985,7 @@ function calForm(c,date,task,other){c=c||{};other=!!(other||c.other);const solo=
       ${(c.files||[]).length?`<div class="dl-files" style="margin-top:6px">${c.files.map(f=>`<label class="dl-f"><input type="checkbox" name="keepf" value="${esc(f.id)}" checked> <a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico(fileIco(f))}${esc(f.name)}</a></label>`).join('')}</div><div class="code">Untick a file to remove it.</div>`:''}</div>
     <div class="wide code" id="calWarn"></div>
   </div><div class="pane-f"><button class="btn pri">${ico('check')}<span>${c.id?'Save':other?'Save to calendar':'Create task'}</span></button>${c.id?`<button type="button" class="btn danger" data-caldel="${esc(c.id)}">${ico('trash-2')}<span>Delete</span></button>`:''}<button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;
-  calWarn();calShpNote();}
+  calWarn();if(!other)calShpNote();}
 function calWarn(){const f=document.getElementById('calForm');if(!f)return;const w=document.getElementById('calWarn');const d=f.elements.start.value;
   const who=[...f.querySelectorAll('input[name=who]:checked')].map(x=>x.value);const lv=who.filter(u=>onLeave(u,d)),load=calLoad(d),busy=who.filter(u=>(load[u]||0)>=3);
   w.innerHTML=(lv.length?`⚠ On leave that day: ${lv.map(u=>esc(pnm(u))).join(', ')}. `:'')+(busy.length?`⚠ Already busy that day: ${busy.map(u=>esc(pnm(u))+' ('+load[u]+')').join(', ')}.`:'');}
@@ -8024,8 +8043,10 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='calForm
   const att=f.elements.att&&f.elements.att.files;if(att&&att.length){if(!A){toast('File upload needs Contributor access.');return;}
     for(const file of [...att]){if(file.size>BM_UPMAX){toast(file.name+' is over 200 MB');continue;}toast('Uploading '+file.name+'…');try{const r=await A.upload(file,{type:fileType(file.name)||file.type||'application/octet-stream'});files.push({id:r.id,name:file.name,type:fileType(file.name)||file.type});}catch(e){toast(file.name+': '+(e.message||'upload failed'));}}}
   const mk=!!(f.elements.mktask&&f.elements.mktask.checked);
-  const fo=f.elements.forOrg?f.elements.forOrg.value:(g('project')===(old.project||'')?(old.forOrg||''):'');   // company list not loaded: keep the company if the project is unchanged
-  const rec={files,mkTask:mk,...(f.dataset.other?{other:1}:{}),forOrg:fo,title:g('title'),project:g('project'),pn:g('project')?pname(g('project')):'',kind:g('kind'),start,end:!rep&&end&&end>start?end:'',time:g('time'),repeat:rep,until:rep?g('until'):'',who,notes:g('notes'),skip:old.skip||[]};
+  if(old.id&&!calCanEdit(old)){toast('Only the person who added this can change it');return;}const oth=!!f.dataset.other;
+  if(oth&&!calAll()){who.length=0;who.push(...(old.id&&(old.who||[]).length?old.who:[ME.id]));}   // other work of a team member: only for themselves (an entry with several people keeps them)
+  const fo=oth?'':f.elements.forOrg?f.elements.forOrg.value:(g('project')===(old.project||'')?(old.forOrg||''):'');   // company list not loaded: keep the company if the project is unchanged
+  const rec={files,mkTask:mk,...(f.dataset.other?{other:1}:{}),by:old.by||ME.id,forOrg:fo,title:g('title'),project:g('project'),pn:g('project')?pname(g('project')):'',kind:g('kind'),start,end:!rep&&end&&end>start?end:'',time:g('time'),repeat:rep,until:rep?g('until'):'',who,notes:g('notes'),skip:old.skip||[]};
   if(!rec.title)return;
   const ok=await write(()=>db.doc('cal/'+id).set(rec),f.dataset.id?'Saved':`Scheduled${who.length?' — sent to '+who.map(u=>pnm(u)).join(', '):''}`);
   if(ok){CAL.sel=start;CAL.m=ymOf(start);closeLayer();render();const n=await calSyncTasks({...old,...rec,id,by:old.by||ME.id});if(n)toast(`Scheduled — ${n} task${n>1?'s':''} created / updated for ${who.map(u=>pnm(u)).join(', ')}`);}});
@@ -8625,7 +8646,7 @@ function trOpen(c,id,mode,o){const t=trRec(c,id);if(!t){toast('This task is no l
   const backF=`<form id="trBackForm" class="tr-f" data-c="${c}" data-id="${esc(id)}"><b>${done?'Reopen with corrections':'Send back with corrections'}</b>
     <label>What needs to change (required)<textarea name="t" rows="3" required maxlength="1500" placeholder="e.g. Staircase width 1.2 m, dimension the toilet, update the door schedule"></textarea></label>
     ${sbaBox(sk,doc,'tr|'+c+'|'+id,CANW&&canEditView('documents'))}
-    <div class="e2form" style="padding:0"><label>Give it to<select name="who" data-backco="${esc(t.project||'')}">${ppl.map(p=>`<option value="${esc(p.account)}" ${p.account===t.who?'selected':''}>${esc(p.name)}${p.account===t.who?' (did this)':''}</option>`).join('')}${backCoOpts(t.project,t.who||(t.forOrg&&shpOf(t.project).some(x=>x.org===t.forOrg)?'@co:'+t.forOrg:''))}</select></label>
+    <div class="e2form" style="padding:0"><label>Give it to<select name="who" data-backco="${esc(t.project||'')}" data-backsel="${esc(t.who||(t.forOrg&&shpOf(t.project).some(x=>x.org===t.forOrg)?'@co:'+t.forOrg:''))}">${t.who&&!ppl.some(p=>p.account===t.who)&&!(shpPerson(t.who)&&shpOf(t.project).length)?`<option data-tmp value="${esc(t.who)}" selected>${esc(pnm(t.who))} (did this)</option>`:''}${ppl.map(p=>`<option value="${esc(p.account)}" ${p.account===t.who?'selected':''}>${esc(p.name)}${p.account===t.who?' (did this)':''}</option>`).join('')}${backCoOpts(t.project,t.who||(t.forOrg&&shpOf(t.project).some(x=>x.org===t.forOrg)?'@co:'+t.forOrg:''))}</select></label>
     <label>New due date<input type="date" name="due" value="${esc(t.due&&t.due>=today()?t.due:isoD(new Date(Date.now()+2*864e5)))}"></label></div>
     ${doc&&CANW&&canEditView('documents')&&doc.status!=='Sent back'&&apCan(Math.min(Math.max(apStage(doc),1)+1,3),doc.project)?`<label class="pl-chk"><input type="checkbox" name="doc" checked> Also mark the drawing <b>${esc(doc.dkey||doc.title)}${doc.rev?' '+esc(doc.rev):''}</b> as “Sent back” in the library</label>`:''}
     <div class="srow" style="padding:0;border:0"><button class="btn warn">${ico('corner-up-left')}<span>${done?'Reopen & send':'Send back'}</span></button><button type="button" class="btn ghost" data-tropen="${c}|${esc(id)}">Cancel</button></div></form>`;
@@ -8668,16 +8689,18 @@ async function trApprove(c,id,fs){const t=trRec(c,id);if(!t)return;if(t.status!=
    "@co:<org>" gives it to that company (their admin picks the person); one of their people is given it directly (forOrg = their company). */
 function backCoOpts(pid,sel){if(!pid)return '';const xs=shpOf(pid);if(!xs.length)return '';
   return xs.map(x=>`<optgroup data-co label="${esc(x.orgName||'Other company')} (other company)"><option value="@co:${esc(x.org)}" ${sel==='@co:'+x.org?'selected':''}>🏢 ${esc(x.orgName||'Other company')} — their admin picks the person</option>${(x.people||[]).filter(p=>p&&p.id).map(p=>`<option value="${esc(p.id)}" ${p.id===sel?'selected':''}>${esc(p.name||'—')}${p.role?' — '+esc(p.role):''} · ${esc(x.orgName||'')}</option>`).join('')}</optgroup>`).join('');}
-function backCoLate(){if(!S.cloud)return;const go=()=>document.querySelectorAll('select[data-backco]').forEach(se=>{if(se.querySelector('optgroup[data-co]'))return;const h=backCoOpts(se.dataset.backco,se.value);if(!h)return;const nb=se.querySelector('option[value="-"]');if(nb)nb.insertAdjacentHTML('beforebegin',h);else se.insertAdjacentHTML('beforeend',h);});
+function backCoLate(){if(!S.cloud)return;document.querySelectorAll('select[data-backco]').forEach(se=>{if(!se.dataset.bound){se.dataset.bound=1;se.addEventListener('change',()=>{se.dataset.dirty=1;});}});
+  const go=()=>document.querySelectorAll('select[data-backco]').forEach(se=>{if(se.querySelector('optgroup[data-co]'))return;const want=se.dataset.dirty?se.value:(se.dataset.backsel||se.value),h=backCoOpts(se.dataset.backco,want);if(!h)return;const nb=se.querySelector('option[value="-"]');if(nb)nb.insertAdjacentHTML('beforebegin',h);else se.insertAdjacentHTML('beforeend',h);
+    se.querySelectorAll('option[data-tmp]').forEach(o=>{if([...se.options].some(x=>x!==o&&x.value===o.value))o.remove();});if([...se.options].some(x=>x.value===want))se.value=want;});
   go();if(!SHP.at||!SHP.d)Promise.resolve(shpLoad(true)).then(go,()=>{});}
 /* what a picked value means: our person, their person, or their company */
-function backWho(v,pid){v=String(v||'');if(v.startsWith('@co:')){const o=v.slice(4);return {who:'',forOrg:o,name:orgNm(o)+' (their admin picks the person)'};}
-  const p=v&&calIsPartner(v)?shpPerson(v):null;if(p)return {who:v,forOrg:p.org,name:pnm(v)};
+function backWho(v,pid){v=String(v||'');const onP=o=>!!pid&&shpOf(pid).some(x=>x.org===o);if(v.startsWith('@co:')){const o=v.slice(4);if(!onP(o))return null;return {who:'',forOrg:o,name:orgNm(o)+' (their admin picks the person)'};}   // only a company this project is shared with
+  const p=v&&calIsPartner(v)?shpPerson(v):null;if(p){if(!onP(p.org))return null;return {who:v,forOrg:p.org,name:pnm(v)};}
   const me=SHP.d&&SHP.d.me;return {who:v,...(pid&&me&&shpOf(pid).length?{forOrg:me}:{}),name:pnm(v)};}
 async function trBack(c,id,f){const t=trRec(c,id);if(!t)return false;const txt=f.elements.t.value.trim();if(!txt){toast('Write what needs to change');return false;}
   const btn=f.querySelector('.btn.warn');if(btn)btn.disabled=true;
   const sk='tr_'+c+'_'+id,up=await sbaUpload(sk,trDoc(t));if(up===null){if(btn)btn.disabled=false;return false;}
-  const bw=backWho(f.elements.who?f.elements.who.value||t.who:t.who,t.project),who=bw.who,due=f.elements.due?f.elements.due.value:'';const now=Date.now();
+  const bw=backWho(f.elements.who?f.elements.who.value||t.who:t.who,t.project);if(!bw){toast('That company is not on this project any more — choose again');if(btn)btn.disabled=false;return false;}const who=bw.who,due=f.elements.due?f.elements.due.value:'';const now=Date.now();
   const ok=await trPatch(c,id,{status:'Changes requested',progress:Math.min(+t.progress||0,90),who,...(bw.forOrg?{forOrg:bw.forOrg}:{}),...(!who?{who2:[]}:{}),...(due?{due}:{}),log:[...(t.log||[]),{k:'back',by:ME.id,at:now,t:txt,files:up,who,...(bw.forOrg&&!who?{co:bw.forOrg}:{}),...(due?{due}:{})}]},`Sent back to ${bw.name}`);
   if(!ok){if(btn)btn.disabled=false;return false;}
   const doc=trDoc(t);

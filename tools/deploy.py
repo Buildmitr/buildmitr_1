@@ -17,6 +17,8 @@ def run(*c, check=True):
     if check and r.returncode: sys.exit('Stopped: %s\n%s%s' % (' '.join(c), r.stdout, r.stderr))
     return r.stdout.strip()
 
+if run('git', 'rev-parse', '--abbrev-ref', 'HEAD') != 'main':
+    sys.exit('Stopped: you are on branch "%s". Switch to main first (git checkout main).' % run('git', 'rev-parse', '--abbrev-ref', 'HEAD'))
 if run('git', 'status', '--porcelain'):
     print(run('git', 'status', '--short'))
     sys.exit('Stopped: there are changes not committed yet. Commit them first (git add -A && git commit -m "...").')
@@ -29,6 +31,11 @@ if behind:
     if r.returncode:
         subprocess.run(['git', 'merge', '--abort'])
         sys.exit('Stopped: the other session changed the same lines. Nothing was published - sort out the merge first.\n' + r.stdout + r.stderr)
+    # merged code gets a new build number, so phones load it instead of an older copy with the same number
+    rb = subprocess.run([sys.executable, 'tools/rebuild.py'], capture_output=True, text=True)
+    if rb.returncode == 0:
+        run('git', 'add', '-A'); run('git', 'commit', '-q', '-m', 'New build number after merging the other session\'s changes')
+        print('  ' + rb.stdout.strip())
 ahead = run('git', 'log', '--oneline', 'origin/main..HEAD')
 if not ahead:
     sys.exit('Nothing new to publish - the live site already has everything.')
@@ -46,8 +53,8 @@ else:
     print('(Node.js not found - syntax check skipped)')
 build = re.search(r"const BM_BUILD='([0-9a-f]{12})'", open('app.js', encoding='utf-8').read())
 live = re.search(r"const BM_BUILD='([0-9a-f]{12})'", run('git', 'show', 'origin/main:app.js'))
-if build and live and build.group(1) == live.group(1):
-    print('NOTE: the build number did not change - phones may keep the old version. Run: python tools/rebuild.py, commit, then deploy again.')
+if build and live and build.group(1) == live.group(1) and run('git', 'diff', '--name-only', 'origin/main..HEAD', '--', 'app.js', 'index.html', 'packs'):
+    sys.exit('Stopped: the app changed but the build number did not - phones would keep the old version.\nRun: python tools/rebuild.py, commit, then deploy again.')
 
 print('\nThese changes will go LIVE for everyone:\n')
 print('  ' + ahead.replace('\n', '\n  '))
@@ -58,6 +65,6 @@ except (EOFError, KeyboardInterrupt):
     ans = ''
 if ans != 'DEPLOY':
     sys.exit('Cancelled - nothing was published.')
-run('git', 'push', '-q', 'origin', 'main')
-run('git', 'push', '-q', '-f', 'origin', 'main:gh-pages')
+run('git', 'push', '-q', 'origin', 'HEAD:main')
+run('git', 'push', '-q', '-f', 'origin', 'HEAD:gh-pages')
 print('Published. GitHub Pages updates in about 1 minute; phones pick up the new version the next time the app opens.')

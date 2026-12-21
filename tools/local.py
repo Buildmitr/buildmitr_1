@@ -12,8 +12,10 @@ import argparse, http.server, os, socketserver, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser(description='Run BuildMitr locally')
 ap.add_argument('--live', action='store_true', help='use the real server and real data')
-ap.add_argument('--port', type=int, default=8080)
+ap.add_argument('--port', type=int, default=0, help='default 8080 (demo) / 8081 (live)')
 a = ap.parse_args()
+if not a.port:
+    a.port = 8081 if a.live else 8080   # demo and live never share an address, so one never loads the other's saved copy
 
 DEMO_CFG = b'''// local copy, demo mode (tools/local.py): data stays in this browser only
 window.BM_CONFIG = { googleScriptUrl: "", companyName: "BuildMitr (local)", googleClientId: "" };
@@ -32,13 +34,16 @@ class H(http.server.SimpleHTTPRequestHandler):
             body = DEMO_CFG if not a.live else open(os.path.join(ROOT, 'config.js'), 'rb').read() + b'\nwindow.BM_LOCAL = "live";\n'
             self.send_response(200); self.send_header('Content-Type', 'text/javascript; charset=utf-8')
             self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body); return
+        if p == '/sw.js':   # no offline worker for the local copy: it would keep serving old files and the other mode's settings
+            body = b"self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!=='bm-files')await caches.delete(k);await self.registration.unregister();})()));"
+            self.send_response(200); self.send_header('Content-Type', 'text/javascript'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body); return
         if p in ('', '/'):
             self.path = '/index.html'
         return super().do_GET()
     def log_message(self, f, *x):
         if '404' in (f % x): sys.stderr.write('not found: ' + (f % x) + '\n')
 
-socketserver.TCPServer.allow_reuse_address = True
+socketserver.TCPServer.allow_reuse_address = os.name != 'nt'   # on Windows this would let two copies share one port
 try:
     srv = socketserver.ThreadingTCPServer(('127.0.0.1', a.port), H)
 except OSError:
