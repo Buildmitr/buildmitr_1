@@ -1,10 +1,10 @@
-/* bm-build:750aa441e515 */
+/* bm-build:47078b44f5d8 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='750aa441e515';
+const BM_BUILD='47078b44f5d8';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -7807,7 +7807,7 @@ function calLanes(xs){const minE=Math.ceil(20/CALH*60);xs.forEach(x=>{x.le=Math.
   const flush=()=>{const lanes=[];grp.forEach(x=>{let i=lanes.findIndex(e=>e<=x.s);if(i<0){i=lanes.length;lanes.push(0);}lanes[i]=x.le;x.lane=i;});grp.forEach(x=>{x.n=lanes.length;out.push(x);});grp=[];};
   xs.forEach(x=>{if(grp.length&&x.s>=end){flush();end=-1;}grp.push(x);end=Math.max(end,x.le);});if(grp.length)flush();return out;}
 function calGrid(days){const first=days[0],last=days[days.length-1],prev=(()=>{const d=dOf(first);d.setDate(d.getDate()-1);return isoD(d);})();
-  const all=calItems(prev,last),hol=plHolidays(),c=hrCfg(),d0=today(),one=days.length===1,MAXL=one?6:3;
+  const all=calItems(prev,last),hol=plHolidays(),c=hrCfg(),d0=today(),one=days.length===1,MAXL=one?6:2;
   const timed={},untimed={};days.forEach(d=>{timed[d]=[];untimed[d]=[];});
   const nextD=d=>{const x=dOf(d);x.setDate(x.getDate()+1);return isoD(x);};
   all.forEach(x=>{const s=calMin(x.time);if(s==null){if(untimed[x.date])untimed[x.date].push(x);return;}const e=s+Math.max(15,x.dur||60);
@@ -7820,13 +7820,15 @@ function calGrid(days){const first=days[0],last=days[days.length-1],prev=(()=>{c
   const dragA=x=>x.src==='cal'&&x.c&&!x.c.repeat&&calCanEdit(x.c)?`draggable="true" data-caldrag="${esc(x.id)}"`:'';
   const open=x=>x.src==='cal'&&calCanEdit(x.c)?`data-caledit="${esc(x.id)}"`:`data-calday="${x.date}" data-calgo="1"`;
   const chip=x=>{const col=calColor(x.project),dn=x.src==='cal'?x.who.includes(ME.id)&&calDone(x.id,x.date):!!(x.done||x.rv);
-    return `<button type="button" class="cg-ad ${dn?'done':''} ${x.src!=='cal'?'sch':''}" style="--c:${col}" ${open(x)} ${dragA(x)} title="${esc(x.title+(calPn(x)?' · '+calPn(x):''))}">${x.back?'↩ ':x.carry==='Overdue'?'⚠ ':''}${esc(x.title)}</button>`;};
+    const dg=dragA(x),tg=dg?'div role="button" tabindex="0"':'button type="button"',te=dg?'div':'button';   // browsers do not drag a <button>
+    return `<${tg} class="cg-ad ${dn?'done':''} ${x.src!=='cal'?'sch':''}" style="--c:${col}" ${open(x)} ${dg} title="${esc(x.title+(calPn(x)?' · '+calPn(x):''))}">${x.back?'↩ ':x.carry==='Overdue'?'⚠ ':''}${esc(x.title)}</${te}>`;};
   const allDay=days.map(d=>{const lv=calLeaves(d),U=untimed[d],cut=U.length>(one?4:3)?(one?3:2):U.length;
     return `<div class="cg-adc" data-caldrop="${d}">${U.slice(0,cut).map(chip).join('')}${cut<U.length?`<button type="button" class="cg-more" data-calday="${d}" ${one?'data-calgo="1"':'data-calmode2="day"'}>+${U.length-cut} more</button>`:''}${lv.length?`<span class="cg-lv" title="${esc(lv.map(l=>pnm(l.user)+' ('+l.type+')').join(', '))}">🌴 ${lv.length===1?esc(pnm(lv[0].user)):lv.length+' on leave'}</span>`:''}</div>`;}).join('');
   const block=t=>{const x=t.x,col=calColor(x.project),top=(t.s-lo)/60*H,ht=Math.max(18,(t.e-t.s)/60*H-2),dn=x.src==='cal'&&x.who.includes(ME.id)&&calDone(x.id,x.date),w=100/Math.min(t.n,MAXL),pn=calPn(x);
     const ppl=x.who.map(u=>pnm(u)).join(', '),st0=calMin(x.time)||0,en0=st0+Math.max(15,x.dur||60),rng=calHM(st0)+' – '+(en0>1440?calHM(en0-1440)+' (next day)':calHM(en0));
-    return `<button type="button" class="cg-ev ${dn?'done':''} ${ht<34?'sm':''}" style="--c:${col};top:${top}px;height:${ht}px;left:calc(${t.lane*w}% + 2px);width:calc(${w}% - 4px)" ${t.cont?`data-calday="${x.date}" data-calgo="1"`:open(x)} ${t.cont?'':dragA(x)} title="${esc(rng+' · '+x.title+(pn?' · '+pn:'')+(ppl?' · '+ppl:'')+(x.c&&x.c.notes?'\n'+x.c.notes:''))}">
-      <b>${dn?'✓ ':''}${t.cont?'↪ ':''}${esc(x.title)}</b><span class="cg-tm">${esc(rng)}</span>${ht>=52&&pn?`<span>${esc(pn)}</span>`:''}${ht>=68&&ppl?`<span>${ico('user')}${esc(ppl)}</span>`:''}${ht>=86&&x.kind?`<span class="cg-k">${esc(x.kind)}</span>`:''}</button>`;};
+    const dg=t.cont?'':dragA(x),tg=dg?'div role="button" tabindex="0"':'button type="button"',te=dg?'div':'button';
+    return `<${tg} class="cg-ev ${dn?'done':''} ${ht<34?'sm':''}" style="--c:${col};top:${top}px;height:${ht}px;left:calc(${t.lane*w}% + 2px);width:calc(${w}% - 4px)" ${t.cont?`data-calday="${x.date}" data-calgo="1"`:open(x)} ${dg} title="${esc(rng+' · '+x.title+(pn?' · '+pn:'')+(ppl?' · '+ppl:'')+(x.c&&x.c.notes?'\n'+x.c.notes:''))}">
+      <b>${dn?'✓ ':''}${t.cont?'↪ ':''}${esc(x.title)}</b><span class="cg-tm">${esc(rng)}</span>${ht>=52&&pn?`<span>${esc(pn)}</span>`:''}${ht>=68&&ppl?`<span>${ico('user')}${esc(ppl)}</span>`:''}${ht>=86&&x.kind?`<span class="cg-k">${esc(x.kind)}</span>`:''}</${te}>`;};
   const cols=days.map(d=>{const evs=calLanes(timed[d]),nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();
     const shown=evs.filter(t=>t.lane<MAXL),extra=evs.filter(t=>t.lane>=MAXL);   // more than 3 side by side in a week: the rest as "+N", which opens the day
     const more=[];extra.forEach(t=>{const g=more.find(m=>t.s<m.e&&t.e>m.s);if(g){g.k++;g.s=Math.min(g.s,t.s);g.e=Math.max(g.e,t.e);}else more.push({s:t.s,e:t.e,k:1});});
@@ -7849,8 +7851,9 @@ function calGridScroll(){const b=document.getElementById('cgBody');if(!b)return;
 setInterval(()=>{const b=document.getElementById('cgBody');if(!b)return;const nw=new Date(),nm=nw.getHours()*60+nw.getMinutes(),lo=+b.dataset.lo||0,hi=+b.dataset.hi||1440,n=b.querySelector('.cg-now');
   const stale=b.dataset.day!==today()||(n&&(nm<lo||nm>hi));if(stale){if(S.view==='calendar'&&!document.querySelector('#layer .drawer'))render();else if(n)n.remove();return;}
   if(n)n.style.top=((nm-lo)/60*CALH)+'px';},60e3);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.cg-ev[role=button],.cg-ad[role=button]')){e.preventDefault();e.target.click();}});
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('[data-calslot],[data-calgo]');if(!s)return;
-  if(s.dataset.calgo){setTimeout(()=>{const l=document.querySelector('.cal-day');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});},60);return;}   // a block you cannot change: its details are in the day list below
+  if(s.dataset.calgo){setTimeout(()=>{const l=document.querySelector('.cal-day');if(l)l.scrollIntoView({block:'start'});},60);return;}   // a block you cannot change: its details are in the day list below
   const [d,t]=s.dataset.calslot.split('|');if(CAL.sel!==d){CAL.sel=d;render();}
   if(calAll())calForm({start:d,time:t,dur:60},d,true);else calForm({start:d,time:t,dur:60},d,false,true);});
 /* the 7 days (Mon–Sun) of the week a date is in */
@@ -8115,9 +8118,11 @@ document.addEventListener('dragstart',e=>{const b=e.target.closest&&e.target.clo
 document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('[data-caldrop]');if(c){e.preventDefault();c.classList.add('drop');}});
 document.addEventListener('dragleave',e=>{const c=e.target.closest&&e.target.closest('[data-caldrop]');if(c)c.classList.remove('drop');});
 document.addEventListener('drop',async e=>{const c=e.target.closest&&e.target.closest('[data-caldrop]');if(!c)return;e.preventDefault();const v=(e.dataTransfer&&e.dataTransfer.getData('text/plain'))||'';if(!v.startsWith('cal:'))return;
-  const x=(D.cal||[]).find(r=>r.id===v.slice(4));const to=c.dataset.caldrop;if(!x||!calCanEdit(x)||x.repeat||to===x.start)return;
-  const sh=Math.round((dOf(to)-dOf(x.start))/864e5),ne=x.end?(()=>{const d=dOf(x.end);d.setDate(d.getDate()+sh);return isoD(d);})():'';
-  await write(()=>db.doc('cal/'+x.id).update({start:to,end:ne}),`Moved to ${fd(to)}`);CAL.sel=to;render();calSyncTasks({...x,start:to,end:ne});});
+  const x=(D.cal||[]).find(r=>r.id===v.slice(4));const to=c.dataset.caldrop;if(!x||!calCanEdit(x)||x.repeat)return;
+  const sl=e.target.closest('[data-calslot]'),tm=sl&&x.time?sl.dataset.calslot.split('|')[1]:'';   // dropped on a time in the hour grid: it moves to that time too
+  if(to===x.start&&(!tm||tm===x.time))return;
+  const sh=Math.round((dOf(to)-dOf(x.start))/864e5),ne=x.end?(()=>{const d=dOf(x.end);d.setDate(d.getDate()+sh);return isoD(d);})():'',up={start:to,end:ne,...(tm?{time:tm}:{})};
+  await write(()=>db.doc('cal/'+x.id).update(up),`Moved to ${fd(to)}${tm?' '+calHM(calMin(tm)):''}`);CAL.sel=to;render();calSyncTasks({...x,...up});});
 
 /* ================= Work to do first (Dashboard) =================
    Open construction tasks and design activities in one list: ⭐ "do first" ones on top, then late, then by due date.
