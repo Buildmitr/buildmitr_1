@@ -1140,6 +1140,7 @@ function vSettings(){
   ${myProfileBox(admin)}
   ${actBoss()?ctBox()+trSetBox():''}
   ${bmUpdBox()}
+  <div class="box"><div class="srow">${ico('smartphone')}<span style="flex:1"><b>Files on this device</b><br><span class="code">Drawings, photos and documents kept for opening with no network — see the space used, remove files, choose automatic download.</span></span><button type="button" class="btn sm" data-ofmopen>Manage</button></div></div>
   <div class="box"><div class="box-h">${ico('bell')}<h2>Notifications</h2></div>${ntSettings()}<div class="srow"><span class="code">Shows a Windows / phone notification when someone messages you, gives you a task or drawing, changes it, or schedules work for you — while BuildMitr is open or running in the background (the Windows app keeps running in the tray).</span></div></div>
   ${isAdmin()&&orgMain().gsDone?`<div class="box"><div class="srow">${ico('list-checks')}<span style="flex:1">Getting-started steps are hidden.</span><button type="button" class="btn sm" data-gsshow>Show them on the dashboard</button></div></div>`:''}
   ${isAdmin()&&S.cloud&&!S.demo?pmMailBox()+dwgMailBox()+waBox():''}
@@ -3159,7 +3160,7 @@ async function bmUpBig(file,ty,th,h){
 const BMUP={};   // big uploads that stopped part-way (this session): the next try goes on from there
 const bmB64=blob=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]||'');fr.onerror=()=>no(new Error('Could not read the file.'));fr.readAsDataURL(blob);});
 /* the photo you just uploaded is kept on this device, so it never has to come back down from the server */
-async function bmKeepLocal(id,blob,thumb){try{const c=await caches.open('bm-files');await c.put('/f/'+id,new Response(blob,{headers:{'Content-Type':blob.type||'application/octet-stream'}}));
+async function bmKeepLocal(id,blob,thumb){try{const c=await caches.open('bm-files');await c.put('/f/'+id,new Response(blob,{headers:{'Content-Type':blob.type||'application/octet-stream'}}));ofmNote(id,blob.name||'',blob.size);
   if(thumb)await c.put('/f/'+id+'?t',new Response(thumb,{headers:{'Content-Type':'image/jpeg'}}));}catch(_){}}
 /* an older photo that has no small preview yet: this device makes one and sends it, so lists load quickly for everyone */
 const BMT={q:[],run:false,done:new Set(),n:0};
@@ -3182,7 +3183,7 @@ async function bmBlob(id,thumb){
 async function bmBlob1(id,thumb,key){
   let cache=null;try{cache=await caches.open('bm-files');const hit=await cache.match(key)||(thumb?await cache.match('/f/'+id):null);if(hit)return hit;}catch(_){}
   const r=thumb?await bmThumbNet(id):await bmBlobNet(id,thumb);const lkd=typeof STDL!=='undefined'&&Object.values(STDL.open).some(o=>Object.values(o.recs||{}).some(x=>[...(x.files||[]),...(x.old||[]).flatMap(v=>v.files||[])].some(f=>f.id===id)));
-  try{if(cache&&!lkd){await cache.put(key,r.clone());if(!thumb)OFFH.set.add(id);}}catch(_){}return r;
+  try{if(cache&&!lkd){await cache.put(key,r.clone());if(!thumb){OFFH.set.add(id);ofmNote(id,BMF.name[id],+(r.headers.get('content-length')||0));}}}catch(_){}return r;
 }
 const BMN={q:[],t:0,single:false};
 /* Drive's own preview is a big PNG (300–500 KB): make the small JPEG here, show and keep that, and send it to the server so everyone gets the small one next time */
@@ -5205,6 +5206,65 @@ async function mkqFlush(){if(MKQ.run||navigator.onLine===false||!A||!S.ready||S.
 window.addEventListener('online',()=>{setTimeout(mkqFlush,2500);setTimeout(offHasLoad,3000);});
 window.addEventListener('offline',()=>{if(S.view==='drawlib'&&!document.querySelector('#layer .drawer,.mk'))render();});
 setTimeout(()=>{mkqCount();offHasLoad();mkqFlush();},12000);setInterval(()=>{if(navigator.onLine!==false)mkqFlush();},120e3);
+/* ================= Files on this phone (like WhatsApp's "Manage storage") =================
+   Every file someone opens is kept on the device and opens again with no network. This page lists them with size and date,
+   opens, shares or removes them (the file stays in BuildMitr — only this device's copy goes), shows the space used, and
+   can keep new drawings and photos of your projects on the device by itself — on Wi-Fi only, on any network, or never. */
+const OFM={k:()=>'bm-offm-'+((typeof CLOUD!=='undefined'&&CLOUD&&CLOUD.org)||''),q:'',ty:'all',sure:'',run:false};
+function ofmGet(){try{return JSON.parse(localStorage.getItem(OFM.k())||'{}')||{};}catch(_){return {};}}
+function ofmNote(id,name,size){if(!id||/^pend_/.test(id))return;try{const m=ofmGet(),o=m[id]||{};m[id]={n:name||o.n||'',z:size||o.z||0,at:o.at||Date.now()};localStorage.setItem(OFM.k(),JSON.stringify(m));}catch(_){}}
+/* names, projects and types of files, from the records already on this device */
+function ofmIndex(){const out={};const walk=(o,rec,dep)=>{if(!o||typeof o!=='object'||dep>3)return;if(Array.isArray(o)){o.forEach(x=>walk(x,rec,dep+1));return;}
+    if(typeof o.id==='string'&&typeof o.name==='string'&&o.name&&!out[o.id])out[o.id]={n:o.name,ty:o.type||'',p:rec.project||'',d:rec.dkey||rec.title||''};
+    for(const k in o){const v=o[k];if(v&&typeof v==='object')walk(v,rec,dep+1);}};
+  Object.keys(D).forEach(c=>{const a=D[c];if(!Array.isArray(a)||['team','members','org','nprefs'].includes(c))return;a.forEach(r=>{if(r&&typeof r==='object')for(const k in r){const v=r[k];if(v&&typeof v==='object')walk(v,r,1);}});});return out;}
+const ofmKind=(n,ty)=>/^image\//.test(ty||'')||/\.(jpe?g|png|webp|heic|gif)$/i.test(n||'')?'photo':/\.(pdf|dwg|dxf|rvt|skp)$/i.test(n||'')||/pdf/.test(ty||'')?'drawing':'doc';
+const ofmMB=b=>b>=1048576?(b/1048576).toFixed(b>=104857600?0:1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+async function ofmList(){const c=await caches.open('bm-files'),ks=await c.keys(),m=ofmGet(),ix=ofmIndex(),out=[];let fix=false;
+  for(const r of ks){let u;try{u=new URL(r.url);}catch(_){continue;}const mm=/\/f\/([^/]+)$/.exec(u.pathname);if(!mm||u.search==='?t')continue;const id=decodeURIComponent(mm[1]);
+    let me=m[id];if(!me||!me.z){const h=await c.match(r);let z=0;try{z=+(h.headers.get('content-length')||0)||(await h.clone().blob()).size;}catch(_){}me={...(me||{}),z,at:(me&&me.at)||0};m[id]=me;fix=true;}
+    const x=ix[id]||{};const n=x.n||me.n||BMF.name[id]||'File';out.push({id,n,z:me.z||0,at:me.at||0,p:x.p||'',d:x.d||'',k:ofmKind(n,x.ty)});}
+  if(fix)try{localStorage.setItem(OFM.k(),JSON.stringify(m));}catch(_){}
+  return out.sort((a,b)=>(b.at||0)-(a.at||0)||b.z-a.z);}
+const ofmAuto=()=>{try{return localStorage.getItem('bm-autodl')||'wifi';}catch(_){return 'wifi';}};
+const ofmOnWifi=()=>{const cn=navigator.connection;if(!cn)return true;if(cn.saveData)return false;if(cn.type)return ['wifi','ethernet','wimax'].includes(cn.type);return true;};   // computers and browsers that do not say: treated as Wi-Fi
+async function ofmOpen(){if(typeof caches==='undefined'){toast('This browser cannot keep files offline');return;}
+  document.getElementById('layer').innerHTML=`<div class="drawer"><div class="pane"><div class="pane-h"><h2>Files on this device</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div><div class="pane-b" id="ofmBody"><div class="empty">${ico('loader')} Reading the files on this device…</div></div></div></div>`;
+  await ofmDraw();}
+async function ofmDraw(){const b=document.getElementById('ofmBody');if(!b)return;let L=[];try{L=await ofmList();}catch(_){}
+  let est=null;try{est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;}catch(_){}
+  const used=L.reduce((a,x)=>a+x.z,0),per={photo:0,drawing:0,doc:0},cnt={photo:0,drawing:0,doc:0};L.forEach(x=>{per[x.k]+=x.z;cnt[x.k]++;});
+  const q=OFM.q.trim().toLowerCase(),xs=L.filter(x=>(OFM.ty==='all'||x.k===OFM.ty)&&(!q||(x.n+' '+(x.p?pname(x.p):'')+' '+x.d).toLowerCase().includes(q)));
+  const free=est&&est.quota?Math.max(0,est.quota-(est.usage||0)):0,au=ofmAuto(),pct=est&&est.quota?Math.min(100,Math.round(100*(est.usage||0)/est.quota)):0;
+  const row=x=>`<div class="ofm-r"><span class="ofm-i">${ico(x.k==='photo'?'image':x.k==='drawing'?'file-text':'file')}</span><div style="flex:1;min-width:0"><a href="/_blob/${esc(x.id)}" aria-label="${esc(x.n)}" ${x.k==='photo'?'data-img':''} class="ofm-n">${esc(x.n)}</a>
+      <div class="code">${esc(ofmMB(x.z))}${x.p?' · '+esc(pname(x.p)):''}${x.at?' · saved '+esc(fd(isoD(new Date(x.at)))):''}</div></div>
+      <button type="button" class="btn sm ghost" data-fshare="${esc(x.id)}|${esc(x.n)}||${esc(x.n)}" aria-label="Share ${esc(x.n)}" title="Share">${ico('share-2')}</button>
+      <button type="button" class="btn sm ghost" data-ofmdel="${esc(x.id)}" aria-label="Remove ${esc(x.n)} from this device" title="Remove from this device (stays in BuildMitr)">${ico('trash-2')}</button></div>`;
+  b.innerHTML=`<div class="ofm-st"><div class="ofm-bar" role="img" aria-label="Storage used ${pct}%"><i style="width:${pct}%"></i></div>
+      <div class="code"><b>${esc(ofmMB(used))}</b> of BuildMitr files on this device (${L.length} file${L.length===1?'':'s'})${est&&est.quota?` · ${esc(ofmMB(free))} free for the app`:''}</div>
+      <div class="ofm-k">${[['photo','Photos'],['drawing','Drawings & PDFs'],['doc','Other files']].map(([k,l])=>`<span class="pill p-grey">${l}: ${cnt[k]} · ${esc(ofmMB(per[k]))}</span>`).join('')}</div></div>
+    <div class="note">${ico('smartphone')}<span>Every file you open is kept here and opens again with <b>no network</b> — like WhatsApp. Removing a file only frees space on this device; it stays in BuildMitr and downloads again when you open it.</span></div>
+    <label class="code ofm-a">Keep new drawings & photos of my projects on this device by itself<select data-ofmauto><option value="wifi" ${au==='wifi'?'selected':''}>On Wi-Fi only</option><option value="all" ${au==='all'?'selected':''}>On Wi-Fi and mobile data</option><option value="off" ${au==='off'?'selected':''}>Never — only files I open</option></select></label>
+    <div class="ofm-f"><input type="search" data-ofmq placeholder="Search files" value="${esc(OFM.q)}" aria-label="Search files"><select data-ofmty aria-label="Type">${[['all','All files'],['photo','Photos'],['drawing','Drawings & PDFs'],['doc','Other files']].map(([k,l])=>`<option value="${k}" ${OFM.ty===k?'selected':''}>${l}</option>`).join('')}</select>
+      ${L.length?`<button type="button" class="btn sm ghost warn" data-ofmall>${ico('trash-2')}<span>${OFM.sure==='all'?'Tap again — remove all from this device':'Remove all'}</span></button>`:''}</div>
+    <div class="ofm-l">${xs.length?xs.map(row).join(''):`<div class="empty">${L.length?'No file matches.':'No files on this device yet — open a drawing or photo and it is kept here.'}</div>`}</div>`;}
+async function ofmDel(ids){try{const c=await caches.open('bm-files'),m=ofmGet();for(const id of ids){await c.delete('/f/'+id);delete m[id];OFFH.set.delete(id);}localStorage.setItem(OFM.k(),JSON.stringify(m));}catch(_){}}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-ofmopen],[data-ofmdel],[data-ofmall]');if(!b)return;
+  if(b.dataset.ofmopen!==undefined){ofmOpen();return;}
+  if(b.dataset.ofmdel){await ofmDel([b.dataset.ofmdel]);toast('Removed from this device — still in BuildMitr');ofmDraw();return;}
+  if(b.dataset.ofmall!==undefined){if(OFM.sure!=='all'){OFM.sure='all';ofmDraw();setTimeout(()=>{if(OFM.sure==='all'){OFM.sure='';ofmDraw();}},5000);return;}OFM.sure='';
+    const L=await ofmList();await ofmDel(L.filter(x=>OFM.ty==='all'||x.k===OFM.ty).map(x=>x.id));try{Object.keys(localStorage).filter(k=>k.startsWith('bm-off-')).forEach(k=>localStorage.removeItem(k));}catch(_){}toast('Files removed from this device — still in BuildMitr');ofmDraw();}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-ofmq]')){OFM.q=t.value;clearTimeout(OFM.t);OFM.t=setTimeout(async()=>{await ofmDraw();const i=document.querySelector('[data-ofmq]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250);}});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches)return;if(t.matches('[data-ofmty]')){OFM.ty=t.value;ofmDraw();}if(t.matches('[data-ofmauto]')){try{localStorage.setItem('bm-autodl',t.value);}catch(_){}toast(t.value==='off'?'Only files you open are kept':'New drawings & photos will be kept '+(t.value==='wifi'?'when on Wi-Fi':'on any network'));if(t.value!=='off')setTimeout(ofmAutoRun,1500);}});
+/* keep new drawings (last 30 days) and photo previews of my projects, a few at a time, in the background */
+async function ofmAutoRun(){const au=ofmAuto();if(au==='off'||OFM.run||!S.cloud||S.demo||!CLOUD.blob||navigator.onLine===false||typeof caches==='undefined')return;if(au==='wifi'&&!ofmOnWifi())return;
+  OFM.run=true;try{const c=await caches.open('bm-files'),since=Date.now()-30*864e5,want=[],lim=ofmOnWifi()?60e6:15e6;const seen=new Set();
+    (D.documents||[]).filter(d=>(d.at||0)>=since&&d.status!=='Superseded'&&projOK(d.project)&&!projArch(d.project)&&(typeof relOK!=='function'||relOK(d))).sort((a,b)=>(b.at||0)-(a.at||0)).forEach(d=>(d.files||[]).forEach(f=>{if(f&&f.id&&!/^pend_/.test(f.id)&&!seen.has(f.id)&&!((f.size||0)>lim)){seen.add(f.id);want.push([f.id,false]);}}));
+    const wk=addD(today(),-7);(D.dpr||[]).filter(r=>(r.date||'')>=wk&&projOK(r.project)).forEach(r=>{try{dprPhotos(r).forEach(x=>{const id=typeof x==='string'?x:x&&x.id;if(id&&!/^pend_/.test(id)&&!seen.has(id+'t')){seen.add(id+'t');want.push([id,true]);}});}catch(_){}});
+    let n=0;for(const [id,th] of want.slice(0,80)){if(navigator.onLine===false||(au==='wifi'&&!ofmOnWifi()))break;if(document.querySelector('.drawer.fv'))await new Promise(r=>setTimeout(r,3000));
+      try{if(!(await c.match('/f/'+id+(th?'?t':'')))){await (await bmBlob(id,th)).blob();n++;await new Promise(r=>setTimeout(r,500));}}catch(_){}}
+    if(n)offHasLoad();}catch(_){}OFM.run=false;}
+setTimeout(ofmAutoRun,45000);setInterval(ofmAutoRun,30*60e3);try{navigator.connection&&navigator.connection.addEventListener('change',()=>setTimeout(ofmAutoRun,5000));}catch(_){}
 /* ================= Plan B: keep a project on this phone (no network at site) =================
    Saves every current drawing file of the project (and the last 2 weeks' site-photo previews) on this device, so they open with no
    network. The records themselves are already kept on the device. Once kept, new drawings are added by themselves when online. */
