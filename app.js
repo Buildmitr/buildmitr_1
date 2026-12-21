@@ -1,10 +1,10 @@
-/* bm-build:89bafa3b9e8c */
+/* bm-build:2d9196c881a3 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='89bafa3b9e8c';
+const BM_BUILD='2d9196c881a3';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -2703,7 +2703,7 @@ const cloudCfg=()=>{const c=window.BM_CONFIG||{};return c.googleScriptUrl&&/^htt
 const JOIN_ROLES=['Site engineer','Supervisor','Architect','Structural engineer','Client','Project manager','Accountant','Storekeeper','Sub-contractor','Marketing'];
 const LG={mode:'pw',   // sign-in page opens on password; “Get a login code” and “I have an invite code” are just below
   hasPw:true,pwAsked:false,email:'',name:'',phone:'',role:'',busy:false,err:'',sentAt:0,orgs:[],toAdmin:true,owner:false,wait:null};
-const GAS_TO={myNotes:90000,inkText:60000,dlRev:150000,load:180000,put:150000,merge:150000,del:150000,putMany:180000,ops:180000,mergeMany:180000,delMany:180000,since:90000};   // saves and syncs that get no answer in this time count as a network problem (sent again) instead of waiting for ever; file transfers have their own limit
+const GAS_TO={file:900000,myNotes:90000,inkText:60000,dlRev:150000,load:180000,put:150000,merge:150000,del:150000,putMany:180000,ops:180000,mergeMany:180000,delMany:180000,since:90000};   // saves and syncs that get no answer in this time count as a network problem (sent again) instead of waiting for ever; file transfers have their own limit
 async function gasApi(action,args,o){
   const lim=action==='upload'||action==='upChunk'?(GAS_TO[action]||Math.min(action==='upChunk'?420000:1e9,180000+Math.round(String((args&&args.b64)||'').length/10))):GAS_TO[action];   // a piece: the server stops after 6 minutes anyway   // an upload: 3 min + about 100 kbit/s for the file
   let r,j;const ac=lim&&typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>{try{ac.abort();}catch(_){}},lim):0;
@@ -2722,10 +2722,13 @@ async function gasApi(action,args,o){
   return j;
 }
 /* the same request as fetch, through XMLHttpRequest so the bytes received can be counted (the server sends the file size first) */
-function gasXhr(body,ac,down){return new Promise((ok,no)=>{const x=new XMLHttpRequest();let size=0,head=false;x.open('POST',CLOUD.url);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
-  x.onprogress=e=>{if(!head&&x.responseText.length>40){head=true;const m=/"size":(\d+)/.exec(x.responseText.slice(0,600));if(m)size=+m[1];}try{down(size?Math.min(size,Math.round(e.loaded*0.75)):e.loaded,size);}catch(_){}};   // the file comes as base64: 4 characters for every 3 bytes
-  x.onload=()=>x.status>=200&&x.status<400?ok(x.responseText):no(new Error('HTTP '+x.status));x.onerror=()=>no(new Error('net'));x.onabort=()=>no(new Error('abort'));
-  if(ac)ac.signal.addEventListener('abort',()=>{try{x.abort();}catch(_){}});x.send(body);});}
+function gasXhr(body,ac,down){return new Promise((ok,no)=>{const x=new XMLHttpRequest();let size=0,head=false,last=0;x.open('POST',CLOUD.url);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
+  x.onprogress=()=>{const n=Date.now();if(n-last<600)return;last=n;const t=x.responseText,L=t.length;   // the text received so far (not the compressed bytes on the wire), checked at most twice a second
+    if(!head){const m=/"size":(\d+)/.exec(t.slice(0,800));if(m)size=+m[1];if(m||t.indexOf('"b64"')>=0)head=true;}
+    try{down(size?Math.min(size,Math.round(Math.max(0,L-200)*0.75)):Math.round(L*0.75),size);}catch(_){}};   // the file comes as base64: 4 characters for every 3 bytes
+  x.onload=()=>ok(x.responseText);   // an HTTP error page is not JSON: the caller then says "the server did not answer properly", as with fetch
+  x.onerror=()=>no(new Error('net'));x.onabort=()=>no(new Error('abort'));
+  if(ac)ac.signal.addEventListener('abort',()=>{try{x.abort();}catch(_){}},{once:true});x.send(body);});}
 /* names of everyone who signed in to this company (from the server), for "added by" / "uploaded by" */
 let PPLH='';
 function pplSet(o){let ch=false;Object.keys(o||{}).forEach(k=>{const n=String(o[k]||'');if(n&&(!P[k]||P[k].name!==n)){P[k]={name:n};ch=true;}});
@@ -3051,7 +3054,8 @@ function gasDb(org,pre){
 /* ---------- Progress of uploads, downloads and file opening: a small panel with a bar, %, MB and time left ----------
    Downloads show the real %. Uploads: big files (in 8 MB pieces) show the real %; a smaller file shows an estimate from this
    device's recent upload speed (the Google server cannot report upload progress). */
-const XF={m:new Map(),n:0,raf:0};
+const XF={m:new Map(),n:0,raf:0,tm:0,want:new Set()};
+function xfWant(id){if(!id)return;XF.want.add(id);setTimeout(()=>XF.want.delete(id),20*60e3);let ch=false;XF.m.forEach(x=>{if(x.key===id&&x.bg){x.bg=false;ch=true;}});if(ch)xfDraw();}   // the person asked for this file: show its bar (also when a background download of it is already running)
 function xfNameOf(id){try{for(const c of ['documents','stdlib','dtasks','tasks','dpr','posts','issues','kb','chats']){for(const r of D[c]||[]){const f=(r.files||[]).find(f=>f&&f.id===id);if(f&&f.name)return f.name;}}}catch(_){}return 'File';}
 function xfSpeed(){try{return +localStorage.getItem('bm-upspd')||0;}catch(_){return 0;}}
 function xfSpeedSave(bytes,ms){if(bytes<200e3||ms<300)return;const v=bytes/(ms/1000),o=xfSpeed();try{localStorage.setItem('bm-upspd',String(Math.round(o?o*0.6+v*0.4:v)));}catch(_){}}
@@ -3074,14 +3078,22 @@ function xfText(x){const sec=(Date.now()-x.t0)/1000;
   const p=Math.min(100,Math.round(x.loaded/x.total*100));let left='';if(x.smp.length>1){const a=x.smp[0],b=x.smp[x.smp.length-1],sp=(b[1]-a[1])/Math.max(0.2,(b[0]-a[0])/1000);if(sp>0)left=' · '+xfSec((x.total-x.loaded)/sp)+' left';}
   return {p,t:`${p}% · ${xfMB(x.loaded)} of ${xfMB(x.total)}${p>=100?' · finishing…':left}`};}
 function xfDraw(){if(XF.raf)return;XF.raf=requestAnimationFrame(()=>{XF.raf=0;
-  const vis=[...XF.m.values()].filter(x=>!(x.kind==='down'&&x.key&&x.key===OPENF.cur&&document.querySelector(`.xf-inline[data-xfkey="${CSS.escape(x.key)}"]`)));   // the open file shows its own bar
+  const inl=[...document.querySelectorAll('.xf-inline[data-xfkey]')],inKeys=new Set(inl.map(n=>n.dataset.xfkey));
+  const vis=[...XF.m.values()].filter(x=>!x.bg&&!(x.kind==='down'&&x.key&&x.key===OPENF.cur&&inKeys.has(x.key)));   // background downloads and the open file (it shows its own bar) stay out of the corner
   let el=document.getElementById('xfPanel');
   if(!vis.length){if(el)el.remove();}
   else{if(!el){el=document.createElement('div');el.id='xfPanel';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);}
-    el.innerHTML=vis.slice(-4).map(x=>{const r=xfText(x);return `<div class="xf-row ${x.st}"><div class="xf-top">${ico(x.kind==='up'?'upload':'download')}<b>${esc(x.name)}</b></div><div class="xf-bar${r.busy?' busy':''}"><i style="width:${r.busy?100:r.p}%"></i></div><div class="xf-t">${esc(r.t)}</div></div>`;}).join('')+(vis.length>4?`<div class="xf-t">+ ${vis.length-4} more</div>`:'');}
-  document.querySelectorAll('.xf-inline[data-xfkey]').forEach(n=>{const x=[...XF.m.values()].reverse().find(y=>y.key===n.dataset.xfkey);if(!x){n.innerHTML='';return;}const r=xfText(x);
-    n.innerHTML=`<div class="xf-bar${r.busy?' busy':''}"><i style="width:${r.busy?100:r.p}%"></i></div><div class="xf-t">${esc(r.t)}</div>`;});
-  if([...XF.m.values()].some(x=>x.st==='run'))setTimeout(xfDraw,500);});}   // keeps the seconds and the estimate moving
+    el.classList.toggle('top',!!document.querySelector('#layer .drawer'));   // a form or dialog is open: the panel moves to the top, off its buttons
+    const show=vis.slice(-4),ids=new Set(show.map(x=>'xf'+x.id));[...el.children].forEach(c=>{if(!ids.has(c.dataset.xid))c.remove();});
+    show.forEach(x=>{let row=[...el.children].find(c=>c.dataset.xid==='xf'+x.id);
+      if(!row){row=document.createElement('div');row.dataset.xid='xf'+x.id;row.innerHTML=`<div class="xf-top">${ico(x.kind==='up'?'upload':'download')}<b></b></div><div class="xf-bar"><i></i></div><div class="xf-t"></div>`;el.appendChild(row);}
+      xfPaint(row,x,true);});
+    let more=el.querySelector('.xf-more');if(vis.length>4){if(!more){more=document.createElement('div');more.className='xf-t xf-more';el.appendChild(more);}more.textContent=`+ ${vis.length-4} more`;}else if(more)more.remove();}
+  inl.forEach(n=>{const x=[...XF.m.values()].reverse().find(y=>y.key===n.dataset.xfkey);if(!x){n.innerHTML='';return;}if(!n.firstChild)n.innerHTML='<div class="xf-bar"><i></i></div><div class="xf-t"></div>';xfPaint(n,x,false);});
+  clearTimeout(XF.tm);if([...XF.m.values()].some(x=>x.st==='run'))XF.tm=setTimeout(xfDraw,500);});}   // one timer keeps the seconds and the estimate moving
+function xfPaint(n,x,row){const r=xfText(x),bar=n.querySelector('.xf-bar'),i=bar&&bar.firstChild,t=n.querySelector('.xf-t');
+  if(row){n.className='xf-row '+x.st;const b=n.querySelector('.xf-top b');if(b&&b.textContent!==x.name)b.textContent=x.name;}
+  if(bar){bar.classList.toggle('busy',!!r.busy);i.style.width=(r.busy?100:r.p)+'%';}if(t&&t.textContent!==r.t)t.textContent=r.t;}
 function gasAssets(org){
   CLOUD.blob='drive';
   return {upload:async(file,o)=>{BM_UPN++;try{return await gasUp1(file,o);}finally{BM_UPN--;}}};}   // BM_UPN: uploads on their way (the app never refreshes itself during one)
@@ -3093,7 +3105,7 @@ async function gasUp1(file,{type}={}){const h=xfStart('up',file&&file.name,file&
     if(file.size>9.5*1048576){const rb=await bmUpBig(file,ty,th,h);if(rb){h.done();return rb;}}   // a big file goes in 8 MB pieces
     const args={b64:await bmB64(file),name:file.name||'file',type:ty};if(th&&th.size<300e3)args.t64=await bmB64(th);
     const sp=xfSpeed(),t0=Date.now();if(sp)h.estimate(2500+file.size/sp*1000);else h.phase('Uploading');
-    const j=await gasApi('upload',args);xfSpeedSave(file.size,Date.now()-t0-1500);bmKeepLocal(j.id,file,th);h.done();return {id:j.id};}   // a file attached to a shared project moves to the owner company when the entry is saved (server)
+    const j=await gasApi('upload',args);xfSpeedSave(file.size,Date.now()-t0);bmKeepLocal(j.id,file,th);h.done();return {id:j.id};}   // a file attached to a shared project moves to the owner company when the entry is saved (server)
   catch(e){h.fail(e&&e.message);throw e;}
 }
 /* photos & files are PRIVATE: each one comes through the server only for a signed-in member who may see it.
@@ -3137,10 +3149,10 @@ async function bmUpBig(file,ty,th,h){
     catch(e){if(/Unknown request/i.test(e.message||'')){if(file.size<=10*1048576)return null;throw new Error(`${nm} is larger than 10 MB. Save it as PDF, zip it, or use the link box.`);}throw e;}}   // an older server: up to 10 MB still goes the normal way
   BMUP[rk]=st;const cs=st.chunk||8388608;let id='',stall=0;if(h)h.set(got,file.size);
   while(!id){const end=Math.min(file.size,got+cs);const args={sid:st.sid,start:got,b64:await bmB64(file.slice(got,end))};
-    const g0=got,sp=xfSpeed()||400e3,tc=Date.now(),tk=h?setInterval(()=>{h.set(Math.min(end-1,g0+(Date.now()-tc)/1000*sp*0.9),file.size);},700):0;   // inside one piece: moves at this device's speed, never past the piece
     if(end>=file.size&&th&&th.size<300e3)args.t64=await bmB64(th);
-    let j=null;for(let t=0;t<8&&!j;t++){try{j=await gasApi('upChunk',args);}catch(e){if(e.code!=='net'||t===7){clearInterval(tk);if(e.code==='net')e.message=`${nm}: the connection keeps dropping — ${Math.round(got/file.size*100)}% is sent. Upload the same file again to go on from there.`;throw e;}await new Promise(r=>setTimeout(r,Math.min(30000,3000*(t+1))));}}
-    clearInterval(tk);xfSpeedSave(end-g0,Date.now()-tc-1500);
+    const g0=got,sp=xfSpeed()||400e3,tc=Date.now(),tk=h?setInterval(()=>{h.set(Math.min(end-1,g0+(Date.now()-tc)/1000*sp*0.9),file.size);},700):0;   // inside one piece: moves at this device's speed, never past the piece
+    let j=null;try{for(let t=0;t<8&&!j;t++){try{j=await gasApi('upChunk',args);}catch(e){if(e.code!=='net'||t===7){if(e.code==='net')e.message=`${nm}: the connection keeps dropping — ${Math.round(got/file.size*100)}% is sent. Upload the same file again to go on from there.`;throw e;}await new Promise(r=>setTimeout(r,Math.min(30000,3000*(t+1))));}}
+    }finally{clearInterval(tk);}xfSpeedSave(end-g0,Date.now()-tc);
     if(j.id)id=j.id;else{stall=j.got>got?0:stall+1;if(stall>=3)throw new Error('Google Drive is not taking the file. Please try again.');got=j.got;}   // no progress three times running: stop
     if(h)h.set(id?file.size:got,file.size);}
   delete BMUP[rk];if(file.size<25*1048576)bmKeepLocal(id,file,th);return {id};}
@@ -3183,7 +3195,7 @@ function bmThumbGo(){while(BMN.q.length){const grp=BMN.q.splice(0,8);   // the s
     grp.forEach(j=>{const f=by[j.id];if(f&&!f.error&&f.b64){if(f.name)BMF.name[j.id]=f.name;const r=b64Resp(f);if(f.drv)r.blob().then(b=>bmDrvSmall(j.id,b)).then(b=>j.ok(new Response(b)),j.no);else j.ok(r);}else if(f&&(f.code==='denied'||f.code==='missing'))j.no(new Error(f.error||'Not found'));else bmBlobNet(j.id,true).then(j.ok,j.no);});})
    .catch(e=>{if(/Unknown request/i.test(e.message||''))BMN.single=true;grp.forEach(j=>bmBlobNet(j.id,true).then(j.ok,j.no));});}}
 async function bmBlobNet(id,thumb){
-  const h=thumb?null:xfStart('down',BMF.name[id]||xfNameOf(id),0,id);if(h)h.phase('Getting the file ready');let j;
+  const h=thumb?null:xfStart('down',BMF.name[id]||xfNameOf(id),0,id);if(h){h.x.bg=!XF.want.has(id);h.phase('Getting the file ready');}let j;
   try{j=await gasApi('file',thumb?{id,thumb:1}:{id},h?{down:(l,t)=>h.set(l,t)}:null);}catch(e){if(h)h.fail(e&&e.message);throw e;}if(h){if(j.name)h.x.name=j.name;if(j.size)h.x.total=+j.size;h.done();}if(j.name)BMF.name[id]=j.name;const ty=j.type||'application/octet-stream';let bl;
   try{bl=await (await fetch('data:'+ty+';base64,'+j.b64)).blob();if(bl.type!==ty)bl=new Blob([bl],{type:ty});}   // the browser decodes it (much quicker for big drawings)
   catch(_){const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);bl=new Blob([u],{type:ty});}if(thumb&&!j.thumb)bmThumbBackfill(id,bl);if(thumb&&j.drv)bl=await bmDrvSmall(id,bl);
@@ -4542,7 +4554,7 @@ async function openFile(id,isImg,name,gal){
   if(OPENF.t!==tok)return;
   setTimeout(xfDraw,0);L.innerHTML=shell(pre?`<div class="fv-img">${nav}<img src="${pre}" alt="" style="max-width:100%;max-height:calc(100vh - 150px);display:block;margin:auto;border-radius:6px;filter:blur(1px)"><div class="fv-msg">${ico('loader')}<span>Loading full size…</span></div><div class="xf-inline" data-xfkey="${esc(id)}"></div></div>`:`<div class="fv-msg">${ico('loader')}<span>Opening ${esc(name||'the file')}…</span></div><div class="xf-inline" data-xfkey="${esc(id)}"></div>`);
   if(!isImg&&pdfName&&CLOUD.blob&&!(typeof stdOpenRecOf==='function'&&stdOpenRecOf(id)))fvWaitPdf(id,tok,name||BMF.name[id]||'the drawing');   // a quick preview + a seconds count while a big drawing downloads
-  let blob;try{blob=await (await bmBlob(id)).blob();}catch(e){if(OPENF.t===tok)L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>${esc(e.message||'Could not open this file.')}</span></div>`);return;}
+  let blob;xfWant(id);try{blob=await (await bmBlob(id)).blob();}catch(e){if(OPENF.t===tok)L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>${esc(e.message||'Could not open this file.')}</span></div>`);return;}
   if(OPENF.t!==tok)return;
   const nm=name||BMF.name[id]||'File',type=blob.type||'',img=/^image\//.test(type),pdf=/pdf/.test(type)||/\.pdf$/i.test(nm);
   const fname=/\.[a-z0-9]{2,5}$/i.test(nm)?nm:(BMF.name[id]&&/\.[a-z0-9]{2,5}$/i.test(BMF.name[id])?BMF.name[id]:nm+(img?'.jpg':pdf?'.pdf':''));
@@ -4577,7 +4589,7 @@ function pmkOk(fid){if(!A||S.demo||S.viewAs||!S.ready||!CANW0||REL_ROLES.include
   return ['tasks','dtasks'].some(k=>canEditView(k))||canView('messages');}
 function pmkPeople(pid){return D.team.filter(t=>t.account&&t.status!=='Removed'&&t.role!=='Client'&&(t.role==='Admin'||!pid||(t.projects||[]).includes('all')||(t.projects||[]).includes(pid)));}
 async function pmkOpen(fid,pre){if(PMK.busy)return;try{OPENF.t=0;}catch(_){}try{PMK.img&&PMK.img.close&&PMK.img.close();}catch(_){}PMK.img=null;PMK.tid='';PMK.tdone='';const L=document.getElementById('layer');let blob=pre&&pre.blob;   // pre: already marked in the full mark-up screen
-  if(!blob){try{blob=await (await bmBlob(fid)).blob();}catch(e){toast(e.message||'Could not open the photo');return;}}
+  if(!blob){xfWant(fid);try{blob=await (await bmBlob(fid)).blob();}catch(e){toast(e.message||'Could not open the photo');return;}}
   let img;try{img=await createImageBitmap(blob,{imageOrientation:'from-image'});}catch(_){try{img=await createImageBitmap(blob);}catch(e){toast('This photo cannot be marked here');return;}}
   const src=pmkSrc(fid),pid=(src&&src.r.project&&src.r.project!=='_co'?src.r.project:'')||(S.proj!=='all'?S.proj:'');
   Object.assign(PMK,{id:fid,img,sh:[],cur:null,pid,src,tool:'pen',pre:pre&&pre.blob||null});
@@ -5290,9 +5302,9 @@ async function shareFilesTo(k){
     return;}
   if(k==='wa'){const w=window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');if(w)try{w.opener=null;}catch(_){}}
   else if(k==='copy'){try{await navigator.clipboard.writeText(text.replace(/\*/g,''));toast('Copied — paste it anywhere');}catch(_){toast('Could not copy');}}
-  else if(k==='dl'){try{for(const f of files){const b=await (await bmBlob(f.id)).blob();await saveFile(f.name||BMF.name[f.id]||'file',b);}}catch(e){toast(e.message||'Could not download');}}
+  else if(k==='dl'){try{files.forEach(f=>xfWant(f.id));for(const f of files){const b=await (await bmBlob(f.id)).blob();await saveFile(f.name||BMF.name[f.id]||'file',b);}}catch(e){toast(e.message||'Could not download');}}
   else if(k==='file'){const key=files.map(f=>f.id).join(',');
-    if(!(SHF.ready&&SHF.ready.key===key)){const t0=Date.now();try{toast(`Preparing ${files.length>1?files.length+' files':'the file'}…`);const fs=[];for(const f of files){const r=await bmBlob(f.id);const b=await r.blob();fs.push(new File([b],f.name||BMF.name[f.id]||'file',{type:f.type||b.type||'application/octet-stream'}));}SHF.ready={key,fs};
+    if(!(SHF.ready&&SHF.ready.key===key)){const t0=Date.now();try{toast(`Preparing ${files.length>1?files.length+' files':'the file'}…`);files.forEach(f=>xfWant(f.id));const fs=[];for(const f of files){const r=await bmBlob(f.id);const b=await r.blob();fs.push(new File([b],f.name||BMF.name[f.id]||'file',{type:f.type||b.type||'application/octet-stream'}));}SHF.ready={key,fs};
         if(Date.now()-t0>2500){const b=document.querySelector('[data-fsto="file"] span');if(b)b.textContent='Tap again to send';toast('Ready — tap “Tap again to send”');return;}}   // phones allow the share menu only right after a tap
       catch(e){toast(e.message||'Could not get the file');return;}}
     const fs=SHF.ready.fs;
@@ -5895,7 +5907,7 @@ function mkRefFit(R){if(!R||!R.src||!MK.img)return;R.f=Math.min(MK.img.width/R.s
 async function mkRefPdfPage(R,n){const pg=await R.pdf.getPage(n),v0=pg.getViewport({scale:1}),k=Math.min(4,Math.max(400,Math.min(3000,Math.max(MK.img.width,MK.img.height)))/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
   const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:v}).promise;return c;}
 async function mkRefLoad(o){if(!MK.img){toast('Wait until the drawing has opened');return;}if(MK.refBusy){toast('Still opening the reference…');return;}MK.refBusy=true;const tok=MK.refTok=(MK.refTok||0)+1;toast('Opening the reference…');
-  try{const blob=o.blob||await (await bmBlob(o.fid)).blob();const name=String(o.name||'Reference'),pdf=/pdf/.test(o.type||blob.type||'')||/\.pdf$/i.test(name);
+  try{if(!o.blob)xfWant(o.fid);const blob=o.blob||await (await bmBlob(o.fid)).blob();const name=String(o.name||'Reference'),pdf=/pdf/.test(o.type||blob.type||'')||/\.pdf$/i.test(name);
     const R={name,lab:o.lab||'',view:o.rev?'chg':'ov',sw:.5,fid:o.fid||'',on:true,tint:pdf||o.lib?'r':'',a:pdf||o.lib?.8:.5,v:Date.now(),pdf:null,pg:1,pages:1,src:null,x:0,y:0,f:1,z:1};
     if(pdf){await loadPdfJs();R.pdf=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;R.pages=R.pdf.numPages;const pg0=o.rev&&MK.page<=R.pages?MK.page:1;R.src=await mkRefPdfPage(R,pg0);R.pg=pg0;}   // a revision opens at the same page
     else{let bm;try{bm=await createImageBitmap(blob,{imageOrientation:'from-image'});}catch(_){bm=await createImageBitmap(blob);}const k=Math.min(1,3000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(bm,0,0,c.width,c.height);try{bm.close&&bm.close();}catch(_){}R.src=c;}
