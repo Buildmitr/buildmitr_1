@@ -1,4 +1,4 @@
-/* bm-build:2d9196c881a3 */
+/* bm-build:32ac7d3e6258 */
 /* BuildMitr page code: chat */
 function tickState(m,key){
   const mem=threadMembers(m.project,m.grp).filter(x=>x.id!==m.from);
