@@ -1,10 +1,10 @@
-/* bm-build:a7e8a1284ef6 */
+/* bm-build:750aa441e515 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='a7e8a1284ef6';
+const BM_BUILD='750aa441e515';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -7783,13 +7783,12 @@ function calBox(where){
     <div class="cal-nav">${[['day','Day'],['week','Week'],['month','Month'],['year','Year'],['list','List']].map(([k,l])=>`<button type="button" class="btn sm ${CAL.mode===k?'pri':''}" data-calmode="${k}">${l}</button>`).join('')}
     ${calAll()?`<select data-calwho aria-label="Whose work"><option value="all" ${CAL.who==='all'?'selected':''}>Everyone</option><option value="me" ${CAL.who==='me'?'selected':''}>My work</option>${people.filter(p=>p.account!==ME.id).map(p=>`<option value="${esc(p.account)}" ${CAL.who===p.account?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`:'<span class="pill p-grey">My work</span>'}
     <label class="cal-chk"><input type="checkbox" data-calsched ${CAL.sched?'checked':''}> Tasks</label></div></div>`;
-  let body='';
-  if(CAL.mode==='day')body=calGrid([CAL.sel||d0])+calDay(CAL.sel||d0);
-  else if(CAL.mode==='week')body=(calNarrow()?calWeekView(wk0):calGrid(wk0))+calDay(CAL.sel||d0);
+  const fk='cal-'+where,fo=where!=='page'&&folded(fk),pg=where==='page';let body='';
+  if(!fo){if(CAL.mode==='day')body=(pg?calGrid([CAL.sel||d0]):'')+calDay(CAL.sel||d0);   // the hour grid only on the Calendar page; small boxes keep the list
+  else if(CAL.mode==='week')body=(calNarrow()||!pg?calWeekView(wk0):calGrid(wk0))+calDay(CAL.sel||d0);
   else if(CAL.mode==='year')body=calYear(y);
   else if(CAL.mode==='list')body=calList();
-  else body=calMonth(y,m)+calDay(CAL.sel);
-  const fk='cal-'+where,fo=where!=='page'&&folded(fk);
+  else body=calMonth(y,m)+calDay(CAL.sel);}
   const head=`<div class="box-h">${where!=='page'?foldBtn(fk):''}${ico('calendar')}<h2>Calendar</h2>${fo?`<span class="code">${calItems(d0,d0).filter(x=>!x.done&&!x.rv&&(x.src==='cal'?x.who.includes(ME.id)&&!calDone(x.id,d0):x.who.includes(ME.id))).length} for you today</span>`:''}${canAdd&&where==='page'?`<button type="button" class="btn sm" data-calother="${esc(CAL.sel)}">${ico('plus')}<span>My other work</span></button>`:''}${canAdd&&where==='page'&&calAll()?`<button type="button" class="btn sm pri" data-caladd="${esc(CAL.sel)}" data-caltask="1">${ico('list-checks')}<span>New task</span></button>`:''}${where!=='page'&&canView('calendar')?`<button type="button" class="btn sm" data-go="calendar">Open full calendar</button>`:''}</div>`;
   if(fo)return `<div class="box cal">${head}</div>`;
   return `<div class="box cal ${where==='page'?'cal-page':''}">${head}${tools}${body}</div>`;}
@@ -7797,42 +7796,62 @@ function calChip(x){const done=x.src==='cal'?x.who.includes(ME.id)&&calDone(x.id
   const drag=x.src==='cal'&&!x.c.repeat&&calCanEdit(x.c);
   return `<span class="cal-ch ${x.src!=='cal'?'sch':''} ${done?'done':''}" style="--c:${col}" ${drag?`draggable="true" data-caldrag="${esc(x.id)}"`:''} title="${esc(x.title+(x.project?' · '+pname(x.project):''))}">${x.time?`<i>${esc(x.time)}</i> `:''}${x.back?'↩ ':x.carry==='Overdue'?'⚠ ':''}${esc(x.title)}</span>`;}
 /* ---- Teams-style time grid (day and week): each work is a block at its time, as long as it lasts; untimed work, tasks,
-   leave and holidays sit in the "All day" row; a red line shows the time now; tap an empty hour to add work at that time ---- */
+   leave and holidays sit in the "All day" row; a red line shows the time now; tap an empty half hour to add work at that time ---- */
 const CALH=48;   // pixels per hour
 const calNarrow=()=>{try{return matchMedia('(max-width:700px)').matches;}catch(_){return false;}};
+try{matchMedia('(max-width:700px)').addEventListener('change',()=>{if(S.view==='calendar'&&CAL.mode==='week'&&!document.querySelector('#layer .drawer'))render();});}catch(_){}
 const calMin=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?(+m[1])*60+(+m[2]):null;};
-const calHM=m=>{m=Math.max(0,Math.min(1439,Math.round(m)));const h=Math.floor(m/60),mm=m%60,ap=h<12?'AM':'PM',h12=h%12||12;return h12+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap;};
-/* side-by-side columns for work that overlaps, like Teams */
-function calLanes(xs){xs.sort((a,b)=>a.s-b.s||b.e-a.e);let grp=[],end=-1;const out=[];
-  const flush=()=>{const lanes=[];grp.forEach(x=>{let i=lanes.findIndex(e=>e<=x.s);if(i<0){i=lanes.length;lanes.push(0);}lanes[i]=x.e;x.lane=i;});grp.forEach(x=>{x.n=lanes.length;out.push(x);});grp=[];};
-  xs.forEach(x=>{if(grp.length&&x.s>=end){flush();end=-1;}grp.push(x);end=Math.max(end,x.e);});if(grp.length)flush();return out;}
-function calGrid(days){const all=calItems(days[0],days[days.length-1]),hol=plHolidays(),c=hrCfg(),d0=today(),one=days.length===1;
+const calHM=m=>{m=Math.round(m);if(m>=1440)return '12 AM';m=Math.max(0,m);const h=Math.floor(m/60),mm=m%60,ap=h<12?'AM':'PM',h12=h%12||12;return h12+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap;};
+/* side-by-side columns for work that overlaps, like Teams (a short block counts as tall as it is drawn) */
+function calLanes(xs){const minE=Math.ceil(20/CALH*60);xs.forEach(x=>{x.le=Math.max(x.e,x.s+minE);});xs.sort((a,b)=>a.s-b.s||b.le-a.le);let grp=[],end=-1;const out=[];
+  const flush=()=>{const lanes=[];grp.forEach(x=>{let i=lanes.findIndex(e=>e<=x.s);if(i<0){i=lanes.length;lanes.push(0);}lanes[i]=x.le;x.lane=i;});grp.forEach(x=>{x.n=lanes.length;out.push(x);});grp=[];};
+  xs.forEach(x=>{if(grp.length&&x.s>=end){flush();end=-1;}grp.push(x);end=Math.max(end,x.le);});if(grp.length)flush();return out;}
+function calGrid(days){const first=days[0],last=days[days.length-1],prev=(()=>{const d=dOf(first);d.setDate(d.getDate()-1);return isoD(d);})();
+  const all=calItems(prev,last),hol=plHolidays(),c=hrCfg(),d0=today(),one=days.length===1,MAXL=one?6:3;
   const timed={},untimed={};days.forEach(d=>{timed[d]=[];untimed[d]=[];});
-  all.forEach(x=>{const s=calMin(x.time);if(s==null||!timed[x.date]){(untimed[x.date]||[]).push(x);return;}const e=Math.min(1440,s+Math.max(15,x.dur||60));timed[x.date].push({x,s,e});});
-  let lo=8*60,hi=19*60;days.forEach(d=>timed[d].forEach(t=>{lo=Math.min(lo,t.s);hi=Math.max(hi,t.e);}));lo=Math.floor(lo/60)*60;hi=Math.min(1440,Math.ceil(hi/60)*60);if(days.includes(d0)){const nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();if(nm<lo)lo=Math.floor(nm/60)*60;if(nm>hi)hi=Math.min(1440,Math.ceil((nm+1)/60)*60);}
+  const nextD=d=>{const x=dOf(d);x.setDate(x.getDate()+1);return isoD(x);};
+  all.forEach(x=>{const s=calMin(x.time);if(s==null){if(untimed[x.date])untimed[x.date].push(x);return;}const e=s+Math.max(15,x.dur||60);
+    if(timed[x.date])timed[x.date].push({x,s,e:Math.min(1440,e),over:e>1440});
+    if(e>1440){const nd=nextD(x.date);if(timed[nd])timed[nd].push({x,s:0,e:Math.min(1440,e-1440),cont:true});}});   // work running past midnight carries on into the next day
+  let lo=8*60,hi=19*60;days.forEach(d=>timed[d].forEach(t=>{lo=Math.min(lo,t.s);hi=Math.max(hi,t.e);}));lo=Math.floor(lo/60)*60;hi=Math.min(1440,Math.ceil(hi/60)*60);
+  if(days.includes(d0)){const nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();if(nm<lo)lo=Math.floor(nm/60)*60;if(nm>=hi)hi=Math.min(1440,Math.ceil((nm+1)/60)*60);}
   const hours=[];for(let h=lo;h<hi;h+=60)hours.push(h);const H=CALH,tall=(hi-lo)/60*H,canAdd=calCanEdit(null),boss=calAll();
-  const head=days.map(d=>{const dt=dOf(d),w=dt.getDay(),off=w===0||(w===6&&!c.sat)||hol[d];return `<button type="button" class="cg-dh ${d===d0?'td':''} ${off?'off':''} ${d===CAL.sel&&!one?'sel':''}" data-calday="${d}"><b>${esc(dt.toLocaleDateString(LOC(),{weekday:one?'long':'short'}))}</b> <span class="cg-dn">${dt.getDate()}</span>${hol[d]?`<em>${esc(hol[d])}</em>`:''}</button>`;}).join('');
+  const head=days.map(d=>{const dt=dOf(d),w=dt.getDay(),off=w===0||(w===6&&!c.sat)||hol[d];return `<button type="button" class="cg-dh ${d===d0?'td':''} ${off?'off':''} ${d===CAL.sel&&!one?'sel':''}" data-calday="${d}" ${one?'':'data-calmode2="day"'} title="${one?'':'Open this day'}"><b>${esc(dt.toLocaleDateString(LOC(),{weekday:one?'long':'short'}))}</b> <span class="cg-dn">${dt.getDate()}</span>${hol[d]?`<em>${esc(hol[d])}</em>`:''}</button>`;}).join('');
+  const dragA=x=>x.src==='cal'&&x.c&&!x.c.repeat&&calCanEdit(x.c)?`draggable="true" data-caldrag="${esc(x.id)}"`:'';
+  const open=x=>x.src==='cal'&&calCanEdit(x.c)?`data-caledit="${esc(x.id)}"`:`data-calday="${x.date}" data-calgo="1"`;
   const chip=x=>{const col=calColor(x.project),dn=x.src==='cal'?x.who.includes(ME.id)&&calDone(x.id,x.date):!!(x.done||x.rv);
-    return `<button type="button" class="cg-ad ${dn?'done':''} ${x.src!=='cal'?'sch':''}" style="--c:${col}" ${x.src==='cal'&&calCanEdit(x.c)?`data-caledit="${esc(x.id)}"`:`data-calday="${x.date}"`} title="${esc(x.title+(calPn(x)?' · '+calPn(x):''))}">${x.back?'↩ ':x.carry==='Overdue'?'⚠ ':''}${esc(x.title)}</button>`;};
-  const allDay=days.map(d=>{const lv=calLeaves(d);const U=untimed[d],cut=!one&&U.length>3?2:U.length;return `<div class="cg-adc">${U.slice(0,cut).map(chip).join('')}${cut<U.length?`<button type="button" class="cg-more" data-calday="${d}" data-calmode2="day">+${U.length-cut} more</button>`:''}${lv.length?`<span class="cg-lv" title="${esc(lv.map(l=>pnm(l.user)+' ('+l.type+')').join(', '))}">🌴 ${lv.length===1?esc(pnm(lv[0].user)):lv.length+' on leave'}</span>`:''}</div>`;}).join('');
-  const block=(t)=>{const x=t.x,col=calColor(x.project),top=(t.s-lo)/60*H,ht=Math.max(18,(t.e-t.s)/60*H-2),dn=x.src==='cal'&&x.who.includes(ME.id)&&calDone(x.id,x.date),ed=x.src==='cal'&&calCanEdit(x.c),w=100/t.n,pn=calPn(x);
-    const ppl=x.who.map(u=>pnm(u)).join(', ');
-    return `<button type="button" class="cg-ev ${dn?'done':''} ${ht<34?'sm':''}" style="--c:${col};top:${top}px;height:${ht}px;left:calc(${t.lane*w}% + 2px);width:calc(${w}% - 4px)" ${ed?`data-caledit="${esc(x.id)}"`:''} title="${esc(calHM(t.s)+' – '+calHM(t.e)+' · '+x.title+(pn?' · '+pn:'')+(ppl?' · '+ppl:'')+(x.c&&x.c.notes?'\n'+x.c.notes:''))}">
-      <b>${dn?'✓ ':''}${esc(x.title)}</b><span class="cg-tm">${esc(calHM(t.s))} – ${esc(calHM(t.e))}</span>${ht>=52&&pn?`<span>${esc(pn)}</span>`:''}${ht>=68&&ppl?`<span>${ico('user')}${esc(ppl)}</span>`:''}${ht>=86&&x.kind?`<span class="cg-k">${esc(x.kind)}</span>`:''}</button>`;};
+    return `<button type="button" class="cg-ad ${dn?'done':''} ${x.src!=='cal'?'sch':''}" style="--c:${col}" ${open(x)} ${dragA(x)} title="${esc(x.title+(calPn(x)?' · '+calPn(x):''))}">${x.back?'↩ ':x.carry==='Overdue'?'⚠ ':''}${esc(x.title)}</button>`;};
+  const allDay=days.map(d=>{const lv=calLeaves(d),U=untimed[d],cut=U.length>(one?4:3)?(one?3:2):U.length;
+    return `<div class="cg-adc" data-caldrop="${d}">${U.slice(0,cut).map(chip).join('')}${cut<U.length?`<button type="button" class="cg-more" data-calday="${d}" ${one?'data-calgo="1"':'data-calmode2="day"'}>+${U.length-cut} more</button>`:''}${lv.length?`<span class="cg-lv" title="${esc(lv.map(l=>pnm(l.user)+' ('+l.type+')').join(', '))}">🌴 ${lv.length===1?esc(pnm(lv[0].user)):lv.length+' on leave'}</span>`:''}</div>`;}).join('');
+  const block=t=>{const x=t.x,col=calColor(x.project),top=(t.s-lo)/60*H,ht=Math.max(18,(t.e-t.s)/60*H-2),dn=x.src==='cal'&&x.who.includes(ME.id)&&calDone(x.id,x.date),w=100/Math.min(t.n,MAXL),pn=calPn(x);
+    const ppl=x.who.map(u=>pnm(u)).join(', '),st0=calMin(x.time)||0,en0=st0+Math.max(15,x.dur||60),rng=calHM(st0)+' – '+(en0>1440?calHM(en0-1440)+' (next day)':calHM(en0));
+    return `<button type="button" class="cg-ev ${dn?'done':''} ${ht<34?'sm':''}" style="--c:${col};top:${top}px;height:${ht}px;left:calc(${t.lane*w}% + 2px);width:calc(${w}% - 4px)" ${t.cont?`data-calday="${x.date}" data-calgo="1"`:open(x)} ${t.cont?'':dragA(x)} title="${esc(rng+' · '+x.title+(pn?' · '+pn:'')+(ppl?' · '+ppl:'')+(x.c&&x.c.notes?'\n'+x.c.notes:''))}">
+      <b>${dn?'✓ ':''}${t.cont?'↪ ':''}${esc(x.title)}</b><span class="cg-tm">${esc(rng)}</span>${ht>=52&&pn?`<span>${esc(pn)}</span>`:''}${ht>=68&&ppl?`<span>${ico('user')}${esc(ppl)}</span>`:''}${ht>=86&&x.kind?`<span class="cg-k">${esc(x.kind)}</span>`:''}</button>`;};
   const cols=days.map(d=>{const evs=calLanes(timed[d]),nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();
-    return `<div class="cg-col ${d===d0?'td':''}" data-calcol="${d}" style="height:${tall}px">${hours.map(h=>`<div class="cg-slot" ${canAdd?`data-calslot="${d}|${String(h/60).padStart(2,'0')}:00" title="Add work at ${esc(calHM(h))}"`:''}></div><div class="cg-slot half" ${canAdd?`data-calslot="${d}|${String(h/60).padStart(2,'0')}:30" title="Add work at ${esc(calHM(h+30))}"`:''}></div>`).join('')}
-      ${evs.map(block).join('')}${d===d0&&nm>=lo&&nm<=hi?`<div class="cg-now" style="top:${(nm-lo)/60*H}px"></div>`:''}</div>`;}).join('');
+    const shown=evs.filter(t=>t.lane<MAXL),extra=evs.filter(t=>t.lane>=MAXL);   // more than 3 side by side in a week: the rest as "+N", which opens the day
+    const more=[];extra.forEach(t=>{const g=more.find(m=>t.s<m.e&&t.e>m.s);if(g){g.k++;g.s=Math.min(g.s,t.s);g.e=Math.max(g.e,t.e);}else more.push({s:t.s,e:t.e,k:1});});
+    return `<div class="cg-col ${d===d0?'td':''}" data-calcol="${d}" data-caldrop="${d}" style="height:${tall}px">${hours.map(h=>[0,30].map(mm=>{const tm=String(h/60).padStart(2,'0')+':'+(mm?'30':'00'),lb=calHM(h+mm);
+        return canAdd?`<button type="button" class="cg-slot add ${mm?'half':''}" data-calslot="${d}|${tm}" aria-label="Add work on ${esc(fd(d))} at ${esc(lb)}" title="Add work at ${esc(lb)}" tabindex="-1"></button>`:`<div class="cg-slot ${mm?'half':''}"></div>`;}).join('')).join('')}
+      ${shown.map(block).join('')}${more.map(m=>`<button type="button" class="cg-ev cg-plus" style="--c:#64748b;top:${(m.s-lo)/60*H}px;height:${Math.max(18,(m.e-m.s)/60*H-2)}px;right:2px;width:28px" data-calday="${d}" data-calmode2="day" title="${m.k} more — open the day">+${m.k}</button>`).join('')}
+      ${d===d0&&nm>=lo&&nm<=hi?`<div class="cg-now" style="top:${(nm-lo)/60*H}px"></div>`:''}</div>`;}).join('');
   setTimeout(calGridScroll,0);
   return `<div class="cg ${one?'one':''}" style="--n:${days.length}"><div class="cg-hd"><div class="cg-gut"></div>${head}</div>
     <div class="cg-hd cg-adr"><div class="cg-gut code">All day</div>${allDay}</div>
-    <div class="cg-body" id="cgBody" data-lo="${lo}"><div class="cg-gut">${hours.map(h=>`<div class="cg-hr" style="height:${H}px"><span>${esc(calHM(h))}</span></div>`).join('')}</div>${cols}</div>
-    ${canAdd?`<div class="code cg-tip">${calNarrow()?'Tap':'Click'} an empty time to add ${boss?'work':'your other work'} at that time.</div>`:''}</div>`;}
-/* open at the time now (today) or at the first work of the day, like Teams */
-function calGridScroll(){const b=document.getElementById('cgBody');if(!b||b.dataset.sc)return;b.dataset.sc=1;const lo=+b.dataset.lo||0;const nw=new Date();let m=null;
-  if(b.querySelector('.cg-now'))m=nw.getHours()*60+nw.getMinutes()-60;else{const ev=b.querySelector('.cg-ev');if(ev){b.scrollTop=Math.max(0,parseFloat(ev.style.top)-20);return;}m=8*60;}
-  b.scrollTop=Math.max(0,(m-lo)/60*CALH);}
-setInterval(()=>{const n=document.querySelector('.cg-col.td .cg-now');if(!n)return;const b=document.getElementById('cgBody');const lo=+(b&&b.dataset.lo)||0,nw=new Date();n.style.top=((nw.getHours()*60+nw.getMinutes()-lo)/60*CALH)+'px';},60e3);
-document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('[data-calslot]');if(!s)return;const [d,t]=s.dataset.calslot.split('|');CAL.sel=d;
+    <div class="cg-body" id="cgBody" data-lo="${lo}" data-hi="${hi}" data-key="${esc(CAL.mode+'|'+days[0])}" data-day="${d0}"><div class="cg-gut">${hours.map(h=>`<div class="cg-hr" style="height:${H}px"><span>${esc(calHM(h))}</span></div>`).join('')}</div>${cols}</div>
+    ${canAdd?`<div class="code cg-tip">${calNarrow()?'Tap':'Click'} an empty time to add ${boss?'work':'your other work'} at that time${calNarrow()?'':' · drag a block to another day to move it'}.</div>`:''}</div>`;}
+/* keep where the person scrolled when the page redraws; open at the time now (today) or the first work only when the day / week changes */
+function calGridScroll(){const b=document.getElementById('cgBody');if(!b)return;const lo=+b.dataset.lo||0,key=b.dataset.key;
+  if(!b.dataset.bound){b.dataset.bound=1;b.addEventListener('scroll',()=>{if(b.isConnected)CAL.gScroll={key,top:b.scrollTop};},{passive:true});}
+  if(CAL.gScroll&&CAL.gScroll.key===key){b.scrollTop=CAL.gScroll.top;return;}
+  const nw=new Date();let top;if(b.querySelector('.cg-now'))top=((nw.getHours()*60+nw.getMinutes()-60)-lo)/60*CALH;else{const ev=b.querySelector('.cg-ev');top=ev?parseFloat(ev.style.top)-20:(8*60-lo)/60*CALH;}
+  b.scrollTop=Math.max(0,top);CAL.gScroll={key,top:b.scrollTop};}
+/* the red line moves every minute; at midnight, or past the hours shown, the page redraws */
+setInterval(()=>{const b=document.getElementById('cgBody');if(!b)return;const nw=new Date(),nm=nw.getHours()*60+nw.getMinutes(),lo=+b.dataset.lo||0,hi=+b.dataset.hi||1440,n=b.querySelector('.cg-now');
+  const stale=b.dataset.day!==today()||(n&&(nm<lo||nm>hi));if(stale){if(S.view==='calendar'&&!document.querySelector('#layer .drawer'))render();else if(n)n.remove();return;}
+  if(n)n.style.top=((nm-lo)/60*CALH)+'px';},60e3);
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('[data-calslot],[data-calgo]');if(!s)return;
+  if(s.dataset.calgo){setTimeout(()=>{const l=document.querySelector('.cal-day');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});},60);return;}   // a block you cannot change: its details are in the day list below
+  const [d,t]=s.dataset.calslot.split('|');if(CAL.sel!==d){CAL.sel=d;render();}
   if(calAll())calForm({start:d,time:t,dur:60},d,true);else calForm({start:d,time:t,dur:60},d,false,true);});
 /* the 7 days (Mon–Sun) of the week a date is in */
 function calWeek(d){const x=dOf(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return [...Array(7)].map((_,i)=>{const y=new Date(x);y.setDate(x.getDate()+i);return isoD(y);});}
@@ -8015,7 +8034,7 @@ function calForm(c,date,task,other){c=c||{};other=!!(other||c.other);if(c.id&&!c
     <label>Date<input type="date" name="start" required value="${esc(c.start||date||today())}"></label>
     <label>Till (for work over many days)<input type="date" name="end" value="${esc(c.end||'')}"></label>
     <label>Time (optional)<input type="time" name="time" value="${esc(c.time||'')}"></label>
-    <label>How long<select name="dur">${CAL_DURS.map(([m,l])=>`<option value="${m}" ${(+c.dur||60)===m?'selected':''}>${l}</option>`).join('')}</select></label>
+    <label>How long<select name="dur" ${c.time?'':'disabled'}>${(CAL_DURS.some(([m])=>m===(+c.dur||60))?CAL_DURS:[...CAL_DURS,[+c.dur,(+c.dur)+' min']].sort((p,q)=>p[0]-q[0])).map(([m,l])=>`<option value="${m}" ${(+c.dur||60)===m?'selected':''}>${l}</option>`).join('')}</select></label>
     <label>Repeat<select name="repeat">${CAL_REP.map(([k,l])=>`<option value="${k}" ${(c.repeat||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>
     <label>Repeat until (blank = no end)<input type="date" name="until" value="${esc(c.until||'')}"></label>
     ${solo?`<div class="wide code">${(c.id&&(c.who||[]).length?c.who:[ME.id]).map(u=>`<input type="checkbox" name="who" value="${esc(u)}" checked hidden>`).join('')}${ico('user')} For: <b>${esc((c.id&&(c.who||[]).length?c.who:[ME.id]).map(u=>pnm(u)).join(', '))}</b>${c.id&&(c.who||[]).length>1?'':' only'}</div>`:`<div class="wide"><div class="code" style="margin-bottom:6px">${other?'Who — it shows in their calendar and My day on each date':'Assign to — it shows in their My day on each date'}</div>
@@ -8039,7 +8058,7 @@ function calIcs(){const d0=today(),xs=(D.cal||[]).filter(c=>(c.who||[]).includes
   const RR={daily:'FREQ=DAILY',weekdays:'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'+(hrCfg().sat?',SA':''),weekly:'FREQ=WEEKLY',monthly:'FREQ=MONTHLY',yearly:'FREQ=YEARLY'};
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BuildMitr//Calendar//EN','CALSCALE:GREGORIAN'];
   xs.forEach(c=>{L.push('BEGIN:VEVENT','UID:'+c.id+'@buildmitr','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z');
-    if(c.time){const t=c.time.replace(':','')+'00';L.push('DTSTART:'+dd(c.start)+'T'+t,'DURATION:PT1H');}else L.push('DTSTART;VALUE=DATE:'+dd(c.start),'DTEND;VALUE=DATE:'+nx(!c.repeat&&c.end&&c.end>c.start?c.end:c.start));
+    if(c.time){const t=c.time.replace(':','')+'00';L.push('DTSTART:'+dd(c.start)+'T'+t,'DURATION:PT'+(+c.dur||60)+'M');}else L.push('DTSTART;VALUE=DATE:'+dd(c.start),'DTEND;VALUE=DATE:'+nx(!c.repeat&&c.end&&c.end>c.start?c.end:c.start));
     if(c.repeat&&RR[c.repeat])L.push('RRULE:'+RR[c.repeat]+(c.until?';UNTIL='+dd(c.until):''));
     L.push('SUMMARY:'+z(c.title+(c.project?' — '+pname(c.project):'')),'DESCRIPTION:'+z((c.kind||'')+(c.notes?'\n'+c.notes:'')),'END:VEVENT');});
   L.push('END:VCALENDAR');saveFile('BuildMitr - my work.ics',new Blob([L.join('\r\n')],{type:'text/calendar'}));}
@@ -8062,7 +8081,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset)return;
   if(t.dataset.calwho!==undefined){CAL.who=t.value;render();return;}
   if(t.dataset.calsched!==undefined){CAL.sched=t.checked;render();return;}
   if(t.dataset.calsort!==undefined){CAL.sort=t.value;render();return;}
-  if(t.closest&&t.closest('#calForm'))calWarn();});
+  if(t.closest&&t.closest('#calForm')){calWarn();const f=t.closest('#calForm');if(t.name==='time'&&f.elements.dur)f.elements.dur.disabled=!t.value;}});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-calm],[data-caltoday],[data-calmode],[data-calday],[data-calym],[data-caladd],[data-calother],[data-caledit],[data-caldel],[data-calskip],[data-calics]');if(!b)return;const ds=b.dataset;
   if(ds.calm){const k=+ds.calm;if(CAL.mode==='day'||CAL.mode==='week'){const d=dOf(CAL.sel||today());d.setDate(d.getDate()+(CAL.mode==='week'?7:1)*k);CAL.sel=isoD(d);CAL.m=ymOf(CAL.sel);}else if(CAL.mode==='year')CAL.m=calAddM(CAL.m,12*k);else if(CAL.mode==='list'){const d=dOf(CAL.sel||today());d.setDate(d.getDate()+60*k);CAL.sel=isoD(d);CAL.m=ymOf(CAL.sel);}else CAL.m=calAddM(CAL.m,k);render();return;}
   if(ds.caltoday!==undefined){CAL.sel=today();CAL.m=ymOf(CAL.sel);render();return;}
