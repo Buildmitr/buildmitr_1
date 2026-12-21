@@ -41,5 +41,51 @@
       "navigate-existing",
       "auto"
     ]
-  }
+  },
+  "shortcuts": [
+    {
+      "name": "My day",
+      "short_name": "My day",
+      "url": "./#v=myday",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Calendar",
+      "short_name": "Calendar",
+      "url": "./#v=calendar",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Drawings library",
+      "short_name": "Drawings",
+      "url": "./#v=drawlib",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "short_name": "Messages",
+      "url": "./#v=messages",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
 }

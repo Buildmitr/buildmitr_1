@@ -1,10 +1,10 @@
-/* bm-build:32ac7d3e6258 */
+/* bm-build:10280a61250a */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='32ac7d3e6258';
+const BM_BUILD='10280a61250a';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -2724,7 +2724,7 @@ async function gasApi(action,args,o){
 }
 /* the same request as fetch, through XMLHttpRequest so the bytes received can be counted (the server sends the file size first) */
 function gasXhr(body,ac,down){return new Promise((ok,no)=>{const x=new XMLHttpRequest();let size=0,head=false,last=0;x.open('POST',CLOUD.url);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
-  x.onprogress=()=>{const n=Date.now();if(n-last<600)return;last=n;const t=x.responseText,L=t.length;   // the text received so far (not the compressed bytes on the wire), checked at most twice a second
+  x.onprogress=()=>{const n=Date.now();if(n-last<350)return;last=n;const t=x.responseText,L=t.length;   // the text received so far (not the compressed bytes on the wire), checked at most twice a second
     if(!head){const m=/"size":(\d+)/.exec(t.slice(0,800));if(m)size=+m[1];if(m||t.indexOf('"b64"')>=0)head=true;}
     try{down(size?Math.min(size,Math.round(Math.max(0,L-200)*0.75)):Math.round(L*0.75),size);}catch(_){}};   // the file comes as base64: 4 characters for every 3 bytes
   x.onload=()=>ok(x.responseText);   // an HTTP error page is not JSON: the caller then says "the server did not answer properly", as with fetch
@@ -4557,7 +4557,7 @@ async function openFile(id,isImg,name,gal){
   if(OPENF.t!==tok)return;
   setTimeout(xfDraw,0);L.innerHTML=shell(pre?`<div class="fv-img">${nav}<img src="${pre}" alt="" style="max-width:100%;max-height:calc(100vh - 150px);display:block;margin:auto;border-radius:6px;filter:blur(1px)"><div class="fv-msg">${ico('loader')}<span>Loading full size…</span></div><div class="xf-inline" data-xfkey="${esc(id)}"></div></div>`:`<div class="fv-msg">${ico('loader')}<span>Opening ${esc(name||'the file')}…</span></div><div class="xf-inline" data-xfkey="${esc(id)}"></div>`);
   if(!isImg&&pdfName&&CLOUD.blob&&!(typeof stdOpenRecOf==='function'&&stdOpenRecOf(id)))fvWaitPdf(id,tok,name||BMF.name[id]||'the drawing');   // a quick preview + a seconds count while a big drawing downloads
-  let blob;xfWant(id);try{blob=await (await bmBlob(id)).blob();}catch(e){if(OPENF.t===tok)L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>${esc(e.message||'Could not open this file.')}</span></div>`);return;}
+  let blob;xfWant(id);try{blob=await (await bmBlob(id)).blob();}catch(e){if(OPENF.t===tok){OPENF.err=tok;}if(OPENF.t===tok)L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>${esc(e.message||'Could not open this file.')}</span></div>`);return;}
   if(OPENF.t!==tok)return;
   const nm=name||BMF.name[id]||'File',type=blob.type||'',img=/^image\//.test(type),pdf=/pdf/.test(type)||/\.pdf$/i.test(nm);
   const fname=/\.[a-z0-9]{2,5}$/i.test(nm)?nm:(BMF.name[id]&&/\.[a-z0-9]{2,5}$/i.test(BMF.name[id])?BMF.name[id]:nm+(img?'.jpg':pdf?'.pdf':''));
@@ -4677,10 +4677,10 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='pmkForm
    (Opened once, a drawing is kept on the device and opens at once next time.) */
 async function fvWaitPdf(id,tok,nm){let cached=false;try{const c=await caches.open('bm-files');cached=!!(await c.match('/f/'+id));}catch(_){}
   if(cached||OPENF.t!==tok)return;const t0=Date.now();
-  const tick=()=>{if(OPENF.t!==tok)return clearInterval(iv);const m=document.querySelector('#fvBody > .fv-msg span, #fvBody .fv-wait span');if(!m||document.getElementById('fvPdf'))return clearInterval(iv);
+  const tick=()=>{if(OPENF.t!==tok||OPENF.err===tok)return clearInterval(iv);const m=document.querySelector('#fvBody > .fv-msg span, #fvBody .fv-wait span');if(!m||document.getElementById('fvPdf'))return clearInterval(iv);
     const sec=Math.round((Date.now()-t0)/1000);m.textContent=`Downloading ${nm}…`+(sec>=5?' Big drawings take longer the first time; after that they open at once on this device.':'');};
   const iv=setInterval(tick,1000);
-  try{const r=await gasApi('files',{ids:[id],thumb:1});const f=(r.files||[])[0];if(!f||!f.b64||OPENF.t!==tok)return;
+  try{const r=await gasApi('files',{ids:[id],thumb:1});const f=(r.files||[])[0];if(!f||!f.b64||OPENF.t!==tok||OPENF.err===tok)return;
     const b=document.getElementById('fvBody');if(!b||document.getElementById('fvPdf'))return;const msg=b.querySelector('.fv-msg');if(!msg)return;
     b.innerHTML=`<div class="fv-wait"><img class="fv-pre" alt="Preview" src="data:${esc(f.type||'image/png')};base64,${f.b64}"><div class="fv-msg">${ico('loader')}<span>${esc(msg.textContent)}</span></div><div class="xf-inline" data-xfkey="${esc(id)}"></div></div>`;xfDraw();
   }catch(_){}}
@@ -4806,6 +4806,9 @@ function bmHandoff(){
   if(document.body)show();else document.addEventListener('DOMContentLoaded',show);}
 bmDeepRec();window.addEventListener('hashchange',bmDeepRec);
 /* a member link (…#f=<id>) opens that file after sign-in */
+/* app shortcuts (long-press the installed icon): #v=calendar opens that page once the app is ready */
+(function bmDeepView(){const m=/#v=([a-z]{2,20})$/.exec(location.hash||'');if(!m)return;let n=0;const t=setInterval(()=>{if(++n>240){clearInterval(t);return;}
+  if(S.ready&&ME&&ME.id){clearInterval(t);try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}try{if(canView(m[1])){S.view=m[1];render();}}catch(_){}}},250);})();
 (function bmDeepFile(){const m=/#f=([\w-]{2,200})/.exec(location.hash||'');if(!m)return;let n=0;const t=setInterval(()=>{if(++n>240){clearInterval(t);return;}
   if(S.ready&&CLOUD.blob&&ME&&ME.id){clearInterval(t);try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}openFile(m[1],false,'');}},500);})();
 document.addEventListener('click',e=>{const a0=e.target.closest&&e.target.closest('a[href^="/_blob/"]');if(a0){const fid=a0.getAttribute('href').slice(7);try{const dd=(D.documents||[]).find(d=>(d.files||[]).some(f=>f.id===fid));if(dd&&dlIsNew(dd)){dlSeen(dd.id);setTimeout(()=>{if(!document.querySelector('.drawer'))render();},50);}}catch(_){}}},true);
@@ -6681,9 +6684,9 @@ Object.assign(ICONS,{'key-round':'<path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-
 /* this device: an id kept in the browser + a readable name */
 const DID=(()=>{let d='';try{d=localStorage.getItem('bm-did')||'';}catch(_){}if(!/^d[\w]{8,40}$/.test(d)){d='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{localStorage.setItem('bm-did',d);}catch(_){}}return d;})();
 const devLabel=()=>{try{return `${devKind()} · ${appKind()}`;}catch(_){return 'Device';}};
-{const _api=gasApi;gasApi=async function(action,args){
+{const _api=gasApi;gasApi=async function(action,args,o){
   if(action==='verify'||action==='loginPw'||action==='gsignin'||action==='boot'||action==='signupVerify')args={...(args||{}),did:DID,dev:devLabel()};
-  const j=await _api(action,args);
+  const j=await _api(action,args,o);   // o: time limit, abort, download progress — passed on
   if(j&&j.token&&['boot','setPw','devOutAll'].includes(action)){CLOUD.token=j.token;try{localStorage.setItem('bm-token',j.token);}catch(_){}}   // renewed login for this device
   if(j&&j.user&&j.user.email&&(action==='verify'||action==='loginPw'||action==='gsignin')){try{localStorage.setItem('bm-last-email',j.user.email);}catch(_){}if(action==='verify'&&!j.hasPw)LG.askPw=true;}
   return j;};}
