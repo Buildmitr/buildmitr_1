@@ -1,10 +1,10 @@
-/* bm-build:47078b44f5d8 */
+/* bm-build:0166f6c77605 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='47078b44f5d8';
+const BM_BUILD='0166f6c77605';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -7349,7 +7349,7 @@ document.addEventListener('submit',async e=>{const f=e.target;
    Mandatory: a missed earlier day must be filled before the app can be used; from 2 hours before closing time today's
    log must be filled before signing out or closing the Windows app; from the reminder time it pops up (Later = 30 min). */
 const LB_TYPES=[['short','Short answer'],['long','Long answer'],['number','Number'],['yesno','Yes / No'],['choice','Choice'],['time','Time']];
-const LB_NOROLE=['Client','Sub-contractor'];   // clients and vendors never fill it
+const LB_NOROLE=['Client','Sub-contractor','Admin'];   // clients and vendors never fill it; the admin is never asked either (no pop-ups or lock on phone or computer) and is not listed as "not filled"
 const LB_START='2026-12-19';   // days before the log book started are never asked for
 const LB_DEF_FIELDS=[{id:'done',l:'What did you finish today?',t:'long',req:true},{id:'block',l:'Anything blocking you?',t:'long'},{id:'next',l:'Plan for tomorrow',t:'long'},{id:'meet',l:'Meetings, calls or site visits today',t:'long'},{id:'mood',l:'How did today go?',t:'choice',o:'On track, Some delay, Need help'},
   {id:'labour',l:'Labour on site today (number of people)',t:'number',roles:['Site engineer','Supervisor']},{id:'matl',l:'Material received today',t:'long',roles:['Site engineer','Supervisor','Storekeeper']}];
@@ -7357,7 +7357,7 @@ const LB_BUILTIN=['done','block','next'];   // kept as the report's own fields (
 const LB={snooze:0,lastPop:0,open:'',must:false,done:{},fail:0,mc:null};
 function lbCfg(){const c=orgMain().logbook||{},h=hrCfg();
   return {on:c.on!==undefined?!!c.on:h.eodReq!==false,must:c.must!==undefined?!!c.must:true,remind:c.remind!==undefined?Math.max(0,Math.min(240,+c.remind||0)):30,proj:c.proj!==undefined?!!c.proj:true,
-    all:c.all!==false,roles:c.all!==false||!Array.isArray(c.roles)?STAFF_ROLES():c.roles.filter(r=>!LB_NOROLE.includes(r)),
+    all:c.all!==false,roles:(c.all!==false||!Array.isArray(c.roles)?STAFF_ROLES():c.roles).filter(r=>!LB_NOROLE.includes(r)),
     picked:c.all===undefined&&Array.isArray(c.roles)?c.roles:null,   // roles the admin had picked before "every staff member" existed   // every staff member (new roles too) unless the admin picks roles
     view:Array.isArray(c.view)?c.view.filter(r=>!LB_NOROLE.includes(r)):[],   // roles that may check everyone's log book (admin, project manager and reporting managers always can)
     fields:Array.isArray(c.fields)&&c.fields.length?c.fields:LB_DEF_FIELDS,since:String(c.since||LB_START)};}
@@ -7470,7 +7470,7 @@ function lbsRead(){const f=document.getElementById('lbsForm');if(!f||!LBS)return
   LBS.view=[...f.querySelectorAll('[data-lbsview]')].filter(x=>x.checked).map(x=>x.dataset.lbsview);
   LBS.fields.forEach((x,i)=>{const g=k=>f.querySelector(`[data-lbsf="${i}|${k}"]`);x.l=(g('l')||{}).value||'';x.t=(g('t')||{}).value||'short';x.req=!!(g('req')||{}).checked;x.o=(g('o')||{}).value||'';
     x.roles=[...f.querySelectorAll(`[data-lbsfr^="${i}|"]`)].filter(y=>y.checked).map(y=>y.dataset.lbsfr.split('|')[1]);});}
-function lbSetupDraw(){const R=[...new Set([...STAFF_ROLES(),...LBS.roles])],c=LBS;
+function lbSetupDraw(){const R=[...new Set([...STAFF_ROLES(),...LBS.roles])].filter(r=>!LB_NOROLE.includes(r)),c=LBS;
   const fr=(x,i)=>`<div class="lbs-q"><div class="srow" style="padding:0;gap:6px;flex-wrap:wrap"><b class="code">${i+1}.</b><input data-lbsf="${i}|l" value="${esc(x.l||'')}" placeholder="Question" style="flex:1;min-width:180px" aria-label="Question ${i+1}">
       <select data-lbsf="${i}|t" aria-label="Answer type" style="width:auto">${LB_TYPES.map(([k,l])=>`<option value="${k}" ${x.t===k?'selected':''}>${l}</option>`).join('')}</select>
       <label class="pl-chk"><input type="checkbox" data-lbsf="${i}|req" ${x.req?'checked':''}> Must answer</label>
