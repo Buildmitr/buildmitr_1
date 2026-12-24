@@ -1,10 +1,10 @@
-/* bm-build:66a332f3aa10 */
+/* bm-build:9089acf230c0 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='66a332f3aa10';
+const BM_BUILD='9089acf230c0';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -1266,7 +1266,7 @@ function openForm(k,id,preset){
 }
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.id||!t.closest||!t.closest('#entryForm'))return;const k=t.id.replace(/^f-/,'');
   document.querySelectorAll(`#entryForm [data-when="${CSS.escape(k)}"]`).forEach(l=>{l.hidden=t.value!==l.dataset.whenv;});});   // fields that show only for one choice (Material supplier → materials)
-function closeLayer(){const cb=typeof DRAFT==='object'&&DRAFT.cancel&&document.getElementById('entryForm')?DRAFT.cancel:null;if(typeof DRAFT==='object')DRAFT.cancel=null;if(cb)setTimeout(()=>{try{cb();}catch(_){}},60);if(MAP){MAP.remove();MAP=null;PIN=null;}try{if(typeof OPENF==='object'&&OPENF)OPENF.t=0;}catch(_){}document.getElementById('layer').innerHTML='';   // a file still loading never pops back after it was closed
+function closeLayer(){const cb=typeof DRAFT==='object'&&DRAFT.cancel&&document.getElementById('entryForm')?DRAFT.cancel:null;if(typeof DRAFT==='object')DRAFT.cancel=null;if(cb)setTimeout(()=>{try{cb();}catch(_){}},60);if(MAP){MAP.remove();MAP=null;PIN=null;}try{if(typeof OPENF==='object'&&OPENF){OPENF.t=0;fvFree();}}catch(_){}try{if(document.querySelector('#layer .mk')&&typeof MK==='object'&&MK.img){mkDraftKeep();if(typeof mkRefDrop==='function')mkRefDrop();mkFree();}}catch(_){}document.getElementById('layer').innerHTML='';   // a file still loading never pops back after it was closed
 try{PUP.jobs.filter(j=>!j.tgt&&j.state==='wait').forEach(j=>{j.state='gone';pupGone(j);});pupBadge();}catch(_){}if(S.dirtyL){S.dirtyL=false;setTimeout(()=>{if(!document.querySelector('.drawer'))render();},0);}}
 /* ---- site photos: their own fast lane ----
    A picked photo shows at once (from the phone itself) and goes up in the background, 4 at a time. The form can be saved straight
@@ -2940,7 +2940,7 @@ async function cloudAfterLoad(){
     else if(!t&&ME.isOwner)await db.collection('team').add({name:ME.name,email:me.email,phone:'',role:'Admin',access:'Full access',projects:['all'],account:me.id,status:'Active',by:me.id,at:Date.now()});
     try{await db.doc('members/'+me.id).update({email:me.email});}catch(_){await db.doc('members/'+me.id).set({joined:Date.now(),email:me.email});}}catch(_){}   // update: keeps what else is in your profile (cleared alerts…)
 }
-function cloudForget(){CLOUD.token='';bmClearCache();try{Object.keys(localStorage).filter(k=>k.startsWith('bm-off-')||k.startsWith('bm-offm-')).forEach(k=>localStorage.removeItem(k));}catch(_){}try{caches.delete('bm-files');}catch(_){}try{OFFH.set=new Set();MKQ.list=[];MKQ.n=0;}catch(_){}try{localStorage.removeItem('bm-token');localStorage.removeItem('bm-org');}catch(_){}}
+function cloudForget(){try{mkDraftClearAll();}catch(_){}CLOUD.token='';bmClearCache();try{Object.keys(localStorage).filter(k=>k.startsWith('bm-off-')||k.startsWith('bm-offm-')).forEach(k=>localStorage.removeItem(k));}catch(_){}try{caches.delete('bm-files');}catch(_){}try{OFFH.set=new Set();MKQ.list=[];MKQ.n=0;}catch(_){}try{localStorage.removeItem('bm-token');localStorage.removeItem('bm-org');}catch(_){}}
 async function cloudSignOut(){window.__bmReload=1;cloudForget();try{await idbClear('bm-c-');}catch(_){}location.reload();}
 /* ---- data layer: same interface the app already uses (collection / doc / onSnapshot) ---- */
 function gasDb(org,pre){
@@ -4542,7 +4542,7 @@ function fvPenDoc(fid){if(!A||S.demo||!S.ready||(typeof canEditView==='function'
     ||(D.documents||[]).find(d=>d.status!=='Superseded'&&mkCopyL(d).some(x=>x.img.id===fid&&/pdf|^image\/(jpe?g|png|webp)/.test(x.img.type||fileType(x.img.name))))||null;}
 function fvPage(){const P=OPENF.pdf,b=document.getElementById('fvBody');if(!P||!b)return 1;const top=b.getBoundingClientRect().top;let best=1,bd=1e9;
   P.pages.forEach((p,i)=>{const c=p&&p.c;if(!c||!c.isConnected)return;const r=c.getBoundingClientRect(),dd=Math.abs(Math.max(r.top,top-r.height/2)-top)+(r.bottom<top?1e6:0);if(dd<bd){bd=dd;best=i+1;}});return best;}
-async function openFile(id,isImg,name,gal){
+async function openFile(id,isImg,name,gal){fvFree();
   try{const dd=(D.documents||[]).find(d=>(d.files||[]).some(f=>f.id===id));if(dd)dlSeen(dd.id);}catch(_){}
   const L=document.getElementById('layer');const tok=Date.now()+Math.random();OPENF.t=tok;OPENF.cur=id;
   OPENF.gal=gal&&gal.length>1&&gal.includes(id)?gal:null;const gi=OPENF.gal?OPENF.gal.indexOf(id):-1,gn=OPENF.gal?OPENF.gal.length:0;
@@ -4572,8 +4572,8 @@ async function openFile(id,isImg,name,gal){
     :`<div class="fv-msg" style="flex-direction:column">${ico(fileIco({name:fname,type}))}<b>${esc(fname)}</b><span class="code">${(blob.size/1048576).toFixed(1)} MB · this kind of file opens in its own program (AutoCAD, Excel…)</span><button type="button" class="btn pri" data-fvdl>${ico('file-down')}<span>Download to open</span></button></div>`;
   L.innerHTML=shell(body,acts2);
   if(img){const im=document.querySelector('#fvBody img.fv-z');if(im){const go=()=>{im.dataset.nw=im.naturalWidth||0;im.dataset.ar=im.naturalWidth?im.naturalHeight/im.naturalWidth:1;fvApply();};if(im.complete&&im.naturalWidth)go();else im.onload=go;}}
-  if(pdf){try{await loadPdfJs();const doc=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;const box=document.getElementById('fvPdf');if(!box||OPENF.t!==tok)return;box.innerHTML='';
-    const W=Math.min(box.clientWidth||800,1400),dpr=Math.min(2,devicePixelRatio||1);OPENF.pdf={tok,pages:[]};
+  if(pdf){try{await loadPdfJs();const doc=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;const box=document.getElementById('fvPdf');if(!box||OPENF.t!==tok){Promise.resolve(doc.destroy()).catch(()=>{});return;}box.innerHTML='';
+    const W=Math.min(box.clientWidth||800,1400),dpr=Math.min(2,devicePixelRatio||1);fvFree();OPENF.pdf={tok,pages:[],doc};
     for(let n=1;n<=Math.min(doc.numPages,60);n++){const pg=await doc.getPage(n);const v0=pg.getViewport({scale:1}),sc=W/v0.width,v=pg.getViewport({scale:sc*dpr});
       const c=document.createElement('canvas');c.width=v.width;c.height=v.height;c.style.width=W+'px';c.className='fv-page fv-z';c.dataset.nw=W;c.dataset.ar=v.height/v.width;const rw=document.createElement('div');rw.className='fv-rw';rw.appendChild(c);box.appendChild(rw);
       const P={pg,w0:v0.width,base:v.width,px:v.width,c};OPENF.pdf.pages.push(P);fvApply();await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(OPENF.t!==tok)return;}
@@ -4582,6 +4582,9 @@ async function openFile(id,isImg,name,gal){
    catch(e){const box=document.getElementById('fvPdf');if(box)box.innerHTML=`<div class="fv-msg">Could not show the PDF here — use Download.</div>`;}}
 }
 const OPENF={};
+/* the file viewer's PDF pages (up to 60 big pictures) and its PDF copy are let go when the viewer closes or the mark-up opens — phones close apps that keep them */
+function fvFree(){try{const P=OPENF.pdf;OPENF.pdf=null;if(P){(P.pages||[]).forEach(x=>{try{x.c.width=x.c.height=0;}catch(_){}try{x.pg&&x.pg.cleanup&&x.pg.cleanup();}catch(_){}});if(P.doc)Promise.resolve(P.doc.destroy()).catch(()=>{});}}catch(_){}
+  try{if(OPENF.u){URL.revokeObjectURL(OPENF.u);OPENF.u='';}if(OPENF.pu){URL.revokeObjectURL(OPENF.pu);OPENF.pu='';}}catch(_){}OPENF.blob=null;}
 /* ================= Correction on a site photo (daily reports, chat, tasks…) =================
    Mark the photo (pen, arrow, ring, text), write what to correct, then give it as a task to the person who fixes it
    (on their My day and Calendar, they get a notification; when they tick it done, you get "please check"), post it in the chat, or both. */
@@ -4594,6 +4597,7 @@ function pmkPeople(pid){return D.team.filter(t=>t.account&&t.status!=='Removed'&
 async function pmkOpen(fid,pre){if(PMK.busy)return;try{OPENF.t=0;}catch(_){}try{PMK.img&&PMK.img.close&&PMK.img.close();}catch(_){}PMK.img=null;PMK.tid='';PMK.tdone='';const L=document.getElementById('layer');let blob=pre&&pre.blob;   // pre: already marked in the full mark-up screen
   if(!blob){xfWant(fid);try{blob=await (await bmBlob(fid)).blob();}catch(e){toast(e.message||'Could not open the photo');return;}}
   let img;try{img=await createImageBitmap(blob,{imageOrientation:'from-image'});}catch(_){try{img=await createImageBitmap(blob);}catch(e){toast('This photo cannot be marked here');return;}}
+  {const mx=typeof mkMaxPx==='function'?mkMaxPx(3000):3000,k=Math.min(1,mx/Math.max(img.width,img.height));if(k<1){try{const sm=await createImageBitmap(blob,{imageOrientation:'from-image',resizeWidth:Math.round(img.width*k),resizeHeight:Math.round(img.height*k),resizeQuality:'high'});img.close&&img.close();img=sm;}catch(_){}}}   // a 48 MP camera photo is ~190 MB in memory
   const src=pmkSrc(fid),pid=(src&&src.r.project&&src.r.project!=='_co'?src.r.project:'')||(S.proj!=='all'?S.proj:'');
   Object.assign(PMK,{id:fid,img,sh:[],cur:null,pid,src,tool:'pen',pre:pre&&pre.blob||null});
   const ppl=pmkPeople(pid),def=src&&src.r.by&&src.r.by!==ME.id&&ppl.some(p=>p.account===src.r.by)?src.r.by:'';
@@ -4938,7 +4942,7 @@ function navTrack(){
 }
 window.addEventListener('scroll',()=>{if(LASTV)LASTV.y=window.scrollY;},{passive:true});
 function goBack(fromPop){
-  const l=document.getElementById('layer');if(l&&l.innerHTML.trim()){if(l.querySelector('.drawer.lb-must')){if(fromPop)try{history.pushState({bm:HIST.length},'');}catch(_){}return true;}if(typeof qrStop==='function')qrStop();closeLayer();if(fromPop)try{history.pushState({bm:HIST.length},'');}catch(_){}return true;}
+  const l=document.getElementById('layer');if(l&&l.innerHTML.trim()){if(l.querySelector('.drawer.lb-must')){if(fromPop)try{history.pushState({bm:HIST.length},'');}catch(_){}return true;}if(typeof qrStop==='function')qrStop();if(l.querySelector('.mk')&&typeof mkClose==='function'){mkClose();if(fromPop)try{history.pushState({bm:HIST.length},'');}catch(_){}return true;}closeLayer();if(fromPop)try{history.pushState({bm:HIST.length},'');}catch(_){}return true;}
   const p=HIST.pop();if(!p)return false;NAVBACK=true;if(S.view!==p.view)S.fwho='';S.view=p.view;S.proj=p.proj;LASTV={...p};render();setTimeout(()=>scrollTo(0,p.y||0),0);return true;
 }
 window.addEventListener('popstate',()=>{goBack(true);});
@@ -5831,7 +5835,7 @@ function mkStampDraw(x,s){const m=mkStampLay(x,s),u=mkU()*(s.k||1),[cx,cy]=s.a,x
 /* measure: real lengths once a known dimension sets the scale (kept for this drawing page on this device) */
 const mkCalKey=()=>MK.doc?'bm-mkcal:'+MK.doc.id+':'+MK.page:'';
 /* → drawings: mkCalLoad */
-function mkCalSave(){try{localStorage.setItem(mkCalKey(),JSON.stringify(MK.cal));}catch(_){}}
+function mkCalSave(){try{localStorage.setItem(mkCalKey(),JSON.stringify({...MK.cal,w:MK.img?Math.max(MK.img.width,MK.img.height):0}));}catch(_){}}
 function mkParseLen(t){t=String(t||'').trim().toLowerCase().replace(/[’′]/g,"'").replace(/[”″]/g,'"').replace(/''/g,'"');let m;
   if((m=t.match(/^(\d+(?:\.\d+)?)\s*(?:'|ft|feet)\s*-?\s*(?:(\d+(?:\.\d+)?)\s*(?:"|in|inch|inches)?)?$/))){if(+(m[2]||0)>=12)return null;return {v:(+m[1])*12+(+(m[2]||0)),u:'ft'};}   // 12'-6", 12 ft 6 in
   if((m=t.match(/^(\d+(?:\.\d+)?)\s*(?:"|in|inch|inches)$/)))return {v:+m[1],u:'ft'};
@@ -5862,7 +5866,7 @@ function mkCalClose(){MK.calLine=null;MK.calNext=false;const w=document.getEleme
 function mkSameWhy(){const d=MK.doc;if(!d||!MK.file||MK.ret||MK.any)return 'no';if(MK.reCopy)return 'You are editing a marked-up copy — the marks are saved into the copy';if(REL_ROLES.includes(curRole()))return 'Your role can only save a marked-up copy';
   if(d.status==='Approved'||(d.appr&&(d.appr.s2||d.appr.s3)))return 'This drawing is approved or being approved — mark it as a copy, or upload a new revision';
   if(projShared(d.project)&&d.by!==ME.id&&d.upby!==ME.id)return 'This drawing belongs to the company that shared the project — save a copy';
-  if(MK.imgSmall)return 'This picture is very large — saving into it would make it smaller, so a copy is saved';
+  if(MK.imgSmall)return 'This picture is bigger than this phone can mark at full size — a marked copy is saved instead, the original stays as it is';
   if(!(d.files||[]).some(f=>f.id===(MK.sameCur||(MK.sameBase||MK.file).id)))return 'no';return '';}
 const mkSameOk=()=>!mkSameWhy();
 const mkIsPdf=f=>/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name||'');
@@ -5887,28 +5891,36 @@ function mkDraw(){if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}mkHB();const
 /* while drawing: at most one repaint per screen frame (the Pencil sends up to 240 points a second) */
 /* → drawings: mkDrawSoon */
 /* undo steps are copies of every mark: on a page with many Pencil strokes 150 copies can fill a phone's memory and the app closes — keep at most ~40 MB of them */
-const MK_HIST_MAX=20e6;function mkHistTrim(){let n=0;for(let i=MK.hist.length-1;i>=0;i--){n+=MK.hist[i].length;if(n>MK_HIST_MAX){MK.hist.splice(0,i+1);break;}}if(MK.hist.length>150)MK.hist.splice(0,MK.hist.length-150);}
+const MK_HIST_MAX=20e6;function mkHistTrim(){let n=(MK.redo||[]).reduce((a,x)=>a+x.length,0);while(n>MK_HIST_MAX/2&&MK.redo.length){n-=MK.redo.shift().length;}   // redo copies count too
+  for(let i=MK.hist.length-1;i>=0;i--){n+=MK.hist[i].length;if(n>MK_HIST_MAX){MK.hist.splice(0,Math.min(i+1,MK.hist.length-1));break;}}if(MK.hist.length>150)MK.hist.splice(0,MK.hist.length-150);}   // the newest copy always stays, so the last step can be undone
 /* ---- marks kept on this device while you draw: if the app is closed by the phone (low memory, a call, battery) the marks are offered back the next time the same drawing opens ---- */
-const MKD={db:null,t:0,last:''};
-function mkdDb(){if(!MKD.db)MKD.db=new Promise((ok,no)=>{try{const r=indexedDB.open('bm-mkdraft',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}});return MKD.db;}
+const MKD={db:null,t:0,last:'',at:0};
+function mkdDb(){if(!MKD.db){MKD.db=new Promise((ok,no)=>{try{const r=indexedDB.open('bm-mkdraft',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}});
+  MKD.db.then(db=>{try{const t=db.transaction('d','readwrite'),st=t.objectStore('d'),old=Date.now()-14*864e5;st.openCursor().onsuccess=e=>{const c=e.target.result;if(!c)return;if(!c.value||(c.value.at||0)<old)c.delete();c.continue();};}catch(_){}}).catch(()=>{});}return MKD.db;}   // kept marks older than 14 days are cleared
+function mkDraftClearAll(){try{indexedDB.deleteDatabase('bm-mkdraft');}catch(_){}MKD.db=null;MKD.last='';}
 async function mkdTx(mode,fn){const db=await mkdDb();return new Promise((ok,no)=>{const t=db.transaction('d',mode),st=t.objectStore('d');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error);});}
 const mkDraftKey=()=>MK.doc&&MK.file&&!MK.any&&!MK.ret?[(typeof CLOUD!=='undefined'&&CLOUD&&CLOUD.org)||'demo',ME&&ME.id,MK.doc.id,MK.file.id,MK.page||1].join('|'):'';
-function mkDraftSoon(){clearTimeout(MKD.t);MKD.t=setTimeout(mkDraftKeep,800);}
-async function mkDraftKeep(){const k=mkDraftKey();if(!k||!MK.img)return;try{const j=JSON.stringify(MK.shapes),dirty=j!==MK.saved&&MK.shapes.length;const sig=k+'|'+(dirty?j.length+':'+MK.hist.length:'0');if(sig===MKD.last)return;MKD.last=sig;
-  if(dirty)await mkdTx('readwrite',st=>st.put({sh:j,at:Date.now(),n:MK.shapes.length},k));else await mkdTx('readwrite',st=>st.delete(k));}catch(_){}}
-async function mkDraftDrop(){const k=mkDraftKey();MKD.last='';if(!k)return;try{await mkdTx('readwrite',st=>st.delete(k));}catch(_){}}
+function mkDraftSoon(){MK.ver=(MK.ver||0)+1;clearTimeout(MKD.t);MKD.t=setTimeout(mkDraftKeep,1500);}
+async function mkDraftKeep(){const k=mkDraftKey();if(!k||!MK.img)return;const sig0=k+'|'+(MK.ver||0)+'|'+MK.saved.length+'|'+MK.shapes.length;if(sig0===MKD.last)return;   // nothing changed since the last keep: no copy made
+  try{const j=JSON.stringify(MK.shapes),dirty=j!==MK.saved&&MK.shapes.length;
+  if(dirty)await mkdTx('readwrite',st=>st.put({sh:j,at:Date.now(),n:MK.shapes.length,rot:MK.rot||0,w:MK.img.width,h:MK.img.height},k));else await mkdTx('readwrite',st=>st.delete(k));MKD.last=sig0;}catch(_){}}
+async function mkDraftDrop(){const k=mkDraftKey();MKD.last='';MK.ver=(MK.ver||0)+1;if(!k)return;try{await mkdTx('readwrite',st=>st.delete(k));}catch(_){}}
 async function mkDraftOffer(){const k=mkDraftKey();if(!k)return;let r=null;try{r=await mkdTx('readonly',st=>st.get(k));}catch(_){return;}
   if(!r||!r.sh||mkDraftKey()!==k||Date.now()-(r.at||0)>14*864e5){if(r)mkDraftDrop();return;}if(MK.shapes.length||r.sh===MK.saved)return;
-  toastAct(`${r.n||'Some'} mark${r.n===1?'':'s'} from before the app closed (${tmOfDay(r.at)}) — bring them back?`,'Restore',()=>{if(mkDraftKey()!==k)return;try{mkPush();MK.shapes=JSON.parse(r.sh);MK.sel=-1;MK.ms=[];mkTools();mkDraw();toast('Marks brought back — Save when you are done');}catch(_){}});}
+  const wantRot=r.rot||0;const sameSize=(W,H)=>!r.w||Math.abs(W/r.w-1)<.02&&Math.abs(H/r.h-1)<.02;
+  toastAct(`${r.n||'Some'} mark${r.n===1?'':'s'} from before the app closed (${tmOfDay(r.at)}) — bring them back?`,'Restore',()=>{if(mkDraftKey()!==k||!MK.img)return;try{
+    for(let i=0;i<4&&(MK.rot||0)!==wantRot;i++)mkTurn();   // the page is turned the way it was when the marks were made
+    if(!sameSize(MK.img.width,MK.img.height)){const f=r.w?MK.img.width/r.w:1;const a=JSON.parse(r.sh);a.forEach(s=>{try{mkXf(s,[0,0],f,0);}catch(_){}});r.sh=JSON.stringify(a);}   // the page picture was made at another size on this phone: marks scaled to fit
+    const keep=MK.shapes.slice();mkPush();MK.shapes=[...keep,...JSON.parse(r.sh)];MK.sel=-1;MK.ms=[];mkTools();mkDraw();toast('Marks brought back — Save when you are done');}catch(_){}});}
 setInterval(()=>{if(MK.img&&document.getElementById('mkCv'))mkDraftKeep();},4000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&MK.img)mkDraftKeep();});   // the app goes to the background: keep the marks at once
 /* free the big pictures (a canvas holds ~20 MB) as soon as they are not needed — phones close apps that hold too many */
 function mkFreeCv(c){try{if(c&&c.getContext&&c!==MK.img)c.width=c.height=0;}catch(_){}}
 function mkFree(){try{if(MK.img&&MK.img.getContext)MK.img.width=MK.img.height=0;}catch(_){}MK.img=null;try{if(MK.base)MK.base.width=MK.base.height=0;}catch(_){}MK.base=null;MK.baseImg=null;MK.baseKey='';
-  try{if(typeof MKGB!=='undefined'&&MKGB.c){MKGB.c.width=0;MKGB.c=null;MKGB.img=null;}}catch(_){}try{if(MK.pdf&&MK.pdf.destroy)MK.pdf.destroy();}catch(_){}MK.pdf=null;MK.hist=[];MK.redo=[];
+  try{if(typeof MKGB!=='undefined'&&MKGB.c){MKGB.c.width=0;MKGB.c=null;MKGB.img=null;}}catch(_){}try{if(MK.pdf&&MK.pdf.destroy)Promise.resolve(MK.pdf.destroy()).catch(()=>{});}catch(_){}MK.pdf=null;MK.openTok=(MK.openTok||0)+1;MK.hist=[];MK.redo=[];
   const cv=document.getElementById('mkCv');if(cv){cv.width=cv.height=0;}}
 function mkPush(){MK.okLeave=false;MK.okClose=false;MK.noAuto=false;MK.hist.push(JSON.stringify(MK.shapes));mkHistTrim();MK.redo=[];mkDraftSoon();}
-function mkUndo(){mkWrClose();if(!MK.hist.length)return;MK.redo.push(JSON.stringify(MK.shapes));if(MK.redo.length>60)MK.redo.shift();MK.shapes=JSON.parse(MK.hist.pop());mkDraftSoon();MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
+function mkUndo(){mkWrClose();if(!MK.hist.length)return;MK.redo.push(JSON.stringify(MK.shapes));if(MK.redo.length>60)MK.redo.shift();mkHistTrim();MK.shapes=JSON.parse(MK.hist.pop());mkDraftSoon();MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
 function mkRedo(){mkWrClose();if(!MK.redo.length)return;MK.hist.push(JSON.stringify(MK.shapes));mkHistTrim();MK.shapes=JSON.parse(MK.redo.pop());mkDraftSoon();MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
 /* → drawings: mkDel */
 function mkPt(e){const cv=document.getElementById('mkCv'),r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
@@ -5966,8 +5978,8 @@ Object.assign(ICONS,{pause:ICONS.pause||'<rect x="14" y="4" width="4" height="16
 function mkAnyOk(id,isImg,name){return !!id&&(!!isImg||/\.pdf$/i.test((typeof BMF!=='undefined'&&BMF.name&&BMF.name[id])||name||''));}
 const MK_TINT={r:'#e11d48',b:'#2563eb'};
 const mkRefKey=()=>{const R=MK.ref;return R&&R.src&&R.on&&!MK.noRef?[Math.round(R.x),Math.round(R.y),R.z,R.a,R.tint,R.pg,R.v,R.view||'ov',R.sw].join(','):'';};
-function mkRefImg(R,force,grey){const tn=force||R.tint;if(!tn&&!grey)return R.src;const k=tn+'|'+(grey?'g':'')+'|'+R.v;R.tcs=R.tcs||{};if(R.tcv!==R.v){Object.values(R.tcs).forEach(c=>c.width=0);R.tcs={};R.tcv=R.v;}if(R.tcs[k])return R.tcs[k];
-  const c=document.createElement('canvas');c.width=R.src.width;c.height=R.src.height;const g=c.getContext('2d');g.drawImage(grey?mkGrey(R.src):R.src,0,0);if(!tn){R.tcs[k]=c;return c;}g.globalCompositeOperation='screen';g.fillStyle=MK_TINT[tn]||'#e11d48';g.fillRect(0,0,c.width,c.height);   // black lines take the colour, white stays white
+function mkRefImg(R,force,grey){const tn=force||R.tint;if(!tn&&!grey)return R.src;const k=tn+'|'+(grey?'g':'')+'|'+R.v;R.tcs=R.tcs||{};if(R.tcv!==R.v){Object.values(R.tcs).forEach(c=>c.width=0);R.tcs={};R.tcv=R.v;}if(R.tcs[k])return R.tcs[k];Object.keys(R.tcs).forEach(q=>{try{R.tcs[q].width=0;}catch(_){}delete R.tcs[q];});   // only one coloured copy of the reference is kept
+  const c=document.createElement('canvas');c.width=R.src.width;c.height=R.src.height;const g=c.getContext('2d');if(grey){const gc=mkGrey(R.src);g.drawImage(gc,0,0);gc.width=gc.height=0;}else g.drawImage(R.src,0,0);if(!tn){R.tcs[k]=c;return c;}g.globalCompositeOperation='screen';g.fillStyle=MK_TINT[tn]||'#e11d48';g.fillRect(0,0,c.width,c.height);   // black lines take the colour, white stays white
   R.tcs[k]=c;return c;}
 /* grey copy (light paper → white, colours → grey), so 'Changes' also works on photos, coloured PDFs and scans */
 function mkGrey(src){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0);
@@ -6015,7 +6027,7 @@ document.addEventListener('wheel',e=>{const P=e.target.closest&&e.target.closest
   if(e.ctrlKey){const pr=P.getBoundingClientRect(),sr=st.getBoundingClientRect();mkZoomTo((MK.zoom||1)*(e.deltaY<0?1.1:1/1.1),e.clientX-pr.left+sr.left,e.clientY-pr.top+sr.top);mkSidePaint();}else{st.scrollLeft+=e.deltaX;st.scrollTop+=e.deltaY;}},{passive:false,capture:true});
 window.addEventListener('resize',()=>{if(mkSideOn())mkFitSoon();});
 function mkRefFit(R){if(!R||!R.src||!MK.img)return;R.f=Math.min(MK.img.width/R.src.width,MK.img.height/R.src.height);R.z=1;R.x=(MK.img.width-R.src.width*R.f)/2;R.y=(MK.img.height-R.src.height*R.f)/2;}
-async function mkRefPdfPage(R,n){const pg=await R.pdf.getPage(n),v0=pg.getViewport({scale:1}),k=Math.min(4,Math.max(400,Math.min(3000,Math.max(MK.img.width,MK.img.height)))/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
+async function mkRefPdfPage(R,n){if(!MK.img)throw new Error('Wait until the drawing has opened');const mx=typeof mkMaxPx==='function'?mkMaxPx(3000):3000;const pg=await R.pdf.getPage(n),v0=pg.getViewport({scale:1}),k=Math.min(4,Math.max(400,Math.min(mx,Math.max(MK.img.width,MK.img.height)))/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:k});
   const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:v}).promise;return c;}
 async function mkRefLoad(o){if(!MK.img){toast('Wait until the drawing has opened');return;}if(MK.refBusy){toast('Still opening the reference…');return;}MK.refBusy=true;const tok=MK.refTok=(MK.refTok||0)+1;toast('Opening the reference…');
   try{if(!o.blob)xfWant(o.fid);const blob=o.blob||await (await bmBlob(o.fid)).blob();const name=String(o.name||'Reference'),pdf=/pdf/.test(o.type||blob.type||'')||/\.pdf$/i.test(name);
