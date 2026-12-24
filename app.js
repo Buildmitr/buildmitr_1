@@ -1,10 +1,10 @@
-/* bm-build:28503503183b */
+/* bm-build:66a332f3aa10 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='28503503183b';
+const BM_BUILD='66a332f3aa10';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -5812,7 +5812,7 @@ function mkSelDraw(x){const idx=mkSelIdx();if(!idx.length||MK.view)return;const 
 /* start a scale / turn / group move from the select tool; true when it started */
 /* → drawings: mkXfStart */
 /* → drawings: mkXfMove */
-function mkXfEnd(){const x=MK.xf;MK.xf=null;mkHint('');if(x&&x.moved){MK.hist.push(x.snap);if(MK.hist.length>150)MK.hist.shift();MK.redo=[];MK.okLeave=false;MK.noAuto=false;}mkTools();mkDraw();}
+function mkXfEnd(){const x=MK.xf;MK.xf=null;mkHint('');if(x&&x.moved){MK.hist.push(x.snap);mkHistTrim();mkDraftSoon();MK.redo=[];MK.okLeave=false;MK.noAuto=false;}mkTools();mkDraw();}
 function mkHint(t){let h=document.getElementById('mkHint');if(!h){const st=document.getElementById('mkStage');if(!st||!t)return;h=document.createElement('div');h.id='mkHint';h.className='mk-hint';st.parentElement.appendChild(h);}h.textContent=t;h.hidden=!t;}
 /* lasso: the marks whose middle is inside the loop */
 function mkInPoly(q,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>q[1])!==(b[1]>q[1])&&q[0]<(b[0]-a[0])*(q[1]-a[1])/((b[1]-a[1])||1e-9)+a[0])c=!c;}return c;}
@@ -5886,9 +5886,30 @@ function mkDraw(){if(MK.raf){cancelAnimationFrame(MK.raf);MK.raf=0;}mkHB();const
   else MK.baseKey='';}
 /* while drawing: at most one repaint per screen frame (the Pencil sends up to 240 points a second) */
 /* → drawings: mkDrawSoon */
-function mkPush(){MK.okLeave=false;MK.okClose=false;MK.noAuto=false;MK.hist.push(JSON.stringify(MK.shapes));if(MK.hist.length>150)MK.hist.shift();MK.redo=[];}
-function mkUndo(){mkWrClose();if(!MK.hist.length)return;MK.redo.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.hist.pop());MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
-function mkRedo(){mkWrClose();if(!MK.redo.length)return;MK.hist.push(JSON.stringify(MK.shapes));MK.shapes=JSON.parse(MK.redo.pop());MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
+/* undo steps are copies of every mark: on a page with many Pencil strokes 150 copies can fill a phone's memory and the app closes — keep at most ~40 MB of them */
+const MK_HIST_MAX=20e6;function mkHistTrim(){let n=0;for(let i=MK.hist.length-1;i>=0;i--){n+=MK.hist[i].length;if(n>MK_HIST_MAX){MK.hist.splice(0,i+1);break;}}if(MK.hist.length>150)MK.hist.splice(0,MK.hist.length-150);}
+/* ---- marks kept on this device while you draw: if the app is closed by the phone (low memory, a call, battery) the marks are offered back the next time the same drawing opens ---- */
+const MKD={db:null,t:0,last:''};
+function mkdDb(){if(!MKD.db)MKD.db=new Promise((ok,no)=>{try{const r=indexedDB.open('bm-mkdraft',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}});return MKD.db;}
+async function mkdTx(mode,fn){const db=await mkdDb();return new Promise((ok,no)=>{const t=db.transaction('d',mode),st=t.objectStore('d');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error);});}
+const mkDraftKey=()=>MK.doc&&MK.file&&!MK.any&&!MK.ret?[(typeof CLOUD!=='undefined'&&CLOUD&&CLOUD.org)||'demo',ME&&ME.id,MK.doc.id,MK.file.id,MK.page||1].join('|'):'';
+function mkDraftSoon(){clearTimeout(MKD.t);MKD.t=setTimeout(mkDraftKeep,800);}
+async function mkDraftKeep(){const k=mkDraftKey();if(!k||!MK.img)return;try{const j=JSON.stringify(MK.shapes),dirty=j!==MK.saved&&MK.shapes.length;const sig=k+'|'+(dirty?j.length+':'+MK.hist.length:'0');if(sig===MKD.last)return;MKD.last=sig;
+  if(dirty)await mkdTx('readwrite',st=>st.put({sh:j,at:Date.now(),n:MK.shapes.length},k));else await mkdTx('readwrite',st=>st.delete(k));}catch(_){}}
+async function mkDraftDrop(){const k=mkDraftKey();MKD.last='';if(!k)return;try{await mkdTx('readwrite',st=>st.delete(k));}catch(_){}}
+async function mkDraftOffer(){const k=mkDraftKey();if(!k)return;let r=null;try{r=await mkdTx('readonly',st=>st.get(k));}catch(_){return;}
+  if(!r||!r.sh||mkDraftKey()!==k||Date.now()-(r.at||0)>14*864e5){if(r)mkDraftDrop();return;}if(MK.shapes.length||r.sh===MK.saved)return;
+  toastAct(`${r.n||'Some'} mark${r.n===1?'':'s'} from before the app closed (${tmOfDay(r.at)}) — bring them back?`,'Restore',()=>{if(mkDraftKey()!==k)return;try{mkPush();MK.shapes=JSON.parse(r.sh);MK.sel=-1;MK.ms=[];mkTools();mkDraw();toast('Marks brought back — Save when you are done');}catch(_){}});}
+setInterval(()=>{if(MK.img&&document.getElementById('mkCv'))mkDraftKeep();},4000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&MK.img)mkDraftKeep();});   // the app goes to the background: keep the marks at once
+/* free the big pictures (a canvas holds ~20 MB) as soon as they are not needed — phones close apps that hold too many */
+function mkFreeCv(c){try{if(c&&c.getContext&&c!==MK.img)c.width=c.height=0;}catch(_){}}
+function mkFree(){try{if(MK.img&&MK.img.getContext)MK.img.width=MK.img.height=0;}catch(_){}MK.img=null;try{if(MK.base)MK.base.width=MK.base.height=0;}catch(_){}MK.base=null;MK.baseImg=null;MK.baseKey='';
+  try{if(typeof MKGB!=='undefined'&&MKGB.c){MKGB.c.width=0;MKGB.c=null;MKGB.img=null;}}catch(_){}try{if(MK.pdf&&MK.pdf.destroy)MK.pdf.destroy();}catch(_){}MK.pdf=null;MK.hist=[];MK.redo=[];
+  const cv=document.getElementById('mkCv');if(cv){cv.width=cv.height=0;}}
+function mkPush(){MK.okLeave=false;MK.okClose=false;MK.noAuto=false;MK.hist.push(JSON.stringify(MK.shapes));mkHistTrim();MK.redo=[];mkDraftSoon();}
+function mkUndo(){mkWrClose();if(!MK.hist.length)return;MK.redo.push(JSON.stringify(MK.shapes));if(MK.redo.length>60)MK.redo.shift();MK.shapes=JSON.parse(MK.hist.pop());mkDraftSoon();MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
+function mkRedo(){mkWrClose();if(!MK.redo.length)return;MK.hist.push(JSON.stringify(MK.shapes));mkHistTrim();MK.shapes=JSON.parse(MK.redo.pop());mkDraftSoon();MK.sel=-1;MK.ms=[];mkTools();mkDraw();}
 /* → drawings: mkDel */
 function mkPt(e){const cv=document.getElementById('mkCv'),r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
 /* the writing box: new text, a note with an arrow, or editing a text already on the drawing */
@@ -6163,14 +6184,15 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const mkEnd=()=>{clearTimeout(MK.qsT);
   if(MK.pan){MK.pan=null;return;}
   if(MK.xf){mkXfEnd();return;}
-  if(MK.erasing){MK.erasing=false;if(MK.erased){MK.hist.push(MK.ersnap);MK.redo=[];MK.okLeave=false;}mkTools();return;}
-  if(MK.drag){const d=MK.drag;MK.drag=null;if(d.moved){MK.hist.push(d.snap);MK.redo=[];MK.okLeave=false;}else if(d.edit)mkWrOpen({i:d.i});mkDraw();return;}
+  if(MK.erasing){MK.erasing=false;if(MK.erased){MK.hist.push(MK.ersnap);mkHistTrim();MK.redo=[];MK.okLeave=false;mkDraftSoon();}mkTools();return;}
+  if(MK.drag){const d=MK.drag;MK.drag=null;if(d.moved){MK.hist.push(d.snap);mkHistTrim();MK.redo=[];MK.okLeave=false;mkDraftSoon();}else if(d.edit)mkWrOpen({i:d.i});mkDraw();return;}
   if(!MK.draw)return;const s=MK.draw;MK.draw=null;const big=s.p||Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])>3;
   if(s.t==='lasso'){mkDraw();if(s.p.length>2)mkLassoEnd(s);return;}
   if(s.t==='meas'){if(!big||Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])<8*mkU()){mkDraw();return;}if(MK.calNext||!MK.cal){mkDraw();mkCalAsk(s);return;}s.cal=MK.cal;}
   if(s.t==='area'){if(!MK.cal){mkDraw();toast('Set the scale first: choose Measure, then draw a line along a dimension you know');return;}s.cal=MK.cal;}
   if(s.t==='callout'){if(Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])<12*mkU())s.b=[s.a[0]+40*mkU(),s.a[1]-30*mkU()];mkDraw();mkWrOpen({callout:true,a:s.a,b:s.b});return;}
-  if(big){mkPush();MK.shapes.push(s);}mkDraw();};
+  if(big){if(Array.isArray(s.p))s.p=s.p.map(q=>q.length>2?[Math.round(q[0]*10)/10,Math.round(q[1]*10)/10,Math.round(q[2]*100)/100]:[Math.round(q[0]*10)/10,Math.round(q[1]*10)/10]);   // smaller to keep (undo copies, saving)
+    mkPush();MK.shapes.push(s);}mkDraw();};
 document.addEventListener('pointerup',mkEnd);document.addEventListener('pointercancel',mkEnd);
 document.addEventListener('keydown',e=>{if(!document.querySelector('.mk'))return;if(MK.view&&e.key!=='Escape')return;   // tools hidden: keys don't change the marks
   if(e.target.id==='mkCalT'){if(e.key==='Enter'){e.preventDefault();mkCalOk();}else if(e.key==='Escape'){e.preventDefault();mkCalClose();mkDraw();}return;}
