@@ -1,4 +1,4 @@
-/* bm-build:47078b44f5d8 */
+/* bm-build:48f1988a6799 */
 /* BuildMitr page code: cameras */
 function loadHls(){if(window.Hls)return Promise.resolve();return new Promise((ok,bad)=>{const j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js';j.onload=ok;j.onerror=bad;document.head.appendChild(j);});}
 function vCctv(){

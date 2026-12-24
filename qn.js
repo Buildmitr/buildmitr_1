@@ -196,29 +196,29 @@ async function qnAdd(t){if(QN.adding)return;QN.adding=1;
 const callMark=t=>'[call '+t.slice(0,8)+']';
 async function qnAuto(){if(QN.auto||!qnOn()||!S.ready||!CANW0||!canEditView('leads'))return;
   QN.skip=QN.skip||{};const L=(QN.list||[]).filter(f=>f.src==='call'&&f.kind==='sub'&&f.status==='done'&&!f.lead&&!QN.skip[f.t]).slice(0,10);if(!L.length)return;QN.auto=1;let done=0;
-  const fetchNow=async()=>{await db.reloadAll();await new Promise(r=>setTimeout(r,60));};   // the server's own copy: S.ready may still mean the saved copy on this device
+  const fetchNow=async()=>{await db.refreshNow();await db.reloadAll();await new Promise(r=>setTimeout(r,60));};   // the server's own copy: S.ready may still mean the saved copy on this device
+  const wn=p=>waNum(String(p||'').replace(/\D/g,'').replace(/^0+/,''));   // 09000000001 is the same number as 9000000001
+  const okNo=j=>/^91[6-9]\d{9}$/.test(wn(leadBits(j).phone));
+  const save=async(a,args,row)=>{await gasApi(a,args);db.applyRows([['leads',args.id,row]]);};   // straight to the server, never left waiting on the device
   const later=f=>{delete QN.skip[f.t];};
   try{for(const f of L){QN.skip[f.t]=1;   // a call that cannot be added (no usable number) stays under Questionnaires
-      let j;try{j=await gasApi('qnRead',{t:f.t});await fetchNow();}catch(_){later(f);break;}   // no connection: next round
+      let j;try{j=await gasApi('qnRead',{t:f.t});if(!j.lead&&!okNo(j))continue;if(!j.lead)await fetchNow();}catch(e){if(e.code!=='net')continue;later(f);break;}   // no connection: next round
       if(j.lead){f.lead=j.lead;continue;}
       if(!Array.isArray(D.leads)){later(f);break;}
-      const b=leadBits(j),wa=waNum(b.phone);if(!/^91[6-9]\d{9}$/.test(wa))continue;
-      const id='qc-'+f.t,mk=callMark(f.t),mine=D.leads.find(l=>l.id===id||String(l.notes||'').includes(mk)),
-        same=mine||D.leads.find(l=>l.phone&&waNum(l.phone)===wa&&!['Won','Lost'].includes(l.stage)),notes=b.notes+'\n'+mk;let ok=true,lid=id;
+      const b=leadBits(j),wa=wn(b.phone);if(!/^91[6-9]\d{9}$/.test(wa))continue;
+      const id='qc-'+f.t,mk=callMark(f.t),mine=D.leads.find(l=>l.id===id||l.qn===f.t||String(l.notes||'').includes(mk)),
+        same=mine||D.leads.find(l=>l.phone&&wn(l.phone)===wa&&!['Won','Lost'].includes(l.stage)),notes=b.notes+'\n'+mk;let ok=true,lid=id;
       if(mine)lid=mine.id;
       else if(same){lid=same.id;const up={notes:[same.notes,'('+when(j.updated||f.updated||Date.now())+') '+notes].filter(Boolean).join('\n\n')};if(!same.follow||same.follow<today())up.follow=today();
-        ok=await write(()=>db.doc('leads/'+lid).update(up),`${same.name} called again — added to the lead`);}
-      else ok=await write(()=>db.doc('leads/'+id).set({name:b.name||'Caller '+b.phone,phone:b.phone,place:b.place,need:b.need,size:b.size,source:b.src,stage:'New',follow:today(),notes,qn:f.t,by:ME.id,at:f.created||Date.now()}),`New phone lead: ${b.name||b.phone}`);
-      if(!ok){later(f);break;}
+        const {id:_,...cur}=same;try{await save('merge',{col:'leads',id:lid,patch:up},{...cur,...up});toast(`${same.name} called again — added to the lead`);}catch(e){if(e.code!=='net')continue;later(f);break;}}
+      else{const o={name:b.name||'Caller '+b.phone,phone:b.phone,place:b.place,need:b.need,size:b.size,source:b.src,stage:'New',follow:today(),notes,qn:f.t,by:ME.id,at:f.created||Date.now()};try{await save('put',{col:'leads',id,data:o},o);toast(`New phone lead: ${b.name||b.phone}`);}catch(e){if(e.code!=='net')continue;later(f);break;}}
       done++;
-      try{if(!await db.flushWait(20000)){later(f);break;}await fetchNow();   // linked only once the server really has the lead
-        if(!D.leads.some(l=>l.id===lid)){later(f);break;}
-        await gasApi('qnAttach',{t:f.t,lead:lid});f.lead=lid;}catch(_){later(f);break;}}
+      try{await gasApi('qnAttach',{t:f.t,lead:lid});f.lead=lid;}catch(e){if(e.code!=='net')continue;later(f);break;}}
   }finally{QN.auto=0;if(done&&S.view==='leads'&&!document.querySelector('#layer .drawer'))refresh();}}
 setInterval(()=>{if(!document.hidden&&qnOn()&&S.ready)qnLoad(false);},300000);setTimeout(()=>{if(qnOn()&&S.ready)qnLoad(false);},20000);
 async function qnFill(t){const j=QN.cur&&QN.cur.t===t?QN.cur.j:null;if(!j||!j.lead)return;const l=(D.leads||[]).find(x=>x.id===j.lead);if(!l)return;const b=leadBits(j),up={};
   if(!l.place&&b.place)up.place=b.place;if(!l.size&&b.size)up.size=b.size;if(!l.need&&b.need)up.need=b.need;
-  if(!/Questionnaire:|Phone call answered by the AI assistant:/.test(String(l.notes||'')))up.notes=[l.notes,b.notes].filter(Boolean).join('\n\n');
+  if(!(j.src==='call'?/Phone call answered by the AI assistant:/:/Questionnaire:/).test(String(l.notes||'')))up.notes=[l.notes,b.notes].filter(Boolean).join('\n\n');
   if(!Object.keys(up).length){toast('The lead already has these details.');return;}
   await write(()=>db.doc('leads/'+l.id).update(up),`${l.name}: details filled from the questionnaire`);}
 
