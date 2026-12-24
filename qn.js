@@ -37,7 +37,7 @@ document.head.appendChild(st);
 const QN={list:null,at:0,busy:false,pub:'',cfg:null,box:'all',pics:{},err:''};
 window.QN=QN;
 const SVCN={arch:'Architecture',str:'Structural design',con:'Construction',int:'Interiors'};
-const SRC={'ig-bio':'Instagram bio','ig-dm':'Instagram DM / Reels','ig-story':'Instagram Story',web:'Website',wa:'WhatsApp',link:'Sent link'};
+const SRC={'ig-bio':'Instagram bio','ig-dm':'Instagram DM / Reels','ig-story':'Instagram Story',web:'Website',wa:'WhatsApp',link:'Sent link',call:'Phone call (AI assistant)'};
 function qnOn(){try{return !!(S.cloud&&!S.demo&&CLOUD.url&&CLOUD.org&&canView('leads'));}catch(_){return false;}}   // every organisation that works with leads
 const qnUrl=(t,s)=>location.origin+location.pathname.replace(/[^/]*$/,'')+'q.html#t='+t+(s?'&s='+s:'');
 const layer=()=>document.getElementById('layer');
@@ -51,8 +51,8 @@ function openUrl(u){const mob=/Android|iPhone|iPad/i.test(navigator.userAgent);i
 /* ---------- loading ---------- */
 async function qnLoad(force){if(!qnOn()||QN.busy)return;if(!force&&QN.at&&Date.now()-QN.at<60000)return;QN.busy=true;
   try{const j=await gasApi('qnList',{});QN.list=j.list||[];QN.at=Date.now();QN.err='';
-    if(S.view==='leads'&&!document.querySelector('#layer .drawer'))render();
-    if(document.getElementById('qnBox'))qnBoxDraw();}
+    if(S.view==='leads'&&!document.querySelector('#layer .drawer'))refresh();
+    if(document.getElementById('qnBox'))qnBoxDraw();qnAuto();}
   catch(e){QN.err=e.message||'Could not load questionnaires';QN.at=Date.now();}finally{QN.busy=false;}}
 async function qnCfgLoad(){if(QN.cfg)return QN.cfg;try{const j=await gasApi('qnCfgGet',{});QN.cfg=j.cfg||{};}catch(_){QN.cfg={};}return QN.cfg;}
 const forLead=id=>(QN.list||[]).find(f=>f.lead===id&&f.status!=='stopped');
@@ -175,8 +175,8 @@ function leadBits(j){const a=(j.d&&j.d.a)||{},svc=(j.d&&j.d.svc)||[],x=a.dims||{
   const dims=['front','left'].every(k=>x[k])?`${x.front} × ${x.left} ft`:'';
   const size=[qnPtName(a.ptype),dims||a.land||a.indsize||a.iarea||'',a.floors||a.sfloors||'',a.bhk?a.bhk+' bedrooms':a.ibhk||'',a.units||'',a.plots||''].filter(Boolean).join(', ');
   const place=String(a.addr||a.city||'').split('\n')[0].slice(0,150);
-  const src=/^ig-/.test(j.src||'')?'Instagram':j.src==='web'?'Website':'Other';
-  const notes=[`Questionnaire: ${a.ptype?qnPtName(a.ptype)+' — ':''}${(svc||[]).map(k=>SVCN[k]||k).join(', ')||'—'}`,a.budget?'Budget: '+a.budget:'',a.ibudget?'Interior budget: '+a.ibudget:'',a.start?'Start: '+a.start:'',a.loc&&a.loc.lat!=null?`Site pin: https://www.google.com/maps?q=${a.loc.lat},${a.loc.lng}`:a.loc&&a.loc.link?'Site map: '+a.loc.link:'',a.note||''].filter(Boolean).join('\n');
+  const src=/^ig-/.test(j.src||'')?'Instagram':j.src==='web'?'Website':j.src==='call'?'Phone call':'Other';
+  const notes=[`${j.src==='call'?'Phone call answered by the AI assistant':'Questionnaire'}: ${a.ptype?qnPtName(a.ptype)+' — ':''}${(svc||[]).map(k=>SVCN[k]||k).join(', ')||'—'}`,a.budget?'Budget: '+a.budget:'',a.ibudget?'Interior budget: '+a.ibudget:'',a.start?'Start: '+a.start:'',a.loc&&a.loc.lat!=null?`Site pin: https://www.google.com/maps?q=${a.loc.lat},${a.loc.lng}`:a.loc&&a.loc.link?'Site map: '+a.loc.link:'',a.note||''].filter(Boolean).join('\n');
   return {name:String(a.name||j.name||'').slice(0,120),phone:String(a.phone||j.phone||''),need,size,place,src,notes};}
 async function qnAdd(t){if(QN.adding)return;QN.adding=1;
   try{const j=(QN.cur&&QN.cur.t===t)?QN.cur.j:await gasApi('qnRead',{t});const b=leadBits(j);if(!b.name||!b.phone){toast('This form has no name or phone yet.');return;}
@@ -190,9 +190,35 @@ async function qnAdd(t){if(QN.adding)return;QN.adding=1;
     if(same&&id===same.id)toast(`Linked to ${same.name}`);
     if(document.getElementById('qnAnsB'))qnAnsOpen(t);else qnBoxDraw();qnLoad(true);}
   catch(e){toast(e.message||'Could not add the lead');}finally{QN.adding=0;}}
+/* ---------- phone calls answered by the AI assistant: each finished call becomes a lead by itself ----------
+   The lead's id comes from the call's own form (qc-<form>), so two phones open at the same time write the same lead, never two.
+   A caller who is already a lead gets the call added to that lead's notes; nothing in the lead is replaced. */
+const callMark=t=>'[call '+t.slice(0,8)+']';
+async function qnAuto(){if(QN.auto||!qnOn()||!S.ready||!CANW0||!canEditView('leads'))return;
+  QN.skip=QN.skip||{};const L=(QN.list||[]).filter(f=>f.src==='call'&&f.kind==='sub'&&f.status==='done'&&!f.lead&&!QN.skip[f.t]).slice(0,10);if(!L.length)return;QN.auto=1;let done=0;
+  const fetchNow=async()=>{await db.reloadAll();await new Promise(r=>setTimeout(r,60));};   // the server's own copy: S.ready may still mean the saved copy on this device
+  const later=f=>{delete QN.skip[f.t];};
+  try{for(const f of L){QN.skip[f.t]=1;   // a call that cannot be added (no usable number) stays under Questionnaires
+      let j;try{j=await gasApi('qnRead',{t:f.t});await fetchNow();}catch(_){later(f);break;}   // no connection: next round
+      if(j.lead){f.lead=j.lead;continue;}
+      if(!Array.isArray(D.leads)){later(f);break;}
+      const b=leadBits(j),wa=waNum(b.phone);if(!/^91[6-9]\d{9}$/.test(wa))continue;
+      const id='qc-'+f.t,mk=callMark(f.t),mine=D.leads.find(l=>l.id===id||String(l.notes||'').includes(mk)),
+        same=mine||D.leads.find(l=>l.phone&&waNum(l.phone)===wa&&!['Won','Lost'].includes(l.stage)),notes=b.notes+'\n'+mk;let ok=true,lid=id;
+      if(mine)lid=mine.id;
+      else if(same){lid=same.id;const up={notes:[same.notes,'('+when(j.updated||f.updated||Date.now())+') '+notes].filter(Boolean).join('\n\n')};if(!same.follow||same.follow<today())up.follow=today();
+        ok=await write(()=>db.doc('leads/'+lid).update(up),`${same.name} called again — added to the lead`);}
+      else ok=await write(()=>db.doc('leads/'+id).set({name:b.name||'Caller '+b.phone,phone:b.phone,place:b.place,need:b.need,size:b.size,source:b.src,stage:'New',follow:today(),notes,qn:f.t,by:ME.id,at:f.created||Date.now()}),`New phone lead: ${b.name||b.phone}`);
+      if(!ok){later(f);break;}
+      done++;
+      try{if(!await db.flushWait(20000)){later(f);break;}await fetchNow();   // linked only once the server really has the lead
+        if(!D.leads.some(l=>l.id===lid)){later(f);break;}
+        await gasApi('qnAttach',{t:f.t,lead:lid});f.lead=lid;}catch(_){later(f);break;}}
+  }finally{QN.auto=0;if(done&&S.view==='leads'&&!document.querySelector('#layer .drawer'))refresh();}}
+setInterval(()=>{if(!document.hidden&&qnOn()&&S.ready)qnLoad(false);},300000);setTimeout(()=>{if(qnOn()&&S.ready)qnLoad(false);},20000);
 async function qnFill(t){const j=QN.cur&&QN.cur.t===t?QN.cur.j:null;if(!j||!j.lead)return;const l=(D.leads||[]).find(x=>x.id===j.lead);if(!l)return;const b=leadBits(j),up={};
   if(!l.place&&b.place)up.place=b.place;if(!l.size&&b.size)up.size=b.size;if(!l.need&&b.need)up.need=b.need;
-  if(!String(l.notes||'').includes('Questionnaire:'))up.notes=[l.notes,b.notes].filter(Boolean).join('\n\n');
+  if(!/Questionnaire:|Phone call answered by the AI assistant:/.test(String(l.notes||'')))up.notes=[l.notes,b.notes].filter(Boolean).join('\n\n');
   if(!Object.keys(up).length){toast('The lead already has these details.');return;}
   await write(()=>db.doc('leads/'+l.id).update(up),`${l.name}: details filled from the questionnaire`);}
 

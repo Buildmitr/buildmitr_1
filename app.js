@@ -108,7 +108,7 @@ const MOD={
     {k:'name',l:'Customer name',t:'text',req:1,list:1},{k:'phone',l:'Phone',t:'text',req:1,list:1},{k:'place',l:'Site location',t:'text',list:1},
     {k:'need',l:'Requirement',t:'select',o:['House construction','Design only','Structural design','Interiors','Renovation','Commercial building','Other'],list:1},
     {k:'size',l:'Plot / built-up size',t:'text'},{k:'budget',l:'Budget (₹)',t:'money',list:1},
-    {k:'source',l:'Source',t:'select',o:['Referral','Website','Instagram','Facebook ads','Google','YouTube','Walk-in','Expo / event','Architect','Other'],list:1},
+    {k:'source',l:'Source',t:'select',o:['Referral','Website','Instagram','Facebook ads','Google','YouTube','Phone call','Walk-in','Expo / event','Architect','Other'],list:1},
     {k:'branch',l:'Branch',t:'select',o:BRANCHES,list:1},{k:'campaign',l:'Campaign',t:'campaign'},
     {k:'stage',l:'Stage',t:'select',o:['New','Contacted','Site visit','Quotation sent','Negotiation','Won','Lost'],list:1},{k:'lostReason',l:'If lost — why',t:'select',o:LOST_REASONS},
     {k:'follow',l:'Next follow-up',t:'date',list:1},{k:'notes',l:'Notes',t:'textarea'}]},
