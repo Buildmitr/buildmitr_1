@@ -1,12 +1,14 @@
-/* bm-build:3981a7c4ee2a */
+/* bm-build:3c31a9947ad4 */
 /* BuildMitr page code: drawings */
 /* every revision's files stay on the row (newest first under the current one) until someone deletes that revision */
 const DLRV={};
-function dlOlder(x,c){const old=(x.all||[]).filter(o=>o.id!==(c&&c.id)&&((o.files||[]).length||o.link)).sort((a,b)=>(b.at||0)-(a.at||0));if(!old.length)return '';
-  const open=DLRV[x.k],show=open?old:old.slice(0,3);
-  return `<div class="dl-revs2"><div class="code dl-revh">Earlier revisions — kept</div>${show.map(o=>`<div class="dl-rev"><span class="pill p-grey">${esc(o.rev||'—')}</span> <span class="code">${esc(apStatus(o))}${o.at?' · '+esc(fdAtT(o.at)):''}${o.fu?' · '+esc(upWho(o)):''}</span>
-    <div class="dl-files">${(o.files||[]).map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)} (${esc(o.rev||'earlier')})">${ico(fileIco(ff))}${esc(ff.name)}</a><button type="button" class="btn sm ghost" data-fshare="${esc(ff.id)}|${esc(ff.name)}|${esc(ff.type||'')}|${esc(x.k+' '+(o.rev||''))}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button></span>`).join('')}${safeUrl(o.link)?`<a class="btn sm ghost" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Link</a>`:''}${dlDelBtn(o,1)}</div></div>`).join('')}
-    ${old.length>3?`<button type="button" class="btn sm ghost" data-dlrvmore="${esc(x.k)}">${open?'Show fewer':'Show all '+old.length+' earlier revisions'}</button>`:''}</div>`;}
+function dlOlder(x,c){const old=(x.all||[]).filter(o=>o.id!==(c&&c.id)).sort((a,b)=>(b.at||0)-(a.at||0));if(!old.length)return '';
+  const key=(S.proj||'')+'|'+DL.disc+'|'+x.k,open=DLRV[key],show=open?old:old.slice(0,3),E=v=>esc(encodeURIComponent(String(v||'')));
+  const one=o=>{const sup=o.status==='Superseded',fs=o.files||[];return `<div class="dl-rev"><span class="pill p-grey">${esc(o.rev||'—')}</span> ${sup?`<span class="pill p-red">Superseded — do not use</span>`:`<span class="code">${esc(apStatus(o))}</span>`} <span class="code">${o.at?esc(fdAtT(o.at)):''}${o.fu?' · '+esc(upWho(o)):''}</span>
+    <div class="dl-files">${fs.map(ff=>`<span class="dl-f"><a href="/_blob/${esc(ff.id)}" target="_blank" rel="noopener" aria-label="${esc(ff.name)} (${esc(o.rev||'earlier')}${sup?', superseded':''})">${ico(fileIco(ff))}${esc(ff.name)}</a><button type="button" class="btn sm ghost" data-fshare="${E(ff.id)}|${E(ff.name)}|${E(ff.type||'')}|${E(x.k+' '+(o.rev||'')+(sup?' (superseded)':''))}" aria-label="Share ${esc(ff.name)}">${ico('share-2')}</button></span>`).join('')}${safeUrl(o.link)?`<a class="btn sm ghost" href="${esc(safeUrl(o.link))}" target="_blank" rel="noopener noreferrer">${ico('external-link')}Link</a>`:''}${!fs.length&&!safeUrl(o.link)?'<span class="code">No file</span>':''}${dlDelBtn(o,1)}</div></div>`;};
+  const body=`${show.map(one).join('')}${old.length>3?`<button type="button" class="btn sm ghost" data-dlrvmore="${esc(key)}" aria-expanded="${open?'true':'false'}">${open?'Show fewer':'Show all '+old.length+' earlier revisions'}</button>`:''}`;
+  if(relHide())return `<details class="dl-revs2"><summary class="code dl-revh">Earlier revisions (${old.length}) — for reference only</summary>${body}</details>`;   // site staff and clients: folded, so the current revision is the one they build from
+  return `<div class="dl-revs2"><div class="code dl-revh">Earlier revisions — kept</div>${body}</div>`;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dlrvmore]');if(!b)return;const k=b.dataset.dlrvmore;DLRV[k]=!DLRV[k];render();});
 function relBadge(d){if(!d||!isDrawing(d)||relHide()||!((d.files||[]).length||d.link)||d.status==='Superseded')return '';
   return d.rel?`<span class="pill p-green" title="Released by ${esc(nm(d.rel.by))}, ${esc(fdAt(d.rel.at))}">${ico('eye')} Visible to site & client</span>`
