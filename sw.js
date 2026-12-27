@@ -2,7 +2,7 @@
 const VER='buildmitr-v111',BUILD='fabc8af9555d';   // BUILD is written by the website build on every deploy
 const CACHE=VER+'-'+BUILD;
 const PACKS=["./packs/fabc8af9555d/admin.js", "./packs/fabc8af9555d/people.js", "./packs/fabc8af9555d/ai.js", "./packs/fabc8af9555d/cameras.js", "./packs/fabc8af9555d/chat.js", "./packs/fabc8af9555d/drawings.js", "./packs/fabc8af9555d/estimates.js", "./packs/fabc8af9555d/extras.js", "./packs/fabc8af9555d/forms.js", "./packs/fabc8af9555d/library.js", "./packs/fabc8af9555d/marketing.js", "./packs/fabc8af9555d/meetings.js", "./packs/fabc8af9555d/office.js", "./packs/fabc8af9555d/planning.js", "./packs/fabc8af9555d/reports.js"];   // the other pages' code files — written by the website build
-const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./coach.js','./qbank.js','./qn.js','./reports.js','./manifest.json'].concat(PACKS);
+const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./coach.js','./dcheck-engine.js','./dcheck.js','./dcheck-worker.js','./qbank.js','./qn.js','./reports.js','./manifest.json'].concat(PACKS);
 const CORE_SET=new Set(CORE.map(p=>new URL(p,self.location).pathname));
 // a new version is saved only when the page, the app code and every page file are from the same build (checked by their build mark)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))
