@@ -35,9 +35,9 @@ async function dcHist(){const o=dcOrg();let a=[];try{const d=await dcDb();a=awai
 function dcReset(){if(DC.w){DC.w.terminate();DC.w=null;}Object.assign(DC,{mode:'check',base:null,pairs:[],revF:{old:[],new:[]},step:'up',busy:'',err:'',sheets:null,bad:[],rep:null,pr:null,b:null,un:null,sev:'',disc:'',stt:'',chg:'',lim:25,off:{},cam:null,rule:'',vt:'pan',vm:null,loff:new Set(),ms:[],mp:[],hv:null,cl:null,fl:null,sel:0,pdfs:[],refs:[],tab:'check'});}
 function dcWorker(){if(DC.w)return DC.w;const w=new Worker('dcheck-worker.js',{type:'module'});w.onmessage=e=>{if(DC.w!==w)return;const q=e.data;
     if(q.t==='say'){DC.busy=q.m;const x=document.getElementById('dcBusy');if(x)x.textContent=q.m;return;}
-    if(q.t==='up')return;DC.busy='';
+    if(q.t==='up')return;if(q.t==='names'){dcStdSave(q);return;}DC.busy='';
     if(q.t==='err')DC.err=q.m;
-    else if(q.t==='clash'){DC.cl=q;}else if(q.t==='names'){dcStdSave(q);return;}
+    else if(q.t==='clash'){DC.cl=q;}
     else if(q.t==='sheets'){DC.bad=q.bad;DC.sheets=q.sheets.map(s=>({...s,use:s.kind!=='other'||!!s.doc}));DC.pairs=q.pairs||[];DC.step=q.sheets.length?'sheets':'up';if(!q.sheets.length)DC.err='No drawing could be read. '+q.bad.map(b=>b[0]+': '+b[1]).join(' ');}
     else if(q.t==='report'){DC.pr=q.pr;DC.b=q.b;DC.un=q.un;const p=S.proj!=='all'?S.proj:'';if(DC.runOrg!==dcOrg()){dcReset();if(S.view==='dcheck')render();return;}const rep={id:'dc'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),org:dcOrg(),at:Date.now(),proj:p,name:DC.name||(p&&typeof pname==='function'?pname(p):'')||'Drawing check',...q.r,bad:DC.bad,un:q.un};if(DC.mode==='rev')rep.name=(DC.name||(p&&typeof pname==='function'?pname(p):'')||'Drawings')+' · revision compare';
       rep.findings.forEach((f,i)=>{f.st='Open';if(i<250)f.svg=dcSnap(rep,f);});if(DC.mode==='again'&&DC.base){DCE.track(DC.base,rep);rep.org=dcOrg();DC.base=null;DC.mode='check';}DC.rep=rep;DC.step='rep';DC.tab='check';dcPut(rep).then(()=>{DC.hist=null;});}
@@ -175,7 +175,7 @@ document.addEventListener('click',e=>{if(S.view!=='dcheck'||!e.target.closest)re
   if(d.dcopen){const r=(DC.hist||[]).find(x=>x.id===d.dcopen);if(r){if(DC.busy){toast('Wait for the running check to finish.');return;}if(!DC.rep||DC.rep.id!==r.id){if(DC.step==='sheets'){toast('Run the check on the loaded drawings first, or press New check to clear them.');return;}dcReset();DC.rep=r;}DC.step='rep';DC.tab='check';render();}return;}
   if(d.dcgo){const f=DC.rep.findings.find(x=>x.id===+d.dcgo);if(!f)return;dcGoto(f,0);DC.tab='view';render();return;}
   if(d.dciss){const f=DC.rep.findings.find(x=>x.id===+d.dciss);if(f)dcShare(DC.rep,[f]);return;}
-  const r=DC.rep;if(d.dc==='new'){dcReset();render();}else if(d.dc==='run'){if(!DC.sheets.some(s=>s.use)){toast('Tick at least one sheet.');return;}if(DC.sheets.some(s=>s.use&&s.pdf&&s.pdf.how==='ask')){toast('Enter the scale of the PDF first, or untick it.');return;}DC.err='';DC.runOrg=dcOrg();DC.busy='Checking…';render();dcWorker().postMessage({t:'check',fine:dcFine(),std:dcStd(),set:DC.sheets.map(s=>({i:s.i,use:s.use,kind:s.kind,lv:s.lv}))});}
+  const r=DC.rep;if(d.dc==='new'){dcReset();render();}else if(d.dc==='run'){if(!DC.sheets.some(s=>s.use)){toast('Tick at least one sheet.');return;}if(DC.sheets.some(s=>s.use&&s.pdf&&s.pdf.how==='ask')){toast('Enter the scale of the PDF first, or untick it.');return;}DC.err='';DC.runOrg=dcOrg();DC.busy='Checking…';render();dcWorker().postMessage({t:'check',fine:!!(DC.mode==='again'&&DC.base&&DC.base.fine)||dcFine(),std:dcStd(),set:DC.sheets.map(s=>({i:s.i,use:s.use,kind:s.kind,lv:s.lv}))});}
   else if(d.dc==='revread')dcRead(null,1);
   else if(d.dc==='revrun'){if(!DC.pairs.length){toast('Choose at least one old sheet.');return;}const ask=DC.sheets.filter(s=>s.pdf&&s.pdf.how==='ask'&&DC.pairs.some(p=>p.i===s.i||p.j===s.i));if(ask.length){toast('Enter the scale of '+ask[0].file+' first.');return;}DC.err='';DC.runOrg=dcOrg();DC.busy='Comparing…';render();dcWorker().postMessage({t:'rev',pairs:DC.pairs,kind:{}});}
   else if(d.dc==='again'){if(DC.busy)return;const base=r,n=DC.name;dcReset();DC.base=base;DC.mode='again';DC.name=n;render();}

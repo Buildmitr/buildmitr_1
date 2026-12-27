@@ -105,24 +105,29 @@ const tag=f=>{const m=/\b((?:C|B|PB|CB|FB|MB|SB)\d+[A-Z]?)\b/.exec(f.title);retu
 function track(old,neu){
   /* sheets of the last check, and those kept from earlier checks for mistakes that could not be looked at since */
   const f0=old.fp||[],pf=f0.concat(old.xfp||[]),nf=neu.fp||[],shift={},base=x=>String(x||'').replace(/\.(dwg|dxf|pdf)$/i,'');
-  const OF=old.findings.map(f=>f.view==null&&f.o&&old.xfp?{...f,view:f0.length+f.o.v,with:f.o.w==null?null:f0.length+f.o.w,x:f.o.x,y:f.o.y,pts:f.o.pts}:f);
+  const OF=old.findings.map(f=>f.view==null&&f.o&&old.xfp?{...f,view:f0.length+f.o.v,with:f.o.w==null?null:f0.length+f.o.w,x:f.o.x,y:f.o.y,pts:f.o.pts,on:f.o.on&&f.o.on.map(i=>f0.length+i)}:f);
   /* each old sheet belongs to one new sheet only; copies of one plan are kept apart by file, title and order */
   const pairUp=(lo,hi)=>{const c=[];for(let i=lo;i<hi;i++){const a=pf[i];nf.forEach((b,j)=>{if(b.kind!==a.kind||a.kind==='other'&&a.title!==b.title)return;const lv=b.lv+''===a.lv+'',tl=like(a.title,b.title);if(!lv&&tl<=0.6)return;c.push({i,j,lv,s:(lv?1:0)+tl+(a.file===b.file?0.8:like(base(a.file),base(b.file))*0.7)+(a.kind==='other'?0.1:0)});});}
     const by={};c.forEach(q=>(by[q.i]=by[q.i]||[]).push(q));let L=[];Object.values(by).forEach(l=>l.sort((x,y)=>y.s-x.s).slice(0,12).forEach(q=>{const a=pf[q.i],b=nf[q.j],t=D.align(b,a)||(b.wp.length>11&&a.wp.length>11?D.alignW(b,a):null);const geo=a.cols.length>2||a.wp.length>11;if(!t&&geo)return;const n=t?a.cols.filter(z=>b.cols.some(w=>hyp(w.cx-z.cx-t.dx,w.cy-z.cy-t.dy)<60)).length/Math.max(1,a.cols.length,b.cols.length):0,k=t?Math.max(t.k||0,n):0;L.push({...q,dx:t?t.dx:0,dy:t?t.dy:0,ok:!!t,v:q.s+k*1.5+(a.wp.length===b.wp.length&&a.cols.length===b.cols.length?0.3:0)});}));
     L.sort((x,y)=>abs(y.v-x.v)>0.02?y.v-x.v:abs(x.i-x.j)-abs(y.i-y.j)||x.i-y.i);const ui=new Set(),uj=new Set();L.forEach(q=>{if(ui.has(q.i)||uj.has(q.j))return;ui.add(q.i);uj.add(q.j);shift[q.i]=q;});};
   pairUp(0,f0.length);for(let i=f0.length;i<pf.length;i++)pairUp(i,i+1);
   const find=i=>i==null?null:shift[i]||null,newFile=f=>neu.sheets.some(q=>q.file===f||like(base(q.file),base(f))>0.5);
-  const ran={};neu.coverage.forEach(c=>ran[c.rule]=c);const N=neu.findings.filter(f=>!f.ai),used=new Set(),keep=[],closed=[];let top=Math.max(0,...old.findings.map(f=>f.id),...(old.closed||[]).map(f=>f.id));
+  const ran={};neu.coverage.forEach(c=>ran[c.rule]=c);/* few = kinds with too few places left to be listed; they still show that an old mistake is not fully corrected */
+  const FEW=new Set(neu.few||[]),N=neu.findings.filter(f=>!f.ai).concat(neu.few||[]),used=new Set(),keep=[],closed=[];let top=Math.max(0,...old.findings.map(f=>f.id),...(old.closed||[]).map(f=>f.id));
   const DOC=D.DOC||new Set(),whole=f=>['units','slabthk','codecol'].includes(f.rule)||DOC.has(f.rule);
+  const less=(a,b)=>a>=4&&b<a*0.75,poor=(a,b)=>less(a.cols.length,b.cols.length)||less(a.cols.filter(z=>z.id).length,b.cols.filter(z=>z.id).length)||less(a.n.w,b.n.w)||less(a.n.b,b.n.b)||less(a.n.m,b.n.m)||less(a.n.f,b.n.f)||less(a.n.t,b.n.t);
   /* was this very place tested again? Only then may a mistake be closed */
+  const BF=D.BYFILE||new Set();
   const proof=(f,s,w)=>{const c=ran[f.rule];if(!c||!c.ran)return 'This check could not run on the new drawings.';
+    if(old.fine&&!neu.fine)return 'The last check was Fine and this one is Normal, so a small difference would not be seen now. Check again with Fine.';
+    if(BF.has(f.rule)){   // said once for a file: every sheet that had the mistake must be tested again
+      const kv=(c.kv||{})[String(f.key||'').split('|')[1]]||[];for(const i of f.on&&f.on.length?f.on:[f.view]){const a=pf[i],z=find(i),t=a?`"${a.title==='(no title found)'?a.file:a.title}"`:'A sheet';if(!z)return `${t} had this too, and it is not in the new drawings.`;if(!z.ok&&a.kind!=='other')return `${t} could not be laid over the old sheet.`;if(!kv.includes(z.j))return `This was not tested on ${t} in this check.`;if(N.some(q=>q.key===f.key&&(q.on||[q.view]).includes(z.j)))return `${t} still has this. It is now listed under another file.`;const b=nf[z.j];if(!a.n||!b.n)return 'The last check did not keep enough detail to compare. Please look at it yourself.';if(poor(a,b))return `Much less could be read from ${t} now (layers renamed, or lines missing), so this cannot be judged.`;}return '';}
     if((neu.capped||[]).some(z=>z[0]===c.name))return 'There are too many findings of this kind to be sure. Correct the others first.';
     if(f.rule==='units')return newFile(pf[f.view]&&pf[f.view].file)?'':'This file is not in the new drawings.';
     if(!s||f.with!=null&&!w)return 'A sheet it needs is not in the new drawings.';if(!(s.ok||whole(f))||w&&!w.ok)return 'The new sheet could not be laid over the old one.';if(!s.lv||w&&!w.lv)return 'The floor of the sheet is read differently now.';
     const vw=c.vw||[];if(!(w?vw.includes(s.j+','+w.j)||vw.includes(w.j+','+s.j):vw.some(z=>+z.split(',')[0]===s.j)))return 'These sheets were not compared in this check.';
     if((c.bad||[]).includes(s.j)||w&&(c.bad||[]).includes(w.j)||N.some(q=>/^Many (columns|walls)/.test(q.title)&&[s.j,w&&w.j].includes(q.view)&&['archcol','door','wallbeam','sunken','free','shaft'].includes(f.rule)))return 'The plan and the structure look like different versions now, so this place cannot be judged.';
     const A=pf[f.view],B=nf[s.j],C=w?pf[f.with]:null,E=w?nf[w.j]:null;if(!A.n||!B.n)return 'The last check did not keep enough detail to compare. Please look at it yourself.';
-    const less=(a,b)=>a>=4&&b<a*0.75,poor=(a,b)=>less(a.cols.length,b.cols.length)||less(a.cols.filter(z=>z.id).length,b.cols.filter(z=>z.id).length)||less(a.n.w,b.n.w)||less(a.n.b,b.n.b)||less(a.n.m,b.n.m)||less(a.n.f,b.n.f)||less(a.n.t,b.n.t);
     if(poor(A,B)||C&&poor(C,E))return 'Much less could be read from the new sheet (layers renamed, or texts missing), so this place cannot be judged.';
     if(DOC.has(f.rule)){const t=f.tok&&f.tok.toUpperCase();if(t&&!B.T.some(z=>z[2].toUpperCase().replace(/\s+/g,' ').includes(t)))return 'The text this was about is not found on the new sheet. Please look at it yourself.';return '';}
     const P=(f.pts&&f.pts.length?f.pts:[[f.x,f.y]]).map(p=>[p[0]+s.dx,p[1]+s.dy]),near=(L,d,g)=>P.every(p=>L.some(z=>hyp(z[0]-p[0],z[1]-p[1])<=d&&(!g||g(z)))),col=B.cols.map(z=>[z.cx,z.cy,z.id]),lost='What was wrong is not found at this place any more. Please look at it yourself.';
@@ -138,19 +143,23 @@ function track(old,neu){
     else if(f.rule==='grid'){const m=/grid (.+?)–(.+)$/.exec(f.at||'');if(m&&![B,E].every(q=>q&&['x','y'].some(a=>m[1] in q.grid[a]&&m[2] in q.grid[a])))return 'The grid names could not be read again.';}
     else if(f.rule==='wallbeam'){if(E&&E.n.b<4)return 'No beam lines could be read again.';}
     return '';};
+  /* mistakes said once for a file: first the same file name, then the same sheet, then a renamed file */
+  const BM=new Map();{const fo=OF.map((f,i)=>({f,i,file:f.view!=null&&pf[f.view]?pf[f.view].file:''})).filter(z=>BF.has(z.f.rule)&&z.f.key),nw=N.filter(q=>BF.has(q.rule)&&q.key).map(q=>({q,file:neu.sheets[q.view].file})),nF=new Set(neu.sheets.map(q=>q.file)),oF=new Set(pf.map(q=>q.file)),done=new Set();
+    const pass=g=>{const c=[];fo.forEach(a=>{if(BM.has(a.i))return;nw.forEach(b=>{if(done.has(b.q)||a.f.key!==b.q.key)return;const v=g(a,b);if(v>0)c.push([v,a,b]);});});c.sort((x,y)=>y[0]-x[0]);c.forEach(([,a,b])=>{if(BM.has(a.i)||done.has(b.q))return;BM.set(a.i,b.q);done.add(b.q);});};
+    pass((a,b)=>a.file===b.file?1:0);pass((a,b)=>{const O=b.q.on&&b.q.on.length?b.q.on:[b.q.view];return nF.has(a.file)&&oF.has(b.file)?0:(a.f.on&&a.f.on.length?a.f.on:[a.f.view]).filter(i=>{const z=find(i);return z&&O.includes(z.j);}).length;});pass((a,b)=>{if(nF.has(a.file)||oF.has(b.file))return 0;const l=like(base(a.file),base(b.file));return l>0.5?l:0;});}
   OF.forEach((f,fi)=>{const src=old.findings[fi],s=find(f.view),w=find(f.with);let m=null,md=1/0;const file=f.view!=null&&pf[f.view]?pf[f.view].file:'';
-    N.forEach(q=>{if(used.has(q)||q.rule!==f.rule)return;let d=1/0;const qs=neu.sheets[q.view];if(f.rule==='units'){if(like(file,qs.file)>0.5||q.title===f.title)d=0;}else if(DOC.has(f.rule)){if(f.key&&f.key===q.key){if(D.BYFILE&&D.BYFILE.has(f.rule)){const l=like(base(file),base(qs.file));if(file===qs.file)d=0;else if(l>0.5)d=1-l;else if(s&&s.j===q.view)d=0.6;}else if(f.rule==='set'||f.rule==='notes'||s&&s.j===q.view)d=0;}}else if(whole(f)){if(s&&s.j===q.view)d=0;}
+    if(BF.has(f.rule)&&f.key){m=BM.get(fi)||null;md=0;}else N.forEach(q=>{if(used.has(q)||q.rule!==f.rule)return;let d=1/0;const qs=neu.sheets[q.view];if(f.rule==='units'){if(like(file,qs.file)>0.5||q.title===f.title)d=0;}else if(DOC.has(f.rule)){if(f.key&&f.key===q.key){if(f.rule==='set'||f.rule==='notes'||s&&s.j===q.view)d=0;}}else if(whole(f)){if(s&&s.j===q.view)d=0;}
       else if(s){const own=f.with==null?s.j===q.view:w?(s.j===q.view&&w.j===q.with)||(s.j===q.with&&w.j===q.view):false;if(!own)return;
         if(s.ok){const o=s.j===q.view?s:null;if(!o)return;const P=(f.pts&&f.pts.length?f.pts:[[f.x,f.y]]).map(p=>[p[0]+s.dx,p[1]+s.dy]),Q=q.pts&&q.pts.length?q.pts:[[q.x,q.y]];P.forEach(p=>Q.forEach(z=>{d=Math.min(d,hyp(p[0]-z[0],p[1]-z[1]));}));}
         const a=tag(f),b=tag(q);if(a&&b)d=a===b?Math.min(d,100):1/0;else if(d>1500)d=1/0;if(d===1/0&&q.title===f.title&&!s.ok)d=500;}
       if(d<md){md=d;m=q;}});
     const carry=q=>{q.id=f.id;q.who=f.who||'';q.due=f.due||'';q.iss=f.iss||'';q.log=(f.log||[]).slice();q.since=f.since||old.at;return q;};
     if(m){used.add(m);carry(m);m.st=f.st==='False alarm'?'False alarm':'Open';m.trk=f.st==='Fixed'?'back':'still';keep.push(m);return;}
-    const hold=(trk,why)=>{const q={...carry({...src}),view:null,with:null,x:null,y:null,X:null,Y:null,pts:undefined,trk,why};if(f.view!=null&&pf[f.view]&&f.x!=null){const X=neu.xfp=neu.xfp||[],put=i=>{if(i==null)return null;let k=X.indexOf(pf[i]);if(k<0){X.push(pf[i]);k=X.length-1;}return k;};q.o={v:put(f.view),w:put(f.with),x:f.x,y:f.y,pts:f.pts};}keep.push(q);};
+    const hold=(trk,why)=>{const q={...carry({...src}),view:null,with:null,x:null,y:null,X:null,Y:null,pts:undefined,trk,why};if(f.view!=null&&pf[f.view]&&f.x!=null){const X=neu.xfp=neu.xfp||[],put=i=>{if(i==null)return null;let k=X.indexOf(pf[i]);if(k<0){X.push(pf[i]);k=X.length-1;}return k;};q.o={v:put(f.view),w:put(f.with),x:f.x,y:f.y,pts:f.pts,on:f.on&&f.on.map(put)};}q.on=undefined;keep.push(q);};
     if(f.ai||f.x==null){hold('manual','The AI review or a person found this, so the rules cannot check it again. Please look at it yourself.');return;}
     const why=proof(f,s,w);if(!why){closed.push({...src,st:f.st==='False alarm'?'False alarm':'Checked',trk:'done',doneAt:neu.at});return;}
     hold('nocheck',why);});
-  const fresh=N.filter(f=>!used.has(f));fresh.forEach(f=>{f.id=++top;f.trk='new';f.since=neu.at;});const O={High:0,Medium:1,Low:2};
+  const fresh=N.filter(f=>!used.has(f)&&!FEW.has(f));neu.few=undefined;fresh.forEach(f=>{f.id=++top;f.trk='new';f.since=neu.at;});const O={High:0,Medium:1,Low:2};
   neu.findings=keep.concat(fresh).sort((a,b)=>O[a.sev]-O[b.sev]||a.id-b.id);neu.closed=(old.closed||[]).concat(closed);neu.prev=old.id;neu.round=(old.round||1)+1;neu.name=old.name;neu.proj=old.proj||neu.proj;
   neu.sum={done:closed.filter(f=>f.st==='Checked').length,still:keep.filter(f=>(f.trk==='still'||f.trk==='back')&&f.st==='Open').length,back:keep.filter(f=>f.trk==='back').length,nocheck:keep.filter(f=>(f.trk==='nocheck'||f.trk==='manual')&&f.st==='Open').length,fresh:fresh.length};return neu;}
 Object.assign(D,{revPairs:pairs,revCompare:compare,revPrint:print,track,REV:RR});

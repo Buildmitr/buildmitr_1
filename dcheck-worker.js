@@ -8,7 +8,7 @@ import './dcheck-pdf.js';
 import './dcheck-rev.js';
 const LIB='https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.10.1/';
 const D=globalThis.DCE;let dwg=null,lib=null,VS=[],PG=[],USE=[];
-const say=t=>postMessage({t:'say',m:t});
+let mute=false;const say=t=>{if(!mute)postMessage({t:'say',m:t});};
 async function reader(){if(dwg)return dwg;say('Loading the DWG reader (about 8 MB, first time only)…');try{lib=await import(LIB+'dist/libredwg-web.js');dwg=await lib.LibreDwg.create(LIB+'wasm/');}catch(e){dwg=null;throw new Error('The DWG reader could not be loaded. Check the internet connection, or save the drawing as DXF and upload that.');}return dwg;}
 async function open(f){
   if(/\.dxf$/i.test(f.name))return D.readDxf(new TextDecoder('utf-8').decode(f.buf));
@@ -43,7 +43,7 @@ onmessage=async e=>{const q=e.data;try{
   else if(q.t==='check'){say('Checking every sheet against the others…');const use=[];q.set.forEach(s=>{if(!s.use)return;const v=VS[s.i],lv=s.lv.slice();use.push({file:v.file,title:v.title,kind:s.kind,lv,b:v.b,pr:v.pr,n:v.n,un:v.un,ft:v.ft,nm:v.nm,ins:v.ins,guess:v.guess});});USE=use;
     const r=D.check(use,{fine:!!q.fine,std:q.std||null});r.fp=D.revPrint(use);r.findings.forEach(f=>{if([f.view,f.with].some(i=>i!=null&&use[i].guess)&&!['room','note','stair','units'].includes(f.rule)&&!D.DOC.has(f.rule)){if(f.sev==='High')f.sev='Medium';f.detail+=' This PDF has no layers, so its walls were worked out from double lines. Confirm this one by eye.';}});postMessage({t:'report',r,pr:use.map(v=>v.pr),b:use.map(v=>v.b),un:use.map(v=>v.un.s)});}
   else if(q.t==='clash'){if(!USE.length)throw new Error('Run the check on the drawings first.');say('Looking for clashes…');postMessage({t:'clash',a:q.a,b:q.b,gap:q.gap,...D.clash(USE,q.a,q.b,q.gap)});}
-  else if(q.t==='names'){const db=await open(q.file),p=D.flatten(db),n=D.names(db,p);if(!Object.keys(n.L).length)throw new Error('No layers in use were found in this drawing.');postMessage({t:'names',name:q.file.name,nm:n});}
+  else if(q.t==='names'){mute=true;try{const db=await open(q.file),p=D.flatten(db),n=D.names(db,p,true);if(!Object.keys(n.L).length)throw new Error('No layers were found in this drawing.');postMessage({t:'names',name:q.file.name,nm:n});}catch(x){postMessage({t:'names',err:(x&&x.message)||'This drawing could not be read.'});}finally{mute=false;}}
   else if(q.t==='rev'){say('Comparing the revisions…');const N=[],O=[],prs=[];q.pairs.forEach(p=>{const n={...VS[p.i]},o={...VS[p.j]};if(q.kind[p.i])n.kind=q.kind[p.i];N.push(n);O.push(o);prs.push({i:N.length-1,j:O.length-1});});const {pr,b,un,...r}=D.revCompare(O,N,prs);postMessage({t:'report',r,pr,b,un});}
 }catch(x){postMessage({t:'err',m:(x&&x.message)||'Something went wrong while checking.'});}};
 postMessage({t:'up'});
