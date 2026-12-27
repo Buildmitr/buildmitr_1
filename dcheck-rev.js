@@ -113,7 +113,7 @@ function track(old,neu){
   pairUp(0,f0.length);for(let i=f0.length;i<pf.length;i++)pairUp(i,i+1);
   const find=i=>i==null?null:shift[i]||null,newFile=f=>neu.sheets.some(q=>q.file===f||like(base(q.file),base(f))>0.5);
   const ran={};neu.coverage.forEach(c=>ran[c.rule]=c);const N=neu.findings.filter(f=>!f.ai),used=new Set(),keep=[],closed=[];let top=Math.max(0,...old.findings.map(f=>f.id),...(old.closed||[]).map(f=>f.id));
-  const whole=f=>['units','slabthk','codecol'].includes(f.rule);
+  const DOC=D.DOC||new Set(),whole=f=>['units','slabthk','codecol'].includes(f.rule)||DOC.has(f.rule);
   /* was this very place tested again? Only then may a mistake be closed */
   const proof=(f,s,w)=>{const c=ran[f.rule];if(!c||!c.ran)return 'This check could not run on the new drawings.';
     if((neu.capped||[]).some(z=>z[0]===c.name))return 'There are too many findings of this kind to be sure. Correct the others first.';
@@ -124,6 +124,7 @@ function track(old,neu){
     const A=pf[f.view],B=nf[s.j],C=w?pf[f.with]:null,E=w?nf[w.j]:null;if(!A.n||!B.n)return 'The last check did not keep enough detail to compare. Please look at it yourself.';
     const less=(a,b)=>a>=4&&b<a*0.75,poor=(a,b)=>less(a.cols.length,b.cols.length)||less(a.cols.filter(z=>z.id).length,b.cols.filter(z=>z.id).length)||less(a.n.w,b.n.w)||less(a.n.b,b.n.b)||less(a.n.m,b.n.m)||less(a.n.f,b.n.f)||less(a.n.t,b.n.t);
     if(poor(A,B)||C&&poor(C,E))return 'Much less could be read from the new sheet (layers renamed, or texts missing), so this place cannot be judged.';
+    if(DOC.has(f.rule)){const t=f.tok&&f.tok.toUpperCase();if(t&&!B.T.some(z=>z[2].toUpperCase().replace(/\s+/g,' ').includes(t)))return 'The text this was about is not found on the new sheet. Please look at it yourself.';return '';}
     const P=(f.pts&&f.pts.length?f.pts:[[f.x,f.y]]).map(p=>[p[0]+s.dx,p[1]+s.dy]),near=(L,d,g)=>P.every(p=>L.some(z=>hyp(z[0]-p[0],z[1]-p[1])<=d&&(!g||g(z)))),col=B.cols.map(z=>[z.cx,z.cy,z.id]),lost='What was wrong is not found at this place any more. Please look at it yourself.';
     const id=tag(f);
     if(['colmatch','colsize','coldup','colfoot'].includes(f.rule)){if(!near(col,700))return lost;if(id&&!B.cols.some(z=>z.id)&&A.cols.some(z=>z.id))return 'No column numbers could be read on the new sheet.';if(f.rule==='colmatch'&&/called/.test(f.title)&&!P.every(p=>{const h=(L,dx,dy)=>L.cols.some(z=>z.id&&hyp(z.cx+dx-p[0],z.cy+dy-p[1])<900);return h(B,0,0)&&E.cols.some(z=>z.id);}))return 'The column numbers could not be read again.';}
@@ -138,7 +139,7 @@ function track(old,neu){
     else if(f.rule==='wallbeam'){if(E&&E.n.b<4)return 'No beam lines could be read again.';}
     return '';};
   OF.forEach((f,fi)=>{const src=old.findings[fi],s=find(f.view),w=find(f.with);let m=null,md=1/0;const file=f.view!=null&&pf[f.view]?pf[f.view].file:'';
-    N.forEach(q=>{if(used.has(q)||q.rule!==f.rule)return;let d=1/0;const qs=neu.sheets[q.view];if(f.rule==='units'){if(like(file,qs.file)>0.5||q.title===f.title)d=0;}else if(whole(f)){if(s&&s.j===q.view)d=0;}
+    N.forEach(q=>{if(used.has(q)||q.rule!==f.rule)return;let d=1/0;const qs=neu.sheets[q.view];if(f.rule==='units'){if(like(file,qs.file)>0.5||q.title===f.title)d=0;}else if(DOC.has(f.rule)){if(f.key&&f.key===q.key&&(f.rule==='set'||f.rule==='notes'||s&&s.j===q.view))d=0;}else if(whole(f)){if(s&&s.j===q.view)d=0;}
       else if(s){const own=f.with==null?s.j===q.view:w?(s.j===q.view&&w.j===q.with)||(s.j===q.with&&w.j===q.view):false;if(!own)return;
         if(s.ok){const o=s.j===q.view?s:null;if(!o)return;const P=(f.pts&&f.pts.length?f.pts:[[f.x,f.y]]).map(p=>[p[0]+s.dx,p[1]+s.dy]),Q=q.pts&&q.pts.length?q.pts:[[q.x,q.y]];P.forEach(p=>Q.forEach(z=>{d=Math.min(d,hyp(p[0]-z[0],p[1]-z[1]));}));}
         const a=tag(f),b=tag(q);if(a&&b)d=a===b?Math.min(d,100):1/0;else if(d>1500)d=1/0;if(d===1/0&&q.title===f.title&&!s.ok)d=500;}
