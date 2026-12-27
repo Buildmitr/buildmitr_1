@@ -12,6 +12,8 @@ const d1=v=>(R(v*10)/10)+' mm',base=l=>String(l).replace(/^.*(?:\$\d+\$|\|)/,'')
 /* feet and inches to 1/16", the way AutoCAD shows them */
 D.ftin=v=>{let t=R(abs(v)/25.4*16);const s=v<0&&t?'-':'';const f=Math.floor(t/192);t-=f*192;const i=Math.floor(t/16);let n=t-i*16,d=16;while(n&&n%2===0){n/=2;d/=2;}return s+(f?f+"'-":'')+(i||!n||f?i:'')+(n?(i||f?' ':'')+n+'/'+d:'')+'"';};
 
+/* how many of the places in a list pass within r of a point */
+D.OFFR={gap:100,dimoff:150,odd:150};D.offNear=(l,x,y,r)=>l.reduce((n,q)=>{const dx=q[4]-q[2],dy=q[5]-q[3],L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((x-q[2])*dx+(y-q[3])*dy)/L)):0;return n+(hyp(x-q[2]-t*dx,y-q[3]-t*dy)<=r?1:0);},0);
 /* ---------- names used in a file: layers, text styles, dimension styles ---------- */
 const colNo=l=>l.colorIndex!=null?abs(l.colorIndex):7;
 /* all = also layers and styles that nothing uses yet, for a template file chosen as the office standard */
@@ -75,7 +77,7 @@ D.draft=function(vs,H,opt){
               if(!z&&abs(ax*w.uy-ay*w.ux)<0.002&&off<0.5){[[q[0],q[1]],[q[2],q[3]]].forEach(p=>{const t=(p[0]-x)*w.ux+(p[1]-y)*w.uy;if(t>lo&&t<=15&&t<dd)dd=t;});}
               if(dd>=lo&&dd<=hi&&(!m||dd<m))m=dd;});
             if(touch<=1&&m)B.push([x,y,m,w.l]);});return B;},B=open(W,T,40);
-          {const all=segsOf(v.pr,()=>true);if(all.length<80000)open(ends(()=>true),all,150).forEach(b=>out('gap|gap',v,[b[0],b[1],b[0],b[1]]));}
+          {const all=segsOf(v.pr,()=>true);if(all.length<80000)open(ends(()=>true),all,150).filter(b=>!B.some(q=>q[0]===b[0]&&q[1]===b[1])).forEach(b=>out('gap|gap',v,[b[0],b[1],b[0],b[1]]));}
           const K=[];B.sort((a,b)=>b[2]-a[2]).forEach(b=>{if(!K.some(k=>hyp(k[0]-b[0],k[1]-b[1])<60))K.push(b);});if(K.length<=W.length*0.4){ran('gap',v);did('gap','gap',v);cnt('gap',W.length);}
           if(K.length&&K.length<=W.length*0.4){const q=K[0];add('gap',K.length>2||q[2]>=5?'Medium':'Low',v,q[0],q[1],gapT(K.length,q[2],1),`On "${n}" ${K.length===1?'a line stops':'these lines stop'} short of the line ${K.length===1?'it':'they'} should touch. The widest gap is on layer ${base(q[3])}. Hatches leak through such gaps, and rooms and areas are measured wrongly.`,'Use FILLET with radius 0, or EXTEND, so that the ends really touch.',{g:'gap',n:K.length,w:q[2],ti:gapT,pts:K.map(k=>[k[0],k[1]])});}
           else if(K.length)skip('gap',`most line ends on "${n}" stop short in the same way, so this looks like the drawing style`);}}
@@ -115,7 +117,9 @@ D.draft=function(vs,H,opt){
   {const m=new Map(),O={High:0,Medium:1,Low:2};H.F.filter(f=>f.g).forEach(f=>{const k=f.rule+'|'+f.g.k+'|'+vs[f.view].file;(m.get(k)||m.set(k,[]).get(k)).push(f);});
     m.forEach(a=>{a.sort((x,y)=>O[x.sev]-O[y.sev]||y.g.w-x.g.w||y.g.n-x.g.n);const f=a[0],n=a.reduce((t,x)=>t+x.g.n,0);f.key=f.rule+'|'+f.g.k;f.on=a.map(x=>x.view);f.op=a.map(x=>[x.view,x.g.p]);if(n<Math.min(...a.map(x=>x.g.min)))f.few=1;if(a.length>1){f.title=f.g.ti(n,f.g.w,a.length);const o=a.slice(1).map(x=>`"${nm(vs[x.view])}" (${x.g.n})`);f.detail+=` This sheet has ${f.g.n} of them. Also on ${o.slice(0,6).join(', ')}${o.length>6?` and ${o.length-6} more`:''}.`;const d=new Set(a.slice(1));for(let i=H.F.length-1;i>=0;i--)if(d.has(H.F[i]))H.F.splice(i,1);}});H.F.forEach(f=>delete f.g);
     /* too few to list on their own; kept aside, because a mistake listed last time is not corrected while some of it is still there */
-    const few=H.F.filter(f=>f.few);for(let i=H.F.length-1;i>=0;i--)if(H.F[i].few){H.F.splice(i,1);}few.forEach(f=>delete f.few);D.BYFILE.forEach(k=>{if(H.cov[k].n<=60)H.cov[k].n=H.F.filter(f=>f.rule===k).length;});few.beyond=bey;return few;}
+    const few=H.F.filter(f=>f.few);for(let i=H.F.length-1;i>=0;i--)if(H.F[i].few){H.F.splice(i,1);}few.forEach(f=>delete f.few);D.BYFILE.forEach(k=>{if(H.cov[k].n<=60)H.cov[k].n=H.F.filter(f=>f.rule===k).length;});
+    /* what is already off near each place, so that only something added there later counts */
+    const ix={};bey.forEach(q=>(ix[q[0]+'#'+q[1]]=ix[q[0]+'#'+q[1]]||[]).push(q));H.F.concat(few).forEach(f=>(f.op||[]).forEach(([v,P])=>{const l=ix[f.key+'#'+v];if(l)P.forEach(p=>{const n=D.offNear(l,p[0],p[1],(D.OFFR[f.rule]||60)+3);if(n)p[2]=n;});}));few.beyond=bey;return few;}
 };
 
 /* ---------- counts and areas, like a Revit schedule ---------- */

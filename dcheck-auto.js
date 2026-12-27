@@ -49,7 +49,7 @@ async function dcaDo(j){let d=D.documents.find(x=>x.id===j.id);if(!dcaOk(d))retu
   const same=x=>x.disc===d.disc&&(x.dkey||x.title)===key,hs=[d,...mine.filter(x=>x.id!==d.id&&same(x)&&(x.at||0)<=(d.at||0)).sort((a,b)=>(b.at||0)-(a.at||0))].find(x=>x.dck&&x.dck.data)||(pv&&pv.dck&&pv.dck.data?pv:null);
   let base=null;const pd=hs&&hs.dck.data,self=hs&&hs.id===d.id;if(pd){try{base=JSON.parse(await (await bmBlob(pd.id)).text());}catch(_){throw new Error('The result of the last check could not be opened, so this one was not finished. It will be tried again.');}}
   const rep={id:'da'+now.toString(36),at:now,name:t,proj:pid,...q.chk};rep.findings.forEach(f=>{f.st='Open';});
-  if(base&&Array.isArray(base.findings)){DCE.track(base,rep);}else{rep.closed=[];rep.round=1;}
+  if(base&&Array.isArray(base.findings)){DCE.track(base,rep);}else{rep.closed=[];rep.round=1;}delete rep.few;delete rep.beyond;
   rep.name=t;
   const part=(rep.unNew||[]);const c=dcaCfg(),open=rep.findings.filter(f=>f.st==='Open'),sure=open.filter(f=>f.trk!=='nocheck'&&f.trk!=='manual'),n=s=>sure.filter(f=>f.sev===s).length,rev=q.rev,big=rev?rev.findings.filter(f=>f.sev==='High'):[];
   const err=c.back==='never'?0:c.back==='med'?n('High')+n('Medium'):n('High')+(c.back==='chg'?big.length:0),fail=err>0;
