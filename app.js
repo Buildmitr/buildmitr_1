@@ -5137,7 +5137,7 @@ async function dlUploadTo1(pid,disc,key,files,extra){
   const cn=navigator.connection||{},par=fl.length>1&&(cn.type==='wifi'||cn.type==='ethernet'||(!cn.type&&matchMedia('(pointer:fine)').matches))?3:1;
   toast(fl.length>1?`Uploading ${fl.length} files…`:`Uploading ${fl[0]&&fl[0].name}…`);
   const run=async()=>{while(i<fl.length&&!bad){const k=i++,file=fl[k],type=fileType(file.name)||file.type||'application/octet-stream';
-    try{const r=await A.upload(file,{type});got[k]={id:r.id,name:file.name,type,size:file.size||0};dn++;if(fl.length>1&&!bad)toast(`${dn} of ${fl.length} files uploaded`);}catch(e){if(!bad)bad={file,e};}}};
+    try{const r=await A.upload(file,{type});got[k]={id:r.id,name:file.name,type,size:file.size||0};dn++;if(typeof DCA!=='undefined'&&DCA_CAD.test(file.name))DCA.file[r.id]=file;if(fl.length>1&&!bad)toast(`${dn} of ${fl.length} files uploaded`);}catch(e){if(!bad)bad={file,e};}}};
   await Promise.all(Array.from({length:par},run));
   if(bad){const m=`${bad.file.name}: ${bad.e.message||'upload failed'} — nothing was filed, please try again`;toast(m);dlErr(pid,disc,key,m);return false;}
   up.push(...got.filter(Boolean));
@@ -5159,6 +5159,7 @@ async function dlFileTo0(pid,disc,key,up,extra){extra=extra||{};
     const nid=j.id,revN=+(String(j.rev||'R0').slice(1))||0;
     try{for(const [c,t] of trTasksOf(pid,key,[nid]).filter(([c,t])=>t.id!==extra.task&&t.status==='Changes requested'&&isWho(t,ME.id)&&trCanWrite(c,t)))
       await trPatch(c,t.id,{status:trGate(c,t,TR_DONE(c)),progress:100,doneFile:key,log:[...(t.log||[]),{k:'done',by:ME.id,at:Date.now(),t:`Uploaded the corrected drawing (R${revN})`,key,rev:'R'+revN}]});}catch(_){}
+    if(typeof dcaAdd==='function')dcaAdd(nid);
     render();return {id:nid,rev:'R'+revN,files:up};}
   const prev=dlItems(pid,disc).find(x=>x.k===key);
   const cur=prev&&prev.cur;const revN=prev?(L=>Math.max(L.length,L.reduce((a,d)=>{const k=/^R(\d+)$/.exec(String(d.rev||''));return Math.max(a,k?+k[1]+1:0);},0)))(prev.all.filter(d=>(d.files||[]).length||d.link)):0;   // after the highest R number (an older revision may have been deleted)
@@ -5171,6 +5172,7 @@ async function dlFileTo0(pid,disc,key,up,extra){extra=extra||{};
   const ok=await write(async()=>{await dbBatch(list);if(sup.length)await dbMerge(sup);},`${key}: ${up.length} file${up.length>1?'s':''} uploaded (R${revN})`);
   if(ok){try{for(const [c,t] of trTasksOf(pid,key,[nid]).filter(([c,t])=>t.id!==extra.task&&t.status==='Changes requested'&&isWho(t,ME.id)&&trCanWrite(c,t)))   // the corrected drawing went straight into the library: its "Update …" task is done (or goes for review)
     await trPatch(c,t.id,{status:trGate(c,t,TR_DONE(c)),progress:100,doneFile:key,log:[...(t.log||[]),{k:'done',by:ME.id,at:Date.now(),t:`Uploaded the corrected drawing (R${revN})`,key,rev:'R'+revN}]});}catch(_){}}
+  if(ok&&typeof dcaAdd==='function')dcaAdd(nid);
   render();return ok?{id:nid,rev:'R'+revN,files:up}:false;
 }
 /* ---- R7: which drawing files are on this phone (marks in the library, the "on this phone" filter) ---- */
@@ -5623,9 +5625,9 @@ function apBackFind(d,who){const key=d.dkey||d.title,all=(D.documents||[]).filte
   return (who&&lk.find(([c,x])=>isWho(x,who)&&!trIsDone(c,x)))||lk.find(([c,x])=>!trIsDone(c,x))||(who&&lk.find(([c,x])=>isWho(x,who)))||null;}
 /* → drawings: apBackBox */
 function apBackDue(){const x=dOf(today());x.setDate(x.getDate()+1);if(x.getDay()===0)x.setDate(x.getDate()+1);return isoD(x);}
-async function apSave(id,kind,st,txt,wa,rel,who,due){const d=D.documents.find(x=>x.id===id);if(!d)return;const now=Date.now(),t=`${d.dkey||d.title}${d.rev?' '+d.rev:''}`;
+async function apSave(id,kind,st,txt,wa,rel,who,due,au){const d=D.documents.find(x=>x.id===id);if(!d)return;const now=Date.now(),t=`${d.dkey||d.title}${d.rev?' '+d.rev:''}`;
   const a={...(d.appr||{})},rv=[...(d.rv||[])];let status,up=[];
-  if(kind==='back'){up=await sbaUpload('ap_'+id,d);if(up===null)return;status='Sent back';rv.push({k:'back',by:ME.id,at:now,t:txt,st:apStage(d),...(up.length?{files:up}:{})});Object.keys(a).forEach(k=>delete a[k]);}
+  if(kind==='back'){up=au?au.files:await sbaUpload('ap_'+id,d);if(up===null)return;status='Sent back';rv.push({k:'back',by:ME.id,at:now,t:txt,st:apStage(d),...(up.length?{files:up}:{})});Object.keys(a).forEach(k=>delete a[k]);}
   else{a['s'+st]={by:ME.id,at:now};for(let i=1;i<st;i++)if(!a['s'+i])a['s'+i]={by:ME.id,at:now};status=AP_STATUS[st];rv.push({k:'go',by:ME.id,at:now,t:txt,st});}
   const relX=kind==='back'?{rel:null}:(st===3&&rel&&relCan()?{rel:{by:ME.id,at:now}}:{});
   const ok=await write(()=>db.doc('documents/'+id).update({appr:a,status,rv,...relX}),kind==='back'?`${t}: sent back`:`${t}: ${AP_STEPS[st-1].n.toLowerCase()}`);
@@ -5642,11 +5644,11 @@ async function apSave(id,kind,st,txt,wa,rel,who,due){const d=D.documents.find(x=
       else{const tid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
         const disc=c==='dtasks'&&d.disc&&MOD.dtasks.fields.find(f=>f.k==='disc').o.includes(d.disc)?d.disc:'';NTF.mine[c+'|'+tid]=now;
         await write(()=>db.doc(c+'/'+tid).set({project:d.project,title:`Update ${key}`,...(disc?{disc}:{}),who,by:ME.id,start:today(),due:dueX,status:'Changes requested',progress:0,dkey:key,doneDisc:d.disc||'',files:up,notes:txt,log:[ent],at:now,...coX}),who?`Task given to ${bw.name} — on their My day until it is done`:`Task given to ${bw.name}`);}}}
-  closeLayer();render();
+  if(!(au&&au.quiet))closeLayer();render();
   if(wa){const next=kind==='back'?'Please update and upload a new revision.':st===1?`Please check it (${apWho(2).filter(r=>r!=='Admin').join(' / ')}).`:st===2?'Ready for final approval by the senior architect.':'Approved — good for construction.';
     const msg=[`*${t}* — ${pname(d.project)}`,kind==='back'?`↩️ Sent back by ${ME.name||'me'}`:`✅ ${AP_STEPS[st-1].n} by ${ME.name||'me'} (stage ${st} of 3)`,txt?`“${txt}”`:'',next,'',...(d.files||[]).map(f=>`${f.name}: ${fileLink(f)}`),'',`— ${orgName()} (BuildMitr)`].filter((x,i,arr)=>x!==''||arr[i-1]!=='').join('\n');
     const w=window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');if(w)try{w.opener=null;}catch(_){}}
-  if(kind==='back')delete SBA['ap_'+id];return true;}
+  if(kind==='back'&&!au)delete SBA['ap_'+id];return true;}
 
 /* ---------- attachments for send-back / send-to forms ----------
    Files are kept in a list (adding more never replaces what was chosen; each can be removed), a photo can be taken,

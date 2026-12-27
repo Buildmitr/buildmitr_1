@@ -59,8 +59,8 @@ async function dcPdfPages(f,say,bad){await loadPdfJs();const d=await pdfjsLib.ge
     if(scan)bad.push([f.name,out.length?`${scan} page(s) are pictures or text only, so they were left out.`:'This PDF is a scan or a picture, so its lines cannot be measured. Use the CAD file, or a PDF plotted from CAD.']);if(d.numPages>n)bad.push([f.name,`Only the first ${n} of ${d.numPages} pages were read.`]);}
   finally{d.destroy();}return out;}
 /* ---- picture of one finding ---- */
-function dcSnap(rep,f){const rv=rep.mode==='rev',hb=rv&&f.hl&&f.hl.length&&!f.P?f.hl.reduce((m,q)=>Math.max(m,Math.abs(q[0]-f.X),Math.abs(q[2]-f.X),Math.abs(q[1]-f.Y)*1.33,Math.abs(q[3]-f.Y)*1.33),0)*1.12:0,R=Math.min(14000,Math.max(2600,hb)),x0=f.X-R,y0=f.Y-R*0.75,x1=f.X+R,y1=f.Y+R*0.75,sx=x=>((x-x0)/(2*R)*320).toFixed(1),sy=y=>((y1-y)/(1.5*R)*240).toFixed(1);let o='';
-  const one=(i)=>{if(i==null||!DC.pr||!DC.pr[i])return;const s=rep.sheets[i],c=rv?(i===f.with?'#efb0a8':'#8f969b'):DC_COL[DC_D[s.kind]];let d='',n=0,t='';for(const p of DC.pr[i]){if(n>1400)break;const b=DCE.bb(p);if(b[2]+s.dx<x0||b[0]+s.dx>x1||b[3]+s.dy<y0||b[1]+s.dy>y1)continue;
+function dcSnap(rep,f,PR){PR=PR||DC.pr;const rv=rep.mode==='rev',hb=rv&&f.hl&&f.hl.length&&!f.P?f.hl.reduce((m,q)=>Math.max(m,Math.abs(q[0]-f.X),Math.abs(q[2]-f.X),Math.abs(q[1]-f.Y)*1.33,Math.abs(q[3]-f.Y)*1.33),0)*1.12:0,R=Math.min(14000,Math.max(2600,hb)),x0=f.X-R,y0=f.Y-R*0.75,x1=f.X+R,y1=f.Y+R*0.75,sx=x=>((x-x0)/(2*R)*320).toFixed(1),sy=y=>((y1-y)/(1.5*R)*240).toFixed(1);let o='';
+  const one=(i)=>{if(i==null||!PR||!PR[i])return;const s=rep.sheets[i],c=rv?(i===f.with?'#efb0a8':'#8f969b'):DC_COL[DC_D[s.kind]];let d='',n=0,t='';for(const p of PR[i]){if(n>1400)break;const b=DCE.bb(p);if(b[2]+s.dx<x0||b[0]+s.dx>x1||b[3]+s.dy<y0||b[1]+s.dy>y1)continue;
         if(p.k==='L'||p.k==='P'){n++;d+='M'+p.p.slice(0,200).map(q=>sx(q[0]+s.dx)+' '+sy(q[1]+s.dy)).join('L')+(p.c?'Z':'');}
         else if(p.k==='C'){n++;const r=p.r/(2*R)*320,X=+sx(p.x+s.dx),Y=+sy(p.y+s.dy);d+=`M${(X-r).toFixed(1)} ${Y}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2*r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2*r).toFixed(1)} 0`;}
         else if(p.k==='A'){n++;const r=(p.r/(2*R)*320).toFixed(1);d+=`M${sx(p.s[0]+s.dx)} ${sy(p.s[1]+s.dy)}A${r} ${r} 0 ${p.sw>Math.PI?1:0} ${p.cw?1:0} ${sx(p.t[0]+s.dx)} ${sy(p.t[1]+s.dy)}`;}
@@ -70,9 +70,9 @@ function dcSnap(rep,f){const rv=rep.mode==='rev',hb=rv&&f.hl&&f.hl.length&&!f.P?
 /* ---- pages ---- */
 function vDcheck(){
   if(DC.org!==dcOrg()){dcReset();DC.org=dcOrg();DC.hist=null;}
-  const T=[['check','Check','scan-search'],...(DC.rep?[['view','Overlay','dc-layers'],...(DC.rep.mode==='rev'?[]:[['ai','AI review','sparkles']])]:[]),['hist','Past reports','clock'],['lib','Codes & learning','library']];
+  const T=[['check','Check','scan-search'],...(DC.rep?[['view','Overlay','dc-layers'],...(DC.rep.mode==='rev'?[]:[['ai','AI review','sparkles']])]:[]),['auto','Auto check','check-square'],['hist','Past reports','clock'],['lib','Codes & learning','library']];
   const tb=`<div class="dc-tabs">${T.map(([k,l,i])=>`<button class="btn sm ${DC.tab===k?'pri':''}" data-dctab="${k}">${ico(i)}<span>${l}</span></button>`).join('')}</div>`;
-  let b='';if(DC.tab==='hist')b=dcHistV();else if(DC.tab==='lib')b=dcLib();else if(DC.busy)b=`<div class="box hero-empty">${ico('scan-search')}<h2 id="dcBusy" role="status">${esc(DC.busy)}</h2><p>Large drawings can take a few minutes. Keep this page open.</p></div>`;
+  let b='';if(DC.tab==='hist')b=dcHistV();else if(DC.tab==='auto')b=dcaSetV();else if(DC.tab==='lib')b=dcLib();else if(DC.busy)b=`<div class="box hero-empty">${ico('scan-search')}<h2 id="dcBusy" role="status">${esc(DC.busy)}</h2><p>Large drawings can take a few minutes. Keep this page open.</p></div>`;
   else if(DC.tab==='view'&&DC.rep)b=dcOver();else if(DC.tab==='ai'&&DC.rep)b=dcAiV();else b=DC.step==='rep'&&DC.rep?dcRepV():DC.step==='sheets'?(DC.mode==='rev'?dcPairV():dcSheetsV()):dcUpV();
   if(DC.tab==='view'&&DC.pr)setTimeout(dcDraw,30);
   return header(esc(label('dcheck')),DC.step!=='up'?`<button class="btn" data-dc="new">${ico('plus')}<span>New check</span></button>`:'')+tb+(DC.err?`<div class="note" role="alert" style="background:var(--amber);color:var(--amber-ink)">${ico('alert-triangle')}<span>${esc(DC.err)}</span></div>`:'')+b;}
