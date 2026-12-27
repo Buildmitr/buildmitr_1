@@ -41,7 +41,7 @@ async function dcaDo(j){let d=D.documents.find(x=>x.id===j.id);if(!dcaOk(d))retu
       if(!must&&sz+b.size>DCA_MAX){left.push(lab);return;}sz+=b.size;const meta={name:f.name,set,lib:{key:rec.dkey||rec.title,disc:rec.disc,rev:rec.rev||''}};
       if(/\.pdf$/i.test(f.name)){try{(await dcPdfPages(b,()=>{},bad)).forEach(p=>pdfs.push({...p,name:f.name,...meta}));}catch(e){bad.push([f.name,/password/i.test(((e&&e.name)||'')+((e&&e.message)||''))?'This PDF has a password. Upload a copy without it.':'This PDF could not be read.']);}}else files.push({...meta,buf:await b.arrayBuffer()});};
   for(const f of dcaPick(d))await take(d,'new',f,1);if(pv)for(const f of dcaPick(pv))await take(pv,'old',f,1);for(const o of oth)for(const f of dcaPick(o))await take(o,'other',f,0);
-  const q=await dcaAsk({t:'auto',files,pdfs,bad,std:typeof dcStd==='function'?dcStd():null},files.map(f=>f.buf));
+  const q=await dcaAsk({t:'auto',files,pdfs,bad,std:typeof dcStd==='function'?dcStd():null,norm:typeof dcNormO==='function'?dcNormO():null},files.map(f=>f.buf));
   if(j.org!==dcOrg())return;d=D.documents.find(x=>x.id===j.id);if(!d)return;
   const now=Date.now(),t=`${key}${d.rev?' '+d.rev:''}`;
   if(!q.nNew){const r={at:now,by:ME.id,res:'no',why:(q.bad.find(b=>dcaPick(d).some(f=>f.name===b[0]))||[])[1]||'No floor plan or layout was recognised in this file.'};await dcaPut(d,r);return;}

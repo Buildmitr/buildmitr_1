@@ -54,9 +54,10 @@ function ftgSchedules(T){const out=[];const F=T.filter(t=>/^(?:F|CF|FT|FTG)\s*-?
     out.push({id,a,s:sm.s,txt:one(sm.t.s),d:dp,k,grade:g?+g[1]:0,v:a.v,file:a.v.file});});return out;}
 const OPN=/^(MD|SD|FD|PD|TD|DW|GD|D|KW|FW|TW|GW|SW|W|V|VT)\s*-?\s*(\d{0,2}[A-Z]?)$/i,otag=s=>{const m=OPN.exec(s.trim());return m?(m[1]+m[2]).toUpperCase():'';},isD=t=>/^(MD|SD|FD|PD|TD|GD|D)\d*/.test(t)&&!/^DW/.test(t);
 function openSchedules(T){const r=[];T.forEach(a=>{const id=otag(a.s);if(!id)return;const q=T.filter(t=>t.x>a.x&&t.x<a.x+a.h*22&&abs(t.y-a.y)<a.h*0.9&&SIZE.test(t.s)&&t.s.length<26).sort((p,q)=>p.x-q.x)[0];if(!q)return;const s=size(q.s);if(!s||s[0]<300||s[0]>9000||s[1]<300||s[1]>4000)return;r.push({id,w:s[0],h:s[1],txt:one(q.s),a,file:a.v.file,x:a.x});});
-  // a schedule is a column of at least three such rows
+  /* a schedule is a column of at least three such rows */
   return r.filter(q=>r.filter(p=>p.file===q.file&&abs(p.x-q.x)<q.a.h*4&&abs(p.a.y-q.a.y)<q.a.h*90).length>=3);}
 
+D.openSch=openSchedules;
 const ROOM=[['other',/\b(OPEN|LOUNGE|LOBBY|FOYER)\b/i],['kitchen',/\bKITCHEN\b/i],['wet',/\b(TOILET|BATH(ROOM)?|W\.?C\.?|TOI|POWDER)\b/i],['pooja',/\b(POOJA|PUJA|PRAYER)\b/i],['hab',/\b(BED ?-?ROOM|M\.?BED|G\.?BED|C\.?BED|LIVING|DRAWING ROOM|DRAWING|STUDY|DINING|FAMILY|GUEST|HALL|HOME ?THEAT(RE|ER)|OFFICE)\b/i],['other',/\b(STORE|UTILITY|WASH|DRESS|WARDROBE|BALCONY|SIT ?-?OUT|LIFT|LOBBY|FOYER|STAIR|PASSAGE|CORRIDOR|PARKING|TERRACE|VERAND|PORTICO|DUCT|SHAFT|O\.?T\.?S|WALK ?-?IN|LOUNGE|ENTRANCE)/i]];
 const roomOf=s=>{if(s.length>44||/WASH ?BASIN|LAYOUT|PLAN\b|TILE|SWITCH|LIGHT|MODULE|SOCKET|DOOR|WINDOW|SECTION/i.test(s))return '';const z=ROOM.find(q=>q[1].test(s));return z?z[0]:'';};
 const rname=s=>one(s.split('\n')[0]).slice(0,28);
