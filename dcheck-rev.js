@@ -156,7 +156,7 @@ function track(old,neu){
         if(s.ok){const o=s.j===q.view?s:null;if(!o)return;const P=(f.pts&&f.pts.length?f.pts:[[f.x,f.y]]).map(p=>[p[0]+s.dx,p[1]+s.dy]),Q=q.pts&&q.pts.length?q.pts:[[q.x,q.y]];P.forEach(p=>Q.forEach(z=>{d=Math.min(d,hyp(p[0]-z[0],p[1]-z[1]));}));}
         const a=tag(f),b=tag(q);if(a&&b)d=a===b?Math.min(d,100):1/0;else if(d>1500)d=1/0;if(d===1/0&&q.title===f.title&&!s.ok)d=500;}
       if(d<md){md=d;m=q;}});
-    const carry=q=>{q.id=f.id;q.who=f.who||'';q.due=f.due||'';q.iss=f.iss||'';q.log=(f.log||[]).slice();q.since=f.since||old.at;return q;};
+    const carry=q=>{q.id=f.id;q.who=f.who||'';q.due=f.due||'';q.iss=f.iss||'';q.log=(f.log||[]).slice();q.since=f.since||old.at;if(f.acc)q.acc=f.acc;if(f.note)q.note=f.note;return q;};
     if(m){used.add(m);carry(m);m.st=f.st==='False alarm'?'False alarm':'Open';m.trk=f.st==='Fixed'?'back':'still';keep.push(m);return;}
     const hold=(trk,why)=>{const q={...carry({...src}),view:null,with:null,x:null,y:null,X:null,Y:null,pts:undefined,trk,why};if(f.view!=null&&pf[f.view]&&f.x!=null){const X=neu.xfp=neu.xfp||[],put=i=>{if(i==null)return null;let k=X.indexOf(pf[i]);if(k<0){X.push(pf[i]);k=X.length-1;}return k;};q.o={v:put(f.view),w:put(f.with),x:f.x,y:f.y,pts:f.pts,on:f.on&&f.on.map(put),op:f.op&&f.op.map(z=>[put(z[0]),z[1]])};}q.on=q.op=undefined;keep.push(q);};
     if(f.ai||f.x==null){hold('manual','The AI review or a person found this, so the rules cannot check it again. Please look at it yourself.');return;}
