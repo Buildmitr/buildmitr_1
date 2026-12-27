@@ -163,7 +163,7 @@ function track(old,neu){
     const why=proof(f,s,w);if(!why){closed.push({...src,st:f.st==='False alarm'?'False alarm':'Checked',trk:'done',doneAt:neu.at});return;}
     hold('nocheck',why);});
   const fresh=N.filter(f=>!used.has(f)&&!FEW.has(f));neu.few=neu.beyond=undefined;fresh.forEach(f=>{f.id=++top;f.trk='new';f.since=neu.at;});const O={High:0,Medium:1,Low:2};
-  neu.findings=keep.concat(fresh).sort((a,b)=>O[a.sev]-O[b.sev]||a.id-b.id);neu.closed=(old.closed||[]).concat(closed);neu.prev=old.id;neu.round=(old.round||1)+1;neu.name=old.name;neu.proj=old.proj||neu.proj;
+  neu.findings=keep.concat(fresh).sort((a,b)=>O[a.sev]-O[b.sev]||a.id-b.id);neu.closed=(old.closed||[]).concat(closed);neu.prev=old.id;neu.round=(old.round||1)+1;neu.name=old.name;if(old.sim)neu.sim=JSON.parse(JSON.stringify(old.sim));neu.proj=old.proj||neu.proj;
   neu.sum={done:closed.filter(f=>f.st==='Checked').length,still:keep.filter(f=>(f.trk==='still'||f.trk==='back')&&f.st==='Open').length,back:keep.filter(f=>f.trk==='back').length,nocheck:keep.filter(f=>(f.trk==='nocheck'||f.trk==='manual')&&f.st==='Open').length,fresh:fresh.length};return neu;}
 Object.assign(D,{revPairs:pairs,revCompare:compare,revPrint:print,track,REV:RR});
 })(typeof globalThis!=='undefined'?globalThis:self);
