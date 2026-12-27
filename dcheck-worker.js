@@ -1,8 +1,10 @@
 /* BuildMitr — Drawing Check worker: reads DWG/DXF and runs the check away from the screen, so the app never freezes.
    DWG reading uses LibreDWG (GPL-3.0, https://github.com/mlightcad/libredwg-web), loaded unmodified from jsDelivr only when a DWG is opened. */
 import './dcheck-engine.js';
+import './dcheck-pdf.js';
+import './dcheck-rev.js';
 const LIB='https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.10.1/';
-const D=globalThis.DCE;let dwg=null,lib=null,VS=[];
+const D=globalThis.DCE;let dwg=null,lib=null,VS=[],PG=[];
 const say=t=>postMessage({t:'say',m:t});
 async function reader(){if(dwg)return dwg;say('Loading the DWG reader (about 8 MB, first time only)…');try{lib=await import(LIB+'dist/libredwg-web.js');dwg=await lib.LibreDwg.create(LIB+'wasm/');}catch(e){dwg=null;throw new Error('The DWG reader could not be loaded. Check the internet connection, or save the drawing as DXF and upload that.');}return dwg;}
 async function open(f){
@@ -12,11 +14,20 @@ async function open(f){
   try{d=l.dwg_read_data(f.buf,lib.Dwg_File_Type.DWG);if(!d)throw new Error('x');const db=l.convert(d);return db;}
   catch(e){dwg=null;throw new Error('This DWG could not be read. In AutoCAD run AUDIT and save as "AutoCAD 2018 Drawing", or save as DXF.');}
   finally{try{if(d&&dwg)l.dwg_free(d);}catch(_){}}}
+/* sheets of one PDF page at scale 1:N */
+function pdfViews(p,N,how){const r=D.pdfReal(p.pg,N),v=D.views(r.ps,p.name);if(!v.length&&r.ps.length>40){const b=[1/0,1/0,-1/0,-1/0];r.ps.forEach(o=>{const q=D.bb(o);b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.max(b[2],q[2]);b[3]=Math.max(b[3],q[3]);});v.push({file:p.name,title:'(no title found)',sure:false,kind:D.kindOf(p.name.replace(/[_-]/g,' '))||'other',lv:D.levelsOf(p.name.replace(/[_-]/g,' ')),b,pr:r.ps,n:r.ps.length});}
+  const plain=p.name.replace(/[_-]/g,' ').replace(/ELEVATIONS?|SECTIONS?/gi,'');v.forEach(x=>{if(x.kind==='other'&&!x.sure&&D.wallPts(x).length>=60&&x.pr.filter(o=>o.k==='T'&&/ROOM|TOILET|KITCHEN|BED|LIVING|BALCON/i.test(o.s)).length>=3)x.kind=D.kindOf(plain)||'arch';});p.N=N;p.how=how;v.forEach(x=>{x.un={s:N,name:'PDF',warn:false,dec:'PDF'};x.pdf=p;x.set=p.set;x.guess=!!r.guess;});return v;}
+const list=()=>{const o=VS.map((v,i)=>({i,set:v.set,file:v.file,title:v.title,sure:v.sure,kind:v.kind,lv:v.lv,n:v.n,un:v.un.name,s:v.un.s,...(v.pdf?{pdf:{k:v.pdf.k,N:Math.round(v.pdf.N*10)/10,how:v.pdf.how,page:v.pdf.no,pages:v.pdf.of},guess:v.guess}:{})}));return o;};
+function pair(){const O=VS.map((v,i)=>[v,i]).filter(z=>z[0].set==='old'),N=VS.map((v,i)=>[v,i]).filter(z=>z[0].set!=='old');return D.revPairs(O.map(z=>z[0]),N.map(z=>z[0])).map(p=>({i:N[p.i][1],j:O[p.j][1],q:p.q}));}
 onmessage=async e=>{const q=e.data;try{
-  if(q.t==='read'){VS=[];const bad=[];
-    for(const f of q.files){say('Reading '+f.name+'…');try{const db=await open(f);let p=D.flatten(db);const u=D.units(p,db.header&&db.header.INSUNITS);D.scalePr(p,u.s);say('Finding the sheets in '+f.name+'…');const v=D.views(p,f.name);if(!v.length)throw new Error('No plans were found in model space.');v.forEach(x=>x.un=u);VS.push(...v);}catch(x){bad.push([f.name,(x&&x.message)||'Could not be read.']);}}
-    postMessage({t:'sheets',bad,sheets:VS.map((v,i)=>({i,file:v.file,title:v.title,sure:v.sure,kind:v.kind,lv:v.lv,n:v.n,un:v.un.name,s:v.un.s}))});}
-  else if(q.t==='check'){say('Checking every sheet against the others…');const use=[];q.set.forEach(s=>{if(!s.use)return;const v=VS[s.i],lv=s.lv.slice();use.push({file:v.file,title:v.title,kind:s.kind,lv,b:v.b,pr:v.pr,n:v.n,un:v.un});});
-    const r=D.check(use);postMessage({t:'report',r,pr:use.map(v=>v.pr),b:use.map(v=>v.b),un:use.map(v=>v.un.s)});}
+  if(q.t==='read'){VS=[];PG=[];const bad=q.bad||[];
+    for(const f of q.files){say('Reading '+f.name+'…');try{const db=await open(f);let p=D.flatten(db);const u=D.units(p,db.header&&db.header.INSUNITS);D.scalePr(p,u.s);say('Finding the sheets in '+f.name+'…');const v=D.views(p,f.name);if(!v.length)throw new Error('No plans were found in model space.');v.forEach(x=>{x.un=u;x.set=f.set;});VS.push(...v);}catch(x){bad.push([f.name,(x&&x.message)||'Could not be read.']);}}
+    PG=(q.pdfs||[]).map((p,k)=>({...p,k,sc:D.pdfScale(p.pg.ps)}));for(const p of PG)if(p.sc&&p.sc.sure)VS.push(...pdfViews(p,p.sc.N,p.sc.dims>=p.sc.rooms?'dims':'rooms'));
+    for(const p of PG)if(!(p.sc&&p.sc.sure)){say('Working out the scale of '+p.name+'…');const N=p.sc?p.sc.N:100,v=pdfViews(p,N,'ask'),f=v.length?D.pdfFit(VS.filter(x=>x.kind==='arch'||x.kind!=='other'),v.filter(x=>x.kind!=='other')):null;VS.push(...(f?pdfViews(p,N*f.f,'match'):v));}
+    postMessage({t:'sheets',bad,sheets:list(),pairs:q.rev?pair():null});}
+  else if(q.t==='scale'){const p=PG[q.k];say('Reading the page again at 1:'+q.N+'…');const at=VS.findIndex(v=>v.pdf===p);VS=VS.filter(v=>v.pdf!==p);VS.splice(at<0?VS.length:at,0,...pdfViews(p,q.N,'you'));postMessage({t:'sheets',bad:q.bad||[],sheets:list(),pairs:q.rev?pair():null});}
+  else if(q.t==='check'){say('Checking every sheet against the others…');const use=[];q.set.forEach(s=>{if(!s.use)return;const v=VS[s.i],lv=s.lv.slice();use.push({file:v.file,title:v.title,kind:s.kind,lv,b:v.b,pr:v.pr,n:v.n,un:v.un,guess:v.guess});});
+    const r=D.check(use);r.fp=D.revPrint(use);r.findings.forEach(f=>{if([f.view,f.with].some(i=>i!=null&&use[i].guess)&&!['room','note','stair','units'].includes(f.rule)){if(f.sev==='High')f.sev='Medium';f.detail+=' This PDF has no layers, so its walls were worked out from double lines. Confirm this one by eye.';}});postMessage({t:'report',r,pr:use.map(v=>v.pr),b:use.map(v=>v.b),un:use.map(v=>v.un.s)});}
+  else if(q.t==='rev'){say('Comparing the revisions…');const N=[],O=[],prs=[];q.pairs.forEach(p=>{const n={...VS[p.i]},o={...VS[p.j]};if(q.kind[p.i])n.kind=q.kind[p.i];N.push(n);O.push(o);prs.push({i:N.length-1,j:O.length-1});});const {pr,b,un,...r}=D.revCompare(O,N,prs);postMessage({t:'report',r,pr,b,un});}
 }catch(x){postMessage({t:'err',m:(x&&x.message)||'Something went wrong while checking.'});}};
 postMessage({t:'up'});
