@@ -5157,7 +5157,7 @@ async function dlFileTo0(pid,disc,key,up,extra){extra=extra||{};
     if(!j){const m=`${key}: no answer from the server (${(lastE&&lastE.message)||'network'}). It may still have been filed — wait a minute for the list to update and check before uploading again.`;toast(m);dlErr(pid,disc,key,m);setTimeout(()=>{try{db.refreshNow();}catch(_){}},30000);return false;}
     db.applyRows(j.rows);toast(`${key}: ${up.length} file${up.length>1?'s':''} uploaded (${j.rev||'saved'})`);dlErr(pid,disc,key,'');
     const nid=j.id,revN=+(String(j.rev||'R0').slice(1))||0;
-    try{for(const [c,t] of trTasksOf(pid,key,[nid]).filter(([c,t])=>t.id!==extra.task&&t.status==='Changes requested'&&isWho(t,ME.id)&&trCanWrite(c,t)))
+    try{for(const [c,t] of trTasksOf(pid,key,[nid]).filter(([c,t])=>t.id!==extra.task&&(!t.doneDisc||t.doneDisc===disc)&&t.status==='Changes requested'&&isWho(t,ME.id)&&trCanWrite(c,t)))
       await trPatch(c,t.id,{status:trGate(c,t,TR_DONE(c)),progress:100,doneFile:key,log:[...(t.log||[]),{k:'done',by:ME.id,at:Date.now(),t:`Uploaded the corrected drawing (R${revN})`,key,rev:'R'+revN}]});}catch(_){}
     if(typeof dcaAdd==='function')dcaAdd(nid);
     render();return {id:nid,rev:'R'+revN,files:up};}
@@ -5170,7 +5170,7 @@ async function dlFileTo0(pid,disc,key,up,extra){extra=extra||{};
     const id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,20);
     nid=id;list.push(['documents',id,{project:pid,disc,...extra,...(prev&&prev.cur&&prev.cur.grp?{grp:prev.cur.grp}:{}),dkey:key,title:key,cat:dlCat(disc),rev:'R'+revN,status:'For checking',appr:{s1:{by:ME.id,at:Date.now()}},files:up,fu:1,by:ME.id,upby:ME.id,upname:ME.name||'',at:Date.now()}]);}
   const ok=await write(async()=>{await dbBatch(list);if(sup.length)await dbMerge(sup);},`${key}: ${up.length} file${up.length>1?'s':''} uploaded (R${revN})`);
-  if(ok){try{for(const [c,t] of trTasksOf(pid,key,[nid]).filter(([c,t])=>t.id!==extra.task&&t.status==='Changes requested'&&isWho(t,ME.id)&&trCanWrite(c,t)))   // the corrected drawing went straight into the library: its "Update …" task is done (or goes for review)
+  if(ok){try{for(const [c,t] of trTasksOf(pid,key,[nid]).filter(([c,t])=>t.id!==extra.task&&(!t.doneDisc||t.doneDisc===disc)&&t.status==='Changes requested'&&isWho(t,ME.id)&&trCanWrite(c,t)))   // the corrected drawing went straight into the library: its "Update …" task is done (or goes for review)
     await trPatch(c,t.id,{status:trGate(c,t,TR_DONE(c)),progress:100,doneFile:key,log:[...(t.log||[]),{k:'done',by:ME.id,at:Date.now(),t:`Uploaded the corrected drawing (R${revN})`,key,rev:'R'+revN}]});}catch(_){}}
   if(ok&&typeof dcaAdd==='function')dcaAdd(nid);
   render();return ok?{id:nid,rev:'R'+revN,files:up}:false;
@@ -5621,7 +5621,7 @@ function mkCopyL(d){return ((d&&d.rv)||[]).filter(x=>x.k==='mark'&&x.img&&x.img.
 /* sent back: who corrects it (the person who uploaded it) and by when (the next working day) */
 /* → drawings: apBackWho */
 function apBackFind(d,who){const key=d.dkey||d.title,all=(D.documents||[]).filter(x=>x.project===d.project&&(x.dkey||x.title)===key);   // the task that a send-back reopens (design tasks first), or null = a new one
-  const lk=trTasksOf(d.project,key,all.map(x=>x.id)).filter(([c,x])=>trCanWrite(c,x)).sort((a,b)=>(a[0]==='dtasks'?0:1)-(b[0]==='dtasks'?0:1));
+  const lk=trTasksOf(d.project,key,all.map(x=>x.id)).filter(([c,x])=>trCanWrite(c,x)&&(!x.doneDisc||!d.disc||x.doneDisc===d.disc)).sort((a,b)=>(a[0]==='dtasks'?0:1)-(b[0]==='dtasks'?0:1));
   return (who&&lk.find(([c,x])=>isWho(x,who)&&!trIsDone(c,x)))||lk.find(([c,x])=>!trIsDone(c,x))||(who&&lk.find(([c,x])=>isWho(x,who)))||null;}
 /* → drawings: apBackBox */
 function apBackDue(){const x=dOf(today());x.setDate(x.getDate()+1);if(x.getDay()===0)x.setDate(x.getDate()+1);return isoD(x);}

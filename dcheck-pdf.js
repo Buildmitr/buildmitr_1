@@ -77,8 +77,14 @@ function scale(ps){const seg=[];for(const o of ps){if(o.k!=='L'&&o.k!=='P'||/HAT
   const top=k=>{const m=Math.max(...all.map(z=>z[k]));return all.filter(z=>z[k]>=m*0.92&&z[k]>0).sort((x,y)=>V[y.i][0]-V[x.i][0]).map((z,_,t)=>t.filter(q=>abs(V[q.i][0]/V[t[0].i][0]-1)<0.006).sort((x,y)=>y[k]-x[k])[0])[0];};
   const da=all.reduce((m,z)=>!m||z.a>m.a?z:m,null),rb=top('b');let best=da.a>=5&&da.a/nd>=0.4?da:rb&&rb.b>=da.a?rb:da;
   if(best.a+best.b<3)return null;const I=V.slice(best.i,best.j),D0=I.filter(z=>!z[2]),U=D0.length>=3?D0:I;const md=U.map(z=>z[0]).sort((a,b)=>a-b)[U.length>>1],fin=U.filter(z=>abs(z[0]/md-1)<0.004);let N=fin.reduce((s,z)=>s+z[4],0)/fin.reduce((s,z)=>s+z[3],0);
+  /* a page can hold a plan and details at different scales: then no single scale is certain */
+  const mineD=new Set(I.filter(z=>!z[2]).map(z=>z[1])),agree=best.b>=8;let two='';if(!agree){const at={};for(const q of all){const M=V[q.i][0];if(abs(M/N-1)<0.05)continue;const o=new Set();for(let i=q.i;i<q.j;i++)if(!V[i][2]&&!mineD.has(V[i][1]))o.add(V[i][1]);
+      // chance matches are spread out; a real second scale is a usual one (half, double, four times …)
+      const r=M/N,rr=[0.2,0.25,0.4,0.5,2,2.5,4,5].some(k=>abs(r/k-1)<0.012);if(rr&&o.size>=3&&o.size>=mineD.size*0.2||o.size>=5&&o.size>=mineD.size*0.45){two='dims '+o.size+' at '+R(M*10)/10;break;}void at;}}
+  if(!two&&best.a>=5&&rb&&rb.b>=6&&rb.b/nr/2>=0.4&&abs(V[rb.i][0]/N-1)>0.03)two='rooms';
+  if(!two&&!agree){const ar=ps.filter(o=>o.k==='A'&&o.sw>1.4&&o.sw<1.75&&/DOOR|^PDF|^$/i.test(o.l||'')&&o.r*N>120&&o.r*N<6000);if(ar.length>=2&&!ar.some(o=>o.r*N>=500&&o.r*N<=1400))two='doors';}
   const tol=0.003;for(const k of [10,12,16,20,24,25,30,32,36,40,48,50,60,64,72,75,80,90,96,100,120,125,128,144,150,192,200,240,250,300,384,400,480,500,600,1000])if(abs(N/k-1)<tol){N=k;break;}
-  return {N,dims:best.a,of:nd,rooms:best.b,ofR:nr*2,sure:best.a>=6&&best.a/nd>=0.2||best.b>=5&&best.b/nr/2>=0.65||best.a>=10};}
+  return {N,dims:best.a,of:nd,rooms:best.b,ofR:nr*2,two,sure:!two&&(best.a>=6&&best.a/nd>=0.2||best.b>=5&&best.b/nr/2>=0.65||best.a>=10)};}
 /* turn paper millimetres into real ones, drop the sheet border, and find walls by their double lines when the PDF has no layers */
 function real(pg,N){const ps=pg.ps.filter(o=>{if(o.k==='T')return true;const b=D.bb(o),w=b[2]-b[0],h=b[3]-b[1];return !(w>pg.box[0]*0.8||h>pg.box[1]*0.8);}).map(o=>({...o,p:o.p&&o.p.map(z=>z.slice())}));D.scalePr(ps,N);
   let guess='';if(!ps.some(o=>(o.k==='L'||o.k==='P')&&D.L_WALL(o.l))&&!ps.some(o=>D.L_BEAM(o.l)&&o.k!=='T')){const by={},S=[];for(const o of ps){if(o.k!=='L'&&o.k!=='P')continue;const n=o.p.length;if(n>60)continue;for(let j=0;j<n-(o.c?0:1);j++){const a=o.p[j],b=o.p[(j+1)%n],l=hyp(b[0]-a[0],b[1]-a[1]);if(l>=450&&l<30000)S.push([a[0],a[1],b[0],b[1],o.l,l]);}}

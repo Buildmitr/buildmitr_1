@@ -55,8 +55,8 @@ async function dcPdfPages(f,say,bad){await loadPdfJs();const d=await pdfjsLib.ge
   try{const g=(await d.getOptionalContentConfig()).getGroups()||{},names={};for(const k in g)names[k]=g[k].name;let scan=0;
     for(let i=1;i<=n;i++){say(i,d.numPages);const p=await d.getPage(i),v=p.getViewport({scale:1}),op=await p.getOperatorList(),t=await p.getTextContent(),an=await p.getAnnotations();
       const pg=DCE.pdfPage({fn:op.fnArray,args:op.argsArray,OPS:pdfjsLib.OPS,items:t.items,names,vt:v.transform,w:v.width,h:v.height,notes:an.filter(x=>x.titleObj&&/SHX/i.test(x.titleObj.str)&&x.contentsObj&&x.contentsObj.str).map(x=>({s:x.contentsObj.str,rect:x.rect}))});p.cleanup();
-      if(pg.lines<40){scan++;continue;}out.push({name:f.name,no:i,of:d.numPages,pg});await new Promise(r=>setTimeout(r));}
-    if(scan)bad.push([f.name,out.length?`${scan} page(s) are pictures or text only, so they were left out.`:'This PDF is a scan or a picture, so its lines cannot be measured. Use the CAD file, or a PDF plotted from CAD.']);if(d.numPages>n)bad.push([f.name,`Only the first ${n} of ${d.numPages} pages were read.`]);}
+      if(pg.lines<15){scan++;continue;}out.push({name:f.name,no:i,of:d.numPages,pg});await new Promise(r=>setTimeout(r));}
+    if(scan)bad.push([f.name,out.length?`${scan} page(s) are pictures or text only, so they were left out.`:'This PDF is a scan or a picture, or has almost no lines, so it cannot be measured. Use the CAD file, or a PDF plotted from CAD.']);if(d.numPages>n)bad.push([f.name,`Only the first ${n} of ${d.numPages} pages were read.`]);}
   finally{d.destroy();}return out;}
 /* ---- picture of one finding ---- */
 function dcSnap(rep,f,PR){PR=PR||DC.pr;const rv=rep.mode==='rev',hb=rv&&f.hl&&f.hl.length&&!f.P?f.hl.reduce((m,q)=>Math.max(m,Math.abs(q[0]-f.X),Math.abs(q[2]-f.X),Math.abs(q[1]-f.Y)*1.33,Math.abs(q[3]-f.Y)*1.33),0)*1.12:0,R=Math.min(14000,Math.max(2600,hb)),x0=f.X-R,y0=f.Y-R*0.75,x1=f.X+R,y1=f.Y+R*0.75,sx=x=>((x-x0)/(2*R)*320).toFixed(1),sy=y=>((y1-y)/(1.5*R)*240).toFixed(1);let o='';
