@@ -1,4 +1,4 @@
-/* bm-build:fabc8af9555d */
+/* bm-build:deb511af664e */
 /* BuildMitr page code: ai */
 function aiPrompt(){
   const cols=AI_COLS.map(c=>`${c}: ${colFields(c).map(f=>f.k+(f.req?'*':'')).join(', ')}`).join('\n');
