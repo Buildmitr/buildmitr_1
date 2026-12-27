@@ -139,7 +139,7 @@ function track(old,neu){
     else if(f.rule==='wallbeam'){if(E&&E.n.b<4)return 'No beam lines could be read again.';}
     return '';};
   OF.forEach((f,fi)=>{const src=old.findings[fi],s=find(f.view),w=find(f.with);let m=null,md=1/0;const file=f.view!=null&&pf[f.view]?pf[f.view].file:'';
-    N.forEach(q=>{if(used.has(q)||q.rule!==f.rule)return;let d=1/0;const qs=neu.sheets[q.view];if(f.rule==='units'){if(like(file,qs.file)>0.5||q.title===f.title)d=0;}else if(DOC.has(f.rule)){if(f.key&&f.key===q.key&&(f.rule==='set'||f.rule==='notes'||s&&s.j===q.view))d=0;}else if(whole(f)){if(s&&s.j===q.view)d=0;}
+    N.forEach(q=>{if(used.has(q)||q.rule!==f.rule)return;let d=1/0;const qs=neu.sheets[q.view];if(f.rule==='units'){if(like(file,qs.file)>0.5||q.title===f.title)d=0;}else if(DOC.has(f.rule)){if(f.key&&f.key===q.key){if(D.BYFILE&&D.BYFILE.has(f.rule)){const l=like(base(file),base(qs.file));if(file===qs.file)d=0;else if(l>0.5)d=1-l;else if(s&&s.j===q.view)d=0.6;}else if(f.rule==='set'||f.rule==='notes'||s&&s.j===q.view)d=0;}}else if(whole(f)){if(s&&s.j===q.view)d=0;}
       else if(s){const own=f.with==null?s.j===q.view:w?(s.j===q.view&&w.j===q.with)||(s.j===q.with&&w.j===q.view):false;if(!own)return;
         if(s.ok){const o=s.j===q.view?s:null;if(!o)return;const P=(f.pts&&f.pts.length?f.pts:[[f.x,f.y]]).map(p=>[p[0]+s.dx,p[1]+s.dy]),Q=q.pts&&q.pts.length?q.pts:[[q.x,q.y]];P.forEach(p=>Q.forEach(z=>{d=Math.min(d,hyp(p[0]-z[0],p[1]-z[1]));}));}
         const a=tag(f),b=tag(q);if(a&&b)d=a===b?Math.min(d,100):1/0;else if(d>1500)d=1/0;if(d===1/0&&q.title===f.title&&!s.ok)d=500;}
