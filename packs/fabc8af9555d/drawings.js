@@ -138,7 +138,7 @@ function vDrawLib(){
       ${dlOlder(x,c)}
       ${(e0=>e0?`<div class="dl-err" role="alert">${ico('alert-triangle')} ${esc(e0.msg)}</div>`:'')(DLERR[pid+'|'+DL.disc+'|'+x.k])}
       ${c&&c.fu?`<div class="code">Uploaded ${esc(fdAtT(c.at))}${curRole()==='Client'?'':` by ${esc(upWho(c))}`}</div>`:''}
-      ${x.has?apChips(c):''}${x.has&&typeof dcaChip==='function'?dcaChip(c):''}${x.has?apLog(c,x.all):''}${x.all.length?trLibLine(pid,x):''}</div>
+      ${x.has?apChips(c):''}${x.has?apLog(c,x.all):''}${x.all.length?trLibLine(pid,x):''}</div>
       <div class="dl-acts">${canUp?`<label class="btn sm pri dl-upl" title="${x.has?'Uploads as the next revision — earlier revisions are kept':'Upload any file: drawings, PDFs, images, videos, models, Excel, Word, ZIP'}">${ico('upload')}<span>Upload${x.has?' <small style="opacity:.8;font-weight:500">new rev</small>':''}</span><input type="file" hidden multiple data-dlup="${esc(x.k)}"></label>`:''}
         ${x.has?`<button type="button" class="btn sm" data-dlshare="${esc(x.k)}">${ico('message-circle')}<span>Share</span></button>`:''}
         ${x.has?relBtn(c):''}${x.has&&!relHide()?apButtons(c,x.k):''}${x.has&&canUp&&qtCols().length?`<button type="button" class="btn sm" data-dlsend="${esc(c.id)}" title="Give this drawing to someone to update, with your corrections">${ico('send')}<span>Send to…</span></button>`:''}${dlDelBtn(c)}
