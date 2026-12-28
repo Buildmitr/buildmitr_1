@@ -1,4 +1,4 @@
-/* bm-build:30b08f8da392 */
+/* bm-build:b00e316d3b17 */
 /* BuildMitr page code: estimates */
 function estModeBtns(){return `<div class="seg">${[['detail','Detailed template'],['quick','Quick (package rate)']].map(([k,l])=>`<button type="button" class="btn sm ${(EST.mode||'detail')===k?'pri':''}" data-estmode="${k}">${l}</button>`).join('')}</div>`;}
 function vEstDetailed(){

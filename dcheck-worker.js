@@ -7,16 +7,21 @@ import './dcheck-clash.js';
 import './dcheck-room.js';
 import './dcheck-pdf.js';
 import './dcheck-rev.js';
-const LIB='https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.10.1/';
+/* the reader is kept with the app (vendor/), so it loads where cdn.jsdelivr.net is slow or blocked; jsDelivr is only the second try */
+const LIBS=[new URL('vendor/libredwg-web/',self.location.href).href,'https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.10.1/'];
 const D=globalThis.DCE;let dwg=null,lib=null,VS=[],PG=[],USE=[];
 let mute=false;const say=t=>{if(!mute)postMessage({t:'say',m:t});};
-async function reader(){if(dwg)return dwg;say('Loading the DWG reader (about 8 MB, first time only)…');try{lib=await import(LIB+'dist/libredwg-web.js');dwg=await lib.LibreDwg.create(LIB+'wasm/');}catch(e){dwg=null;throw new Error('The DWG reader could not be loaded. Check the internet connection, or save the drawing as DXF and upload that.');}return dwg;}
+const MEM=e=>/out of memory|Cannot enlarge memory|memory access out of bounds|allocation failed|Array buffer allocation|OOM/i.test(String((e&&e.message)||e||''));
+async function reader(){if(dwg)return dwg;say('Loading the DWG reader (about 8 MB, first time only)…');let mem=false;
+  for(const L of LIBS){try{lib=await import(L+'dist/libredwg-web.js');dwg=await lib.LibreDwg.create(L+'wasm');return dwg;}catch(e){dwg=null;if(MEM(e))mem=true;}}
+  if(!mem&&self.navigator&&navigator.onLine===false)throw new Error('This device is offline and the DWG reader is not saved on it yet. Connect to the internet once and try again.');
+  throw new Error(mem?'This device does not have enough free memory to open the DWG reader. Close other tabs and apps and try again, or use a computer.':'The DWG reader could not be loaded. Refresh the app (pull down, or Ctrl+Shift+R on a computer) and try again. If it still fails, save the drawing as DXF and upload that.');}
 async function open(f){
   if(/\.dxf$/i.test(f.name))return D.readDxf(new TextDecoder('utf-8').decode(f.buf));
   const h=new TextDecoder('latin1').decode(new Uint8Array(f.buf,0,Math.min(6,f.buf.byteLength)));if(!/^AC10/.test(h))throw new Error('This is not a valid DWG file.');
   const l=await reader();say('Reading '+f.name+'…');let d=null;
   try{d=l.dwg_read_data(f.buf,lib.Dwg_File_Type.DWG);if(!d)throw new Error('x');const db=l.convert(d);return db;}
-  catch(e){dwg=null;throw new Error('This DWG could not be read. In AutoCAD run AUDIT and save as "AutoCAD 2018 Drawing", or save as DXF.');}
+  catch(e){dwg=null;if(MEM(e))throw new Error(`This drawing (${Math.round(f.buf.byteLength/1048576)} MB) needs more memory than this device has free. Close other tabs and apps and try again, check it on a computer, or PURGE the drawing in AutoCAD first.`);if(f.buf.byteLength>60e6)throw new Error('This DWG could not be read. It may be too big for the memory of this device, so try it on a computer. Otherwise in AutoCAD run PURGE and AUDIT and save as "AutoCAD 2018 Drawing", or save as DXF.');throw new Error('This DWG could not be read. In AutoCAD run AUDIT and save as "AutoCAD 2018 Drawing", or save as DXF.');}
   finally{try{if(d&&dwg)l.dwg_free(d);}catch(_){}}}
 /* sheets of one PDF page at scale 1:N */
 function pdfViews(p,N,how){const r=D.pdfReal(p.pg,N),v=D.views(r.ps,p.name);if(!v.length&&r.ps.length>40){const b=[1/0,1/0,-1/0,-1/0];r.ps.forEach(o=>{const q=D.bb(o);b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.max(b[2],q[2]);b[3]=Math.max(b[3],q[3]);});v.push({file:p.name,title:'(no title found)',sure:false,kind:D.kindOf(p.name.replace(/[_-]/g,' '))||'other',lv:D.levelsOf(p.name.replace(/[_-]/g,' ')),b,pr:r.ps,n:r.ps.length});}
@@ -25,14 +30,14 @@ const list=()=>{const o=VS.map((v,i)=>({i,set:v.set,file:v.file,title:v.title,su
 function pair(){const O=VS.map((v,i)=>[v,i]).filter(z=>z[0].set==='old'),N=VS.map((v,i)=>[v,i]).filter(z=>z[0].set!=='old');return D.revPairs(O.map(z=>z[0]),N.map(z=>z[0])).map(p=>({i:N[p.i][1],j:O[p.j][1],q:p.q}));}
 onmessage=async e=>{const q=e.data;try{
   if(q.t==='read'){VS=[];PG=[];const bad=q.bad||[];
-    for(const f of q.files){say('Reading '+f.name+'…');try{const db=await open(f);let p=D.flatten(db);const u=D.units(p,db.header&&db.header.INSUNITS);D.scalePr(p,u.s);say('Finding the sheets in '+f.name+'…');const v=D.views(p,f.name);if(!v.length)throw new Error('No plans were found in model space.');const ft=D.noteText(p),fi=D.fileInfo(db,p,u.s);v.forEach(x=>{x.un=u;x.set=f.set;x.ft=ft;fi(x);});VS.push(...v);}catch(x){bad.push([f.name,(x&&x.message)||'Could not be read.']);}}
+    for(const f of q.files){say('Reading '+f.name+'…');try{const db=await open(f);f.buf=null;let p=D.flatten(db);const u=D.units(p,db.header&&db.header.INSUNITS);D.scalePr(p,u.s);say('Finding the sheets in '+f.name+'…');const v=D.views(p,f.name);if(!v.length)throw new Error('No plans were found in model space.');const ft=D.noteText(p),fi=D.fileInfo(db,p,u.s);v.forEach(x=>{x.un=u;x.set=f.set;x.ft=ft;fi(x);});VS.push(...v);}catch(x){bad.push([f.name,(x&&x.message)||'Could not be read.']);}}
     PG=(q.pdfs||[]).map((p,k)=>({...p,k,sc:D.pdfScale(p.pg.ps)}));for(const p of PG)if(p.sc&&p.sc.sure)VS.push(...pdfViews(p,p.sc.N,p.sc.dims>=p.sc.rooms?'dims':'rooms'));
     for(const p of PG)if(!(p.sc&&p.sc.sure)){say('Working out the scale of '+p.name+'…');const N=p.sc?p.sc.N:100,v=pdfViews(p,N,'ask'),f=v.length?D.pdfFit(VS.filter(x=>x.kind==='arch'||x.kind!=='other'),v.filter(x=>x.kind!=='other')):null;VS.push(...(f?pdfViews(p,N*f.f,'match'):v));}
     postMessage({t:'sheets',bad,sheets:list(),pairs:q.rev?pair():null});}
   else if(q.t==='scale'){const p=PG[q.k];say('Reading the page again at 1:'+q.N+'…');const at=VS.findIndex(v=>v.pdf===p);VS=VS.filter(v=>v.pdf!==p);VS.splice(at<0?VS.length:at,0,...pdfViews(p,q.N,'you'));postMessage({t:'sheets',bad:q.bad||[],sheets:list(),pairs:q.rev?pair():null});}
   else if(q.t==='auto'){   // the automatic check of one uploaded drawing: new file, its older revision, and the other current drawings
     const bad=q.bad||[],V=[],P=[];const name=(v,f)=>{v.forEach(x=>{x.set=f.set;x.lib=f.lib;});const L=v.filter(x=>x.kind!=='other'||!x.sure),k=D.kindOf(String(f.lib.key||'')),lv=D.levelsOf(String(f.lib.key||''));const one=v.filter(x=>x.kind!=='other').length<=1;if(one&&L.length)L.slice().sort((a,b)=>b.n-a.n).slice(0,1).forEach(x=>{if(!x.sure){if(k&&k!=='other')x.kind=k;x.title=f.lib.key;}if(!x.lv.length&&lv.length)x.lv=lv;});return v;};
-    for(const f of q.files){say('Reading '+f.name+'…');try{const db=await open(f),p=D.flatten(db),u=D.units(p,db.header&&db.header.INSUNITS);D.scalePr(p,u.s);const v=D.views(p,f.name);if(!v.length)throw new Error('No plans were found in model space.');const ft=D.noteText(p),fi=D.fileInfo(db,p,u.s);v.forEach(x=>{x.un=u;x.ft=ft;fi(x);});V.push(...name(v,f));}catch(x){bad.push([f.name,(x&&x.message)||'Could not be read.']);}}
+    for(const f of q.files){say('Reading '+f.name+'…');try{const db=await open(f);f.buf=null;const p=D.flatten(db),u=D.units(p,db.header&&db.header.INSUNITS);D.scalePr(p,u.s);const v=D.views(p,f.name);if(!v.length)throw new Error('No plans were found in model space.');const ft=D.noteText(p),fi=D.fileInfo(db,p,u.s);v.forEach(x=>{x.un=u;x.ft=ft;fi(x);});V.push(...name(v,f));}catch(x){bad.push([f.name,(x&&x.message)||'Could not be read.']);}}
     const pg=(q.pdfs||[]).map((p,k)=>({...p,k,sc:D.pdfScale(p.pg.ps)}));for(const p of pg)if(p.sc&&p.sc.sure)V.push(...name(pdfViews(p,p.sc.N,'dims'),p));
     for(const p of pg)if(!(p.sc&&p.sc.sure)){const N=p.sc?p.sc.N:100,v=pdfViews(p,N,'ask').filter(x=>x.kind!=='other'),f=v.length?D.pdfFit(V.filter(x=>x.kind!=='other'),v):null;if(f)V.push(...name(pdfViews(p,N*f.f,'match'),p));else bad.push([p.name,'The scale of this PDF is not certain, so it was left out. Upload the DWG with it.']);}
     const NW=V.filter(v=>v.set==='new'&&v.kind!=='other'),OL=V.filter(v=>v.set==='old'&&v.kind!=='other'),OT=V.filter(v=>v.set==='other'&&v.kind!=='other'),ND=V.filter(v=>v.set==='new'&&D.isDoc(v)),OD=V.filter(v=>v.set==='other'&&D.isDoc(v));if(!NW.length&&!ND.length){postMessage({t:'auto',nNew:0,bad});return;}

@@ -1,7 +1,7 @@
 // BuildMitr offline support: keeps the app and its helper libraries on the phone
-const VER='buildmitr-v112',BUILD='ca623aba64c4';   // BUILD is written by the website build on every deploy
+const VER='buildmitr-v112',BUILD='b00e316d3b17';   // BUILD is written by the website build on every deploy
 const CACHE=VER+'-'+BUILD;
-const PACKS=["./packs/ca623aba64c4/admin.js", "./packs/ca623aba64c4/people.js", "./packs/ca623aba64c4/ai.js", "./packs/ca623aba64c4/cameras.js", "./packs/ca623aba64c4/chat.js", "./packs/ca623aba64c4/drawings.js", "./packs/ca623aba64c4/estimates.js", "./packs/ca623aba64c4/extras.js", "./packs/ca623aba64c4/forms.js", "./packs/ca623aba64c4/library.js", "./packs/ca623aba64c4/marketing.js", "./packs/ca623aba64c4/meetings.js", "./packs/ca623aba64c4/office.js", "./packs/ca623aba64c4/planning.js", "./packs/ca623aba64c4/reports.js"];   // the other pages' code files — written by the website build
+const PACKS=["./packs/b00e316d3b17/admin.js", "./packs/b00e316d3b17/people.js", "./packs/b00e316d3b17/ai.js", "./packs/b00e316d3b17/cameras.js", "./packs/b00e316d3b17/chat.js", "./packs/b00e316d3b17/drawings.js", "./packs/b00e316d3b17/estimates.js", "./packs/b00e316d3b17/extras.js", "./packs/b00e316d3b17/forms.js", "./packs/b00e316d3b17/library.js", "./packs/b00e316d3b17/marketing.js", "./packs/b00e316d3b17/meetings.js", "./packs/b00e316d3b17/office.js", "./packs/b00e316d3b17/planning.js", "./packs/b00e316d3b17/reports.js"];   // the other pages' code files — written by the website build
 const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./coach.js','./dcheck-engine.js','./dcheck-deep.js','./dcheck-draft.js','./dcheck-clash.js','./dcheck-view.js','./dcheck-room.js','./dcheck-roomv.js','./dcheck-sim.js','./dcheck-simv.js','./dcheck-pdf.js','./dcheck-rev.js','./dcheck.js','./dcheck-auto.js','./dcheck-worker.js','./qbank.js','./qn.js','./reports.js','./manifest.json'].concat(PACKS);
 const CORE_SET=new Set(CORE.map(p=>new URL(p,self.location).pathname));
 // a new version is saved only when the page, the app code and every page file are from the same build (checked by their build mark)
@@ -19,6 +19,8 @@ self.addEventListener('fetch',e=>{
     if(nav||(e.request.mode!=='navigate'&&CORE_SET.has(u.pathname))){
       e.respondWith(caches.open(CACHE).then(c=>c.match(nav?'./index.html':u.pathname,{ignoreSearch:true}).then(r=>r||fetch(new Request(e.request.url,{cache:'no-cache',credentials:'same-origin'})).then(n=>{if(n.ok){const k=n.clone();c.put(nav?'./index.html':u.pathname,k);}return n;}))).catch(()=>fetch(e.request)));
       return;}
+    // the DWG reader (vendor/, about 8 MB, never changes at the same address): the saved copy first, kept across app versions
+    if(u.pathname.includes('/vendor/')){e.respondWith(caches.open('bm-vendor-libredwg-0.10.1').then(c=>c.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(n=>{if(n.status===200)c.put(e.request,n.clone()).catch(()=>{});return n;}))).catch(()=>fetch(e.request)));return;}
     // other files of the site: the network first, the saved copy when offline
     e.respondWith(fetch(new Request(e.request.url,{cache:'no-cache',credentials:'same-origin'})).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));}return r;}).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('./index.html'):Response.error()))));return;}
   // libraries from cdnjs and fonts: use the saved copy first

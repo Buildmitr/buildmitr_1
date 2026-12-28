@@ -5,7 +5,10 @@
    If an error is found, a PDF report with pictures is attached and the drawing goes back to the person who uploaded it, with the normal "Sent back" flow.
    Someone who may check drawings can accept it with a reason; the accepted items are not raised again on the next revision. */
 const DCA={again:{},q:[],run:null,w:null,file:{},say:'',err:{},resume:false};
-const DCA_CAD=/\.(dwg|dxf|pdf)$/i,DCA_DISC=['Architecture','Structure','MEP','Interiors'],DCA_MAX=80e6;
+const DCA_CAD=/\.(dwg|dxf|pdf)$/i,DCA_DISC=['Architecture','Structure','MEP','Interiors'],DCA_MAX=400*1048576,DCA_FILE=200*1048576;   // all the drawings of one check together, and one file (the same MB as uploads)
+/* phones and small tablets run out of memory on big drawings, so they check up to 60 MB a file */
+const dcMob=()=>{try{return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);}catch(_){return false;}},dcPhone=()=>{try{return dcMob()||!!(navigator.deviceMemory&&navigator.deviceMemory<=4);}catch(_){return false;}},dcFileMax=()=>dcPhone()?60*1048576:DCA_FILE,dcTotMax=()=>dcPhone()?150*1048576:DCA_MAX,
+  dcMaxTxt=()=>!dcPhone()?'200 MB':dcMob()?'60 MB on a phone or tablet — check it on a computer, which takes up to 200 MB':'60 MB on this computer, because it has little memory (4 GB or less) — use a computer with more memory, which takes up to 200 MB';
 const dcaCfg=()=>{const m=(D.org||[]).find(o=>o.id==='main')||{},c=m.dcAuto||{};return {on:c.on!==false,back:['high','med','chg','never'].includes(c.back)?c.back:'high'};};
 const dcaCad=d=>((d&&d.files)||[]).filter(f=>DCA_CAD.test(f.name||''));
 /* the DWG says more than its PDF, so a PDF with the same name is not read twice */
@@ -30,15 +33,16 @@ function dcaNext(){if(DCA.run||!DCA.q.length)return;const j=DCA.run=DCA.q.shift(
 let dcaT=0;
 function dcaDraw(full){const x=document.getElementById('dca_'+(DCA.run&&DCA.run.id));if(x&&!full){x.textContent=DCA.say;return;}clearTimeout(dcaT);dcaT=setTimeout(()=>{if(S.view==='drawlib'&&!document.querySelector('#layer .drawer,.mk')&&!DLPICK.open)render();},60);}
 const dcaSay=t=>{DCA.say=t;dcaDraw();};
-function dcaAsk(msg,tr){if(!DCA.w){DCA.w=new Worker('dcheck-worker.js',{type:'module'});}const w=DCA.w;return new Promise((ok,no)=>{const tm=setTimeout(()=>{end();w.terminate();DCA.w=null;no(new Error('This drawing took more than 10 minutes, so the check was stopped.'));},600000),end=()=>{clearTimeout(tm);w.onmessage=w.onerror=null;};
+function dcaAsk(msg,tr){if(!DCA.w){DCA.w=new Worker('dcheck-worker.js',{type:'module'});}const w=DCA.w;return new Promise((ok,no)=>{const tm=setTimeout(()=>{end();w.terminate();DCA.w=null;no(new Error('This drawing took more than 20 minutes, so the check was stopped.'));},1200000),end=()=>{clearTimeout(tm);w.onmessage=w.onerror=null;};
     w.onmessage=e=>{const q=e.data;if(q.t==='say')dcaSay(q.m);else if(q.t==='auto'){end();ok(q);}else if(q.t==='err'){end();no(new Error(q.m));}};w.onerror=()=>{end();DCA.w=null;no(new Error('The checker could not start. Refresh the app and try again.'));};w.postMessage(msg,tr||[]);});}
 async function dcaGet(f){const h=DCA.file[f.id];if(h)return h;const r=await bmBlob(f.id);return new File([await r.blob()],f.name,{type:f.type||''});}
 async function dcaDo(j){let d=D.documents.find(x=>x.id===j.id);if(!dcaOk(d))return;if(j.org!==dcOrg())throw new Error('The company was changed before the check started.');
   const pid=d.project,key=d.dkey||d.title,mine=D.documents.filter(x=>x.project===pid),O=j.o||{},pv=O.pv==='none'?null:O.pv?mine.find(x=>x.id===O.pv&&dcaCad(x).length)||null:dcaPrev(d),pvL=!pv?'':dcaKeyOf(pv)===key?pv.rev||'the older file':dcaLab(pv);
   const oth=dcaOthers(d,pv).filter(x=>O.oth?O.oth.includes(x.id):x.status!=='Sent back').sort((a,b)=>({Structure:0,Architecture:1,MEP:2,Interiors:3}[a.disc]-({Structure:0,Architecture:1,MEP:2,Interiors:3}[b.disc]))||(b.at||0)-(a.at||0));
-  const files=[],pdfs=[],bad=[],left=[],sb=dcaOthers(d,pv).filter(x=>x.status==='Sent back'&&!oth.includes(x)).map(x=>`${x.dkey||x.title}${x.rev?' '+x.rev:''}`);let sz=0;const take=async(rec,set,f,must)=>{const lab=`${rec.dkey||rec.title}${rec.rev?' '+rec.rev:''}`;if(!must&&(sz+(f.size||0)>DCA_MAX||files.length+pdfs.length>=24)){left.push(lab);return;}
-      let b;try{dcaSay('Opening '+lab);b=await dcaGet(f);}catch(e){if(set==='new')throw new Error(`${f.name} could not be opened: ${(e&&e.message)||'try again'}`);bad.push([f.name,'could not be opened']);return;}
-      if(!must&&sz+b.size>DCA_MAX){left.push(lab);return;}sz+=b.size;const meta={name:f.name,set,lib:{key:rec.dkey||rec.title,disc:rec.disc,rev:rec.rev||''}};
+  const files=[],pdfs=[],bad=[],left=[],sb=dcaOthers(d,pv).filter(x=>x.status==='Sent back'&&!oth.includes(x)).map(x=>`${x.dkey||x.title}${x.rev?' '+x.rev:''}`);let sz=0;const take=async(rec,set,f,must)=>{const lab=`${rec.dkey||rec.title}${rec.rev?' '+rec.rev:''}`;if(!must&&(sz+(f.size||0)>dcTotMax()||files.length+pdfs.length>=24)){left.push(lab);return;}
+      if((f.size||0)>dcFileMax()){if(set==='new')throw new Error(`${f.name} is more than ${dcMaxTxt()}. You can also PURGE it in AutoCAD (then AUDIT) or split the sheets, and upload it again.`);bad.push([f.name,`more than ${dcFileMax()/1048576} MB, left out`]);return;}
+      let b;try{dcaSay('Opening '+lab);b=await dcaGet(f);}catch(e){const w=dcaWhy(e,f);if(set==='new')throw new Error(`${f.name}: ${w}. Open Drawing check and pick the file from this device instead.`);bad.push([f.name,w]);return;}
+      if(!must&&sz+b.size>dcTotMax()){left.push(lab);return;}sz+=b.size;const meta={name:f.name,set,lib:{key:rec.dkey||rec.title,disc:rec.disc,rev:rec.rev||''}};
       if(/\.pdf$/i.test(f.name)){try{(await dcPdfPages(b,()=>{},bad)).forEach(p=>pdfs.push({...p,name:f.name,...meta}));}catch(e){bad.push([f.name,/password/i.test(((e&&e.name)||'')+((e&&e.message)||''))?'This PDF has a password. Upload a copy without it.':'This PDF could not be read.']);}}else files.push({...meta,buf:await b.arrayBuffer()});};
   for(const f of dcaPick(d))await take(d,'new',f,1);if(pv)for(const f of dcaPick(pv))await take(pv,'old',f,1);for(const o of oth)for(const f of dcaPick(o))await take(o,'other',f,0);
   const q=await dcaAsk({t:'auto',files,pdfs,bad,std:typeof dcStd==='function'?dcStd():null,norm:typeof dcNormO==='function'?dcNormO():null},files.map(f=>f.buf));
@@ -118,10 +122,14 @@ function dcaPvSync(){const v=(document.getElementById('dcaPv')||{}).value;docume
 document.addEventListener('submit',e=>{const f=e.target;if(!f||f.id!=='dcaForm')return;e.preventDefault();const o={pv:f.elements.pv.value||'none',oth:[...f.querySelectorAll('[name=oth]')].filter(c=>c.checked&&!c.disabled).map(c=>c.value),nb:f.elements.back?!f.elements.back.checked:false},id=f.dataset.id;closeLayer();if(dcaAdd(id,1,0,o))render();else toast('It is already in the queue.');});
 /* every current drawing of the project together, in Drawing check */
 const dcaAllL=pid=>D.documents.filter(d=>d.project===pid&&dcaOk(d)&&d.status!=='Superseded');
-async function dcaAll(pid){const L=dcaAllL(pid);if(!L.length){toast('There is no DWG or CAD PDF in this library yet.');return;}const F=L.flatMap(d=>dcaPick(d)),mb=F.reduce((s,f)=>s+(f.size||0),0)/1e6;if(mb>400){toast('These drawings are more than 400 MB together. Check them one by one.');return;}
+async function dcaAll(pid){const L=dcaAllL(pid);if(!L.length){toast('There is no DWG or CAD PDF in this library yet.');return;}const F=L.flatMap(d=>dcaPick(d)),mb=F.filter(f=>(f.size||0)<=dcFileMax()).reduce((s,f)=>s+(f.size||0),0)/1048576;if(mb>dcTotMax()/1048576){toast(`These drawings are more than ${dcTotMax()/1048576} MB together. Check them one by one.`);return;}
   dcReset();S.view='dcheck';DC.tab='check';DC.busy='Opening the drawings of the library…';render();const me=DC.run=(DC.run||0)+1,out=[],bad=[];
-  for(const [i,f] of F.entries()){const x=document.getElementById('dcBusy');if(x)x.textContent=`Opening ${i+1} of ${F.length}: ${f.name}`;try{out.push(await dcaGet(f));}catch(_){bad.push(f.name);}if(DC.run!==me)return;}
-  DC.busy='';if(!out.length){DC.err='The drawings could not be opened. Check the internet and try again.';render();return;}if(bad.length)toast(`${bad.length} file${bad.length>1?'s':''} could not be opened: ${bad.slice(0,3).join(', ')}`);await dcRead(out);}
+  for(const [i,f] of F.entries()){const x=document.getElementById('dcBusy');if(x)x.textContent=`Opening ${i+1} of ${F.length}: ${f.name}`;if((f.size||0)>dcFileMax()){bad.push([f.name,`more than ${dcFileMax()/1048576} MB`]);continue;}try{out.push(await dcaGet(f));}catch(e){bad.push([f.name,dcaWhy(e,f)]);}if(DC.run!==me)return;}
+  DC.busy='';const bt=bad.slice(0,4).map(b=>`${b[0]} (${b[1]})`).join('; ')+(bad.length>4?` and ${bad.length-4} more`:'');
+  if(!out.length){DC.err=`The drawings could not be fetched from the library: ${bt}. You can still check them: pick the same files from this device in the box below.`;render();return;}if(bad.length)toast(`${bad.length} file${bad.length>1?'s were':' was'} left out: ${bt}`);await dcRead(out);}
+/* why a library file could not be fetched, in words the person can act on */
+function dcaWhy(e,f){const m=String((e&&e.message)||''),mb=(f.size||0)/1e6;if(typeof navigator!=='undefined'&&navigator.onLine===false)return 'this device is offline';
+  if(mb>35&&(e&&e.slow||/answer properly|memory|large|big|limit|exceed/i.test(m)))return `${Math.round(mb)} MB may be too big to fetch through the server`;return m||'could not be fetched';}
 /* a checker accepts the drawing as it is: the items become "false alarm", so the next revision is not sent back for them */
 async function dcaAccept(id){const d=D.documents.find(x=>x.id===id);if(!d||!d.dck||!apCan(2,d.project))return;const why=(prompt('Why is this drawing correct? Your name and this reason stay on the drawing.')||'').trim();if(!why)return;let data=d.dck.data;
   if(data){let r;try{r=JSON.parse(await (await bmBlob(data.id)).text());}catch(_){toast('The check result could not be opened, so nothing was accepted. Try again.');return;}

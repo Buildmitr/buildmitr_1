@@ -7,7 +7,8 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(R)
 cur = re.search(r"const BM_BUILD='([0-9a-f]{12})'", open('app.js', encoding='utf-8').read()).group(1)
 h = hashlib.sha256()
-for f in ['app.js', 'index.html'] + sorted('packs/%s/%s' % (cur, x) for x in os.listdir('packs/' + cur)):
+import glob
+for f in ['app.js', 'index.html', 'sw.js'] + sorted(glob.glob('dcheck*.js')) + sorted('packs/%s/%s' % (cur, x) for x in os.listdir('packs/' + cur)):
     h.update(open(f, 'rb').read().replace(cur.encode(), b''))
 new = h.hexdigest()[:12]
 if new == cur: sys.exit('nothing changed')

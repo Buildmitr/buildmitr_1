@@ -76,7 +76,7 @@ function flatten(db){
   const bul=(vs,cl)=>{const r=[];const n=vs.length;for(let i=0;i<n;i++){const a=vs[i];r.push([a.x,a.y]);const b=vs[(i+1)%n];if(!a.bulge||(i===n-1&&!cl))continue;
       const t=4*Math.atan(a.bulge),d=hyp(b.x-a.x,b.y-a.y);if(!d)continue;const rad=d/2/Math.sin(t/2),an=Math.atan2(b.y-a.y,b.x-a.x)+PI/2-t/2,cx=a.x+rad*Math.cos(an),cy=a.y+rad*Math.sin(an),a0=Math.atan2(a.y-cy,a.x-cx),k=Math.max(2,Math.ceil(abs(t)/0.4));
       for(let q=1;q<k;q++)r.push([cx+abs(rad)*Math.cos(a0+t*q/k),cy+abs(rad)*Math.sin(a0+t*q/k)]);}return r;};
-  function walk(es,m,dep,pl,bn){for(const e of es||[]){if(!e||e.isVisible===false)continue;if(++lim>1500000)throw new Error('This drawing is too large to check in one go.');
+  function walk(es,m,dep,pl,bn){for(const e of es||[]){if(!e||e.isVisible===false)continue;if(++lim>3000000)throw new Error('This drawing is too large to check in one go.');
     const l=(e.layer&&e.layer!=='0')?e.layer:(pl||e.layer||'0');if(hid.has(l)||hid.has(e.layer))continue;
     const mir=e.extrusionDirection&&e.extrusionDirection.z<0&&!/^(LINE|MTEXT|DIMENSION|ELLIPSE|SPLINE)$/.test(e.type),M=mir?mul(m,[-1,0,0,1,0,0]):m;
     const q=(x,y)=>[M[0]*x+M[2]*y+M[4],M[1]*x+M[3]*y+M[5]],sc=hyp(M[0],M[1]);

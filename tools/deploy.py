@@ -70,7 +70,7 @@ else:
     print('(Node.js not found - syntax check skipped)')
 build = re.search(r"const BM_BUILD='([0-9a-f]{12})'", open('app.js', encoding='utf-8').read())
 live = re.search(r"const BM_BUILD='([0-9a-f]{12})'", run('git', 'show', 'origin/main:app.js'))
-if build and live and build.group(1) == live.group(1) and run('git', 'diff', '--name-only', 'origin/main..HEAD', '--', 'app.js', 'index.html', 'packs'):
+if build and live and build.group(1) == live.group(1) and run('git', 'diff', '--name-only', 'origin/main..HEAD', '--', 'app.js', 'index.html', 'packs', 'sw.js', 'dcheck*.js'):
     sys.exit('Stopped: the app changed but the build number did not - phones would keep the old version.\nRun: python tools/rebuild.py, commit, then deploy again.')
 
 print('\nThese changes will go LIVE for everyone:\n')
