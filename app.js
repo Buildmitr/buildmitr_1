@@ -1,10 +1,10 @@
-/* bm-build:b00e316d3b17 */
+/* bm-build:3770a24521f0 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='b00e316d3b17';
+const BM_BUILD='3770a24521f0';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -3066,12 +3066,23 @@ function xfStart(kind,name,total,key){const id=++XF.n,x={id,kind,name:String(nam
   XF.m.set(id,x);xfDraw();
   const h={x,set(l,t){if(t)x.total=t;x.loaded=Math.max(x.loaded,Math.min(l,x.total||l));x.phase='';if(!x.tl)x.tl=Date.now();const n=Date.now();x.smp.push([n,x.loaded]);while(x.smp.length>2&&n-x.smp[0][0]>6000)x.smp.shift();xfDraw();},
     phase(p){x.phase=p;xfDraw();},estimate(ms){x.est=ms;x.te=Date.now();x.phase='';xfDraw();},
-    done(){if(x.st!=='run')return;x.st='done';x.loaded=x.total||x.loaded;xfDraw();setTimeout(()=>{XF.m.delete(id);xfDraw();},1400);},
-    fail(msg){if(x.st!=='run')return;x.st='fail';x.msg=String(msg||'Stopped').slice(0,120);xfDraw();setTimeout(()=>{XF.m.delete(id);xfDraw();},5000);}};
+    done(){if(x.st!=='run')return;x.st='done';x.loaded=x.total||x.loaded;if(!x.shown){XF.m.delete(id);xfDraw();return;}xfDraw();setTimeout(()=>{XF.m.delete(id);xfDraw();},1400);},
+    step(i,n,p){if(n)x.total=n;x.loaded=Math.max(0,Math.min(i,x.total||i));if(p!=null)x.phase=p;xfDraw();},   // a count of pages, files or steps (not bytes)
+    fail(msg){if(x.st!=='run')return;x.st='fail';x.msg=String(msg||'Stopped').slice(0,120);if(x.kind==='work'&&!x.shown){XF.m.delete(id);xfDraw();return;}xfDraw();setTimeout(()=>{XF.m.delete(id);xfDraw();},5000);}};
   return h;}
+/* a step that may take a while (opening, reading, checking, making a PDF…): a bar in the corner, shown only after one second, so quick steps never flash a bar */
+function bmTask(name,phase,icon){const h=xfStart('work',name,0);h.x.icon=icon||'loader';h.x.cnt=1;h.phase(phase||'Working');return h;}
+async function bmWork(name,phase,fn,icon){if([...XF.m.values()].some(x=>x.kind==='work'&&x.st==='run'&&x.name===name))return fn({set(){},phase(){},step(){},done(){},fail(){},estimate(){},x:{}});   // one bar for a step inside the same step
+  const h=bmTask(name,phase,icon);try{const r=await fn(h);h.done();return r;}catch(e){if(e&&(e.message==='stale'||e.name==='AbortError'))h.done();else h.fail(e&&e.message);throw e;}}   // a step the app cancelled on purpose is not shown as stopped
+/* actions that make or read files get that bar while they run: [function name, title, first step, icon] */
+function bmWrap(L){L.forEach(([fn,name,phase,icon,quiet])=>{const f=globalThis[fn];if(typeof f!=='function'||f.bmw)return;const w=function(...a){if(quiet!=null&&a[quiet]===true)return f.apply(this,a);return bmWork(name,phase,()=>f.apply(this,a),icon);};   // quiet: the argument that marks an automatic save (no bar while drawing)
+w.bmw=1;globalThis[fn]=w;});}
+const XF_LATE=1000;   // a bar appears only for a step that takes longer than this
+const xfLate=x=>x.st==='run'&&!x.shown&&Date.now()-x.t0<XF_LATE;
 function xfText(x){const sec=(Date.now()-x.t0)/1000;
-  if(x.st==='done')return {p:100,t:(x.kind==='up'?'Uploaded':'Downloaded')+' ✓'};
+  if(x.st==='done')return {p:100,t:(x.kind==='up'?'Uploaded':x.kind==='work'?'Done':'Downloaded')+' ✓'};
   if(x.st==='fail')return {p:0,t:'Stopped — '+x.msg};
+  if(x.cnt){const p=x.total?Math.min(100,Math.round(x.loaded/x.total*100)):0;return {p,t:`${x.phase||'Working'}${x.total?` · ${p}%`:''} · ${xfSec(sec)}`,busy:!x.total};}   // steps counted, not bytes
   if(x.phase)return {p:x.total&&x.loaded?Math.round(x.loaded/x.total*100):0,t:`${x.phase} · ${xfSec(sec)}`,busy:!x.loaded};
   if(x.est){const f=Math.min(0.95,(Date.now()-x.te)/x.est),left=x.est/1000-(Date.now()-x.te)/1000;   // estimate: never shown as finished until the server answers
     return {p:Math.round(f*100),t:`about ${Math.round(f*100)}% · ${xfMB(x.total)}${left>1?' · about '+xfSec(left)+' left':' · finishing…'}`};}
@@ -3080,17 +3091,17 @@ function xfText(x){const sec=(Date.now()-x.t0)/1000;
   return {p,t:`${p}% · ${xfMB(x.loaded)} of ${xfMB(x.total)}${p>=100?' · finishing…':left}`};}
 function xfDraw(){if(XF.raf)return;XF.raf=requestAnimationFrame(()=>{XF.raf=0;
   const inl=[...document.querySelectorAll('.xf-inline[data-xfkey]')],inKeys=new Set(inl.map(n=>n.dataset.xfkey));
-  const vis=[...XF.m.values()].filter(x=>!x.bg&&!(x.kind==='down'&&x.key&&x.key===OPENF.cur&&inKeys.has(x.key)));   // background downloads and the open file (it shows its own bar) stay out of the corner
+  const vis=[...XF.m.values()].filter(x=>!x.bg&&!xfLate(x)&&!(x.kind==='down'&&x.key&&x.key===OPENF.cur&&inKeys.has(x.key)));   // background downloads and the open file (it shows its own bar) stay out of the corner
   let el=document.getElementById('xfPanel');
   if(!vis.length){if(el)el.remove();}
   else{if(!el){el=document.createElement('div');el.id='xfPanel';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);}
-    el.classList.toggle('top',!!document.querySelector('#layer .drawer'));   // a form or dialog is open: the panel moves to the top, off its buttons
+    el.classList.toggle('top',!!document.querySelector('#layer .drawer,#layer .mk,.mk'));   // a form or dialog is open: the panel moves to the top, off its buttons
     const show=vis.slice(-4),ids=new Set(show.map(x=>'xf'+x.id));[...el.children].forEach(c=>{if(!ids.has(c.dataset.xid))c.remove();});
     show.forEach(x=>{let row=[...el.children].find(c=>c.dataset.xid==='xf'+x.id);
-      if(!row){row=document.createElement('div');row.dataset.xid='xf'+x.id;row.innerHTML=`<div class="xf-top">${ico(x.kind==='up'?'upload':'download')}<b></b></div><div class="xf-bar"><i></i></div><div class="xf-t"></div>`;el.appendChild(row);}
+      x.shown=1;if(!row){row=document.createElement('div');row.dataset.xid='xf'+x.id;row.innerHTML=`<div class="xf-top">${ico(x.icon||(x.kind==='up'?'upload':'download'))}<b></b></div><div class="xf-bar"><i></i></div><div class="xf-t"></div>`;el.appendChild(row);}
       xfPaint(row,x,true);});
     let more=el.querySelector('.xf-more');if(vis.length>4){if(!more){more=document.createElement('div');more.className='xf-t xf-more';el.appendChild(more);}more.textContent=`+ ${vis.length-4} more`;}else if(more)more.remove();}
-  inl.forEach(n=>{const x=[...XF.m.values()].reverse().find(y=>y.key===n.dataset.xfkey);if(!x){n.innerHTML='';return;}if(!n.firstChild)n.innerHTML='<div class="xf-bar"><i></i></div><div class="xf-t"></div>';xfPaint(n,x,false);});
+  inl.forEach(n=>{const x=[...XF.m.values()].reverse().find(y=>y.key===n.dataset.xfkey&&!xfLate(y));if(!x){n.innerHTML='';return;}x.shown=1;if(!n.firstChild)n.innerHTML='<div class="xf-bar"><i></i></div><div class="xf-t"></div>';xfPaint(n,x,false);});
   clearTimeout(XF.tm);if([...XF.m.values()].some(x=>x.st==='run'))XF.tm=setTimeout(xfDraw,500);});}   // one timer keeps the seconds and the estimate moving
 function xfPaint(n,x,row){const r=xfText(x),bar=n.querySelector('.xf-bar'),i=bar&&bar.firstChild,t=n.querySelector('.xf-t');
   if(row){n.className='xf-row '+x.st;const b=n.querySelector('.xf-top b');if(b&&b.textContent!==x.name)b.textContent=x.name;}
@@ -4561,7 +4572,7 @@ async function openFile(id,isImg,name,gal){fvFree();
   if(OPENF.t!==tok)return;
   const nm=name||BMF.name[id]||'File',type=blob.type||'',img=/^image\//.test(type),pdf=/pdf/.test(type)||/\.pdf$/i.test(nm);
   const fname=/\.[a-z0-9]{2,5}$/i.test(nm)?nm:(BMF.name[id]&&/\.[a-z0-9]{2,5}$/i.test(BMF.name[id])?BMF.name[id]:nm+(img?'.jpg':pdf?'.pdf':''));
-  const lkF=typeof stdOpenRecOf==='function'&&!!stdOpenRecOf(id);if(lkF&&(pdf||img)){const st=await stdStamp(id,blob,pdf,img);if(OPENF.t!==tok)return;if(!st){L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>This locked file could not get your name stamp (check the internet connection, or the file type is not supported), so it is not shown. Try again, or ask the admin.</span></div>`);return;}blob=st;}
+  const lkF=typeof stdOpenRecOf==='function'&&!!stdOpenRecOf(id);if(lkF&&(pdf||img)){const sh=bmTask(nm,'Adding your name stamp','lock');let st;try{st=await stdStamp(id,blob,pdf,img);}catch(_){st=null;}if(st)sh.done();else sh.fail('The name stamp could not be added');if(OPENF.t!==tok)return;if(!st){L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>This locked file could not get your name stamp (check the internet connection, or the file type is not supported), so it is not shown. Try again, or ask the admin.</span></div>`);return;}blob=st;}
   if(pdf&&type!=='application/pdf')blob=new Blob([blob],{type:'application/pdf'});const tabOk=pdf||/^image\/(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(type);
   if(OPENF.u)URL.revokeObjectURL(OPENF.u);const u=OPENF.u=URL.createObjectURL(blob);OPENF.blob=blob;OPENF.fname=fname;
   const acts=`${lkF?'':`<button type="button" class="btn sm" data-fshare="${esc(id)}|${esc(nm)}|${esc(type)}|${esc(nm)}" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>`}
@@ -4572,14 +4583,14 @@ async function openFile(id,isImg,name,gal){fvFree();
     :`<div class="fv-msg" style="flex-direction:column">${ico(fileIco({name:fname,type}))}<b>${esc(fname)}</b><span class="code">${(blob.size/1048576).toFixed(1)} MB · this kind of file opens in its own program (AutoCAD, Excel…)</span><button type="button" class="btn pri" data-fvdl>${ico('file-down')}<span>Download to open</span></button></div>`;
   L.innerHTML=shell(body,acts2);
   if(img){const im=document.querySelector('#fvBody img.fv-z');if(im){const go=()=>{im.dataset.nw=im.naturalWidth||0;im.dataset.ar=im.naturalWidth?im.naturalHeight/im.naturalWidth:1;fvApply();};if(im.complete&&im.naturalWidth)go();else im.onload=go;}}
-  if(pdf){try{await loadPdfJs();const doc=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;const box=document.getElementById('fvPdf');if(!box||OPENF.t!==tok){Promise.resolve(doc.destroy()).catch(()=>{});return;}box.innerHTML='';
+  if(pdf){const ph=bmTask(nm,'Opening the PDF','file-text');try{await loadPdfJs();const doc=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;const box=document.getElementById('fvPdf');if(!box||OPENF.t!==tok){ph.done();Promise.resolve(doc.destroy()).catch(()=>{});return;}box.innerHTML='';const pn=Math.min(doc.numPages,60);
     const W=Math.min(box.clientWidth||800,1400),dpr=Math.min(2,devicePixelRatio||1);fvFree();OPENF.pdf={tok,pages:[],doc};
-    for(let n=1;n<=Math.min(doc.numPages,60);n++){const pg=await doc.getPage(n);const v0=pg.getViewport({scale:1}),sc=W/v0.width,v=pg.getViewport({scale:sc*dpr});
+    for(let n=1;n<=pn;n++){ph.step(n-1,pn,`Showing page ${n} of ${pn}`);const pg=await doc.getPage(n);const v0=pg.getViewport({scale:1}),sc=W/v0.width,v=pg.getViewport({scale:sc*dpr});
       const c=document.createElement('canvas');c.width=v.width;c.height=v.height;c.style.width=W+'px';c.className='fv-page fv-z';c.dataset.nw=W;c.dataset.ar=v.height/v.width;const rw=document.createElement('div');rw.className='fv-rw';rw.appendChild(c);box.appendChild(rw);
-      const P={pg,w0:v0.width,base:v.width,px:v.width,c};OPENF.pdf.pages.push(P);fvApply();await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(OPENF.t!==tok)return;}
-    fvSharpSoon();
+      const P={pg,w0:v0.width,base:v.width,px:v.width,c};OPENF.pdf.pages.push(P);fvApply();await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(OPENF.t!==tok){ph.done();return;}}
+    ph.done();fvSharpSoon();
     if(doc.numPages>60)box.insertAdjacentHTML('beforeend',`<div class="fv-msg">Showing 60 of ${doc.numPages} pages — download for the rest.</div>`);}
-   catch(e){const box=document.getElementById('fvPdf');if(box)box.innerHTML=`<div class="fv-msg">Could not show the PDF here — use Download.</div>`;}}
+   catch(e){if(OPENF.t!==tok){ph.done();return;}ph.fail('Could not show the PDF');const box=document.getElementById('fvPdf');if(box)box.innerHTML=`<div class="fv-msg">Could not show the PDF here — use Download.</div>`;}}
 }
 const OPENF={};
 /* the file viewer's PDF pages (up to 60 big pictures) and its PDF copy are let go when the viewer closes or the mark-up opens — phones close apps that keep them */
@@ -9700,3 +9711,4 @@ document.addEventListener('submit',async e=>{
   },()=>{loaded.add(c);done();refresh();}));
   if(ME.id&&CANW){try{const m=await db.doc('members/'+ME.id).get();if(!m.exists)await db.doc('members/'+ME.id).set({joined:Date.now()});}catch(e){if(e&&e.code==='invalid_argument'){CANW=CANW0=false;render();}}}
 })();
+bmWrap([['lbXls','Log book Excel','Making the Excel file','file-down'],['atXls','Attendance Excel','Making the Excel file','file-down'],['atCert','Attendance certificate','Making the PDF','award'],['mkRefLoad','Reference drawing','Opening the reference','layers'],['pmkExport','Marked-up photo','Making the image','image']]);

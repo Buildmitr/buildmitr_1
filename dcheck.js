@@ -204,3 +204,4 @@ document.addEventListener('change',e=>{if(S.view!=='dcheck')return;const t=e.tar
   });
 ['dragover','dragleave','drop'].forEach(n=>document.addEventListener(n,e=>{const z=S.view==='dcheck'&&e.target.closest&&e.target.closest('[data-dcdrop]');if(!z)return;e.preventDefault();e.stopPropagation();z.classList.toggle('on',n==='dragover');if(n==='drop'&&e.dataTransfer){const k=z.dataset.dcdrop;if(k==='dcFiles')dcRead(e.dataTransfer.files);else{DC.revF[k==='dcOld'?'old':'new']=[...e.dataTransfer.files];render();}}}));
 if(typeof S!=='undefined'&&S.view==='dcheck')render();
+if(typeof bmWrap==='function')bmWrap([['dcXls','Drawing check Excel','Making the Excel file','file-down']]);

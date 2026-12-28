@@ -124,7 +124,7 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f||f.id!=='dcaForm')
 const dcaAllL=pid=>D.documents.filter(d=>d.project===pid&&dcaOk(d)&&d.status!=='Superseded');
 async function dcaAll(pid){const L=dcaAllL(pid);if(!L.length){toast('There is no DWG or CAD PDF in this library yet.');return;}const F=L.flatMap(d=>dcaPick(d)),mb=F.filter(f=>(f.size||0)<=dcFileMax()).reduce((s,f)=>s+(f.size||0),0)/1048576;if(mb>dcTotMax()/1048576){toast(`These drawings are more than ${dcTotMax()/1048576} MB together. Check them one by one.`);return;}
   dcReset();S.view='dcheck';DC.tab='check';DC.busy='Opening the drawings of the library…';render();const me=DC.run=(DC.run||0)+1,out=[],bad=[];
-  for(const [i,f] of F.entries()){const x=document.getElementById('dcBusy');if(x)x.textContent=`Opening ${i+1} of ${F.length}: ${f.name}`;if((f.size||0)>dcFileMax()){bad.push([f.name,`more than ${dcFileMax()/1048576} MB`]);continue;}try{out.push(await dcaGet(f));}catch(e){bad.push([f.name,dcaWhy(e,f)]);}if(DC.run!==me)return;}
+  for(const [i,f] of F.entries()){DC.busy=`Opening ${i+1} of ${F.length}: ${f.name}`;const x=document.getElementById('dcBusy');if(x)x.textContent=DC.busy;if((f.size||0)>dcFileMax()){bad.push([f.name,`more than ${dcFileMax()/1048576} MB`]);continue;}try{if(typeof xfWant==="function")xfWant(f.id);out.push(await dcaGet(f));}catch(e){bad.push([f.name,dcaWhy(e,f)]);}if(DC.run!==me){if(/^Opening \d+ of /.test(DC.busy||''))DC.busy='';return;}}
   DC.busy='';const bt=bad.slice(0,4).map(b=>`${b[0]} (${b[1]})`).join('; ')+(bad.length>4?` and ${bad.length-4} more`:'');
   if(!out.length){DC.err=`The drawings could not be fetched from the library: ${bt}. You can still check them: pick the same files from this device in the box below.`;render();return;}if(bad.length)toast(`${bad.length} file${bad.length>1?'s were':' was'} left out: ${bt}`);await dcRead(out);}
 /* why a library file could not be fetched, in words the person can act on */
@@ -148,3 +148,9 @@ function dcaSetV(){const c=dcaCfg(),a=isAdmin(),w=[...(DCA.run?[DCA.run]:[]),...
 document.addEventListener('change',e=>{const t=e.target;if(!t||(t.id!=='dcaOn'&&t.name!=='dcaBack')||!isAdmin())return;const c={...dcaCfg()};if(t.id==='dcaOn')c.on=t.checked;else c.back=t.value;write(()=>db.doc('org/main').update({dcAuto:c}),'Saved for the whole company').then(ok=>{if(ok){const m=D.org.find(x=>x.id==='main');if(m)m.dcAuto=c;}render();});});
 /* a check that was cut off (app closed) starts again */
 setInterval(()=>{if(DCA.resume||typeof S==='undefined'||!S.ready||!ME.id||!(D.documents||[]).length)return;DCA.resume=true;let L=dcaOld();L.forEach(({id,n,o})=>{const d=D.documents.find(x=>x.id===id);if(d&&d.status!=='Superseded'&&(o||!(d.dck&&d.dck.at>(d.at||0))))dcaAdd(id,o?1:0,n,o);});if(!DCA.q.length&&!DCA.run)dcaSave();},4000);
+/* every Drawing check step also shows as a bar in the progress corner (only when it takes more than a second) */
+function dcBar(o,k,title){let v=o[k],h=null;Object.defineProperty(o,k,{configurable:true,enumerable:true,get:()=>v,set:x=>{v=x;try{
+  if(x){if(!h||h.x.st!=='run')h=bmTask(typeof title==='function'?title():title,'','scan-search');const m=/(\d+) of (\d+)/.exec(x);
+    if(m)h.step(Math.max(0,+m[1]-1),+m[2],x);else{h.x.total=0;h.x.loaded=0;h.phase(x);}}
+  else if(h){h.done();h=null;}}catch(_){}}});}
+if(typeof bmTask==='function'){dcBar(DC,'busy','Drawing check');dcBar(DCA,'say',()=>{const d=DCA.run&&(D.documents||[]).find(x=>x.id===DCA.run.id);return 'Checking '+(d?(d.dkey||d.title||'a drawing'):'a drawing');});}

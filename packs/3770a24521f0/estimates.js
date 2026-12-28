@@ -1,4 +1,4 @@
-/* bm-build:ca623aba64c4 */
+/* bm-build:3770a24521f0 */
 /* BuildMitr page code: estimates */
 function estModeBtns(){return `<div class="seg">${[['detail','Detailed template'],['quick','Quick (package rate)']].map(([k,l])=>`<button type="button" class="btn sm ${(EST.mode||'detail')===k?'pri':''}" data-estmode="${k}">${l}</button>`).join('')}</div>`;}
 function vEstDetailed(){
@@ -284,4 +284,5 @@ async function lhSave(f){
   if(sigId)patch.sig={id:sigId};
   const ok=await write(()=>db.doc('org/main').update(patch),'Letterhead saved');if(ok)render();
 }
+if(typeof bmWrap==='function')bmWrap([["e2Xls", "Estimate Excel", "Making the Excel file", "file-down"], ["docPdf", "PDF", "Making the PDF", "file-text"], ["docPptx", "PowerPoint", "Making the PowerPoint", "file-text"], ["lhSave", "Letterhead", "Uploading the images", "upload"]]);
 PK.done("estimates");

@@ -1,4 +1,4 @@
-/* bm-build:ca623aba64c4 */
+/* bm-build:3770a24521f0 */
 /* BuildMitr page code: reports */
 function vReports(){
   const ps=S.proj==='all'?PJ():PJ().filter(p=>p.id===S.proj);
@@ -249,4 +249,5 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(d.wcrgo)wcrGo(d.wcrgo);});
 document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-wcrsec]');if(!c||!WCR.sec)return;const nt=document.getElementById('wcrNote');if(nt)WCR.note=nt.value;WCR.sec[c.dataset.wcrsec]=c.checked?1:0;wcrRedraw(`[data-wcrsec="${c.dataset.wcrsec}"]`);});
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='wcrNote'){WCR.note=e.target.value;WCR.out=null;}});
+if(typeof bmWrap==='function')bmWrap([["wcrPdf", "Report PDF", "Making the PDF", "file-text"]]);
 PK.done("reports");

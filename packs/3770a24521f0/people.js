@@ -1,4 +1,4 @@
-/* bm-build:ca623aba64c4 */
+/* bm-build:3770a24521f0 */
 /* BuildMitr page code: people — company assets, knowledge base & SOPs, training & skills, performance reviews.
    Records: assets, kb, courses (written by the admin / project manager, read by staff), kbread & trainrec (each person's
    own: accepted articles, course progress), perf (one review per person per period: read by that person, their
@@ -345,4 +345,5 @@ function pplDayBox(){if(S.viewAs||!ME||!ME.id||PPL_NO.includes(meRole()))return 
     as.length?`<button type="button" class="nt-row" data-go="assets">${ico('laptop')}<span style="flex:1">${as.length} company asset${as.length>1?'s':''} with you</span></button>`:'',
     ...(pplBoss()?(()=>{const A=D.assets||[],due=A.filter(a=>asDue(a).length).length,left=A.filter(asLeft).length;return [due?`<button type="button" class="nt-row" data-go="assets">${ico('calendar-clock')}<span style="flex:1">${due} asset renewal${due>1?'s':''} / warrant${due>1?'ies':'y'} due in 30 days</span></button>`:'',left?`<button type="button" class="nt-row" data-go="assets">${ico('alert-triangle')}<span style="flex:1">Collect ${left} asset${left>1?'s':''} from people who left</span></button>`:''];})():[])].filter(Boolean);
   return rows.length?`<div class="box"><div class="box-h">${ico('users')}<h2>For you</h2></div>${rows.join('')}</div>`:'';}
+if(typeof bmWrap==='function')bmWrap([["trnCert", "Training certificate", "Making the PDF", "award"]]);
 PK.done("people");

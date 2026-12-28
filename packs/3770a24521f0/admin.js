@@ -1,4 +1,4 @@
-/* bm-build:ca623aba64c4 */
+/* bm-build:3770a24521f0 */
 /* BuildMitr page code: admin */
 async function backupXlsx(){
   try{await loadSheetJS();}catch(e){toast('Excel tool could not load.');return;}
@@ -217,4 +217,5 @@ function digBox(){
       <button type="button" class="btn" data-digtest="am">${ico('send')}<span>Email me a morning sample</span></button><button type="button" class="btn" data-digtest="pm">${ico('send')}<span>Email me an evening sample</span></button></div>
     ${DIG.prev?`<div class="dig-prev"><b>${DIG.prevKind==='pm'?'Evening report':'Morning summary'} — sample</b>${DIG.prev.map(([t,ls])=>`<div><b>${esc(t)}</b><ul>${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
   </div></div>`;}
+if(typeof bmWrap==='function')bmWrap([["backupXlsx", "Backup", "Making the Excel backup", "database"]]);
 PK.done("admin");
