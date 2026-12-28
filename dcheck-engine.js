@@ -256,7 +256,7 @@ const RULES={
 function check(vs,opt={}){
   /* how far two drawings may differ before it is reported, in mm */
   const TL=opt.fine?{size:2,shift:3,grid:2,arch:3,sch:3,ftg:5,room:15,dim:3,dimk:0.001,wall:8}:{size:12,shift:25,grid:10,arch:20,sch:15,ftg:30,room:60,dim:13,dimk:0.004,wall:30};
-  const F=[],cov={},CAP=60;Object.keys(RULES).forEach(k=>cov[k]={rule:k,name:RULES[k][0],disc:RULES[k][1],ran:0,n:0,why:''});
+  const F=[],cov={},CAP=opt.cap||60;Object.keys(RULES).forEach(k=>cov[k]={rule:k,name:RULES[k][0],disc:RULES[k][1],ran:0,n:0,why:''});
   const ran=(k,v,w)=>{cov[k].ran++;if(v){const a=cov[k].vw=cov[k].vw||[],z=[v.i,w?w.i:-1].join();if(!a.includes(z))a.push(z);}},cnt=(k,n=1)=>{cov[k].t=(cov[k].t||0)+n;},skip=(k,w)=>{if(!cov[k].why.includes(w))cov[k].why+=(cov[k].why?'; ':'')+w;};
   const add=(rule,sev,v,x,y,title,detail,fix,o={})=>{cov[rule].n++;if(cov[rule].n>CAP)return;const X=x+(v.dx||0),Y=y+(v.dy||0);F.push({rule,sev,view:v.i,with:o.with!=null?o.with:null,x,y,X,Y,at:o.at!==undefined?o.at:near(v.grid,x,y)||(ref?near(ref.gridA,X,Y):''),lv:v.lv[0],title,detail,fix,ref:o.ref||'',disc:RULES[rule][1]});};
   vs.forEach(v=>{if(v.kind==='elecslab'||v.kind==='elecwall'){v.sub=v.kind;v.kind='elec';}});   // slab and wall electrical sheets are checked as electrical sheets
@@ -405,7 +405,7 @@ function check(vs,opt={}){
   const O={High:0,Medium:1,Low:2};F.sort((a,b)=>O[a.sev]-O[b.sev]||(a.rule<b.rule?-1:1));F.forEach((f,i)=>f.id=i+1);
   /* every finding gets its note: why it matters, the value used, the source */
   if(G.DCE.noteOf){const NN=more.mepN||more.roomN||(G.DCE.roomNorm?G.DCE.roomNorm(opt.norm):null);F.forEach(f=>{if(!f.cn){const n=G.DCE.noteOf(f,NN);if(n)f.cn=n;}});}
-  return {findings:F,coverage:Object.values(cov),sheets:vs.map(v=>({file:v.file,title:v.title,kind:v.kind,...(v.sub?{sub:v.sub}:{}),lv:v.lv,cols:v.cols.length,ids:v.cols.filter(c=>c.id).length,ok:v.ok,by:v.by||'',dx:v.dx,dy:v.dy})),set:more.set||null,sched:more.sched||null,room:more.room||null,drain:more.drain||null,roomN:more.roomN||null,mepN:more.mepN||null,fine:!!opt.fine,few:[...few],beyond:few.beyond||[],unplaced:un.map(nm),capped:Object.values(cov).filter(c=>c.n>CAP).map(c=>[c.name,c.n-CAP])};}
+  return {findings:F,coverage:Object.values(cov),sheets:vs.map(v=>({file:v.file,title:v.title,kind:v.kind,...(v.sub?{sub:v.sub}:{}),st:(()=>{const o={l:0,t:0,b:0,c:0};for(const z of v.pr){if(z.k==='T')o.t++;else if(z.k==='L'||z.k==='P'||z.k==='A')o.l++;else if(z.k==='C')o.c++;if(z.b)o.b++;}return o;})(),lv:v.lv,cols:v.cols.length,ids:v.cols.filter(c=>c.id).length,ok:v.ok,by:v.by||'',dx:v.dx,dy:v.dy})),set:more.set||null,sched:more.sched||null,room:more.room||null,drain:more.drain||null,roomN:more.roomN||null,mepN:more.mepN||null,fine:!!opt.fine,few:[...few],beyond:few.beyond||[],unplaced:un.map(nm),capped:Object.values(cov).filter(c=>c.n>CAP).map(c=>[c.name,c.n-CAP])};}
 
 /* original drawing coordinates of a finding (for the mark-up DXF) are x/unit */
 function markDxf(list,unit){const L=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','0','ENDSEC','0','SECTION','2','TABLES','0','TABLE','2','LAYER','70','3'];[['BM-CHECK-HIGH',1],['BM-CHECK-MEDIUM',30],['BM-CHECK-LOW',5]].forEach(([n,c])=>L.push('0','LAYER','2',n,'70','0','62',String(c),'6','CONTINUOUS'));L.push('0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES');

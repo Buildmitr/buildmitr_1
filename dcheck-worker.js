@@ -6,6 +6,7 @@ import './dcheck-draft.js';
 import './dcheck-clash.js';
 import './dcheck-room.js';
 import './dcheck-mep.js';
+import './dcheck-words.js';
 import './dcheck-pdf.js';
 import './dcheck-rev.js';
 /* the reader is kept with the app (vendor/), so it loads where cdn.jsdelivr.net is slow or blocked; jsDelivr is only the second try */
@@ -43,7 +44,7 @@ onmessage=async e=>{const q=e.data;try{
     for(const p of pg)if(!(p.sc&&p.sc.sure)){const N=p.sc?p.sc.N:100,v=pdfViews(p,N,'ask').filter(x=>x.kind!=='other'),f=v.length?D.pdfFit(V.filter(x=>x.kind!=='other'),v):null;if(f)V.push(...name(pdfViews(p,N*f.f,'match'),p));else bad.push([p.name,'The scale of this PDF is not certain, so it was left out. Upload the DWG with it.']);}
     const NW=V.filter(v=>v.set==='new'&&v.kind!=='other'),OL=V.filter(v=>v.set==='old'&&v.kind!=='other'),OT=V.filter(v=>v.set==='other'&&v.kind!=='other'),ND=V.filter(v=>v.set==='new'&&D.isDoc(v)),OD=V.filter(v=>v.set==='other'&&D.isDoc(v));if(!NW.length&&!ND.length){postMessage({t:'auto',nNew:0,bad});return;}
     say('Comparing with the older revision…');let rev=null,rpr=null;if(OL.length&&NW.length){const cp=a=>a.map(v=>({...v})),N=cp(NW),O=cp(OL),pr=D.revPairs(O,N);if(pr.length){const {pr:x,b,un,...r}=D.revCompare(O,N,pr);rev=r;rpr=x;}}
-    say('Checking with the other drawings…');const use=[...NW,...OT,...ND,...OD].map(v=>({file:v.file,title:v.title,kind:v.kind,lv:v.lv.slice(),b:v.b,pr:v.pr,n:v.n,un:v.un,ft:v.ft,nm:v.nm,ins:v.ins,guess:v.guess,isNew:v.set==='new'})),r=D.check(use,{std:q.std||null,norm:q.norm||null});r.fp=D.revPrint(use);
+    say('Checking with the other drawings…');const use=[...NW,...OT,...ND,...OD].map(v=>({file:v.file,title:v.title,kind:v.kind,lv:v.lv.slice(),b:v.b,pr:v.pr,n:v.n,un:v.un,ft:v.ft,nm:v.nm,ins:v.ins,guess:v.guess,isNew:v.set==='new'})),r=D.check(use,{std:q.std||null,norm:q.norm||null,cap:200});r.fp=D.revPrint(use);
     const sum={};r.unNew=use.map((v,i)=>v.isNew&&v.kind!=='other'&&use.length>1&&!r.sheets[i].ok?(v.title==='(no title found)'?v.file:v.title):'').filter(Boolean).filter(x=>!sum[x]&&(sum[x]=1));if(!OT.length)r.unNew=[];if(OT.length&&use.some((v,i)=>v.isNew&&r.sheets[i].ok)&&!OT.some((v,k)=>r.sheets[NW.length+k].ok))r.unNew=NW.map(v=>v.title==='(no title found)'?v.file:v.title);
     r.findings=r.findings.filter(f=>f.rule!=='set'&&[f.view,f.with].some(i=>i!=null&&use[i].isNew));r.coverage=r.coverage.filter(c=>c.rule!=='set');r.set=null;r.findings.forEach((f,i)=>{f.id=i+1;if([f.view,f.with].some(k=>k!=null&&use[k].guess)&&!['room','note','stair','units'].includes(f.rule)&&!D.DOC.has(f.rule)){if(f.sev==='High')f.sev='Medium';f.detail+=' This PDF has no layers, so its walls were worked out from double lines. Confirm this one by eye.';}});
     const need=new Set();r.findings.forEach(f=>[f.view,f.with].forEach(i=>i!=null&&need.add(i)));postMessage({t:'auto',nNew:NW.length+ND.length,bad,chk:r,pr:use.map((v,i)=>need.has(i)?v.pr:null),rev,rpr,used:[...new Set(OT.map(v=>v.lib.key+(v.lib.rev?' '+v.lib.rev:'')))]});}
