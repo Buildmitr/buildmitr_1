@@ -1,4 +1,4 @@
-/* bm-build:b00e316d3b17 */
+/* bm-build:49f48983c171 */
 /* BuildMitr page code: marketing */
 function vPipeline(){
   const q=S.q.toLowerCase();
@@ -150,4 +150,5 @@ async function readLeadFile(file){
     const m=leadMap(LIMP.rows[0]);if(!m.phone){toast('Could not find a phone column. Rename it to "Phone" and try again.');LIMP.rows=[];return;}
     render();}catch(e){toast('Could not read that file: '+(e.message||e));}
 }
+if(typeof bmWrap==='function')bmWrap([["readLeadFile", "Leads file", "Reading the file", "file-up"]]);
 PK.done("marketing");

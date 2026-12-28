@@ -1,10 +1,10 @@
-/* bm-build:3770a24521f0 */
+/* bm-build:49f48983c171 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='3770a24521f0';
+const BM_BUILD='49f48983c171';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -462,6 +462,7 @@ function localDb(){
   };
 }
 async function saveFile(filename,blob){
+  try{if(typeof bmNameFor==='function')filename=await bmNameFor('',filename,blob);filename=filename.replace(/[\u2012-\u2015\u2212]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/\s+/g,' ').trim()||'File';if(BM_KEEP.test(filename)||/\.dwg$|\.dxf$/i.test(filename))blob=new Blob([blob],{type:'application/octet-stream'});}catch(_){}
   const dl=window.claude&&claude.use?await claude.use('downloads'):null;
   if(dl){try{await dl.save({filename,data:blob});}catch(_){}return;}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
@@ -3113,7 +3114,7 @@ var BM_UPN=0;
 async function gasUp1(file,{type}={}){const h=xfStart('up',file&&file.name,file&&file.size);h.phase('Getting ready');try{
     file=await bmShrink(file);h.x.total=file.size;
     if(file.size>BM_UPMAX)throw new Error('The file is larger than 200 MB. Zip it, split it, or put it on Google Drive and add the link.');
-    const ty=type||file.type||'application/octet-stream',th=/^image\//.test(ty)?await bmThumbOf(file):null;
+    const ty=bmType(file&&file.name,type||file.type)||'application/octet-stream',th=/^image\//.test(ty)?await bmThumbOf(file):null;
     if(file.size>9.5*1048576){const rb=await bmUpBig(file,ty,th,h);if(rb){h.done();return rb;}}   // a big file goes in 8 MB pieces
     const args={b64:await bmB64(file),name:file.name||'file',type:ty};if(th&&th.size<300e3)args.t64=await bmB64(th);
     const sp=xfSpeed(),t0=Date.now();if(sp)h.estimate(2500+file.size/sp*1000);else h.phase('Uploading');
@@ -3210,7 +3211,7 @@ function bmThumbGo(){while(BMN.q.length){const grp=BMN.q.splice(0,8);   // the s
    .catch(e=>{if(/Unknown request/i.test(e.message||''))BMN.single=true;grp.forEach(j=>bmBlobNet(j.id,true).then(j.ok,j.no));});}}
 async function bmBlobNet(id,thumb){
   const h=thumb?null:xfStart('down',BMF.name[id]||xfNameOf(id),0,id);if(h){h.x.bg=!XF.want.has(id);h.phase('Getting the file ready');}let j;
-  try{j=await gasApi('file',thumb?{id,thumb:1}:{id},h?{down:(l,t)=>h.set(l,t)}:null);}catch(e){if(h)h.fail(e&&e.message);throw e;}if(h){if(j.name)h.x.name=j.name;if(j.size)h.x.total=+j.size;h.done();}if(j.name)BMF.name[id]=j.name;const ty=j.type||'application/octet-stream';let bl;
+  try{j=await gasApi('file',thumb?{id,thumb:1}:{id},h?{down:(l,t)=>h.set(l,t)}:null);}catch(e){if(h)h.fail(e&&e.message);throw e;}if(h){if(j.name)h.x.name=j.name;if(j.size)h.x.total=+j.size;h.done();}if(j.name)BMF.name[id]=j.name;const ty=bmType(j.name||BMF.name[id]||xfNameOf(id),j.type)||'application/octet-stream';let bl;
   try{bl=await (await fetch('data:'+ty+';base64,'+j.b64)).blob();if(bl.type!==ty)bl=new Blob([bl],{type:ty});}   // the browser decodes it (much quicker for big drawings)
   catch(_){const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);bl=new Blob([u],{type:ty});}if(thumb&&!j.thumb)bmThumbBackfill(id,bl);if(thumb&&j.drv)bl=await bmDrvSmall(id,bl);
   return new Response(bl);
@@ -4570,12 +4571,12 @@ async function openFile(id,isImg,name,gal){fvFree();
   if(!isImg&&pdfName&&CLOUD.blob&&!(typeof stdOpenRecOf==='function'&&stdOpenRecOf(id)))fvWaitPdf(id,tok,name||BMF.name[id]||'the drawing');   // a quick preview + a seconds count while a big drawing downloads
   let blob;xfWant(id);try{blob=await (await bmBlob(id)).blob();}catch(e){if(OPENF.t===tok){OPENF.err=tok;}if(OPENF.t===tok)L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>${esc(e.message||'Could not open this file.')}</span></div>`);return;}
   if(OPENF.t!==tok)return;
-  const nm=name||BMF.name[id]||'File',type=blob.type||'',img=/^image\//.test(type),pdf=/pdf/.test(type)||/\.pdf$/i.test(nm);
-  const fname=/\.[a-z0-9]{2,5}$/i.test(nm)?nm:(BMF.name[id]&&/\.[a-z0-9]{2,5}$/i.test(BMF.name[id])?BMF.name[id]:nm+(img?'.jpg':pdf?'.pdf':''));
+  const nm=name||BMF.name[id]||'File',fname=await bmNameFor(id,nm,blob),type=bmType(fname,blob.type||''),img=/^image\//.test(type)&&!BM_KEEP.test(fname),pdf=/pdf/.test(type)||/\.pdf$/i.test(fname);if(type&&type!==blob.type)blob=new Blob([blob],{type});
+  if(OPENF.t!==tok)return;
   const lkF=typeof stdOpenRecOf==='function'&&!!stdOpenRecOf(id);if(lkF&&(pdf||img)){const sh=bmTask(nm,'Adding your name stamp','lock');let st;try{st=await stdStamp(id,blob,pdf,img);}catch(_){st=null;}if(st)sh.done();else sh.fail('The name stamp could not be added');if(OPENF.t!==tok)return;if(!st){L.innerHTML=shell(`<div class="fv-msg">${ico('lock')}<span>This locked file could not get your name stamp (check the internet connection, or the file type is not supported), so it is not shown. Try again, or ask the admin.</span></div>`);return;}blob=st;}
   if(pdf&&type!=='application/pdf')blob=new Blob([blob],{type:'application/pdf'});const tabOk=pdf||/^image\/(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(type);
   if(OPENF.u)URL.revokeObjectURL(OPENF.u);const u=OPENF.u=URL.createObjectURL(blob);OPENF.blob=blob;OPENF.fname=fname;
-  const acts=`${lkF?'':`<button type="button" class="btn sm" data-fshare="${esc(id)}|${esc(nm)}|${esc(type)}|${esc(nm)}" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>`}
+  const acts=`${lkF?'':`<button type="button" class="btn sm" data-fshare="${esc(id)}|${esc(fname)}|${esc(type)}|${esc(nm)}" aria-label="Share" title="Share">${ico('share-2')}<span>Share</span></button>`}
     <button type="button" class="btn sm" data-fvdl aria-label="Download" title="Download">${ico('file-down')}<span>Download</span></button>${tabOk?`<a class="btn sm ghost fv-tab" href="${u}" target="_blank" rel="noopener" aria-label="Open in a new tab">${ico('external-link')}</a>`:''}`;
   const acts2=(img||pdf?fvTools():'')+acts;
   const body=img?`<div class="fv-img">${nav}<div class="fv-rw"><img src="${u}" alt="${esc(nm)}" class="fv-z" data-img="1" style="max-width:100%;max-height:calc(100vh - 150px);display:block;margin:auto;border-radius:6px"></div></div>`
@@ -4831,7 +4832,7 @@ document.addEventListener('click',e=>{if(!e.target.closest||!CLOUD.blob)return;c
   const id=fileIdOf(a.getAttribute('href'));if(!id)return;e.preventDefault();e.stopPropagation();
   const img=!!a.querySelector('img')||a.hasAttribute('data-img');
   let gal=null;if(img){const box=a.closest('.thumbs,.dpr-ph,[data-gal]')||a.parentElement;gal=[...new Set([...box.querySelectorAll('a[href]')].filter(x=>x.querySelector('img')||x.hasAttribute('data-img')).map(x=>fileIdOf(x.getAttribute('href'))).filter(Boolean))];}
-  openFile(id,img,(a.getAttribute('aria-label')||a.textContent||'').trim().replace(/^Open$/,''),gal);},true);
+  openFile(id,img,(a.getAttribute('data-fname')||a.getAttribute('aria-label')||a.textContent||'').trim().replace(/^Open$/,'').replace(/ — on this (phone|device)$/,''),gal);},true);
 /* a file starts downloading as soon as the mouse button goes down on it (before the click ends), so it opens sooner */
 {const pf=e=>{if(!CLOUD.blob||!e.target.closest||e.pointerType==='touch')return;   // not while a finger scrolls past
     const a=e.target.closest('a[href]');if(!a||a.closest('.fv'))return;const id=fileIdOf(a.getAttribute('href'));if(!id)return;
@@ -5061,8 +5062,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   if(ds.dlesave)dleSave(ds.dlesave);});
 /* → drawings: dleSave */
 
-const FILE_TYPES={pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',dwg:'image/vnd.dwg',dxf:'image/vnd.dxf',dwf:'model/vnd.dwf',skp:'application/vnd.sketchup.skp',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',xls:'application/vnd.ms-excel',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',doc:'application/msword',zip:'application/zip',rvt:'application/octet-stream',ifc:'application/octet-stream',mp4:'video/mp4',mov:'video/quicktime',glb:'model/gltf-binary',gltf:'model/gltf+json',obj:'model/obj',fbx:'application/octet-stream'};
+const FILE_TYPES={pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',dwg:'application/acad',dxf:'application/dxf',dwf:'model/vnd.dwf',skp:'application/vnd.sketchup.skp',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',xls:'application/vnd.ms-excel',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',doc:'application/msword',zip:'application/zip',rvt:'application/octet-stream',ifc:'application/octet-stream',mp4:'video/mp4',mov:'video/quicktime',glb:'model/gltf-binary',gltf:'model/gltf+json',obj:'model/obj',fbx:'application/octet-stream'};
 const fileType=n=>FILE_TYPES[(String(n).split('.').pop()||'').toLowerCase()]||'';
+/* CAD and other work files keep their own type: older uploads were saved as "image/vnd.dwg", which made a DWG open as a picture and download as .jpg */
+const BM_KEEP=/\.(dwg|dxf|dwf|dwfx|dgn|rvt|rfa|skp|ifc|stp|step|igs|iges|3dm|max|zip|rar|7z|xlsx?|xlsm|docx?|pptx?|csv)$/i;
+function bmType(name,type){const n=String(name||'');if(BM_KEEP.test(n))return fileType(n)||'application/octet-stream';return type||fileType(n)||'';}
+/* a file name always keeps its extension: from the name, the file record, or the file's own first bytes */
+async function bmNameFor(id,name,blob){name=String(name||'').replace(/ — on this (phone|device)$/,'').trim();const ok=n=>{const m=/\.([a-z0-9]{2,5})$/i.exec(String(n||''));return !!m&&(!!FILE_TYPES[m[1].toLowerCase()]||BM_KEEP.test(n)||/^(heic|heif|gif|bmp|txt|rtf|odt|ods|mp3|m4a|wav|kml|kmz|json|xml|xer|mpp|svg|tif|tiff)$/i.test(m[1]));};for(const n of [name,id&&xfNameOf(id),id&&BMF.name[id]])if(ok(n)&&n!=='File')return n;
+  let ext='';{const t=String(blob&&blob.type||'').toLowerCase(),k=t&&!/octet|image\/vnd\.dwg|image\/vnd\.dxf/.test(t)?Object.keys(FILE_TYPES).find(x=>FILE_TYPES[x]===t):'';if(k)ext='.'+(k==='jpeg'?'jpg':k);}
+  if(!ext)try{const h=new Uint8Array(await blob.slice(0,8).arrayBuffer()),s=String.fromCharCode(...h);ext=/^AC10/.test(s)?'.dwg':/^%PDF/.test(s)?'.pdf':h[0]===0xFF&&h[1]===0xD8?'.jpg':/^.PNG/.test(s)?'.png':/^PK/.test(s)?'.zip':/^\s*0\s/.test(s)?'.dxf':'';}catch(_){}
+  if(!ext){const t=String(blob&&blob.type||'');ext=/vnd\.dwg|acad/.test(t)?'.dwg':/pdf/.test(t)?'.pdf':/jpe?g/.test(t)?'.jpg':/png/.test(t)?'.png':'';}return String(name||'File').replace(/\.$/,'')+ext;}
 const fileIco=f=>/pdf/.test(f.type||'')?'file-text':/^image\/(jpe?g|png|webp)/.test(f.type||'')?'image':'file';
 const fileLink=f=>f.pub||appLink(f.id);
 /* the drawings of one project: checklist items + anything else filed under that discipline */
@@ -5246,7 +5255,7 @@ const ofmMB=b=>!b?'0 KB':b>=1048576?(b/1048576).toFixed(b>=104857600?0:1)+' MB':
 async function ofmList(){const c=await caches.open('bm-files'),ks=await c.keys(),m=ofmGet(),ix=ofmIndex(),out=[];let fix=false;OFM.tz=0;
   for(const r of ks){let u;try{u=new URL(r.url);}catch(_){continue;}const mm=/\/f\/([^/]+)$/.exec(u.pathname);if(mm&&u.search==='?t'){try{const h=await c.match(r);OFM.tz+=+(h.headers.get('content-length')||0)||(await h.clone().blob()).size;}catch(_){}continue;}if(!mm)continue;const id=decodeURIComponent(mm[1]);
     let me=m[id];if(!me||!me.z){const h=await c.match(r);let z=0;try{z=+(h.headers.get('content-length')||0)||(await h.clone().blob()).size;}catch(_){}me={...(me||{}),z,at:(me&&me.at)||0};m[id]=me;fix=true;}
-    const x=ix[id]||{};const n=x.n||me.n||BMF.name[id]||'File';let ty=x.ty||me.t||'';if(!ty){try{const h=await c.match(r);ty=(h&&h.headers.get('content-type'))||'';if(ty&&!/octet/.test(ty)){me.t=ty;fix=true;}}catch(_){}}out.push({id,n,z:me.z||0,at:me.at||0,p:x.p||'',d:x.d||'',k:ofmKind(n,/octet/.test(ty)?'':ty)});}
+    const x=ix[id]||{};const n=x.n||me.n||BMF.name[id]||'File';let ty=x.ty||me.t||'';if(!ty){try{const h=await c.match(r);ty=(h&&h.headers.get('content-type'))||'';if(ty&&!/octet/.test(ty)){me.t=ty;fix=true;}}catch(_){}}out.push({id,n,z:me.z||0,at:me.at||0,p:x.p||'',d:x.d||'',k:ofmKind(n,bmType(n,/octet/.test(ty)?'':ty))});}
   if(fix)try{localStorage.setItem(OFM.k(),JSON.stringify(m));}catch(_){}
   return out.sort((a,b)=>(b.at||0)-(a.at||0)||b.z-a.z);}
 const ofmAuto=()=>{try{return localStorage.getItem('bm-autodl')||'wifi';}catch(_){return 'wifi';}};
@@ -5403,9 +5412,9 @@ async function shareFilesTo(k){
     return;}
   if(k==='wa'){const w=window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');if(w)try{w.opener=null;}catch(_){}}
   else if(k==='copy'){try{await navigator.clipboard.writeText(text.replace(/\*/g,''));toast('Copied — paste it anywhere');}catch(_){toast('Could not copy');}}
-  else if(k==='dl'){try{files.forEach(f=>xfWant(f.id));for(const f of files){const b=await (await bmBlob(f.id)).blob();await saveFile(f.name||BMF.name[f.id]||'file',b);}}catch(e){toast(e.message||'Could not download');}}
+  else if(k==='dl'){try{files.forEach(f=>xfWant(f.id));for(const f of files){const b=await (await bmBlob(f.id)).blob();await saveFile(await bmNameFor(f.id,f.name||BMF.name[f.id]||'file',b),b);}}catch(e){toast(e.message||'Could not download');}}
   else if(k==='file'){const key=files.map(f=>f.id).join(',');
-    if(!(SHF.ready&&SHF.ready.key===key)){const t0=Date.now();try{toast(`Preparing ${files.length>1?files.length+' files':'the file'}…`);files.forEach(f=>xfWant(f.id));const fs=[];for(const f of files){const r=await bmBlob(f.id);const b=await r.blob();fs.push(new File([b],f.name||BMF.name[f.id]||'file',{type:f.type||b.type||'application/octet-stream'}));}SHF.ready={key,fs};
+    if(!(SHF.ready&&SHF.ready.key===key)){const t0=Date.now();try{toast(`Preparing ${files.length>1?files.length+' files':'the file'}…`);files.forEach(f=>xfWant(f.id));const fs=[];for(const f of files){const r=await bmBlob(f.id);const b=await r.blob();{const fn=await bmNameFor(f.id,f.name||BMF.name[f.id]||'file',b);fs.push(new File([b],fn,{type:bmType(fn,f.type||b.type)||'application/octet-stream'}));}}SHF.ready={key,fs};
         if(Date.now()-t0>2500){const b=document.querySelector('[data-fsto="file"] span');if(b)b.textContent='Tap again to send';toast('Ready — tap “Tap again to send”');return;}}   // phones allow the share menu only right after a tap
       catch(e){toast(e.message||'Could not get the file');return;}}
     const fs=SHF.ready.fs;
@@ -6073,12 +6082,12 @@ function mkRefCursor(){const cv=document.getElementById('mkCv');if(!cv)return;if
 function mkRefPid(){if(MK.doc&&MK.doc.project)return MK.doc.project;if(MK.any){if(MK.any.src===undefined)MK.any.src=pmkSrc(MK.any.fid)||null;const s=MK.any.src;if(s&&s.r.project&&s.r.project!=='_co')return s.r.project;}return S.proj&&S.proj!=='all'?S.proj:'';}
 function mkRefRevs(){const d0=MK.doc;if(!d0||MK.any||!d0.project)return [];const key=String(d0.dkey||d0.title||'').trim().toLowerCase(),cur=MK.file&&MK.file.id,out=[];   // earlier revisions of this drawing, and the copies kept before marks were saved into it
   const same=f=>String(f.name||'').toLowerCase()===String(MK.file&&MK.file.name||'').toLowerCase();
-  if(key)(D.documents||[]).filter(d=>d.id!==d0.id&&d.project===d0.project&&String(d.dkey||d.title||'').trim().toLowerCase()===key&&(!d.disc||!d0.disc||d.disc===d0.disc)&&(d.at||0)<(d0.at||Infinity)).sort((a,b)=>(b.at||0)-(a.at||0)).forEach(d=>{const fs=(d.files||[]).filter(f=>/pdf|^image\//.test(f.type||fileType(f.name)));const f=fs.find(same)||fs[0];
-    if(f&&f.id!==cur)out.push({lib:1,rev:1,fid:f.id,name:f.name||'File',type:f.type||fileType(f.name),l:(d.rev?d.rev:'Earlier')+(d.status==='Superseded'?' (superseded)':''),lab:d.rev||'Earlier',p:'',disc:d.status||''});});
+  if(key)(D.documents||[]).filter(d=>d.id!==d0.id&&d.project===d0.project&&String(d.dkey||d.title||'').trim().toLowerCase()===key&&(!d.disc||!d0.disc||d.disc===d0.disc)&&(d.at||0)<(d0.at||Infinity)).sort((a,b)=>(b.at||0)-(a.at||0)).forEach(d=>{const fs=(d.files||[]).filter(f=>/pdf|^image\//.test(bmType(f.name,f.type||fileType(f.name))));const f=fs.find(same)||fs[0];
+    if(f&&f.id!==cur)out.push({lib:1,rev:1,fid:f.id,name:f.name||'File',type:bmType(f.name,f.type||fileType(f.name)),l:(d.rev?d.rev:'Earlier')+(d.status==='Superseded'?' (superseded)':''),lab:d.rev||'Earlier',p:'',disc:d.status||''});});
   (d0.fprev||[]).slice().reverse().forEach(f=>{if(f.id!==cur)out.push({lib:1,rev:1,fid:f.id,name:f.name||'File',type:fileType(f.name||'')||'image/jpeg',l:'Before marks of '+fd(new Date(f.at||0).toISOString().slice(0,10)),lab:'Before marks',p:'',disc:''});});
   return out.slice(0,40);}
 function mkRefList(){const pid=mkRefPid(),cur=MK.file&&MK.file.id,out=[...mkRefRevs()],seen=new Set(out.map(x=>x.fid));
-  (D.documents||[]).forEach(d=>{if(d.status==='Superseded'||(pid&&d.project!==pid))return;(d.files||[]).forEach(f=>{const ty=f.type||fileType(f.name);if(f.id===cur||seen.has(f.id)||!/pdf|^image\//.test(ty))return;
+  (D.documents||[]).forEach(d=>{if(d.status==='Superseded'||(pid&&d.project!==pid))return;(d.files||[]).forEach(f=>{const ty=bmType(f.name,f.type||fileType(f.name));if(f.id===cur||seen.has(f.id)||!/pdf|^image\//.test(ty))return;
     out.push({lib:1,fid:f.id,name:f.name||'File',type:ty,l:(d.dkey||d.title||'Drawing')+(d.rev?' '+d.rev:''),p:pid?'':pnameX(d.project),disc:d.disc||d.cat||''});});});
   return out.slice(0,400);}
 function mkRefPick(){const p=document.getElementById('mkRefPick');if(!p)return;MK.refL=mkRefList();

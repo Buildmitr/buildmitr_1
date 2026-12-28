@@ -1,4 +1,4 @@
-/* bm-build:b00e316d3b17 */
+/* bm-build:49f48983c171 */
 /* BuildMitr page code: planning */
 function whoPickOpen(ids){ids=ids.filter(id=>TS().some(t=>t.id===id));if(!ids.length)return;const one=ids.length===1,t=one?TS().find(x=>x.id===ids[0]):null;{const ps=new Set(ids.map(id=>(TS().find(x=>x.id===id)||{}).project));S._whoPid=ps.size===1?[...ps][0]:null;}setTimeout(()=>{S._whoPid=null;},0);   // other company's people only when all ticked rows are in one shared project
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="whoPickForm" data-ids="${esc(ids.join(','))}">
@@ -416,4 +416,5 @@ function dsDraw(){const rows=dsBuild(),old=D.dtasks.filter(t=>t.project===DSG.pi
     ${rows.map(r=>`<tr><td class="code">${r.wbs}</td><td>${esc(r.title)}</td><td class="code">${esc(r.disc)}</td><td class="code">${fd(r.start)}</td><td class="code">${fd(r.due)}</td><td class="num">${r.days}</td></tr>`).join('')}</tbody></table></div>
     ${old.length?`<div class="note warn">${ico('alert-triangle')}<span>This project already has ${old.length} design activities. Saving replaces the ones not started; activities with progress keep their progress and comments.</span></div>`:''}
   </div><div class="pane-f srow"><button type="button" class="btn pri" id="dsSave">${ico('check')}<span>${old.length?'Update design schedule':'Save design schedule'}</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></div></div>`;}
+if(typeof bmWrap==='function')bmWrap([["readImportFile", "Schedule file", "Reading the file", "file-up"], ["schedExport", "Schedule Excel", "Making the Excel file", "file-down"]]);
 PK.done("planning");

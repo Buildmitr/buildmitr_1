@@ -1,4 +1,4 @@
-/* bm-build:b00e316d3b17 */
+/* bm-build:49f48983c171 */
 /* BuildMitr page code: forms */
 function accDoc(pid,tid){return D.formAccess.find(a=>a.id===`${pid}__${tid}`)||null;}
 function formLevel(pid,tid){
@@ -184,4 +184,5 @@ async function uploadTemplate(file){
     if(ok)render();
   }catch(e){toast('Could not read this Excel file.');}
 }
+if(typeof bmWrap==='function')bmWrap([["exportFormXlsx", "Form Excel", "Making the Excel file", "file-down"], ["uploadTemplate", "Form template", "Reading the file", "file-up"]]);
 PK.done("forms");

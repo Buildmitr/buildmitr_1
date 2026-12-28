@@ -1,4 +1,4 @@
-/* bm-build:b00e316d3b17 */
+/* bm-build:49f48983c171 */
 /* BuildMitr page code: drawings */
 /* every revision's files stay on the row (newest first under the current one) until someone deletes that revision */
 const DLRV={};
@@ -653,4 +653,5 @@ const mkNetErr=e=>navigator.onLine===false||e instanceof TypeError||/network|fai
 {const A0=mkAuto,S0=mkSave;
   mkAuto=async function(){MK.offViaQ=false;const k=MK.offKey,r=await A0();if(r&&k&&!MK.offViaQ&&navigator.onLine!==false&&!mkDirty()){MK.offKey=null;try{await mkqDel(k);mkqCount();}catch(_){}}return r;};
   mkSave=async function(go,txt){MK.offViaQ=false;const k=MK.offKey,r=await S0(go,txt);if(k&&!MK.offViaQ&&navigator.onLine!==false&&(!document.querySelector('.mk')||!mkDirty())&&MK.offKey===k&&go==='save'){MK.offKey=null;try{await mkqDel(k);mkqCount();}catch(_){}}return r;};}
+if(typeof bmWrap==='function')bmWrap([["mkOpen", "Mark-up", "Opening the drawing", "pencil"], ["mkSaveCopyPdf", "Mark-up", "Saving the marked-up PDF", "file-up", 1]]);
 PK.done("drawings");
