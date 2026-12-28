@@ -5,6 +5,7 @@ import './dcheck-deep.js';
 import './dcheck-draft.js';
 import './dcheck-clash.js';
 import './dcheck-room.js';
+import './dcheck-mep.js';
 import './dcheck-pdf.js';
 import './dcheck-rev.js';
 /* the reader is kept with the app (vendor/), so it loads where cdn.jsdelivr.net is slow or blocked; jsDelivr is only the second try */
