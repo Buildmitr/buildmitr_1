@@ -13,7 +13,7 @@ const dcaCfg=()=>{const m=(D.org||[]).find(o=>o.id==='main')||{},c=m.dcAuto||{};
 const dcaCad=d=>((d&&d.files)||[]).filter(f=>DCA_CAD.test(f.name||''));
 /* the DWG says more than its PDF, so a PDF with the same name is not read twice */
 const dcaPick=d=>{const L=dcaCad(d),b=f=>String(f.name).replace(/\.(dwg|dxf|pdf)$/i,'').replace(/[^a-z0-9]/gi,'').toLowerCase(),c=new Set(L.filter(f=>!/\.pdf$/i.test(f.name)).map(b));return L.filter(f=>!/\.pdf$/i.test(f.name)||!c.has(b(f)));};
-const dcaOk=d=>!!(d&&DCA_DISC.includes(d.disc)&&dcaCad(d).length);
+const dcaOk=d=>!!(d&&DCA_DISC.includes(d.disc)&&!d.dcrep&&d.grp!=='Drawing check reports'&&dcaCad(d).length);   // saved check reports are not drawings
 const dcaKey=()=>'bm-dcq:'+((typeof CLOUD!=='undefined'&&CLOUD.org)||'local')+':'+(ME.id||'');
 const dcaOld=()=>{try{const L=JSON.parse(localStorage.getItem(dcaKey())||'[]');return Array.isArray(L)?L.map(x=>typeof x==='string'?{id:x,n:0}:x).filter(x=>x&&x.id):[];}catch(_){return [];}};
 /* what is still to be checked is kept on this device; a check that failed is tried again on the next start, three times at most */
@@ -22,7 +22,7 @@ function dcaSave(){try{const m=new Map();if(!DCA.resume)dcaOld().forEach(x=>m.se
 /* the previous file of a drawing: its older revision, or else an older drawing whose file name is the same apart from the date or revision */
 const dcaKeyOf=d=>d.dkey||d.title||'',dcaLab=d=>`${dcaKeyOf(d)}${d.rev?' '+d.rev:''}`;
 const dcaStem=n=>String(n||'').replace(/\.(dwg|dxf|pdf)$/i,'').toLowerCase().replace(/\b\d{1,4}[.\-_ ]\d{1,2}[.\-_ ]\d{2,4}\b/g,' ').replace(/\(\d+\)/g,' ').replace(/[_\-.]+/g,' ').replace(/\b(r|rev|revision|v|ver|version)\s*\d+\b/g,' ').replace(/\b(final|copy|new|latest|updated|revised|old)\b/g,' ').replace(/\s+/g,' ').trim();
-function dcaPrev(d){const M=D.documents.filter(x=>x.project===d.project&&x.id!==d.id&&x.disc===d.disc&&dcaCad(x).length&&(x.at||0)<=(d.at||0)).sort((a,b)=>(b.at||0)-(a.at||0)),k=dcaKeyOf(d),same=M.find(x=>dcaKeyOf(x)===k);if(same)return same;
+function dcaPrev(d){const M=D.documents.filter(x=>x.project===d.project&&x.id!==d.id&&x.disc===d.disc&&!x.dcrep&&dcaCad(x).length&&(x.at||0)<=(d.at||0)).sort((a,b)=>(b.at||0)-(a.at||0)),k=dcaKeyOf(d),same=M.find(x=>dcaKeyOf(x)===k);if(same)return same;
   const st=dcaPick(d).map(f=>dcaStem(f.name)).filter(x=>x.length>=5);return M.find(x=>dcaPick(x).some(f=>st.includes(dcaStem(f.name))))||null;}
 const dcaOthers=(d,pv)=>D.documents.filter(x=>x.project===d.project&&x.id!==d.id&&x.id!==(pv&&pv.id)&&dcaOk(x)&&!(x.disc===d.disc&&dcaKeyOf(x)===dcaKeyOf(d))&&x.status!=='Superseded');
 function dcaAdd(id,hand,n,o){if(n)DCA.again[id]={id,n,o};const d=(D.documents||[]).find(x=>x.id===id);if(!dcaOk(d)||(!hand&&!dcaCfg().on)||(DCA.run&&DCA.run.id===id)||DCA.q.some(x=>x.id===id))return false;delete DCA.err[id];DCA.q.push({id,hand:!!hand,org:dcOrg(),n:(DCA.again[id]||{}).n||0,o:o||null});delete DCA.again[id];dcaSave();dcaNext();return true;}
@@ -154,3 +154,43 @@ function dcBar(o,k,title){let v=o[k],h=null;Object.defineProperty(o,k,{configura
     if(m)h.step(Math.max(0,+m[1]-1),+m[2],x);else{h.x.total=0;h.x.loaded=0;h.phase(x);}}
   else if(h){h.done();h=null;}}catch(_){}}});}
 if(typeof bmTask==='function'){dcBar(DC,'busy','Drawing check');dcBar(DCA,'say',()=>{const d=DCA.run&&(D.documents||[]).find(x=>x.id===DCA.run.id);return 'Checking '+(d?(d.dkey||d.title||'a drawing'):'a drawing');});}
+/* ---- every Drawing check report saved to its project: a PDF in the Drawings library, sub-folder "Drawing check reports" ---- */
+const DCS_GRP='Drawing check reports',DCS_K=()=>'bm-dcsave-'+((typeof ME!=='undefined'&&ME&&ME.id)||'');
+const dcsOn=()=>{try{return localStorage.getItem(DCS_K())!=='0';}catch(_){return true;}};
+const dcsCan=r=>!!(r&&r.proj&&!S.demo&&typeof A!=='undefined'&&A&&CANW&&typeof canEditView==='function'&&canEditView('documents')&&!(typeof curRole==='function'&&['Site engineer','Supervisor','Client'].includes(curRole())));
+const DCS_RUN=new Set();   // reports being saved now (kept out of the report itself, which is stored)
+/* the library section of the drawings checked: structure, MEP or architecture, whichever most sheets are */
+function dcsTab(r){const L=dlLib(r.proj),c={MEP:0,Structure:0,Architecture:0};(r.sheets||[]).forEach(s=>{const d=((DCE.KINDS||{})[s.kind]||['','X'])[1];if(d==='S')c.Structure++;else if(d==='M')c.MEP++;else if(d==='A')c.Architecture++;});
+  const want=Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0];return (L.find(t=>t.k===want)||L.find(t=>t.k==='Architecture')||L[0]).k;}
+async function dcsPdf(r){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>window.jspdf);const p=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),X=14,W=182;let y=18;
+  const cl=s=>String(s==null?'':s).replace(/[×]/g,'x').replace(/[–—]/g,'-').replace(/²/g,'2').replace(/↔/g,'and').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/·/g,'-').replace(/[^\x09\x0a\x20-\x7e\xa1-\xff]/g,'?');
+  const need=h=>{if(y+h>283){p.addPage();y=16;}},tx=(s,z,b,c,x=X,w=W)=>{p.setFont('helvetica',b?'bold':'normal');p.setFontSize(z);p.setTextColor(...(c||[28,36,32]));p.splitTextToSize(cl(s),w).forEach(l=>{need(z*0.45);p.text(l,x,y);y+=z*0.45;});},gap=h=>{y+=h;};
+  const F=r.findings.filter(f=>f.st!=='False alarm'),n=s=>F.filter(f=>f.sev===s).length,O={High:0,Medium:1,Low:2};
+  tx(r.mode==='rev'?'Revision compare report':'Drawing check report',18,1);gap(2);tx(`${r.name||'Drawings'}${r.proj?' - '+pname(r.proj):''}`,12,1);tx(`${new Date(r.at).toLocaleString('en-IN',{dateStyle:'long',timeStyle:'short'})} - checked by ${(typeof ME!=='undefined'&&ME&&ME.name)||''}`,9.5,0,[85,97,92]);gap(3);
+  tx(`${n('High')} high, ${n('Medium')} medium and ${n('Low')} low priority items.`,12,1,n('High')?[165,32,15]:n('Medium')?[140,84,0]:[20,83,45]);
+  tx(`Sheets checked: ${(r.sheets||[]).filter(s=>s.use!==false).map(s=>(s.title&&s.title!=='(no title found)'?s.title:s.file)).filter((x,i,l)=>l.indexOf(x)===i).slice(0,30).join(', ')}.`,9.5);
+  if(r.unplaced&&r.unplaced.length)tx(`Could not be laid over the others, so checked only on their own: ${r.unplaced.join(', ')}.`,9.5,1,[140,84,0]);
+  const sk=(r.coverage||[]).filter(c=>!c.ran);if(sk.length)tx(`${sk.length} check${sk.length>1?'s':''} did not run: ${sk.slice(0,12).map(c=>c.name+(c.why?' ('+c.why.split(';')[0]+')':'')).join('; ')}.`,8.5,0,[85,97,92]);
+  gap(2);tx('This is a checking aid. It can miss mistakes and raise false alarms, and it does not check strength. A qualified engineer must approve the drawing.',8.5,0,[85,97,92]);gap(4);
+  const L=F.slice().sort((a,b)=>(O[a.sev]??3)-(O[b.sev]??3));if(L.length){tx('What to correct',14,1);gap(4);}
+  for(const f of L.slice(0,80)){const im=f.svg&&typeof dcaImg==='function'?await dcaImg(f.svg):'',s=(r.sheets||[])[f.view],w2=im?108:W,h=cl(f.detail+f.fix+f.title).length/(im?52:95)*4.4+22;need(Math.max(im?56:0,Math.min(h,120)));const y0=y,pg=p.internal.getNumberOfPages();p.setDrawColor(205,214,210);p.line(X,y-3,X+W,y-3);
+    tx(`${f.id}. ${f.sev}${f.at?' - '+f.at:''}${f.disc&&f.disc!=='All'?' - '+f.disc:''}`,8.5,1,f.sev==='High'?[165,32,15]:f.sev==='Medium'?[140,84,0]:[43,92,158],X,w2);tx(f.title,11,1,null,X,w2);if(f.detail)tx(f.detail,9.5,0,null,X,w2);if(f.fix)tx('Correct it: '+f.fix,9.5,0,null,X,w2);if(s)tx(`${s.file}${s.title&&s.title!=='(no title found)'?' - '+s.title:''}`,8,0,[85,97,92],X,w2);
+    if(im&&p.internal.getNumberOfPages()===pg){p.addImage(im,'JPEG',X+114,y0-1,68,51);p.rect(X+114,y0-1,68,51);y=Math.max(y,y0+53);}gap(5);}
+  if(L.length>80)tx(`${L.length-80} more items are in the app.`,10);
+  return p.output('blob');}
+/* saves one report; quiet: no message when the person did not ask */
+async function dcsSave(r,quiet){if(!r||r.saved)return true;if(!dcsCan(r)){if(!quiet)toast(r&&!r.proj?'Choose a project at the top first, then save.':S.demo?'This is demo data — exit the demo to save reports.':'Saving to the project needs permission to add drawings.');return false;}
+  const had=D.documents.find(d=>d.project===r.proj&&d.dcrep===r.id);if(had){r.saved={at:had.at||Date.now(),disc:had.disc};if(typeof dcPut==='function')dcPut(r).catch(()=>{});if(S.view==='dcheck')render();return true;}   // already filed (another tab, or opened from history)
+  if(DCS_RUN.has(r.id))return false;DCS_RUN.add(r.id);delete r.saving;try{const h=typeof bmTask==='function'?bmTask('Saving the report to the project','Making the PDF','file-up'):null;try{
+    const pdf=await dcsPdf(r),disc=dcsTab(r),key=`Drawing check — ${String(r.name||'Drawings').slice(0,80)}`,safe=`${r.name||'Drawings'} drawing check ${new Date(r.at).toISOString().slice(0,10)}`.replace(/[^\w \-]+/g,' ').replace(/\s+/g,' ').trim();if(h)h.phase('Uploading');
+    const up=await trUpload([new File([pdf],safe+'.pdf',{type:'application/pdf'})]);if(!up||!up.length)throw new Error('The PDF could not be uploaded.');
+    const n=D.documents.filter(d=>d.project===r.proj&&(d.dkey||d.title)===key).length;
+    const ok=await write(()=>db.collection('documents').add({project:r.proj,disc,grp:DCS_GRP,dkey:key,title:key,cat:'Report',status:'Draft',rev:'R'+n,files:up,by:ME.id,at:Date.now(),dcrep:r.id}),quiet?null:`Saved in the Drawings library: ${disc} › ${DCS_GRP}`);
+    if(!ok){const e=new Error('The report could not be saved.');e.told=1;throw e;}r.saved={at:Date.now(),disc};if(h)h.done();if(typeof dcPut==='function')dcPut(r).catch(()=>{});if(quiet)toast(`Report saved in the Drawings library: ${disc} › ${DCS_GRP}`);
+    if(S.view==='dcheck')render();return true;}catch(e){if(h)h.fail(e&&e.message);if(!(e&&e.told)&&(!quiet||!/uploaded/.test((e&&e.message)||'')))toast((e&&e.message)||'The report could not be saved to the project.');return false;}}finally{DCS_RUN.delete(r.id);}}
+function dcsAuto(r){if(dcsOn()&&dcsCan(r))dcsSave(r,true);}
+/* the line under the report: saved, or why not, with the switch */
+function dcsBar(r){const on=dcsOn(),can=dcsCan(r);const st=r.saved?`${ico('check-square')}<span>Saved in the Drawings library: ${esc(r.saved.disc)} › ${DCS_GRP}</span>`:!r.proj?`${ico('info')}<span>Choose a project at the top to save reports to it.</span>`:!can?`${ico('info')}<span>${S.demo?'Reports are not saved in the demo.':'Saving to the project needs permission to add drawings.'}</span>`:`${ico('info')}<span>Not saved to ${esc(pname(r.proj))} yet.</span><button type="button" class="btn sm" data-dcs="now">${ico('file-up')}<span>Save to project</span></button>`;
+  return `<div class="note dc-save" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${st}<label style="margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" data-dcs="auto" ${on?'checked':''}>Save every report to its project automatically</label></div>`;}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.dcs!=='auto')return;try{localStorage.setItem(DCS_K(),t.checked?'1':'0');}catch(_){}if(t.checked&&DC.rep&&!DC.rep.saved)dcsAuto(DC.rep);});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dcs="now"]');if(!b||!DC.rep)return;b.disabled=true;dcsSave(DC.rep,false).finally(()=>{b.disabled=false;});});

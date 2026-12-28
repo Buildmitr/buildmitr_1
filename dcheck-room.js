@@ -149,7 +149,7 @@ const LVN=l=>l===''||l==null?'':l<0?'cellar':l===0?'ground floor':l===99?'terrac
 const nm=v=>v.title==='(no title found)'?`${D.KINDS[v.kind][0]} (${v.file})`:v.title,KEY=new Set(['bed','living','dining','study','kitchen','wet']);
 /* walls first; for the rooms still missing, the other lines of the sheet */
 function best2(v){let a=findRooms(v,0);for(const m of [1,2]){if(!a.length||a.every(q=>q.fit||q.k==='open'||q.k==='lift'))break;const b=findRooms(v,m);if(b.length!==a.length)break;a=single(a.map((q,i)=>q.fit?q:b[i].fit==='size'||b[i].fit==='sides'&&min(...b[i].cv)>=0.6||m===1&&b[i].fit?{...b[i],md:m}:q));}return a;}D.roomBest=best2;
-D.roomScan=function(vs,sched){const S=vs.filter(v=>['arch','elec','plumb','hvac'].includes(v.kind)&&v.pr.length<420000).map(v=>{const all=best2(v),P=all.filter(q=>q.fit);return {v,all,P};}).filter(q=>q.all.length||q.v.kind!=='arch');if(!S.length)return null;
+D.roomScan=function(vs,sched){vs.forEach(v=>{if(v.kind==='elecslab'||v.kind==='elecwall'){v.sub=v.kind;v.kind='elec';}});const S=vs.filter(v=>['arch','elec','plumb','hvac'].includes(v.kind)&&v.pr.length<420000).map(v=>{const all=best2(v),P=all.filter(q=>q.fit);return {v,all,P};}).filter(q=>q.all.length||q.v.kind!=='arch');if(!S.length)return null;
   const sc=sched||new Map(),of=q=>q.o||(q.o=openings(q.v,q.P,sc,q.all)),lv=q=>q.v.lv.length?q.v.lv[0]:'';
   /* one sheet can hold several plans: rooms near each other are one plan */
   const parts=P=>{const g=P.map((_,i)=>i),f=i=>{while(g[i]!==i)i=g[i];return i;};P.forEach((a,i)=>P.forEach((b,j)=>{if(j>i&&max(a.b[0]-b.b[2],b.b[0]-a.b[2])<2400&&max(a.b[1]-b.b[3],b.b[1]-a.b[3])<2400)g[f(i)]=f(j);}));const m={};P.forEach((a,i)=>(m[f(i)]=m[f(i)]||[]).push(a));return Object.values(m);};

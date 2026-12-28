@@ -8,7 +8,7 @@ function prep(v){if(!v.cols)v.cols=D.columns(v);if(!v.grid)v.grid=D.grids(v);ret
 /* how well b sits on a: share of wall corners or columns that match */
 function lay(a,b){prep(a);prep(b);const A=D.wallPts(a),B=D.wallPts(b),mn=Math.min(A.length,B.length);
   const wf=t=>{let n=0;const h=new Set(A.map(p=>R(p[0]/40)+','+R(p[1]/40)));B.forEach(q=>{const x=R((q[0]+t.dx)/40),y=R((q[1]+t.dy)/40);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(h.has((x+i)+','+(y+j))){n++;return;}});return mn?n/Math.max(mn,Math.max(A.length,B.length)*0.5):0;},cf=t=>{let n=0;b.cols.forEach(q=>{if(a.cols.some(p=>hyp(p.cx-q.cx-t.dx,p.cy-q.cy-t.dy)<60))n++;});return b.cols.length?n/Math.max(a.cols.length,b.cols.length):0;};
-  const W=D.alignW(a,b,0.22),c=a.colBy==='layer'&&b.colBy==='layer'||Object.keys(a.grid.x).length&&Object.keys(b.grid.x).length?D.align({...a,wp:[]},{...b,wp:[]}):null,walls=mn>=12;
+  const W=D.alignW(a,b,0.22),c=a.colBy==='layer'&&b.colBy==='layer'||Object.keys(a.grid.x).length&&Object.keys(b.grid.x).length?D.align({...a,wp:[],nobox:1},{...b,wp:[],nobox:1}):null,walls=mn>=12;
   if(walls){if(W)W.q=Math.min(1,wf(W));if(c)c.q=/grid/.test(c.by)?Math.max(0.5,wf(c)):Math.max(Math.min(1,wf(c)),cf(c)>=0.7&&b.cols.length>=6?cf(c)*0.98:0);const t=[W,c].filter(z=>z&&z.q>=0.3).sort((x,y)=>y.q-x.q)[0];return t||null;}
   if(c){c.q=cf(c);return c.q>=0.3||/grid/.test(c.by)?c:null;}return null;}
 /* suggest which old sheet belongs to which new sheet */
