@@ -36,6 +36,8 @@ document.head.appendChild(st);
 
 const QN={list:null,at:0,busy:false,pub:'',cfg:null,box:'all',pics:{},err:''};
 window.QN=QN;
+/* the few helpers crm.js (Send to lead, campaign links) needs — set once qnUrl, forLead, qnOn and qnLoad exist (below) */
+setTimeout(()=>{try{window.qnApi={url:qnUrl,forLead,on:qnOn,load:qnLoad};}catch(_){}},0);
 const SVCN={arch:'Architecture',str:'Structural design',con:'Construction',int:'Interiors'};
 const SRC={'ig-bio':'Instagram bio','ig-dm':'Instagram DM / Reels','ig-story':'Instagram Story',web:'Website',wa:'WhatsApp',link:'Sent link',call:'Phone call (AI assistant)'};
 function qnOn(){try{return !!(S.cloud&&!S.demo&&CLOUD.url&&CLOUD.org&&canView('leads'));}catch(_){return false;}}   // every organisation that works with leads

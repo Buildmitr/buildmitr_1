@@ -1,4 +1,4 @@
-/* bm-build:b120ae002c91 */
+/* bm-build:c4372b591f53 */
 /* BuildMitr page code: marketing */
 function vPipeline(){
   const q=S.q.toLowerCase();
@@ -8,12 +8,12 @@ function vPipeline(){
   `<div class="filters" style="padding:0"><input id="q" placeholder="Search name, phone, place" value="${esc(S.q)}" aria-label="Search"><select id="fbranch" style="width:auto"><option value="">All branches</option>${BRANCHES.map(b=>`<option ${S.fbranch===b?'selected':''}>${b}</option>`).join('')}</select></div>
   <div class="board">${LST().map(st=>{const xs=ls.filter(l=>lstOf(l)===st).sort((a,b)=>(a.follow||'9').localeCompare(b.follow||'9'));
     return `<div class="bcol" data-dropstage="${esc(st)}"><div class="bcol-h"><b>${esc(st)}</b><span class="code">${xs.length}${val(st)?' · '+inrShort(val(st)):''}</span></div>
-    ${xs.map(l=>`<div class="bcard" draggable="${CANW}" data-dragl="${l.id}"><b>${esc(l.name)}</b><div class="code">${esc(l.need||'')}${l.size?' · '+esc(l.size):''}</div>
+    ${xs.map(l=>`<div class="bcard" draggable="${CANW}" data-dragl="${l.id}"><b>${esc(l.name)}</b>${typeof crmBadge==='function'?`<div>${crmBadge(l)}</div>`:''}<div class="code">${esc(l.need||'')}${l.size?' · '+esc(l.size):''}</div>
       <div class="code">${esc(l.place||'')}${l.branch?' · '+esc(l.branch):''}${l.source?' · '+esc(l.source):''}</div>
       ${l.budget?`<div><b>${inrShort(l.budget)}</b></div>`:''}${l.follow?`<div class="code" style="color:${l.follow<=today()&&!['Won','Lost'].includes(st)?'var(--red-ink)':'inherit'}">Follow-up ${fd(l.follow)}</div>`:''}
       ${st==='Lost'&&l.lostReason?`<div class="pill p-grey">${esc(l.lostReason)}</div>`:''}
-      <div class="bcard-a">${l.phone?`<a class="btn sm ghost" href="${esc(waTo(l.phone,tplText(st===LST()[0]?'First reply':'Quotation follow-up',{name:firstName(l.name)})))}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">${ico('message-circle')}</a>`:''}
-        ${CANW?`${LST().indexOf(st)>0?`<button class="btn sm ghost" data-lmove="${l.id}:-1" aria-label="Move back">◀</button>`:''}${LST().indexOf(st)<LST().length-1?`<button class="btn sm ghost" data-lmove="${l.id}:1" aria-label="Move forward">▶</button>`:''}<button class="btn sm ghost" data-edit="leads:${l.id}" aria-label="Edit">${ico('pencil')}</button>`:''}</div></div>`).join('')||'<div class="code" style="padding:8px">—</div>'}</div>`;}).join('')}</div>
+      <div class="bcard-a">${l.phone&&l.dnc!=='Yes'?`<a class="btn sm ghost" href="${esc(waTo(l.phone,tplText(st===LST()[0]?'First reply':'Quotation follow-up',{name:firstName(l.name)})))}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">${ico('message-circle')}</a>`:''}
+        ${CANW?`${LST().indexOf(st)>0?`<button class="btn sm ghost" data-lmove="${l.id}:-1" aria-label="Move back">◀</button>`:''}${LST().indexOf(st)<LST().length-1?`<button class="btn sm ghost" data-lmove="${l.id}:1" aria-label="Move forward">▶</button>`:''}<button class="btn sm ghost" data-edit="leads:${l.id}" aria-label="Edit">${ico('pencil')}</button>`:''}${typeof crmOpen==='function'?`<button class="btn sm ghost" data-lact="${l.id}" aria-label="Timeline">${ico('history')}</button>`:''}</div></div>`).join('')||'<div class="code" style="padding:8px">—</div>'}</div>`;}).join('')}</div>
   <div class="code">Drag a card to another column, or use ◀ ▶. Moving to Lost asks for the reason.</div>`;
 }
 function vFollowups(){
@@ -105,8 +105,8 @@ function vMktDash(){
    <div class="box"><div class="box-h"><h2>Funnel</h2></div><div style="padding:12px 16px;display:grid;gap:8px">${funnel.map((f,i)=>`<div><div class="code" style="display:flex;justify-content:space-between"><span>${esc(f.st)}</span><span>${f.c}${i?` · ${funnel[0].c?Math.round(f.c/funnel[0].c*100):0}%`:''}</span></div><div class="prog" style="height:10px"><i style="width:${funnel[0].c?f.c/funnel[0].c*100:0}%"></i></div></div>`).join('')}</div></div>
    <div class="box"><div class="box-h"><h2>Leads by source</h2></div><div style="padding:12px 16px;display:grid;gap:8px">${Object.entries(bySrc).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<div><div class="code" style="display:flex;justify-content:space-between"><span>${esc(k)}</span><span>${v.n} leads · ${v.w} won</span></div><div class="prog" style="height:10px"><i style="width:${v.n/srcMax*100}%"></i></div></div>`).join('')||'<div class="code">No leads yet.</div>'}</div></div>
    <div class="box"><div class="box-h"><h2>Campaigns</h2><button class="btn sm" data-go="campaigns">Open</button></div>${camp.length?`<div class="tbl-wrap"><table><thead><tr><th>Campaign</th><th class="num">Leads</th><th class="num">Visits</th><th class="num">Won</th><th class="num">Cost / lead</th><th class="num">Cost / booking</th></tr></thead><tbody>${camp.map(c=>`<tr><td><b>${esc(c.c.name)}</b><div class="code">${esc(c.c.channel||'')}${c.c.branch?' · '+esc(c.c.branch):''}</div></td><td class="num">${c.leads}</td><td class="num">${c.visits}</td><td class="num">${c.won}</td><td class="num">${c.cpl?inr(c.cpl):'—'}</td><td class="num">${c.cpb?inr(c.cpb):'—'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Add campaigns to track ad spend and results.</div>'}</div>
-   <div class="box"><div class="box-h"><h2>Branches & lost reasons</h2></div><div style="padding:12px 16px;display:grid;gap:6px">${Object.entries(byBr).map(([k,v])=>`<div class="siteloc" style="padding:2px 0"><span style="flex:1">${esc(k)}</span><b>${v} leads</b></div>`).join('')}<div class="code" style="margin-top:8px">WHY WE LOST</div>${Object.entries(lost).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="siteloc" style="padding:2px 0"><span style="flex:1">${esc(k)}</span><b>${v}</b></div>`).join('')||'<div class="code">—</div>'}</div></div>
-  </div>`;
+   <div class="box"><div class="box-h"><h2>${typeof crmDash==='function'?'Leads by branch':'Branches & lost reasons'}</h2></div><div style="padding:12px 16px;display:grid;gap:6px">${Object.entries(byBr).map(([k,v])=>`<div class="siteloc" style="padding:2px 0"><span style="flex:1">${esc(k)}</span><b>${v} leads</b></div>`).join('')}${typeof crmDash==='function'?'':`<div class="code" style="margin-top:8px">WHY WE LOST</div>${Object.entries(lost).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="siteloc" style="padding:2px 0"><span style="flex:1">${esc(k)}</span><b>${v}</b></div>`).join('')||'<div class="code">—</div>'}`}</div></div>
+  </div>`+(typeof crmDash==='function'?crmDash(L):'');
 }
 function vLeadImp(){
   const map=LIMP.rows.length?leadMap(LIMP.rows[0]):null;

@@ -273,19 +273,24 @@ function crmCampOf(s){const m=String(s||'').toLowerCase().match(/^[a-z]+-(.+)$/)
 /* link maker for an ad or campaign, shown in the Enquiry link panel */
 const CRM_CH=[['ig','Instagram'],['fb','Facebook ads'],['gg','Google'],['yt','YouTube'],['wa','WhatsApp'],['web','Website'],['ref','Referral'],['ex','Expo / event']];
 function crmLinkCode(ch,camp){const c=(D.campaigns||[]).find(x=>x.id===camp);const code=c?(crmSlug(c.code)||crmSlug(c.name)):'';return (ch+(code?'-'+code:'')).slice(0,20);}
-function crmLinkHtml(t){if(!t||typeof qnUrl!=='function')return '';CRM.lt=t;const code=crmLinkCode('ig','');
+function crmLinkHtml(t){if(!t)return '';CRM.lt=t;const code=crmLinkCode('ig','');
   return `<div class="qn-sec" id="crmLk"><b>Link for an ad or campaign</b>
    <div class="crm-row"><label class="code">Channel<select data-crmlk="ch">${CRM_CH.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select></label>
     <label class="code">Campaign<select data-crmlk="camp"><option value="">— none —</option>${(D.campaigns||[]).map(c=>`<option value="${esc(c.id)}">${esc(c.name||'Campaign')}</option>`).join('')}</select></label></div>
-   <div class="qn-row"><input readonly id="crmLkOut" value="${esc(qnUrl(t,code))}" aria-label="Campaign link"><button type="button" class="btn sm" id="crmLkCopy" data-qncopy="${esc(qnUrl(t,code))}">${ico('copy')}<span>Copy</span></button></div>
+   <div class="qn-row"><input readonly id="crmLkOut" value="${esc(crmQnUrl(t,code))}" aria-label="Campaign link"><button type="button" class="btn sm" id="crmLkCopy" data-qncopy="${esc(crmQnUrl(t,code))}">${ico('copy')}<span>Copy</span></button></div>
    <span class="code">Each lead from this link gets the channel as its Source and the campaign filled in, so the dashboard shows cost per lead and bookings for that campaign. Links with <code>utm_source</code> and <code>utm_campaign</code> added by Facebook, Google or other ad tools work too.</span></div>`;}
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.crmlk)return;const box=document.getElementById('crmLk');if(!box||!CRM.lt)return;
-  const ch=box.querySelector('[data-crmlk="ch"]').value,camp=box.querySelector('[data-crmlk="camp"]').value,u=qnUrl(CRM.lt,crmLinkCode(ch,camp));
+  const ch=box.querySelector('[data-crmlk="ch"]').value,camp=box.querySelector('[data-crmlk="camp"]').value,u=crmQnUrl(CRM.lt,crmLinkCode(ch,camp));
   const o=document.getElementById('crmLkOut'),c=document.getElementById('crmLkCopy');if(o)o.value=u;if(c)c.dataset.qncopy=u;});
 
 /* Score and First reply columns on the Leads list (only when this file loaded) */
 try{if(typeof MOD==='object'&&MOD.leads)MOD.leads.extra=[{l:'Score',f:r=>crmScoreCell(r)},{l:'First reply',f:r=>crmReplyCell(r)}];}catch(_){}
 
+/* questionnaire helpers live inside qn.js; it hands them over as window.qnApi */
+const crmQ=()=>(typeof window!=='undefined'&&window.qnApi)||{};
+const crmQnOn=()=>{try{return !!(crmQ().on&&crmQ().on());}catch(_){return false;}};
+const crmQnUrl=(t,s)=>crmQ().url?crmQ().url(t,s):location.origin+location.pathname.replace(/[^/]*$/,'')+'q.html#t='+t+(s?'&s='+s:'');
+const crmForLead=id=>{try{return crmQ().forLead?crmQ().forLead(id):null;}catch(_){return null;}};
 /* ---------- send portfolio, packages, questionnaire and brochure to a lead ----------
    One WhatsApp / email message (editable before sending) or a PDF company profile; each send is noted on the timeline. */
 const crmPf=()=>(D.portfolio||[]).filter(p=>p&&p.title).sort((a,b)=>(b.published==='Published')-(a.published==='Published')||(b.at||0)-(a.at||0));
@@ -294,22 +299,22 @@ const crmSz=v=>v===''||v==null?'':isFinite(+v)?Number(v).toLocaleString('en-IN')
 const crmExp=p=>!!(p&&p.validity&&p.validity<today());
 const crmOneLine=t=>String(t||'').replace(/\s*\n+\s*/g,', ').replace(/\s+/g,' ').trim();
 const crmCut=(t,n)=>{t=crmOneLine(t);return t.length>n?t.slice(0,n-1).replace(/[ ,;]+\S*$/,'')+'…':t;};
-function crmSendOpen(id){const l=(D.leads||[]).find(x=>x.id===id);if(!l)return;const o=orgMain(),pf=crmPf(),pk=crmPk(),qf=typeof forLead==='function'?forLead(id):null;
-  const qok=typeof qnOn==='function'&&qnOn();
+function crmSendOpen(id){const l=(D.leads||[]).find(x=>x.id===id);if(!l)return;const o=orgMain(),pf=crmPf(),pk=crmPk(),qf=crmForLead(id);
+  const qok=crmQnOn();
   CRM.snd={id,pf:new Set(pf.filter(p=>p.published==='Published').slice(0,3).map(p=>p.id)),pk:new Set(pk.length<=4?pk.filter(p=>!crmExp(p)).map(p=>p.id):[]),
-    qn:qok&&!(qf&&qf.status==='done'),br:!!o.brochure,web:!!o.website,qlink:qf?qnUrl(qf.t,''):'',edited:false};
+    qn:qok&&!(qf&&qf.status==='done'),br:!!o.brochure,web:!!o.website,qlink:qf?crmQnUrl(qf.t,''):'',edited:false};
   crmSendDraw();if(CRM.snd.qn&&!CRM.snd.qlink)crmQnLink();}
 const crmSndLive=st=>CRM.snd===st&&!!document.getElementById('crmSendTa');
 async function crmQnLink(){const st=CRM.snd;if(!st||st.qlink||st.qbusy)return;const l=(D.leads||[]).find(x=>x.id===st.id);if(!l||typeof gasApi!=='function')return;st.qbusy=true;st.qerr='';
-  try{if(typeof QN==='object'&&!Array.isArray(QN.list)&&typeof qnLoad==='function'){try{await qnLoad(true);}catch(_){}}   // the lead may already have a link: use it, never make a second one
-    const old=typeof forLead==='function'?forLead(l.id):null;let t=old&&old.t;
+  try{if(typeof QN==='object'&&!Array.isArray(QN.list)&&crmQ().load){try{await crmQ().load(true);}catch(_){}}   // the lead may already have a link: use it, never make a second one
+    const old=crmForLead(l.id);let t=old&&old.t;
     if(!t){const j=await gasApi('qnLink',{lead:l.id,name:l.name||'',phone:l.phone||'',orgName:orgName()});t=j.t;
       if(typeof QN==='object'){QN.list=QN.list||[];if(!QN.list.some(f=>f.t===j.t))QN.list.unshift({t:j.t,kind:'lead',lead:l.id,name:l.name,phone:l.phone,status:j.status||'new',created:Date.now(),updated:Date.now(),svc:[],nf:0,src:'link'});}}
-    st.qlink=qnUrl(t,'');}
+    st.qlink=crmQnUrl(t,'');}
   catch(e){st.qerr=e.message||'Could not make the questionnaire link';}
   finally{st.qbusy=false;if(crmSndLive(st)){const ta=document.getElementById('crmSendTa');if(!st.edited)crmSendText(true);else if(st.qlink&&ta)ta.value=ta.value.split('[questionnaire link]').join(st.qlink);
     const n=document.getElementById('crmQnSt');if(n)n.innerHTML=crmQnSt();}}}
-function crmQnSt(){const st=CRM.snd;if(!st)return '';if(!(typeof qnOn==='function'&&qnOn()))return '<span class="code">Works in the team version (signed in), not in the demo.</span>';
+function crmQnSt(){const st=CRM.snd;if(!st)return '';if(!(crmQnOn()))return '<span class="code">Works in the team version (signed in), not in the demo.</span>';
   return st.qlink?'<span class="code">Link ready ✓</span>':st.qerr?`<span class="code" style="color:var(--red-ink)">${esc(st.qerr)}</span>`:st.qbusy?'<span class="code">Making the link…</span>':'';}
 function crmMsg(l){const st=CRM.snd,o=orgMain(),co=o.name||orgName(),L=[];
   L.push(`Hi ${firstName(l.name)||'there'}, thank you for your interest in ${co} 🙏`);
@@ -350,7 +355,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.da
   if(st.edited&&!confirm('Rebuild the message from your choices? Your changes to the text will be replaced.')){t.checked=!t.checked;return;}
   if(k==='pf'||k==='pk'){t.checked?st[k].add(t.dataset.id):st[k].delete(t.dataset.id);}else st[k]=t.checked;
   if(st.pdf){st.pdf=null;const b=document.getElementById('crmPdfB');if(b)b.innerHTML=ico('file-down')+'PDF profile';}
-  if(k==='qn'){const n=document.getElementById('crmQnSt');if(n)n.innerHTML=t.checked?crmQnSt():'';if(t.checked&&!st.qlink&&typeof qnOn==='function'&&qnOn())crmQnLink();}
+  if(k==='qn'){const n=document.getElementById('crmQnSt');if(n)n.innerHTML=t.checked?crmQnSt():'';if(t.checked&&!st.qlink&&crmQnOn())crmQnLink();}
   crmSendText(true);});
 function crmSentWhat(sel){const st=sel||CRM.snd,o=orgMain(),w=[];if(st.pf.size)w.push(`Portfolio (${crmPf().filter(p=>st.pf.has(p.id)).map(p=>p.title).join(', ')})`);
   if(st.pk.size)w.push(`Packages (${crmPk().filter(p=>st.pk.has(p.id)).map(p=>p.name).join(', ')})`);if(st.qn)w.push('Questionnaire link');if(st.br&&o.brochure)w.push('Brochure');if(st.web&&o.website)w.push('Website');return w.join(', ')||'Message';}
@@ -408,7 +413,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   if(d.crmsend){e.preventDefault();crmSendOpen(d.crmsend);return;}
   if(d.crmback!==undefined){const id=CRM.snd&&CRM.snd.id||CRM.open;CRM.snd=null;crmOpen(id);return;}
   const st=CRM.snd;if(!st)return;const l=(D.leads||[]).find(x=>x.id===st.id);if(!l)return;const ta=document.getElementById('crmSendTa'),text=ta?ta.value.trim():crmMsg(l);
-  if(d.crmgo!=='pdf'&&/\[questionnaire link\]/.test(text)){toast(st.qbusy?'The questionnaire link is still being made — try again in a moment.':'The questionnaire link could not be made — untick it or try again.');if(!st.qbusy&&typeof qnOn==='function'&&qnOn())crmQnLink();return;}
+  if(d.crmgo!=='pdf'&&/\[questionnaire link\]/.test(text)){toast(st.qbusy?'The questionnaire link is still being made — try again in a moment.':'The questionnaire link could not be made — untick it or try again.');if(!st.qbusy&&crmQnOn())crmQnLink();return;}
   const sel={pf:new Set(st.pf),pk:new Set(st.pk),qn:st.qn&&text.includes(st.qlink||'\u0000'),br:st.br&&text.includes(orgMain().brochure||'\u0000'),web:st.web&&text.includes(orgMain().website||'\u0000')};
   if(d.crmgo==='wa'){const u=waTo(l.phone,text);if(encodeURIComponent(text).length>CRM_WAMAX){toast('Too long for one WhatsApp message — untick some items, or use Copy or PDF.');return;}
     if(/Android|iPhone|iPad/i.test(navigator.userAgent)){await crmSendLog('by WhatsApp',sel);location.href=u;return;}   // phones: note it first, then hand over to WhatsApp
