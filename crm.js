@@ -8,8 +8,8 @@ try{CRM.view=localStorage.getItem('bm-lview')||'';}catch(_){}
 const CRM_START=['Immediately','Within 1 month','1–3 months','3–6 months','6–12 months','Just exploring'];
 const CRM_FACING=['East','West','North','South','North-East','North-West','South-East','South-West'];
 const CRM_OUT=['Connected','No answer','Busy','Call back later','Switched off','Wrong number'];
-const CRM_TY=[['call','phone','Call'],['wa','message-circle','WhatsApp'],['meet','users','Meeting'],['visit','map-pin','Site visit'],['email','send','Email'],['note','notebook-pen','Note'],['task','list-checks','Task']];
-const CRM_TALK=new Set(['wa','meet','visit','email']);   // a call counts as a reply only when it connected
+const CRM_TY=[['call','phone','Call'],['wa','message-circle','WhatsApp'],['meet','users','Meeting'],['visit','map-pin','Site visit'],['email','send','Email'],['note','notebook-pen','Note'],['task','list-checks','Task'],['share','external-link','Sent']];
+const CRM_TALK=new Set(['wa','meet','visit','email']);   // a send from 'Send portfolio' sets contacted itself (not when only copied or saved)   // a call counts as a reply only when it connected
 /* leads that came in before the reply limit existed are never counted as overdue */
 const CRM_SLA0=new Date('2026-12-29T00:00:00+05:30').getTime();
 const CRM_RULES0={assign:'off',who:[],since:0,slaOn:true,slaSince:0,sla:60,from:'09:30',to:'19:00',days:[1,2,3,4,5,6],hot:60,warm:35,prob:{}};
@@ -151,7 +151,7 @@ function crmActHtml(l,x){if(x.sys)return `<li class="crm-ev sys${x.fut?' fut':''
   return `<li class="crm-ev"><span class="crm-i">${ico(ty[1])}</span><div style="flex:1;min-width:0"><div><b>${esc(ty[2])}</b>${a.out?` <span class="pill ${a.out==='Connected'?'p-green':'p-grey'}">${esc(a.out)}</span>`:''}${a.ty==='task'?(a.done?' <span class="pill p-green">Done</span>':a.due?` <span class="pill ${a.due<today()?'p-red':'p-amber'}">Due ${esc(fd(a.due))}</span>`:''):''}</div>
     ${a.txt?`<div class="crm-txt">${esc(a.txt)}</div>`:''}<div class="code">${crmT(a.at)} · ${esc(nm(a.by))}${a.who&&a.who!==a.by?' → '+esc(nm(a.who)):''}</div></div>
     ${a.ty==='task'&&crmCanLog()?`<button type="button" class="btn sm ${a.done?'ghost':''}" data-crmtask="${esc(l.id)}|${esc(a.id)}">${a.done?'Reopen':ico('check')+'Done'}</button>`:''}</li>`;}
-function crmOpen(id){const l=(D.leads||[]).find(x=>x.id===id);if(!l)return;CRM.open=id;
+function crmOpen(id){const l=(D.leads||[]).find(x=>x.id===id);if(!l)return;CRM.open=id;CRM.snd=null;
   const host=document.getElementById('layer');if(!host)return;
   host.innerHTML=`<div class="drawer"><div class="pane crm-pane"><div class="pane-h"><h2>${esc(l.name)}</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div><div class="pane-b" id="crmB">${crmBody(l)}</div></div></div>`;
   crmTy(CRM.ty||'call');}
@@ -162,11 +162,11 @@ function crmBody(l){const sc=crmScore(l),x=crmSla(l),p=crmProb(l),can=crmCanLog(
     l.close?['Expected booking',esc(fd(l.close))]:null,l.start?['Wants to start',esc(l.start)]:null,l.facing||l.floors?['Plot',esc([l.facing?l.facing+' facing':'',l.floors].filter(Boolean).join(' · '))]:null,
     l.utm?['Came from link',`<code>${esc(l.utm)}</code>`]:null,l.dnc==='Yes'?['Do not contact','<b style="color:var(--red-ink)">Yes</b>']:null].filter(Boolean);
   const T=crmTimeline(l);
-  return `<div class="crm-top">${crmScoreCell(l)} ${x.k!=='na'?crmReplyCell(l):''}${l.phone&&l.dnc!=='Yes'?` <a class="btn sm" href="tel:${esc(l.phone)}">${ico('phone')}Call</a><a class="btn sm" href="https://wa.me/${esc(waNum(l.phone))}" target="_blank" rel="noopener noreferrer">${ico('message-circle')}WhatsApp</a>`:''}${can?` <button type="button" class="btn sm ghost" data-edit="leads:${esc(l.id)}">${ico('pencil')}Edit</button>`:''}</div>
+  return `<div class="crm-top">${crmScoreCell(l)} ${x.k!=='na'?crmReplyCell(l):''}${l.phone&&l.dnc!=='Yes'?` <a class="btn sm" href="tel:${esc(l.phone)}">${ico('phone')}Call</a><a class="btn sm" href="https://wa.me/${esc(waNum(l.phone))}" target="_blank" rel="noopener noreferrer">${ico('message-circle')}WhatsApp</a>`:''}${can&&l.dnc!=='Yes'?` <button type="button" class="btn sm pri" data-crmsend="${esc(l.id)}">${ico('send')}Send portfolio…</button>`:''}${can?` <button type="button" class="btn sm ghost" data-edit="leads:${esc(l.id)}">${ico('pencil')}Edit</button>`:''}</div>
    <dl class="crm-facts">${facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>
    <details class="crm-why"><summary>Why this lead is ${crmTemp(l)} (score ${sc.s})</summary><ul>${sc.why.map(([v,t])=>`<li><span>${esc(t)}</span><b>${v>0?'+':''}${v}</b></li>`).join('')||'<li>No points yet</li>'}</ul>
     <div class="code">Hot from ${crmRules().hot}, Warm from ${crmRules().warm}. Change these in Customize app → Lead stages & rules. Set Hot / Warm / Cold by hand in Edit to override.</div></details>
-   ${can&&l.dnc!=='Yes'?`<form id="crmLog" class="crm-log" data-id="${esc(l.id)}"><div class="fchips" role="group" aria-label="What happened">${CRM_TY.map(([k,i,t])=>`<button type="button" class="fchip" data-crmty="${k}">${ico(i)}${esc(t)}</button>`).join('')}</div>
+   ${can&&l.dnc!=='Yes'?`<form id="crmLog" class="crm-log" data-id="${esc(l.id)}"><div class="fchips" role="group" aria-label="What happened">${CRM_TY.filter(t=>t[0]!=='share').map(([k,i,t])=>`<button type="button" class="fchip" data-crmty="${k}">${ico(i)}${esc(t)}</button>`).join('')}</div>
      <div class="crm-row" id="crmOutW"><label class="code">Call result<select name="out">${CRM_OUT.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label></div>
      <textarea name="txt" rows="2" maxlength="500" placeholder="What was said or agreed…" aria-label="Notes"></textarea>
      <div class="crm-row"><label class="code" id="crmDueW">Task due<input type="date" name="due" value="${esc(addDays(today(),1))}"></label>
@@ -176,7 +176,7 @@ function crmBody(l){const sc=crmScore(l),x=crmSla(l),p=crmProb(l),can=crmCanLog(
    <h3 class="crm-h">Timeline</h3><ul class="crm-tl">${T.map(e=>crmActHtml(l,e)).join('')||'<li class="code">Nothing yet.</li>'}</ul>`;}
 function crmTy(k){CRM.ty=k;document.querySelectorAll('[data-crmty]').forEach(b=>{const on=b.dataset.crmty===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
   const sh=(id,v)=>{const e=document.getElementById(id);if(e)e.style.display=v?'':'none';};sh('crmOutW',k==='call');sh('crmDueW',k==='task');sh('crmWhoW',k==='task');}
-function crmRefresh(){if(!CRM.open)return;const b=document.getElementById('crmB'),l=(D.leads||[]).find(x=>x.id===CRM.open);if(!b||!l)return;
+function crmRefresh(){if(!CRM.open||CRM.snd)return;const b=document.getElementById('crmB'),l=(D.leads||[]).find(x=>x.id===CRM.open);if(!b||!l)return;
   const f=document.getElementById('crmLog'),keep=f?{txt:f.txt.value,out:f.out.value,due:f.due.value,follow:f.follow.value,who:f.who.value}:null;b.innerHTML=crmBody(l);crmTy(CRM.ty||'call');
   const g=document.getElementById('crmLog');if(g&&keep){g.txt.value=keep.txt;g.out.value=keep.out;g.due.value=keep.due;g.follow.value=keep.follow;g.who.value=keep.who;}}
 /* write one activity as its own field; when the lead's timeline gets big (the server keeps each record under ~50,000 characters) the oldest entries are dropped */
@@ -285,3 +285,143 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.da
 
 /* Score and First reply columns on the Leads list (only when this file loaded) */
 try{if(typeof MOD==='object'&&MOD.leads)MOD.leads.extra=[{l:'Score',f:r=>crmScoreCell(r)},{l:'First reply',f:r=>crmReplyCell(r)}];}catch(_){}
+
+/* ---------- send portfolio, packages, questionnaire and brochure to a lead ----------
+   One WhatsApp / email message (editable before sending) or a PDF company profile; each send is noted on the timeline. */
+const crmPf=()=>(D.portfolio||[]).filter(p=>p&&p.title).sort((a,b)=>(b.published==='Published')-(a.published==='Published')||(b.at||0)-(a.at||0));
+const crmPk=()=>(D.packages||[]).filter(p=>p&&p.name).sort((a,b)=>(+a.rate||0)-(+b.rate||0));
+const crmSz=v=>v===''||v==null?'':isFinite(+v)?Number(v).toLocaleString('en-IN'):String(v);
+const crmExp=p=>!!(p&&p.validity&&p.validity<today());
+const crmOneLine=t=>String(t||'').replace(/\s*\n+\s*/g,', ').replace(/\s+/g,' ').trim();
+const crmCut=(t,n)=>{t=crmOneLine(t);return t.length>n?t.slice(0,n-1).replace(/[ ,;]+\S*$/,'')+'…':t;};
+function crmSendOpen(id){const l=(D.leads||[]).find(x=>x.id===id);if(!l)return;const o=orgMain(),pf=crmPf(),pk=crmPk(),qf=typeof forLead==='function'?forLead(id):null;
+  const qok=typeof qnOn==='function'&&qnOn();
+  CRM.snd={id,pf:new Set(pf.filter(p=>p.published==='Published').slice(0,3).map(p=>p.id)),pk:new Set(pk.length<=4?pk.filter(p=>!crmExp(p)).map(p=>p.id):[]),
+    qn:qok&&!(qf&&qf.status==='done'),br:!!o.brochure,web:!!o.website,qlink:qf?qnUrl(qf.t,''):'',edited:false};
+  crmSendDraw();if(CRM.snd.qn&&!CRM.snd.qlink)crmQnLink();}
+const crmSndLive=st=>CRM.snd===st&&!!document.getElementById('crmSendTa');
+async function crmQnLink(){const st=CRM.snd;if(!st||st.qlink||st.qbusy)return;const l=(D.leads||[]).find(x=>x.id===st.id);if(!l||typeof gasApi!=='function')return;st.qbusy=true;st.qerr='';
+  try{if(typeof QN==='object'&&!Array.isArray(QN.list)&&typeof qnLoad==='function'){try{await qnLoad(true);}catch(_){}}   // the lead may already have a link: use it, never make a second one
+    const old=typeof forLead==='function'?forLead(l.id):null;let t=old&&old.t;
+    if(!t){const j=await gasApi('qnLink',{lead:l.id,name:l.name||'',phone:l.phone||'',orgName:orgName()});t=j.t;
+      if(typeof QN==='object'){QN.list=QN.list||[];if(!QN.list.some(f=>f.t===j.t))QN.list.unshift({t:j.t,kind:'lead',lead:l.id,name:l.name,phone:l.phone,status:j.status||'new',created:Date.now(),updated:Date.now(),svc:[],nf:0,src:'link'});}}
+    st.qlink=qnUrl(t,'');}
+  catch(e){st.qerr=e.message||'Could not make the questionnaire link';}
+  finally{st.qbusy=false;if(crmSndLive(st)){const ta=document.getElementById('crmSendTa');if(!st.edited)crmSendText(true);else if(st.qlink&&ta)ta.value=ta.value.split('[questionnaire link]').join(st.qlink);
+    const n=document.getElementById('crmQnSt');if(n)n.innerHTML=crmQnSt();}}}
+function crmQnSt(){const st=CRM.snd;if(!st)return '';if(!(typeof qnOn==='function'&&qnOn()))return '<span class="code">Works in the team version (signed in), not in the demo.</span>';
+  return st.qlink?'<span class="code">Link ready ✓</span>':st.qerr?`<span class="code" style="color:var(--red-ink)">${esc(st.qerr)}</span>`:st.qbusy?'<span class="code">Making the link…</span>':'';}
+function crmMsg(l){const st=CRM.snd,o=orgMain(),co=o.name||orgName(),L=[];
+  L.push(`Hi ${firstName(l.name)||'there'}, thank you for your interest in ${co} 🙏`);
+  const pf=crmPf().filter(p=>st.pf.has(p.id));if(pf.length){L.push('','*Homes we have built*');pf.forEach(p=>{const det=[p.type,p.size?crmSz(p.size)+' sq.ft':'',p.location].filter(Boolean);L.push(`• ${p.title}${det.length?' — '+det.join(', '):''}${p.months?`, built in ${p.months} months`:''}`);
+    if(p.quote)L.push(`  “${crmCut(p.quote,140)}”${p.quoteBy?' — '+p.quoteBy:''}`);});}
+  const pk=crmPk().filter(p=>st.pk.has(p.id));if(pk.length){L.push('','*Our packages*');pk.forEach(p=>{L.push(`• ${p.name} — ₹${Number(+p.rate||0).toLocaleString('en-IN')} per sq.ft${p.validity?(crmExp(p)?' (price to be confirmed)':` (valid till ${fd(p.validity)})`):''}`);if(p.specs)L.push(`  Includes: ${crmCut(p.specs,220)}`);});}
+  if(st.qn)L.push('',`*Tell us about your project* (about 5 minutes — plot, budget, photos you like):`,st.qlink||'[questionnaire link]');
+  if(st.br&&o.brochure)L.push('',`*Brochure:* ${o.brochure}`);
+  if(st.web&&o.website){if(!(st.br&&o.brochure))L.push('');L.push(`*Website:* ${o.website}`);}
+  L.push('',`Happy to explain anything on a call.`,`— ${ME.name||''}${ME.name?', ':''}${co}${o.phone?' ('+o.phone+')':''}`);
+  return L.join('\n').replace(/\n{3,}/g,'\n\n');}
+function crmSendText(force){const st=CRM.snd,ta=document.getElementById('crmSendTa'),l=st&&(D.leads||[]).find(x=>x.id===st.id);if(!ta||!l)return;if(force||!st.edited){ta.value=crmMsg(l);st.edited=false;}crmLen();}
+const CRM_WAMAX=3500;
+function crmLen(){const ta=document.getElementById('crmSendTa'),n=document.getElementById('crmLen');if(!ta||!n)return;const c=encodeURIComponent(ta.value).length;
+  n.innerHTML=c>CRM_WAMAX?`<span style="color:var(--red-ink)">Too long for one WhatsApp link — untick some items, shorten it, or use Copy / PDF.</span>`:'';}
+function crmSendDraw(){const st=CRM.snd,b=document.getElementById('crmB'),l=st&&(D.leads||[]).find(x=>x.id===st.id);if(!b||!l)return;const o=orgMain(),pf=crmPf(),pk=crmPk();
+  const box=(k,id,on,label,sub)=>`<label class="crm-pick"><input type="checkbox" data-crmsnd="${k}" ${id!==null?`data-id="${esc(id)}"`:''} ${on?'checked':''}><span><b>${esc(label)}</b>${sub?`<span class="code">${esc(sub)}</span>`:''}</span></label>`;
+  b.innerHTML=`<div class="crm-top"><button type="button" class="btn sm ghost" data-crmback>${ico('arrow-left')}Back to timeline</button><b style="flex:1">Send to ${esc(l.name)}</b></div>
+   <div class="crm-send">
+    <h3 class="crm-h">Portfolio</h3>${pf.length?pf.map(p=>box('pf',p.id,st.pf.has(p.id),p.title,[p.type,p.size?p.size+' sq.ft':'',p.location,p.published==='Published'?'':'draft',(p.photos||[]).length?(p.photos.length+' photo'+(p.photos.length>1?'s':'')):''].filter(Boolean).join(' · '))).join(''):`<div class="code">No portfolio projects yet — add them under Portfolio.</div>`}
+    <h3 class="crm-h">Packages</h3>${pk.length?pk.map(p=>box('pk',p.id,st.pk.has(p.id),p.name,'₹'+Number(+p.rate||0).toLocaleString('en-IN')+' per sq.ft'+(p.validity?(crmExp(p)?' · price date passed ('+fd(p.validity)+')':' · valid till '+fd(p.validity)):''))).join(''):`<div class="code">No packages yet — add them under Packages.</div>`}
+    <h3 class="crm-h">Links</h3>
+    ${box('qn',null,st.qn,'Questionnaire link','Their own form; answers come back to this lead')}<div id="crmQnSt" style="margin:-4px 0 6px 30px">${st.qn?crmQnSt():''}</div>
+    ${o.brochure?box('br',null,st.br,'Brochure',o.brochure):`<div class="code">No brochure link — add one in Settings → Company.</div>`}
+    ${o.website?box('web',null,st.web,'Website',o.website):''}
+    <h3 class="crm-h">Message <span class="code">(you can change it)</span></h3>
+    <textarea id="crmSendTa" rows="12" aria-label="Message to send"></textarea><div class="code" id="crmLen"></div>
+    <div class="crm-row" style="margin-top:8px">
+     ${l.phone?`<button type="button" class="btn pri" data-crmgo="wa">${ico('message-circle')}Send on WhatsApp</button>`:''}
+     ${l.email?`<button type="button" class="btn" data-crmgo="email">${ico('send')}Email</button>`:''}
+     <button type="button" class="btn" data-crmgo="copy">${ico('clipboard-check')}Copy</button>
+     <button type="button" class="btn" data-crmgo="pdf" id="crmPdfB">${ico('file-down')}PDF profile</button></div>
+    <div class="code" style="margin-top:6px">The PDF has the ticked portfolio (with a photo each) and packages, your contact and the links. Each send is noted on the timeline.</div></div>`;
+  crmSendText(true);}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='crmSendTa'&&CRM.snd){CRM.snd.edited=true;crmLen();}});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.crmsnd||!CRM.snd)return;const st=CRM.snd,k=t.dataset.crmsnd;
+  if(st.busy){t.checked=!t.checked;return;}
+  if(st.edited&&!confirm('Rebuild the message from your choices? Your changes to the text will be replaced.')){t.checked=!t.checked;return;}
+  if(k==='pf'||k==='pk'){t.checked?st[k].add(t.dataset.id):st[k].delete(t.dataset.id);}else st[k]=t.checked;
+  if(st.pdf){st.pdf=null;const b=document.getElementById('crmPdfB');if(b)b.innerHTML=ico('file-down')+'PDF profile';}
+  if(k==='qn'){const n=document.getElementById('crmQnSt');if(n)n.innerHTML=t.checked?crmQnSt():'';if(t.checked&&!st.qlink&&typeof qnOn==='function'&&qnOn())crmQnLink();}
+  crmSendText(true);});
+function crmSentWhat(sel){const st=sel||CRM.snd,o=orgMain(),w=[];if(st.pf.size)w.push(`Portfolio (${crmPf().filter(p=>st.pf.has(p.id)).map(p=>p.title).join(', ')})`);
+  if(st.pk.size)w.push(`Packages (${crmPk().filter(p=>st.pk.has(p.id)).map(p=>p.name).join(', ')})`);if(st.qn)w.push('Questionnaire link');if(st.br&&o.brochure)w.push('Brochure');if(st.web&&o.website)w.push('Website');return w.join(', ')||'Message';}
+async function crmSendLog(how,sel){const st=CRM.snd;if(!st)return;const l=(D.leads||[]).find(x=>x.id===st.id);if(!l)return;
+  const what=crmSentWhat(sel),a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ty:'share',at:Date.now(),by:ME.id,txt:`${what} — ${how}`.slice(0,500)};
+  const extra=!/copied|saved/.test(how)&&!l.contacted?{contacted:a.at}:null;
+  const id=st.id;CRM.snd=null;const ok=await crmPutAct(id,a,extra,null);if(!ok)toast('Sent — but it could not be noted on the timeline');if(ok){audit('logged','leads',id,`${l.name}: sent ${what.slice(0,120)} (${how})`);}crmOpen(id);}
+function crmImgData(blob){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{try{const w=Math.min(900,im.naturalWidth||900),h=Math.round(w*(im.naturalHeight||1)/(im.naturalWidth||1)),c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);res({d:c.toDataURL('image/jpeg',0.8),w,h});}catch(e){URL.revokeObjectURL(u);rej(e);}};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('image'));};im.src=u;});}
+async function crmPdf(l,st){const o=orgMain(),co=o.name||orgName();
+  try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>window.jspdf);}catch(_){throw new Error('Could not load the PDF tool — check the internet connection.');}
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,M=16,CW=W-2*M;let y=0;
+  const asc=t=>String(t||'').replace(/₹/g,'Rs. ').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...').replace(/·/g,'-');
+  const latin=t=>!/[^\x00-\xFF]/.test(t);
+  /* text block: Latin text with the PDF font; Telugu, Hindi and other scripts drawn by the browser as a sharp picture (PDF fonts cannot shape them) */
+  const block=(t,x,yy,size,style,color,w,max)=>{t=asc(t);if(!t.trim())return 0;const lh=size*0.45,col=color||[29,36,32];
+    if(latin(t)){pdf.setFont('helvetica',style||'normal');pdf.setFontSize(size);pdf.setTextColor(...col);let ls=pdf.splitTextToSize(t,w);if(max&&ls.length>max){ls=ls.slice(0,max);ls[max-1]=ls[max-1].replace(/\s*\S*$/,'')+'...';}pdf.text(ls,x,yy);return ls.length*lh;}
+    const K=8,c=document.createElement('canvas'),g=c.getContext('2d'),px=size*0.3528*K;const font=`${style==='bold'?'700 ':style==='italic'?'italic ':''}${px}px "Noto Sans Telugu","Nirmala UI","Gautami",sans-serif`;g.font=font;
+    const ls=[];String(t).split('\n').forEach(par=>{let cur='';par.split(/(\s+)/).forEach(wd=>{const tr=cur+wd;if(g.measureText(tr).width>w*K&&cur.trim()){ls.push(cur.trim());cur=wd.trimStart();}else cur=tr;});if(cur.trim())ls.push(cur.trim());});
+    let L=ls;if(max&&L.length>max){L=L.slice(0,max);L[max-1]+='…';}if(!L.length)return 0;
+    c.width=Math.ceil(w*K);c.height=Math.ceil(L.length*lh*K+px*0.4);g.font=font;g.fillStyle=`rgb(${col.join(',')})`;g.textBaseline='alphabetic';L.forEach((s,i)=>g.fillText(s,0,(i*lh*K)+px*0.95));
+    try{pdf.addImage(c.toDataURL('image/png'),'PNG',x,yy-size*0.36,w,c.height/K);}catch(_){}return L.length*lh;};
+  const hgt=(t,size,w,max)=>{t=asc(t);if(!t.trim())return 0;const lh=size*0.45;if(latin(t)){pdf.setFontSize(size);const n=pdf.splitTextToSize(t,w).length;return (max?Math.min(max,n):n)*lh;}
+    const n=Math.ceil(t.length*size*0.19/w)+(t.match(/\n/g)||[]).length;return (max?Math.min(max,n):n)*lh;};
+  const need=h=>{if(y+h>282){pdf.addPage();y=M;}};
+  const txt=(t,size,style,color,gap)=>{if(!asc(t).trim())return;const h=hgt(t,size,CW);if(h<40)need(h);else need(size*0.45);y+=block(t,M,y,size,style,color,CW)+(gap||1.5);};
+  pdf.setFillColor(47,107,79);pdf.rect(0,0,W,30,'F');block(co||'Our company',M,15,20,'bold',[255,255,255],CW,1);
+  block([o.phone,o.email,o.website].filter(Boolean).join('   ·   '),M,23,10,'normal',[255,255,255],CW,1);y=40;
+  txt(`Prepared for ${String(l.name||'').trim()||'you'}`,13,'bold');txt(fd(today()),9,'normal',[102,112,107],5);
+  const pf=crmPf().filter(p=>st.pf.has(p.id));
+  const tmo=(pr,ms)=>Promise.race([pr,new Promise((_,j)=>setTimeout(()=>j(new Error('slow')),ms))]);
+  const imgs=await Promise.all(pf.map(async p=>{const ph=(p.photos||[]).find(x=>x&&x.id);if(!ph||typeof bmBlob!=='function')return null;try{return await tmo((async()=>crmImgData(await (await bmBlob(ph.id,true)).blob()))(),8000);}catch(_){return null;}}));
+  if(pf.length){txt('Homes we have built',15,'bold',[47,107,79],3);
+    for(const [pi,p] of pf.entries()){const img=imgs[pi],x=img?M+64:M,cw=img?CW-64:CW;
+      const det=[p.type,p.size?p.size+' sq.ft':'',p.location,p.months?'built in '+p.months+' months':''].filter(x=>x&&String(x).trim()).join('  ·  ');
+      const summ=p.summary?crmCut(p.summary,420):'',quo=p.quote?'"'+crmCut(p.quote,220)+'"'+(p.quoteBy?' - '+p.quoteBy:''):'';
+      const hT=hgt(p.title,12,cw,2)+4+hgt(det,9.5,cw)+1+hgt(summ,9.5,cw,6)+hgt(quo,9.5,cw,4)+2;need(Math.max(img?48:0,hT)+6);const y0=y;
+      if(img){const iw=58,ih=Math.min(44,iw*img.h/img.w);try{pdf.addImage(img.d,'JPEG',M,y,iw,ih);}catch(_){} }
+      let yy=y+4;yy+=block(p.title||'Project '+(pi+1),x,yy,12,'bold',null,cw,2)+1;
+      if(det)yy+=block(det,x,yy,9.5,'normal',[80,88,84],cw)+1;
+      if(summ)yy+=block(summ,x,yy,9.5,'normal',null,cw,6);
+      if(quo)yy+=block(quo,x,yy+1,9.5,'italic',[47,107,79],cw,4)+1;
+      y=Math.max(yy,img?y0+46:yy)+6;}}
+  const pk=crmPk().filter(p=>st.pk.has(p.id));
+  if(pk.length){need(20);txt('Our packages',15,'bold',[47,107,79],3);
+    for(const p of pk){need(18);txt(`${p.name}  -  Rs. ${Number(+p.rate||0).toLocaleString('en-IN')} per sq.ft${p.validity?(crmExp(p)?'   (price to be confirmed)':'   (valid till '+fd(p.validity)+')'):''}`,11.5,'bold',null,1);
+      if(p.specs)String(p.specs).split(/\n+/).map(s=>s.trim()).filter(Boolean).forEach(s=>txt('-  '+s,9.5,'normal',[50,58,54],0.6));y+=4;}}
+  const links=[];if(st.qn&&st.qlink)links.push(['Tell us about your project (5 minutes)',st.qlink]);if(st.br&&o.brochure)links.push(['Brochure',o.brochure]);if(st.web&&o.website)links.push(['Website',o.website]);
+  if(links.length){need(14+links.length*10);txt('Next steps',15,'bold',[47,107,79],3);links.forEach(([k,u])=>{need(10);pdf.setFont('helvetica','bold');pdf.setFontSize(10.5);pdf.setTextColor(29,36,32);pdf.text(asc(k),M,y);y+=4.6;
+    pdf.setFont('helvetica','normal');pdf.setFontSize(9.5);pdf.setTextColor(30,90,160);const u1=pdf.splitTextToSize(String(u).replace(/[^\x20-\x7E]/g,''),CW)[0]||'';if(/^https?:\/\//i.test(u))pdf.textWithLink(u1,M,y,{url:u});else pdf.text(u1,M,y);y+=6;});}
+  need(16);y+=4;txt(`Happy to explain anything on a call - ${ME.name?ME.name+', ':''}${co}${o.phone?' ('+o.phone+')':''}`,10,'normal',[80,88,84]);
+  const n=pdf.getNumberOfPages(),cf=latin(asc(co))?asc(co):'';for(let i=1;i<=n;i++){pdf.setPage(i);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(140,140,140);pdf.text(`${cf?cf+'  -  ':''}page ${i} of ${n}`,M,292);}
+  const name=`${co} - for ${l.name}.pdf`.replace(/[\\/:*?"<>|]/g,'-');return new File([pdf.output('blob')],name,{type:'application/pdf'});}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-crmsend],[data-crmback],[data-crmgo]');if(!b)return;const d=b.dataset;
+  if(d.crmsend){e.preventDefault();crmSendOpen(d.crmsend);return;}
+  if(d.crmback!==undefined){const id=CRM.snd&&CRM.snd.id||CRM.open;CRM.snd=null;crmOpen(id);return;}
+  const st=CRM.snd;if(!st)return;const l=(D.leads||[]).find(x=>x.id===st.id);if(!l)return;const ta=document.getElementById('crmSendTa'),text=ta?ta.value.trim():crmMsg(l);
+  if(d.crmgo!=='pdf'&&/\[questionnaire link\]/.test(text)){toast(st.qbusy?'The questionnaire link is still being made — try again in a moment.':'The questionnaire link could not be made — untick it or try again.');if(!st.qbusy&&typeof qnOn==='function'&&qnOn())crmQnLink();return;}
+  const sel={pf:new Set(st.pf),pk:new Set(st.pk),qn:st.qn&&text.includes(st.qlink||'\u0000'),br:st.br&&text.includes(orgMain().brochure||'\u0000'),web:st.web&&text.includes(orgMain().website||'\u0000')};
+  if(d.crmgo==='wa'){const u=waTo(l.phone,text);if(encodeURIComponent(text).length>CRM_WAMAX){toast('Too long for one WhatsApp message — untick some items, or use Copy or PDF.');return;}
+    if(/Android|iPhone|iPad/i.test(navigator.userAgent)){await crmSendLog('by WhatsApp',sel);location.href=u;return;}   // phones: note it first, then hand over to WhatsApp
+    const w=window.open(u,'_blank');if(!w){toast('Your browser blocked WhatsApp from opening — allow pop-ups for this site and tap again.');return;}try{w.opener=null;}catch(_){}crmSendLog('by WhatsApp',sel);return;}
+  if(d.crmgo==='email'&&encodeURIComponent(text).length>1800){toast('Too long for an email link — use Copy and paste it into your email, or send the PDF.');return;}
+  if(d.crmgo==='email'){location.href=`mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent((orgMain().name||orgName())+' — homes we have built and our packages')}&body=${encodeURIComponent(text.replace(/\*/g,''))}`;crmSendLog('by email',sel);return;}
+  if(d.crmgo==='copy'){try{await navigator.clipboard.writeText(text.replace(/\*/g,''));toast('Copied — paste it in any app');crmSendLog('copied',sel);}catch(_){toast('Could not copy — select the text and copy it');}return;}
+  if(d.crmgo==='pdf'){if(b.disabled)return;
+    if(st.pdf){const f=st.pdf,ps=st.pdfSel;try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:f.name});crmSendLog('as a PDF',ps);}else{await saveFile(f.name,f);toast('PDF saved — attach it in WhatsApp or email');crmSendLog('as a PDF (saved)',ps);}}catch(er){if(er&&er.name!=='AbortError')toast(er.message||'Could not share the PDF');}return;}
+    if(!st.pf.size&&!st.pk.size){toast('Tick at least one portfolio project or package for the PDF.');return;}
+    b.disabled=true;const lab=b.innerHTML;b.innerHTML=ico('file-down')+'Making the PDF…';
+    const ps={pf:new Set(st.pf),pk:new Set(st.pk),qn:st.qn&&!!st.qlink,br:st.br,web:st.web,qlink:st.qlink};st.busy=true;document.querySelectorAll('[data-crmsnd]').forEach(i=>i.disabled=true);
+    try{const f=await crmPdf(l,ps);if(!crmSndLive(st))return;st.pdf=f;st.pdfSel=ps;b.innerHTML=ico('send')+(navigator.canShare&&navigator.canShare({files:[st.pdf]})?'Tap to share the PDF':'Save the PDF');toast('PDF ready');}
+    catch(er){b.innerHTML=lab;toast(er.message||'Could not make the PDF');}finally{b.disabled=false;st.busy=false;document.querySelectorAll('[data-crmsnd]').forEach(i=>i.disabled=false);}
+    return;}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#layer [data-close]')&&(CRM.snd||CRM.open)){CRM.snd=null;CRM.open=null;}},true);
