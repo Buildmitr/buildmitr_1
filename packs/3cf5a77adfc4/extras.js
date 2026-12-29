@@ -1,4 +1,4 @@
-/* bm-build:6dd2bee1e6d5 */
+/* bm-build:3cf5a77adfc4 */
 /* BuildMitr page code: extras */
 function waLink(k,r){return 'https://wa.me/?text='+encodeURIComponent(waText(k,r));}
 async function convertLead(id){

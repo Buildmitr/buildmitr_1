@@ -1,10 +1,10 @@
-/* bm-build:b120ae002c91 */
+/* bm-build:3cf5a77adfc4 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='b120ae002c91';
+const BM_BUILD='3cf5a77adfc4';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -676,7 +676,7 @@ function vModule(k){
     <select id="lsort" aria-label="Sort by"><option value="">Sort: newest</option><option value="due" ${lsort==='due'?'selected':''}>Sort: due date</option><option value="person" ${lsort==='person'?'selected':''}>Group: by person</option><option value="team" ${lsort==='team'?'selected':''}>Group: by team / role</option>${stF?`<option value="status" ${lsort==='status'?'selected':''}>Sort: status</option>`:''}</select>`:''}
     <span class="code" style="margin-left:auto;align-self:center">${rows.length} ${rows.length===1?'entry':'entries'}</span></div>
   ${rows.length&&k==='dpr'?dprCards(rows,m):rows.length?`<div class="tbl-wrap mtbl"><table><thead><tr>${cols.map(f=>`<th class="${isNum(f)?'num':''}">${esc(f.l)}</th>`).join('')}${(m.extra||[]).map(x=>`<th class="num">${esc(x.l)}</th>`).join('')}<th></th></tr></thead>
-  <tbody>${rows.slice(0,lmLim(k)).map((r,i)=>(gKey&&(i===0||gKey(rows[i-1])!==gKey(r))?`<tr class="lgrp"><td colspan="${cols.length+(m.extra||[]).length+1}">${gHead(gKey(r),rows.filter(x=>gKey(x)===gKey(r)))}</td></tr>`:'')+`<tr>${cols.map(f=>`<td class="${isNum(f)?'num':''}" data-label="${esc(f.l)}">${cell(f,r)}</td>`).join('')}${(m.extra||[]).map(x=>`<td class="num" data-label="${esc(x.l)}"><b>${x.f(r)}</b></td>`).join('')}
+  <tbody>${rows.slice(0,lmLim(k)).map((r,i)=>(gKey&&(i===0||gKey(rows[i-1])!==gKey(r))?`<tr class="lgrp"><td colspan="${cols.length+(m.extra||[]).length+1}">${gHead(gKey(r),rows.filter(x=>gKey(x)===gKey(r)))}</td></tr>`:'')+`<tr>${cols.map(f=>`<td class="${isNum(f)?'num':''}" data-label="${esc(f.l)}">${k==='leads'&&f.k==='stage'&&CANW?leadStageSel(r):cell(f,r)}</td>`).join('')}${(m.extra||[]).map(x=>`<td class="num" data-label="${esc(x.l)}"><b>${x.f(r)}</b></td>`).join('')}
     <td class="acts">${rowActs(k,r,m)}</td></tr>`).join('')}${lmMore(k,rows.length,cols.length+(m.extra||[]).length+1)}${foot}</tbody></table></div>`
   :k==='dpr'&&(S.dprT||S.q)&&D.dpr.some(inProj)?`<div class="hero-empty">${ico('search')}<h2>No reports match</h2><p>Nothing found for ${esc(S.dprT||'')}${S.dprT&&S.q?' and ':''}${S.q?'“'+esc(S.q)+'”':''}.</p><button type="button" class="btn" data-dprclear>Show all reports</button></div>`
   :`<div class="hero-empty">${ico(m.icon)}<h2>No ${esc(m.label.toLowerCase())} yet</h2><p>${S.proj!=='all'&&!m.noProject?'Nothing recorded for this project.':'Add the first entry to start keeping records here.'}</p>${addBtn(k)}</div>`}</div>`;
@@ -2066,14 +2066,15 @@ const firstName=s=>String(s||'').replace(/^(Mr\.|Mrs\.|Ms\.|Dr\.|Shri|Smt\.?)\s*
 /* → marketing: vPipeline */
 const inrShort=v=>{v=n(v);return v>=1e7?'₹'+(v/1e7).toFixed(2)+' Cr':v>=1e5?'₹'+(v/1e5).toFixed(1)+' L':inr(v);};
 async function moveLead(id,stage,reason){
-  const l=D.leads.find(x=>x.id===id);if(!l||l.stage===stage)return;
-  if(stage==='Lost'&&!reason){openLostReason(id);return;}
+  const l=D.leads.find(x=>x.id===id);if(!l)return false;if(l.stage===stage)return true;
+  if(stage==='Lost'&&!reason){openLostReason(id);return false;}
   const upd={stage};if(stage==='Lost')upd.lostReason=reason;if(stage==='Won')upd.wonAt=Date.now();
   if(!l.contacted&&stage!==LST()[0])upd.contacted=Date.now();
   if(stage===(leadOpen()[1]||leadOpen()[0])&&!l.seqStart){upd.seqStart=today();upd.follow=addDays(today(),1);}
   const ok=await write(()=>db.doc('leads/'+id).update(upd),`${l.name} → ${stage}`);
   if(ok)audit('edited','leads',id,`${l.name}: ${l.stage||'New'} → ${stage}${reason?' ('+reason+')':''}`);
   if(ok&&stage==='Won'&&canView('projects')&&CANW)toast(`${l.name} won! Use "Make project" in Leads to create the project.`);
+  return !!ok;
 }
 function openLostReason(id){
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="lostForm" data-id="${id}" style="height:auto;margin:auto 0 auto auto">
@@ -2147,6 +2148,13 @@ function mktBox(){
 document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-dragl]');if(c){e.dataTransfer.setData('text/plain',c.dataset.dragl);e.dataTransfer.effectAllowed='move';}});
 document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('[data-dropstage]');if(c){e.preventDefault();c.classList.add('dropon');}});
 document.addEventListener('dragleave',e=>{const c=e.target.closest&&e.target.closest('[data-dropstage]');if(c)c.classList.remove('dropon');});
+function leadStageSel(r){const cur=(r&&r.stage)||'',opts=LST(),sel=opts.includes(cur)?cur:(cur||opts[0]);
+  return `<select class="lstage" data-lstage="${esc(r.id)}" aria-label="Change stage of ${esc(r.name||'lead')}" title="Change stage">${(opts.includes(sel)?opts:[sel,...opts]).map(o=>`<option value="${esc(o)}" ${o===sel?'selected':''}>${esc(o)}</option>`).join('')}</select>`;}
+document.addEventListener('change',async e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.lstage)return;
+  const id=t.dataset.lstage,l=D.leads.find(x=>x.id===id);if(!l||!CANW)return;const st=t.value,was=(l.stage||'')||lstOf(l);
+  if(st==='Lost'){t.value=was;moveLead(id,'Lost');return;}   // the reason form saves it; until then the row keeps the old stage
+  t.disabled=true;let ok=false;try{ok=await moveLead(id,st);}finally{t.disabled=false;if(!ok&&document.body.contains(t))t.value=was;}
+});
 document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('[data-dropstage]');if(!c)return;e.preventDefault();c.classList.remove('dropon');const id=e.dataTransfer.getData('text/plain');if(id)moveLead(id,c.dataset.dropstage);});
 
 Object.assign(HI,{mktdash:'मार्केटिंग डैशबोर्ड',pipeline:'पाइपलाइन बोर्ड',visits:'साइट विज़िट',leadimp:'लीड्स इम्पोर्ट',followups:'फॉलो-अप',wtpl:'व्हाट्सऐप संदेश',estimator:'अनुमान बनाएं',packages:'पैकेज',campaigns:'कैंपेन',content:'फोटो लाइब्रेरी',reviews:'रिव्यू',referrals:'रेफरल',portfolio:'पोर्टफोलियो'});
