@@ -257,12 +257,14 @@ function pdLines(prims,rooms,opt){opt=opt||{};const R=(rooms||[]).filter(z=>z&&z
   const TXT=/^(TEXT|PDF.*|DEFPOINTS)$/i,HAT=/HATCH/i,TREE=/ARBOL|TREE|PLANT|SHRUB|LANDSC|LIQUIDAMBAR|GRASS|PALM/i,WALL=/WALL|SILL|COL/i;
   /* the box: the rooms, plus the garden, parking and setbacks around them, without the title block */
   const rb=[Math.min(...R.map(z=>z.b[0])),Math.min(...R.map(z=>z.b[1])),Math.max(...R.map(z=>z.b[2])),Math.max(...R.map(z=>z.b[3]))],m=Math.max(3000,0.35*Math.max(rb[2]-rb[0],rb[3]-rb[1]));
-  const X0=[],Y0=[];prims.forEach(o=>{if(TXT.test(o.l||'')||!o.p)return;o.p.forEach(q=>{if(q[0]>rb[0]-m&&q[0]<rb[2]+m&&q[1]>rb[1]-m&&q[1]<rb[3]+m){X0.push(q[0]);Y0.push(q[1]);}});});
-  if(X0.length<20)return null;X0.sort((a,b)=>a-b);Y0.sort((a,b)=>a-b);const pc=(A,f)=>A[Math.min(A.length-1,Math.max(0,Math.floor(A.length*f)))],pad=600;
-  const b=[Math.min(rb[0],pc(X0,0.003))-pad,Math.min(rb[1],pc(Y0,0.003))-pad,Math.max(rb[2],pc(X0,0.997))+pad,Math.max(rb[3],pc(Y0,0.997))+pad],bw=b[2]-b[0],bh=b[3]-b[1];
+  /* only what is joined to the plan (a garden, parking, the compound wall): a 1 m grid grown out from the rooms, so a next plan or the title block nearby stays out */
+  const G=1000,cell=new Set(),key=(i,j)=>i+','+j;let np=0;prims.forEach(o=>{if(TXT.test(o.l||'')||!o.p)return;o.p.forEach(q=>{if(q[0]>rb[0]-m&&q[0]<rb[2]+m&&q[1]>rb[1]-m&&q[1]<rb[3]+m){cell.add(key(Math.floor(q[0]/G),Math.floor(q[1]/G)));np++;}});});
+  if(np<20)return null;const seen=new Set(),Q=[];for(let i=Math.floor(rb[0]/G);i<=Math.floor(rb[2]/G);i++)for(let j=Math.floor(rb[1]/G);j<=Math.floor(rb[3]/G);j++){seen.add(key(i,j));Q.push([i,j]);}
+  let bx=[rb[0],rb[1],rb[2],rb[3]];while(Q.length){const [i,j]=Q.pop();for(let a=-2;a<=2;a++)for(let d=-2;d<=2;d++){const k=key(i+a,j+d);if(seen.has(k)||!cell.has(k))continue;const x=(i+a)*G,y=(j+d)*G;if(x<rb[0]-m||x>rb[2]+m||y<rb[1]-m||y>rb[3]+m)continue;seen.add(k);Q.push([i+a,j+d]);bx=[Math.min(bx[0],x),Math.min(bx[1],y),Math.max(bx[2],x+G),Math.max(bx[3],y+G)];}}
+  const pad=2200,b=[bx[0]-pad,bx[1]-pad,bx[2]+pad,bx[3]+pad],bw=b[2]-b[0],bh=b[3]-b[1];
   const MX=opt.max||2400,s=MX/Math.max(bw,bh),W=Math.max(200,Math.round(bw*s)),H=Math.max(200,Math.round(bh*s)),[c,g]=prCanvas(W,H),X=x=>(x-b[0])*s,Y=y=>H-(y-b[1])*s;
-  const inBox=q=>q[0]>=b[0]&&q[0]<=b[2]&&q[1]>=b[1]&&q[1]<=b[3],cnt={};prims.forEach(o=>{if(o.k==='L')cnt[o.l]=(cnt[o.l]||0)+1;});
-  g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
+  const inBox=q=>q[0]>=b[0]&&q[0]<=b[2]&&q[1]>=b[1]&&q[1]<=b[3],cnt={};let nL=0;prims.forEach(o=>{if(o.k==='L'){cnt[o.l]=(cnt[o.l]||0)+1;nL++;}});
+  g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.beginPath();g.rect(0,0,W,H);g.clip();
   /* floor finishes from the drawing's hatches, then the rooms in colour */
   prims.forEach(o=>{if(o.k!=='H'||!o.p||o.p.length<3||!o.p.some(inBox))return;const A=pdArea(o.p);if(WALL.test(o.l||''))return;if(!(HAT.test(o.l||'')||/FLOOR/i.test(o.l||'')))return;
     g.fillStyle=/FLOOR/i.test(o.l)?'#ece6db':'#dcd6cb';g.globalAlpha=0.8;g.beginPath();o.p.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.closePath();g.fill();g.globalAlpha=1;});
@@ -270,13 +272,13 @@ function pdLines(prims,rooms,opt){opt=opt||{};const R=(rooms||[]).filter(z=>z&&z
   const path=(p,close)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));if(close)g.closePath();};
   prims.forEach(o=>{const l=o.l||'';if(TXT.test(l))return;const tree=TREE.test(l);
     if(o.k==='H'){if(!o.p||o.p.length<3||!o.p.some(inBox))return;if(WALL.test(l)&&pdArea(o.p)<3){g.fillStyle='#1b1b1b';path(o.p,1);g.fill();}return;}
-    if(o.k==='L'||o.k==='P'){if(!o.p||!o.p.some(inBox))return;if(o.k==='L'&&(HAT.test(l)||!tree&&cnt[l]>20000))return;
+    if(o.k==='L'||o.k==='P'){if(!o.p||!o.p.some(inBox))return;if(o.k==='L'&&(HAT.test(l)||!tree&&!/WALL/i.test(l)&&cnt[l]>20000&&cnt[l]>0.6*nL))return;
       if(o.k==='P'&&o.c&&/WALL/i.test(l)&&pdArea(o.p)<6){g.fillStyle='#1b1b1b';path(o.p,1);g.fill();return;}
       g.strokeStyle=tree?'#7aa36a':'#1f1f1f';g.lineWidth=tree?0.5:(/WALL/i.test(l)?1.4:0.8);path(o.p,o.k==='P'&&o.c);g.stroke();return;}
     if(o.k==='A'&&o.s&&o.t&&inBox([o.x,o.y])){const a0=Math.atan2(o.s[1]-o.y,o.s[0]-o.x),a1=Math.atan2(o.t[1]-o.y,o.t[0]-o.x);let d=a1-a0;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;if(Math.abs(Math.abs(d)-Math.abs(o.sw||d))>0.2)d=d>0?d-2*Math.PI:d+2*Math.PI;
       g.strokeStyle=tree?'#7aa36a':'#3a3a3a';g.lineWidth=0.8;g.beginPath();g.arc(X(o.x),Y(o.y),o.r*s,-a0,-a0-d,d>0);g.stroke();return;}
     if(o.k==='C'&&inBox([o.x,o.y])){g.strokeStyle=tree?'#7aa36a':'#3a3a3a';g.lineWidth=0.8;g.beginPath();g.arc(X(o.x),Y(o.y),Math.max(1,(o.r||100)*s),0,2*Math.PI);g.stroke();}});
   /* the drawing's own room names and sizes, made readable */
-  prims.forEach(o=>{if(o.k!=='T'||!o.s||!inBox([o.x,o.y])||TXT.test(o.l||''))return;const t=String(o.s);if(/SLAB AREA|SITE AREA|LAYOUT|DRAWING|SCALE/i.test(t))return;
-    const fs=Math.max(11,Math.min(30,(o.h||150)*s*1.7)),L=t.split('\n').map(x=>x.trim()).filter(Boolean);g.textAlign='center';L.forEach((ln,k)=>{g.font=`${k?'':'600 '}${fs}px Arial,"Noto Sans Telugu","Nirmala UI",sans-serif`;g.fillStyle='rgba(255,255,255,.7)';const w=g.measureText(ln).width;g.fillRect(X(o.x)-w/2-3,Y(o.y)+(k-(L.length-1)/2)*fs*1.15-fs*0.85,w+6,fs*1.1);g.fillStyle='#1d1d1d';g.fillText(ln,X(o.x),Y(o.y)+(k-(L.length-1)/2)*fs*1.15);});});
+  prims.forEach(o=>{if(o.k!=='T'||!o.s||!inBox([o.x,o.y])||/^(PDF.*|DEFPOINTS)$/i.test(o.l||''))return;const t=String(o.s);if(/SLAB AREA|SITE AREA|LAYOUT|DRAWING|SCALE|\bMRS?\.|RESIDENTIAL|CLIENT|PROJECT|\bDATE\b|ARCHITECT|CHKD|\bREV\b|NOTES?:/i.test(t))return;
+    const fs=Math.max(11,Math.min(30,(o.h||150)*s*1.7)),L=t.split('\n').map(x=>x.trim()).filter(Boolean),tw=(o.h||150)*0.7*Math.max(...L.map(x=>x.length)),tx=o.x-(o.mc===1?tw/2:o.mc===2?tw:0)+tw/2,ty=L.length>1?o.y:o.y+(o.h||150)/2;g.textAlign='center';L.forEach((ln,k)=>{g.font=`${k?'':'600 '}${fs}px Arial,"Noto Sans Telugu","Nirmala UI",sans-serif`;g.fillStyle='rgba(255,255,255,.7)';const w=g.measureText(ln).width;g.fillRect(X(tx)-w/2-3,Y(ty)+(k-(L.length-1)/2)*fs*1.15-fs*0.85,w+6,fs*1.1);g.fillStyle='#1d1d1d';g.fillText(ln,X(tx),Y(ty)+(k-(L.length-1)/2)*fs*1.15);});});
   return {u:c.toDataURL('image/jpeg',0.9),b};}
