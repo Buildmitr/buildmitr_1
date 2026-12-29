@@ -13,7 +13,7 @@ const dcaCfg=()=>{const m=(D.org||[]).find(o=>o.id==='main')||{},c=m.dcAuto||{};
 const dcaCad=d=>((d&&d.files)||[]).filter(f=>DCA_CAD.test(f.name||''));
 /* the DWG says more than its PDF, so a PDF with the same name is not read twice */
 const dcaPick=d=>{const L=dcaCad(d),b=f=>String(f.name).replace(/\.(dwg|dxf|pdf)$/i,'').replace(/[^a-z0-9]/gi,'').toLowerCase(),c=new Set(L.filter(f=>!/\.pdf$/i.test(f.name)).map(b));return L.filter(f=>!/\.pdf$/i.test(f.name)||!c.has(b(f)));};
-const dcaOk=d=>!!(d&&DCA_DISC.includes(d.disc)&&!d.dcrep&&d.grp!=='Drawing check reports'&&dcaCad(d).length);   // saved check reports are not drawings
+const dcaOk=d=>!!(d&&DCA_DISC.includes(d.disc)&&!d.dcrep&&!d.pres&&d.grp!=='Drawing check reports'&&dcaCad(d).length);   // saved check reports are not drawings
 const dcaKey=()=>'bm-dcq:'+((typeof CLOUD!=='undefined'&&CLOUD.org)||'local')+':'+(ME.id||'');
 const dcaOld=()=>{try{const L=JSON.parse(localStorage.getItem(dcaKey())||'[]');return Array.isArray(L)?L.map(x=>typeof x==='string'?{id:x,n:0}:x).filter(x=>x&&x.id):[];}catch(_){return [];}};
 /* what is still to be checked is kept on this device; a check that failed is tried again on the next start, three times at most */
