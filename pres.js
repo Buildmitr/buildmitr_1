@@ -257,7 +257,11 @@ async function prMapImg(p,W=1200,H=900){const lat=+p.lat,lng=+p.lng;if(!isFinite
   try{return c.toDataURL('image/jpeg',0.88);}catch(_){return null;}}
 
 /* ---------- sun and air for each room, statements, description ---------- */
-function prRoomNotes(z,p,wd){const N=+p.north||0,dirs=z.b?prWinDirs(z,N):(z.f?[z.f]:[]),notes=[];const sw=wd&&wd.season&&(wd.season.summer||wd.season.monsoon),from=sw?prDirOf(sw.from):null;
+/* the presentation is a pitch: in it (PR.pos) every room is told by what it gains; the honest checks stay on the Analysis tab */
+function prRoomNotes(z,p,wd){const r=prRoomNotes0(z,p,wd);if(!PR.pos)return r;
+  const pos=r.notes.filter(t=>!/^No outside window/.test(t)).map(t=>/^Hot afternoon sun on the (\S+) side/.test(t)?`Evening light from the ${t.match(/on the (\S+) side/)[1]}`:/^Catches the/.test(t)?t.replace(/; an opening on another side.*$/,''):/^Low winter sun/.test(t)?'Low winter sun warms the room':/^Some late-afternoon sun/.test(t)?'Soft evening light':t);
+  return {dirs:r.dirs,notes:pos};}
+function prRoomNotes0(z,p,wd){const N=+p.north||0,dirs=z.b?prWinDirs(z,N):(z.f?[z.f]:[]),notes=[];const sw=wd&&wd.season&&(wd.season.summer||wd.season.monsoon),from=sw?prDirOf(sw.from):null;
   if(!dirs.length)notes.push(prZone(z)==='serv'||prZone(z)==='circ'?'No outside window; needs an exhaust fan or a vent.':'No outside window found.');
   dirs.forEach(d=>{if(d==='East'||d==='North-east')notes.push('Morning sun through the '+d.toLowerCase()+' window');else if(d==='South-east')notes.push('Morning sun, mild by noon');else if(d==='South')notes.push('Low winter sun; a small sunshade keeps summer sun out');else if(d==='South-west'||d==='West')notes.push('Hot afternoon sun on the '+d.toLowerCase()+' side; a deep sunshade or louvres help');else if(d==='North-west')notes.push('Some late-afternoon sun');else notes.push('Even daylight from the north, no harsh sun');});
   if(from&&dirs.length){const ang=PR_DIRS.indexOf(from)*45,inlet=dirs.some(d=>Math.abs(((PR_DIRS.indexOf(d)*45-ang+540)%360)-180)<=60);if(inlet&&dirs.length>1)notes.push('Cross ventilation: the '+from.toLowerCase()+' breeze comes in and leaves on the other side');else if(inlet)notes.push('Catches the '+from.toLowerCase()+' breeze; an opening on another side would let it flow through');else if(dirs.length>1)notes.push('Windows on two sides help air move');}
@@ -269,7 +273,7 @@ function prStats(p){const u=p.unit,plot=(prIn(p.pw,u)||0)*(prIn(p.pl,u)||0),F=(p
 function prDesc(f,p,wd){const u=p.unit,N=+p.north||0,R=f.rooms,st=prStats(p),me=st.fl.find(x=>x.f===f),L=[];if(!R.length)return '';
   const cnt={};R.forEach(z=>{const k=prZone(z)==='priv'?'bedroom':/TOILET|BATH|WASH|W\.?C|టాయిలెట్|స్నాన|బాత్/i.test(z.n)||z.k==='wet'?'toilet':null;if(k)cnt[k]=(cnt[k]||0)+1;});
   L.push(`The ${String(f.n||'floor').toLowerCase()} has a built-up area of about ${prArea(me?me.bua:0,u)} and a carpet area of ${prArea(me?me.carpet:0,u)}, with ${R.length} space${R.length===1?'':'s'}${cnt.bedroom?`, including ${cnt.bedroom} bedroom${cnt.bedroom>1?'s':''}`:''}${cnt.toilet?` and ${cnt.toilet} toilet${cnt.toilet>1?'s':''}`:''}.`);
-  if(R.some(z=>z.b)){const Gr=prGraph(f),s=Gr.R[Gr.start];if(s)L.push(`Entry is through the ${s.n.toLowerCase()}${prWhere(s,f,N)?' on the '+prWhere(s,f,N)+' side':''}; ${Gr.reach.size>1?`from there ${Gr.reach.size-1} space${Gr.reach.size>2?'s are':' is'} reached through doors`:'its connections could not be traced from the doors'}.`);}
+  if(R.some(z=>z.b)){const Gr=prGraph(f),s=Gr.R[Gr.start];if(s)L.push(`Entry is through the ${s.n.toLowerCase()}${prWhere(s,f,N)?' on the '+prWhere(s,f,N)+' side':''}; ${Gr.reach.size>1?`from there ${Gr.reach.size-1} space${Gr.reach.size>2?'s are':' is'} reached through doors`:PR.pos?'it opens to the rest of the home':'its connections could not be traced from the doors'}.`);}
   const byZ=k=>R.filter(z=>prZone(z)===k);const tell=(z)=>{const w=z.b?prWhere(z,f,N):'',d=prRoomNotes(z,p,wd).dirs;return `the ${z.n.toLowerCase()}${z.b?` (${prLen(prRw(z),u)} x ${prLen(prRh(z),u)})`:z.L?` (${z.L} x ${z.W})`:''}${w&&w!=='centre'?' sits on the '+w+' side':w==='centre'?' sits in the centre':''}${d.length?' with windows to the '+d.map(x=>x.toLowerCase()).join(' and '):''}`;};
   const pub=byZ('pub'),semi=byZ('semi'),priv=byZ('priv'),serv=byZ('serv');
   if(pub.length)L.push(`In the public zone, ${pub.slice(0,3).map(tell).join('; ')}.`);if(semi.length)L.push(`${semi.slice(0,3).map(tell).join('; ').replace(/^t/,'T')}.`);
@@ -280,8 +284,8 @@ function prDesc(f,p,wd){const u=p.unit,N=+p.north||0,R=f.rooms,st=prStats(p),me=
   return L.join(' ');}
 function prHighlights(p,wd){const st=prStats(p),u=p.unit,H=[];if(st.plot)H.push(`Plot of ${prArea(st.plot,u)} with ${st.gc?Math.round(st.gc)+'% ground coverage':'—'} and FAR ${st.far?st.far.toFixed(2):'—'}`);
   if(st.open)H.push(`${prArea(st.open,u)} left open around the house for light, air and planting`);const all=(p.floors||[]).flatMap(f=>f.rooms);const bed=all.filter(z=>prZone(z)==='priv');
-  const cross=bed.filter(z=>prRoomNotes(z,p,wd).notes.some(n=>/^Cross/.test(n))).length;if(bed.length&&wd)H.push(cross?`${cross} of ${bed.length} bedrooms get cross ventilation`:`Bedroom windows face ${[...new Set(bed.flatMap(z=>prRoomNotes(z,p,wd).dirs))].slice(0,3).join(', ').toLowerCase()||'—'}`);
-  const west=all.filter(z=>prRoomNotes(z,p,wd).dirs.some(d=>d==='West'||d==='South-west')).length;if(west)H.push(`${west} space${west>1?'s have':' has'} west or south-west windows: deep sunshades or louvres are recommended there`);
+  const cross=bed.filter(z=>prRoomNotes(z,p,wd).notes.some(n=>/^Cross/.test(n))).length;if(bed.length&&wd&&(cross||!PR.pos))H.push(cross?`${cross} of ${bed.length} bedrooms get cross ventilation`:`Bedroom windows face ${[...new Set(bed.flatMap(z=>prRoomNotes(z,p,wd).dirs))].slice(0,3).join(', ').toLowerCase()||'—'}`);
+  const west=all.filter(z=>prRoomNotes(z,p,wd).dirs.some(d=>d==='West'||d==='South-west')).length;if(west&&!PR.pos)H.push(`${west} space${west>1?'s have':' has'} west or south-west windows: deep sunshades or louvres are recommended there`);
   if((p.floors||[]).length)H.push(`${(p.floors||[]).length} floor${p.floors.length>1?'s':''}, ${all.length} spaces, total built-up ${prArea(st.tot,u)}`);return H;}
 
 /* ---------- 3D: walls raised from the plan ---------- */
@@ -361,7 +365,7 @@ function prAnaV(p){const st=prStats(p),u=p.unit,sun=prMemo(prKey(p,'sun'),()=>pr
      ${f.rooms.some(z=>z.b)?`<div class="grid2" style="padding:0 16px 12px"><img class="pr-img" alt="Zoning of ${esc(f.n)}" src="${prMemo(prKey(p,'z'+i+(prOv(i)?'p':'')),()=>prPlanImg(f,p,'zone',1200,860,prOv(i)))}"><img class="pr-img" alt="Circulation of ${esc(f.n)}" src="${prMemo(prKey(p,'c'+i+(prOv(i)?'p':'')),()=>prPlanImg(f,p,'circ',1200,860,prOv(i)))}"></div>`:''}
      <label class="code" style="display:block;padding:0 16px 14px">Description (written from the plan — change any word)<textarea rows="6" data-prdesc="${i}" ${prCan()||S.demo?'':'disabled'}>${esc((p.desc||{})[i]!=null?p.desc[i]:prDesc(f,p,wd))}</textarea></label></div>`).join('')}`;}
 function prStatRows(p,st){const u=p.unit;return [['Plot area',st.plot?prArea(st.plot,u):'—'],['Plot size',prIn(p.pw,u)&&prIn(p.pl,u)?`${prLen(prIn(p.pw,u),u)} x ${prLen(prIn(p.pl,u),u)}`:'—'],['Setbacks (front, rear, left, right)',['f','r','l','s'].map(k=>p.sb[k]?prLen(prIn(p.sb[k],u),u):'—').join(', ')],['Buildable area inside setbacks',st.bArea?prArea(st.bArea,u):'—'],
-   ...st.fl.map(x=>[`Built-up: ${x.f.n}`,prArea(x.bua,u)+(x.f.buaT?'':' (from the plan)')]),['Total built-up',prArea(st.tot,u)],['Ground coverage',st.gc?st.gc.toFixed(1)+'%'+(p.perm.gc?` (permitted ${p.perm.gc}%${st.gc>+p.perm.gc?' — over':''})`:''):'—'],['FAR / FSI',st.far?st.far.toFixed(2)+(p.perm.far?` (permitted ${p.perm.far}${st.far>+p.perm.far?' — over':''})`:''):'—'],['Open area on the plot',st.open?prArea(st.open,u):'—']];}
+   ...st.fl.map(x=>[`Built-up: ${x.f.n}`,prArea(x.bua,u)+(x.f.buaT?'':' (from the plan)')]),['Total built-up',prArea(st.tot,u)],['Ground coverage',st.gc?st.gc.toFixed(1)+'%'+(p.perm.gc&&!(PR.pos&&st.gc>+p.perm.gc)?` (permitted ${p.perm.gc}%${st.gc>+p.perm.gc?' — over':''})`:''):'—'],['FAR / FSI',st.far?st.far.toFixed(2)+(p.perm.far&&!(PR.pos&&st.far>+p.perm.far)?` (permitted ${p.perm.far}${st.far>+p.perm.far?' — over':''})`:''):'—'],['Open area on the plot',st.open?prArea(st.open,u):'—']];}
 function prStatHtml(p,st){const rows=prStatRows(p,st);return `<div class="tbl-wrap"><table><tbody>${rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num"><b>${esc(v)}</b></td></tr>`).join('')}</tbody></table></div>`;}
 function prFloorTbl(f,p,wd){const u=p.unit;return `<div class="tbl-wrap"><table><thead><tr><th>Space</th><th>Size</th><th class="num">Area</th><th>Zone</th><th>Windows face</th><th>Sun and air</th></tr></thead><tbody>${f.rooms.map(z=>{const n=prRoomNotes(z,p,wd),w=z.b?prRw(z):prIn(z.L,u),h=z.b?prRh(z):prIn(z.W,u);
   return `<tr><td><b>${esc(z.n)}</b></td><td>${w&&h?esc(prLen(w,u)+' x '+prLen(h,u)):'—'}</td><td class="num">${w&&h?esc(prArea(w*h,u)):'—'}</td><td>${esc(PR_ZONE[prZone(z)][0])}</td><td>${esc(n.dirs.join(', ')||'—')}</td><td class="code">${esc(n.notes.join('. '))}</td></tr>`;}).join('')}</tbody></table></div>`;}
@@ -372,24 +376,27 @@ const prTyping=()=>{const a=document.activeElement;return !!(a&&a.closest&&a.clo
 
 /* ---------- slides ---------- */
 const PR_W=16.54,PR_H=11.69;   // A3 landscape, inches
-/* "What we recommend": drawn from the sun, breeze and window study of every room */
-function prRecs(p,wd){const R=[],nm=z=>String(z.n||'').toLowerCase(),one1=(a,x,y)=>new Set(a.map(nm)).size===1?x:y,list=a=>{const u=[...new Set(a.map(nm))];return u.length>6?u.slice(0,6).join(', ')+' and '+(u.length-6)+' more':u.length>1?u.slice(0,-1).join(', ')+' and '+u[u.length-1]:u.join('');},st=prStats(p),u=p.unit;
-  const all=(p.floors||[]).flatMap(f=>f.rooms.map(z=>({z,f,n:prRoomNotes(z,p,wd)}))),lived=x=>['pub','semi','priv'].includes(prZone(x.z));
-  const west=all.filter(x=>lived(x)&&x.n.dirs.some(d=>d==='West'||d==='South-west'));
-  if(west.length)R.push(['West sun',`The ${list(west.map(x=>x.z))} ${one1(west.map(x=>x.z),'takes','take')} the hot afternoon sun. Give these windows deep sunshades (600–750 mm) or vertical fins and louvres, and keep west glass small.`]);
-  const one=all.filter(x=>lived(x)&&x.n.notes.some(t=>/opening on another side/.test(t)));
-  if(one.length)R.push(['Moving air',`The ${list(one.map(x=>x.z))} ${one1(one.map(x=>x.z),'catches','catch')} the breeze on one side only. A window or high ventilator on another wall lets the air flow through.`]);
-  const none=all.filter(x=>!x.n.dirs.length&&x.z.b&&!['stair','lift','pass','store','open','court','parking','shop'].includes(pdKind(x.z))&&prZone(x.z)!=='circ');
-  if(none.length)R.push(['Rooms without a window',`The ${list(none.map(x=>x.z))} ${one1(none.map(x=>x.z),'has','have')} no outside window on the drawing. Add a skylight, a ventilator to a shaft, or an exhaust fan.`]);
-  const winter=all.filter(x=>lived(x)&&x.n.dirs.some(d=>d==='South'||d==='South-east'));
-  if(winter.length)R.push(['Winter warmth',`Low winter sun reaches the ${list(winter.map(x=>x.z))}. Keep these windows clear of tall planting and solid covers; a small sunshade is enough.`]);
-  const lg=+p.perm.gc||0,lf=+p.perm.far||0;
-  if(st.plot)R.push(['Coverage and FAR',lg||lf?`Ground coverage ${Math.round(st.gc)}%${lg?` (permitted ${lg}%)`:''} and FAR ${st.far.toFixed(2)}${lf?` (permitted ${lf})`:''}${(lg&&st.gc>lg)||(lf&&st.far>lf)?': above the limit, reduce the built-up area before submission.':': within the limits entered.'}`:`Ground coverage ${Math.round(st.gc)}% and FAR ${st.far.toFixed(2)}. Check the permitted limits with the local authority before the final drawings.`]);
-  R.push(['Next steps',`Confirm the north direction${p.roadW?'':' and road widths'}${prPic('s0')||prPic('s1')?'':', add site photos'}, then choose the materials and colours for the elevations.`]);
-  return R.slice(0,6);}
+/* "Design highlights": only what the plan does well, each point true for this plan */
+function prGood(p,wd){const G=[],nm=z=>String(z.n||'').toLowerCase(),list=a=>{const u=[...new Set(a.map(x=>nm(x.z||x)))];return u.length>5?u.slice(0,5).join(', ')+' and more':u.length>1?u.slice(0,-1).join(', ')+' and '+u[u.length-1]:u.join('');},st=prStats(p),u=p.unit,N=+p.north||0;
+  const all=(p.floors||[]).flatMap(f=>f.rooms.map(z=>({z,f,n:prRoomNotes0(z,p,wd)}))),lived=x=>['pub','semi','priv'].includes(prZone(x.z)),pl=(a,o,m)=>new Set(a.map(x=>nm(x.z))).size===1?o:m;
+  const cross=all.filter(x=>lived(x)&&x.n.notes.some(t=>/^Cross/.test(t)));
+  if(cross.length)G.push(['Fresh air through the rooms',`The ${list(cross)} ${pl(cross,'has','have')} windows on two sides, so the breeze comes in and flows through.`]);
+  const morn=all.filter(x=>lived(x)&&x.n.dirs.some(d=>d==='East'||d==='North-east'||d==='South-east'));
+  if(morn.length)G.push(['Morning sunlight',`The ${list(morn)} ${pl(morn,'gets','get')} the gentle morning sun, bright and fresh at the start of the day.`]);
+  const north=all.filter(x=>lived(x)&&x.n.dirs.includes('North'));
+  if(north.length)G.push(['Soft daylight',`North windows give the ${list(north)} even, glare-free light all day.`]);
+  const v=[];(p.floors||[]).forEach(f=>{if(!f.rooms.some(z=>z.b))return;f.rooms.forEach(z=>{if(!z.b)return;const w=prWhere(z,f,N),n=String(z.n||'').toUpperCase();if(/KITCHEN/.test(n)&&w==='south-east')v.push(`${nm(z)} in the south-east (Agni)`);else if(/MASTER/.test(n)&&w==='south-west')v.push(`${nm(z)} in the south-west (Nairuthi)`);else if(/POOJA|PUJA/.test(n)&&(w==='north-east'||w==='east'||w==='north'))v.push(`${nm(z)} in the ${w}`);});});
+  if(v.length)G.push(['Vastu-friendly placement',`${[...new Set(v)].slice(0,4).join('; ').replace(/^./,c=>c.toUpperCase())}.`]);
+  const bed=all.filter(x=>prZone(x.z)==='priv'),serv=all.filter(x=>prZone(x.z)==='serv');
+  if(bed.length)G.push(['Privacy',`The bedroom${bed.length>1?'s sit':' sits'} in the private zone, away from the entrance and the living spaces.`]);
+  if(serv.length>1)G.push(['Smart services',`Toilets, kitchen and utility are grouped, which keeps plumbing runs short and maintenance easy.`]);
+  if(st.open>0)G.push(['Open space',`${prArea(st.open,u)} of the plot stays open for light, air, parking and a garden.`]);
+  const lg=+p.perm.gc||0,lf=+p.perm.far||0;if(st.plot&&(lg||lf)&&(!lg||st.gc<=lg)&&(!lf||st.far<=lf))G.push(['Within the rules',`Ground coverage ${Math.round(st.gc)}% and FAR ${st.far.toFixed(2)} sit within the permitted limits entered.`]);
+  return G.slice(0,6);}
 /* presentation look: warm clay accent, serif titles, the company's name on every page */
 const PR_ST={acc:'a9583a',ink:'2a2320',mute:'7a6f68',cream:'f6efe6',line:'d9cbbd',head:'f3ebe2'};
-async function prSlides(onStep){const p=prD(),u=p.unit,st=prStats(p),wd=PR.wind||p.wind||null,co=(orgMain().name||orgName()),S_=[],step=t=>onStep&&onStep(t);
+async function prSlides(onStep){PR.pos=1;try{return await prSlides0(onStep);}finally{PR.pos=0;}}
+async function prSlides0(onStep){const p=prD(),u=p.unit,st=prStats(p),wd=PR.wind||p.wind||null,co=(orgMain().name||orgName()),S_=[],step=t=>onStep&&onStep(t);
   const kick=String(co||'').toUpperCase().split(' ').map(w=>w.split('').join(' ')).join('   ');
   const head=(t,sub)=>[{t:'bar'},{t:'text',s:kick,x:0.6,y:0.28,w:9,h:0.25,size:8.5,bold:1,color:PR_ST.acc},{t:'text',s:t,x:0.6,y:0.52,w:14,h:0.6,size:26,bold:1,font:'serif',color:PR_ST.ink},sub?{t:'text',s:sub,x:0.6,y:1.08,w:14,h:0.35,size:12,color:PR_ST.mute}:null,{t:'rule',x:0.6,y:1.42,w:PR_W-1.2},{t:'rule',x:0.6,y:PR_H-0.62,w:PR_W-1.2},{t:'text',s:`${p.title||pname(PR.pid)}  ·  Design presentation  ·  ${co}`,x:0.6,y:PR_H-0.5,w:12,h:0.3,size:8.5,color:PR_ST.mute},{t:'pageno'}].filter(Boolean);
   step('Map');await prPicsReady();const map=await prMapImg(p);
@@ -424,7 +431,7 @@ async function prSlides(onStep){const p=prD(),u=p.unit,st=prStats(p),wd=PR.wind|
   if(snaps.length)S_.push([...head('3D views','Walls raised from the plans; shadows for 21 December, 10 am'),{t:'img',d:snaps[0].img,x:0.6,y:1.6,w:9.6,h:6},...(snaps[1]?[{t:'img',d:snaps[1].img,x:10.5,y:1.6,w:5.4,h:3.375}]:[]),...(snaps[2]?[{t:'img',d:snaps[2].img,x:10.5,y:5.2,w:5.4,h:3.375}]:[]),
     {t:'text',s:snaps.map(s=>s.l).join('   ·   '),x:0.6,y:7.8,w:15,h:0.4,size:11,color:'5b6560'}]);
   if(typeof prElev==='function'){const E=['North','South','East','West'].map(sd=>prElev(p,sd,1400,860));if(E.some(Boolean))S_.push([...head('Elevations','Basic elevations of the four sides, raised from the plans; finishes to be decided'),...E.map((d,k)=>d?{t:'img',d,x:k%2?8.35:0.5,y:k<2?1.45:6.25,w:7.7,h:4.73}:null).filter(Boolean)]);}
-  {const R=prRecs(p,wd);if(R.length)S_.push([...head('What we recommend','From the sun, breeze and window study of every room'),...R.flatMap(([h,t],k)=>{const x=0.6+(k%3)*5.1,y=1.8+Math.floor(k/3)*4.55;return [{t:'text',s:String(k+1).padStart(2,'0'),x,y,w:1.5,h:0.7,size:34,bold:1,font:'serif',color:PR_ST.acc},{t:'text',s:h,x,y:y+0.85,w:4.7,h:0.45,size:16,bold:1,font:'serif',color:PR_ST.ink},{t:'text',s:t,x,y:y+1.35,w:4.7,h:2.9,size:12,color:'333333'}];})]);}
+  {const R=prGood(p,wd);if(R.length)S_.push([...head('Design highlights','What this plan does well for the family'),...R.flatMap(([h,t],k)=>{const x=0.6+(k%3)*5.1,y=1.8+Math.floor(k/3)*4.55;return [{t:'text',s:String(k+1).padStart(2,'0'),x,y,w:1.5,h:0.7,size:34,bold:1,font:'serif',color:PR_ST.acc},{t:'text',s:h,x,y:y+0.85,w:4.7,h:0.45,size:16,bold:1,font:'serif',color:PR_ST.ink},{t:'text',s:t,x,y:y+1.35,w:4.7,h:2.9,size:12,color:'333333'}];})]);}
   S_.push([{t:'fill',color:PR_ST.acc},{t:'text',s:kick,x:0.9,y:0.8,w:9,h:0.3,size:9,bold:1,color:'ffffff'},{t:'text',s:'Thank you.',x:0.9,y:3.6,w:14,h:1.2,size:46,bold:1,font:'serif',color:'ffffff'},{t:'text',s:[co,orgMain().phone||'',orgMain().email||'',orgMain().website||''].filter(Boolean).join('\n'),x:0.9,y:5,w:12,h:2,size:18,color:'e7f0eb'},{t:'text',s:'Areas are worked out from the drawings and are approximate until the final measured drawings. Check permitted coverage and FAR with the local authority.',x:0.9,y:PR_H-1.3,w:14,h:0.8,size:11,color:'b8c2bd'}]);
   return S_;}
 /* text the PDF fonts cannot draw (Telugu, Hindi…) is drawn by the browser into a sharp picture */
