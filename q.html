@@ -81,7 +81,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 var URL_=(window.BM_CONFIG&&window.BM_CONFIG.googleScriptUrl)||'';
 var H=location.hash.replace(/^#/,'').split('&').reduce(function(o,kv){var p=kv.split('=');if(p[0]){try{o[p[0]]=decodeURIComponent(p[1]||'');}catch(_){o[p[0]]='';}}return o;},{});
 var T_LOAD=Date.now();
-var T0=/^[a-f0-9]{32}$/.test(H.t||'')?H.t:'',PV=H.pv==='1',SRC=String(H.s||'').replace(/[^a-z0-9_-]/gi,'').slice(0,20);
+var T0=/^[a-f0-9]{32}$/.test(H.t||'')?H.t:'',PV=H.pv==='1',SRC=String(H.s||utmSrc()).replace(/[^a-z0-9_-]/gi,'').slice(0,20);
+/* ads and posts can carry utm_source / utm_campaign (in the ?query or #hash): turned into the short source code, e.g. instagram + diwali → ig-diwali */
+function utmSrc(){var q={};try{(location.search.replace(/^\?/,'')+'&'+location.hash.replace(/^#/,'')).split('&').forEach(function(kv){var p=kv.split('=');if(p[0]){try{q[p[0].toLowerCase()]=decodeURIComponent((p[1]||'').replace(/\+/g,' '));}catch(_){}}});}catch(_){}
+  var s=String(q.utm_source||'').toLowerCase(),m=String(q.utm_medium||'').toLowerCase();if(!s)return '';
+  var pre=/insta|^ig/.test(s)?'ig':/face|^fb|meta/.test(s)?'fb':/google|adwords|^gg/.test(s)?'gg':/youtu|^yt/.test(s)?'yt':/whats|^wa/.test(s)?'wa':/refer/.test(s)?'ref':/expo|event/.test(s)?'ex':'web';
+  var c=String(q.utm_campaign||m||'').toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,20-pre.length-1);return c?pre+'-'+c:pre;}
 var M=document.getElementById('m'),NAV=document.getElementById('nav'),SV=document.getElementById('sv');
 var ALL=QN_BANK.svc.map(function(s){return s[0];});
 var ST={t:'',kind:'',org:'',cfg:{},d:{svc:[],a:{},files:{}},step:0,status:'',locked:false,busy:false,dirty:false,err:'',bad:{},up:{},done:false,saving:null};

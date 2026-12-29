@@ -75,7 +75,7 @@ async function qnPubOpen(){
   const bio=`🏡 Planning your home? Tell us about your project 👇`,dm=`Hi! Thank you for reaching out to ${org} 🙏\nPlease fill this short form about your project — it takes about 5 minutes. You can add your site location, plot size and photos of designs you like:\n${qnUrl(QN.pub,'ig-dm')}\nWe will call you within 24 hours.`;
   b.innerHTML=`<div style="display:grid;gap:12px">
    <div class="note">${ico('info')}<span>Anyone with this link can fill your questionnaire — no app, no sign-in. Each person who fills it appears under <b>Questionnaires</b>, where you add them as a lead. Each link below works the same; the ending tells you where the person came from.</span></div>
-   <div class="qn-sec"><b>Links</b>${ch.map(([s,l])=>`<div class="qn-row"><span class="qn-lab">${esc(l)}</span><input readonly value="${esc(qnUrl(QN.pub,s))}" aria-label="${esc(l)} link"><button type="button" class="btn sm" data-qncopy="${esc(qnUrl(QN.pub,s))}">${ico('copy')}<span>Copy</span></button></div>`).join('')}</div>
+   <div class="qn-sec"><b>Links</b>${ch.map(([s,l])=>`<div class="qn-row"><span class="qn-lab">${esc(l)}</span><input readonly value="${esc(qnUrl(QN.pub,s))}" aria-label="${esc(l)} link"><button type="button" class="btn sm" data-qncopy="${esc(qnUrl(QN.pub,s))}">${ico('copy')}<span>Copy</span></button></div>`).join('')}</div>${typeof crmLinkHtml==='function'?crmLinkHtml(QN.pub):''}
    <div class="qn-sec"><b>Ready text for Instagram</b>
     <span class="code">Bio line (put the "Instagram bio" link in your profile's link):</span><div class="qn-txt">${esc(bio)}</div><div><button type="button" class="btn sm" data-qncopy="${esc(bio)}">${ico('copy')}<span>Copy bio line</span></button></div>
     <span class="code">Auto-reply for DMs and Reel comments (e.g. when someone comments "HOUSE"):</span><div class="qn-txt">${esc(dm)}</div><div><button type="button" class="btn sm" data-qncopy="${esc(dm)}">${ico('copy')}<span>Copy reply</span></button></div></div>
@@ -175,16 +175,17 @@ function leadBits(j){const a=(j.d&&j.d.a)||{},svc=(j.d&&j.d.svc)||[],x=a.dims||{
   const dims=['front','left'].every(k=>x[k])?`${x.front} × ${x.left} ft`:'';
   const size=[qnPtName(a.ptype),dims||a.land||a.indsize||a.iarea||'',a.floors||a.sfloors||'',a.bhk?a.bhk+' bedrooms':a.ibhk||'',a.units||'',a.plots||''].filter(Boolean).join(', ');
   const place=String(a.addr||a.city||'').split('\n')[0].slice(0,150);
-  const src=/^ig-/.test(j.src||'')?'Instagram':j.src==='web'?'Website':j.src==='call'?'Phone call':'Other';
+  const src=typeof crmSrcOf==='function'?crmSrcOf(j.src):/^ig-/.test(j.src||'')?'Instagram':j.src==='web'?'Website':j.src==='call'?'Phone call':'Other';
+  const camp=typeof crmCampOf==='function'?crmCampOf(j.src):'',utm=String(j.src||'').replace(/[^a-z0-9_-]/gi,'').slice(0,20);
   const notes=[`${j.src==='call'?'Phone call answered by the AI assistant':'Questionnaire'}: ${a.ptype?qnPtName(a.ptype)+' — ':''}${(svc||[]).map(k=>SVCN[k]||k).join(', ')||'—'}`,a.budget?'Budget: '+a.budget:'',a.ibudget?'Interior budget: '+a.ibudget:'',a.start?'Start: '+a.start:'',a.loc&&a.loc.lat!=null?`Site pin: https://www.google.com/maps?q=${a.loc.lat},${a.loc.lng}`:a.loc&&a.loc.link?'Site map: '+a.loc.link:'',a.note||''].filter(Boolean).join('\n');
-  return {name:String(a.name||j.name||'').slice(0,120),phone:String(a.phone||j.phone||''),need,size,place,src,notes};}
+  return {name:String(a.name||j.name||'').slice(0,120),phone:String(a.phone||j.phone||''),need,size,place,src,notes,camp,utm};}
 async function qnAdd(t){if(QN.adding)return;QN.adding=1;
   try{const j=(QN.cur&&QN.cur.t===t)?QN.cur.j:await gasApi('qnRead',{t});const b=leadBits(j);if(!b.name||!b.phone){toast('This form has no name or phone yet.');return;}
     const mine=(D.leads||[]).find(l=>l.qn===t),same=mine||(D.leads||[]).find(l=>l.phone&&waNum(l.phone)===waNum(b.phone));
     let id;
     if(mine)id=mine.id;   // added before, but the link to it did not reach the server
     else if(same&&confirm(`${same.name} (${same.phone}) is already a lead.\n\nOK — add these answers to ${same.name}\nCancel — add as a separate new lead`))id=same.id;
-    else{const ok=await write(async()=>{const ref=await db.collection('leads').add({name:b.name,phone:b.phone,place:b.place,need:b.need,size:b.size,source:b.src,stage:'New',follow:today(),notes:b.notes,qn:t,by:ME.id,at:Date.now()});id=ref.id;},`${b.name} added as a lead`);
+    else{const ok=await write(async()=>{const nl={name:b.name,phone:b.phone,place:b.place,need:b.need,size:b.size,source:b.src,...(b.camp?{campaign:b.camp}:{}),...(b.utm&&b.utm!=='call'?{utm:b.utm}:{}),stage:'New',follow:today(),notes:b.notes,qn:t,by:ME.id,at:Date.now()};if(typeof crmOnNewLead==='function')crmOnNewLead(nl);const ref=await db.collection('leads').add(nl);id=ref.id;},`${b.name} added as a lead`);
       if(!ok)return;}
     await gasApi('qnAttach',{t,lead:id});const f=(QN.list||[]).find(x=>x.t===t);if(f)f.lead=id;if(QN.cur&&QN.cur.t===t)QN.cur.j.lead=id;
     if(same&&id===same.id)toast(`Linked to ${same.name}`);
@@ -211,7 +212,7 @@ async function qnAuto(){if(QN.auto||!qnOn()||!S.ready||!CANW0||!canEditView('lea
       if(mine)lid=mine.id;
       else if(same){lid=same.id;const up={notes:[same.notes,'('+when(j.updated||f.updated||Date.now())+') '+notes].filter(Boolean).join('\n\n')};if(!same.follow||same.follow<today())up.follow=today();
         const {id:_,...cur}=same;try{await save('merge',{col:'leads',id:lid,patch:up},{...cur,...up});toast(`${same.name} called again — added to the lead`);}catch(e){if(e.code!=='net')continue;later(f);break;}}
-      else{const o={name:b.name||'Caller '+b.phone,phone:b.phone,place:b.place,need:b.need,size:b.size,source:b.src,stage:'New',follow:today(),notes,qn:f.t,by:ME.id,at:f.created||Date.now()};try{await save('put',{col:'leads',id,data:o},o);toast(`New phone lead: ${b.name||b.phone}`);}catch(e){if(e.code!=='net')continue;later(f);break;}}
+      else{const o={name:b.name||'Caller '+b.phone,phone:b.phone,place:b.place,need:b.need,size:b.size,source:b.src,stage:'New',follow:today(),notes,qn:f.t,by:ME.id,at:f.created||Date.now()};if(typeof crmOnNewLead==='function')crmOnNewLead(o);try{await save('put',{col:'leads',id,data:o},o);toast(`New phone lead: ${b.name||b.phone}`);}catch(e){if(e.code!=='net')continue;later(f);break;}}
       done++;
       try{await gasApi('qnAttach',{t:f.t,lead:lid});f.lead=lid;}catch(e){if(e.code!=='net')continue;later(f);break;}}
   }finally{QN.auto=0;if(done&&S.view==='leads'&&!document.querySelector('#layer .drawer'))refresh();}}
