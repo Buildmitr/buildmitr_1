@@ -58,7 +58,7 @@ function openSchedules(T){const r=[];T.forEach(a=>{const id=otag(a.s);if(!id)ret
   return r.filter(q=>r.filter(p=>p.file===q.file&&abs(p.x-q.x)<q.a.h*4&&abs(p.a.y-q.a.y)<q.a.h*90).length>=3);}
 
 D.openSch=openSchedules;
-const ROOM=[['other',/\b(OPEN|LOUNGE|LOBBY|FOYER)\b/i],['kitchen',/\bKITCHEN\b/i],['wet',/\b(TOILET|BATH(ROOM)?|W\.?C\.?|TOI|POWDER)\b/i],['pooja',/\b(POOJA|PUJA|PRAYER)\b/i],['hab',/\b(BED ?-?ROOM|M\.?BED|G\.?BED|C\.?BED|LIVING|DRAWING ROOM|DRAWING|STUDY|DINING|FAMILY|GUEST|HALL|HOME ?THEAT(RE|ER)|OFFICE|LABOU?R ROOM|STAFF ROOM)\b/i],['other',/\b(STORE|UTILITY|WASH|DRESS|WARDROBE|BALCONY|SIT ?-?OUT|LIFT|LOBBY|FOYER|STAIR|PASSAGE|CORRIDOR|PARKING|TERRACE|VERAND|PORTICO|DUCT|SHAFT|O\.?T\.?S|WALK ?-?IN|LOUNGE|ENTRANCE|SHOP|SHUTTER|SHOWROOM|RETAIL|JANITOR)/i]];
+const ROOM=[['other',/\b(OPEN|LOUNGE|LOBBY|FOYER)\b/i],['kitchen',/\bKITCHEN\b/i],['wet',/\b(TOILET|BATH(ROOM)?|W\.?C\.?|TOI|POWDER)\b/i],['pooja',/\b(POOJA|PUJA|PRAYER)\b/i],['hab',/\b(BED ?-?ROOM|M\.?BED|G\.?BED|C\.?BED|LIVING|DRAWING ROOM|DRAWING|STUDY|DINING|FAMILY|GUEST|HALL|HOME ?THEAT(RE|ER)|OFFICE|LABOU?R ROOM|STAFF ROOM|SHOPS?|SHOW ?ROOM|RETAIL)\b|^SHUTTER\s*-?\s*\d*$/i],['other',/\b(STORE|UTILITY|WASH|DRESS|WARDROBE|BALCONY|SIT ?-?OUT|LIFT|LOBBY|FOYER|STAIR|PASSAGE|CORRIDOR|PARKING|TERRACE|VERAND|PORTICO|DUCT|SHAFT|O\.?T\.?S|WALK ?-?IN|LOUNGE|ENTRANCE|JANITOR)/i]];
 const roomOf=s=>{if(s.length>44||/WASH ?BASIN|LAYOUT|PLAN\b|TILE|SWITCH|LIGHT|MODULE|SOCKET|DOOR|WINDOW|SECTION/i.test(s))return '';const z=ROOM.find(q=>q[1].test(s));return z?z[0]:'';};
 const rname=s=>one(s.split('\n')[0]).slice(0,28);
 
