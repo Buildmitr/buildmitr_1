@@ -1,4 +1,4 @@
-/* bm-build:0093e3185b13 */
+/* bm-build:475a4389ead8 */
 /* BuildMitr page code: planning */
 function whoPickOpen(ids){ids=ids.filter(id=>TS().some(t=>t.id===id));if(!ids.length)return;const one=ids.length===1,t=one?TS().find(x=>x.id===ids[0]):null;{const ps=new Set(ids.map(id=>(TS().find(x=>x.id===id)||{}).project));S._whoPid=ps.size===1?[...ps][0]:null;}setTimeout(()=>{S._whoPid=null;},0);   // other company's people only when all ticked rows are in one shared project
   document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="whoPickForm" data-ids="${esc(ids.join(','))}">
@@ -226,7 +226,7 @@ function vPlanner(){
     <label>Location (season)<select id="pl-city">${cities.map((x,i)=>`<option value="${i}" ${+PL.city===i?'selected':''}>${esc(x)}</option>`).join('')}</select></label></div>
     <div class="srow"><label class="code" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pl-sun" ${PL.sun?'checked':''} style="width:auto">Sundays off</label>
       <button type="button" class="linkish" id="plHolBtn">${PL.showHol?'Hide':'Edit'} holidays (${Object.keys(c.hol||plHolidays()).length})</button></div>
-    ${PL.showHol?`<div style="padding:0 16px 12px"><textarea id="pl-hol" rows="8" style="width:100%;font-family:var(--f-mono,monospace);font-size:12.5px">${esc(PL.hol||PL_HOL_DEFAULT)}</textarea><div class="code">One per line: YYYY-MM-DD Name. Dates are tentative — check the official list.</div></div>`:''}
+    ${PL.showHol?`<div style="padding:0 16px 12px"><textarea id="pl-hol" rows="8" style="width:100%;font-family:var(--f-mono,monospace);font-size:12.5px">${esc(plHolText())}</textarea><div class="code">One per line: YYYY-MM-DD Name. Starts from your company holiday list (Attendance &amp; leave → Office settings → Holidays; 2027 = Telangana government list). Changes here are for this plan only.</div></div>`:''}
     <div class="box-h"><h2>Floors & area</h2><span class="code">Slab area of each floor (sq.ft)</span></div>
     <div class="tbl-wrap"><table><tbody>${PL.floors.map((f,i)=>`<tr><td><input data-plf="${i}" value="${esc(f.n)}" style="width:100%"></td><td style="width:120px">${inp('fa'+i,f.a,'sq.ft','110px')}</td><td style="width:44px">${PL.floors.length>1?`<button type="button" class="btn sm ghost" data-pldel="${i}" aria-label="Remove floor">${ico('x')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>
     <div class="srow"><button type="button" class="btn sm" id="plAdd">${ico('plus')}<span>Add floor</span></button></div>

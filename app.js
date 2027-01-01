@@ -1,10 +1,10 @@
-/* bm-build:68e56c86e53b */
+/* bm-build:475a4389ead8 */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='68e56c86e53b';
+const BM_BUILD='475a4389ead8';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -8132,7 +8132,7 @@ function calIntoTasks(h){try{calBackfill();}catch(_){}if(!canView('calendar'))re
   const i=h.indexOf('<div class="box');return i<0?h+box:h.slice(0,i)+box+h.slice(i);}
 function vCalendar(){try{setTimeout(calBackfill,1500);}catch(_){}
   const mineN=calMine(today()).filter(x=>!x.done).length;
-  return header('Calendar',`<button type="button" class="btn" data-alset>${ico('bell')}<span>Alarms</span></button><button type="button" class="btn" data-calics>${ico('download')}<span>Add my work to phone calendar</span></button>`)
+  return header('Calendar',`<button type="button" class="btn" data-gcset>${ico('calendar')}<span>Google Calendar${gcOn()?(gcSet().err?' ⚠':' ✓'):''}</span></button><button type="button" class="btn" data-alset>${ico('bell')}<span>Alarms</span></button><button type="button" class="btn" data-calics>${ico('download')}<span>Add my work to phone calendar</span></button>`)
     +(mineN?`<div class="note">${ico('list-checks')}<span>${mineN} work${mineN>1?'s':''} scheduled for you today — they are also in My day.</span>${canView('myday')?`<button type="button" class="btn sm" data-go="myday">My day</button>`:''}</div>`:'')
     +calBox('page');}
 
@@ -8163,9 +8163,11 @@ function calForm(c,date,task,other){c=c||{};other=!!(other||c.other);if(c.id&&!c
 function calWarn(){const f=document.getElementById('calForm');if(!f)return;const w=document.getElementById('calWarn');const d=f.elements.start.value;
   const who=[...f.querySelectorAll('input[name=who]:checked')].map(x=>x.value);const lv=who.filter(u=>onLeave(u,d)),load=calLoad(d),busy=who.filter(u=>(load[u]||0)>=3);
   w.innerHTML=(lv.length?`⚠ On leave that day: ${lv.map(u=>esc(pnm(u))).join(', ')}. `:'')+(busy.length?`⚠ Already busy that day: ${busy.map(u=>esc(pnm(u))+' ('+load[u]+')').join(', ')}.`:'');}
-function calIcs(){const d0=today(),xs=(D.cal||[]).filter(c=>(c.who||[]).includes(ME.id)&&(c.repeat?(!c.until||c.until>=d0):(c.end||c.start)>=d0));
+function calMyItems(){const d0=today(),xs=(D.cal||[]).filter(c=>(c.who||[]).includes(ME.id)&&(c.repeat?(!c.until||c.until>=d0):(c.end||c.start)>=d0));
   [['tasks','Site'],['dtasks','Design']].forEach(([col,lab])=>(D[col]||[]).filter(t=>isWho(t,ME.id)&&!trTicked(col,t)&&calTkOK(t)&&(!t.project||(projOK(t.project)&&!projArch(t.project)))).forEach(t=>{const st=t.start&&t.start>d0?t.start:d0,due=t.due&&t.due>st?t.due:st;xs.push({id:col+'-'+t.id,noAl:!(t.due||t.start)||(t.due||t.start)<d0,title:t.title,project:t.project,start:st,end:due>st?due:'',kind:lab+' task'+(t.status==='Changes requested'?' — sent back':''),notes:t.notes||''});}));   // my open tasks too (overdue / no date → today)
   (D.ptask||[]).filter(t=>t.user===ME.id&&!t.done&&(!t.project||(projOK(t.project)&&!projArch(t.project)))).forEach(t=>xs.push({id:'pt-'+t.id,noAl:!t.due||t.due<d0,title:t.title,project:t.project,start:t.due&&t.due>=d0?t.due:d0,kind:'My to-do'}));
+  return xs;}
+function calIcs(){const xs=calMyItems();
   if(!xs.length){toast('Nothing is scheduled for you yet');return;}
   const z=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n'),dd=s=>s.replace(/-/g,'');
   const nx=s=>{const d=dOf(s);d.setDate(d.getDate()+1);return dd(isoD(d));};
@@ -8357,6 +8359,116 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(b.dataset.altest!==undefined){alAsk();toast('A test alarm rings in 5 seconds — you can switch to another app to see the notification');setTimeout(()=>alRing({key:'test',date:today(),title:'Test alarm',time:'',lead:0},'test|'+today(),true),5000);}});
 /* the alarm box when a new calendar work is made: ticked by default (the person's setting) */
 const alNewDef=()=>{const p=myNPrefs().alSet||{};return p.newOff?null:alSet().def;};
+
+/* ================= Google Calendar (automatic, per person) =================
+   The person ticks "Update my Google Calendar" and allows Google once. BuildMitr makes its own calendar called "BuildMitr"
+   in their Google account (scope calendar.app.created: it can only see and change calendars it made, never their others)
+   and keeps the next 12 months in it: their calendar work, site and design tasks, to-dos — with their alarms as Google
+   reminders, so the phone and a paired watch ring even when BuildMitr is closed — and, if ticked, the company holidays.
+   It updates by itself while BuildMitr is open (checks every minute, sends only what changed). Google gives the app a key
+   for one hour; after that the next tap in the app gets a new one (a Google window may flash). Kept in nprefs: gcal = {on, cal, hol, at, n, err}. */
+const GC_SCOPE='https://www.googleapis.com/auth/calendar.app.created';
+const GC_API='https://www.googleapis.com/calendar/v3';
+const GC={busy:false,tc:null,tap:0,last:'',prog:''};
+const gcSet=()=>{const g=myNPrefs().gcal;return g&&typeof g==='object'?g:{};};
+const gcOn=()=>!!gcSet().on;
+const gcTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kolkata';}catch(_){return 'Asia/Kolkata';}};
+const gcTokK=()=>'bm-gct-'+(ME&&ME.id||'');
+const gcTok=()=>{try{const o=JSON.parse(localStorage.getItem(gcTokK())||'null');return o&&o.t&&o.e>Date.now()+60e3?o.t:'';}catch(_){return '';}};
+/* get a Google key; inside a tap only (browsers block the Google window otherwise) */
+function gcAuth(first){return new Promise((ok,no)=>{const cid=window.BM_CONFIG&&BM_CONFIG.googleClientId;if(!cid)return no(new Error('Google sign-in is not set up for this app.'));
+  loadJs('https://accounts.google.com/gsi/client',()=>window.google&&google.accounts&&google.accounts.oauth2).then(()=>{
+    GC.tc=google.accounts.oauth2.initTokenClient({client_id:cid,scope:GC_SCOPE,
+      callback:r=>{if(r.error)return no(new Error(r.error==='access_denied'?'Google Calendar access was not allowed.':'Google sign-in failed: '+r.error));
+        if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,GC_SCOPE))return no(new Error('Tick the Google Calendar box in the Google window to allow it.'));
+        try{localStorage.setItem(gcTokK(),JSON.stringify({t:r.access_token,e:Date.now()+(+r.expires_in||3600)*1000}));}catch(_){}ok(r.access_token);},
+      error_callback:e=>no(new Error(e&&e.type==='popup_closed'?'The Google window was closed before access was given.':e&&e.type==='popup_failed_to_open'?'The Google window could not open — allow pop-ups for BuildMitr.':'Google sign-in failed.'))});
+    GC.tc.requestAccessToken({prompt:first?'consent':''});}).catch(()=>no(new Error('Could not load Google sign-in. Check the internet connection.')));});}
+async function gcFetch(tok,path,opt){for(let k=0;;k++){try{return await gcFetch1(tok,path,opt);}catch(e){const busy=e.status===429||e.status>=500||(e.status===403&&e.rate);if(!busy||k>=5)throw e;await new Promise(r=>setTimeout(r,(2**k)*800+Math.random()*400));}}}   // Google busy: wait and try again
+async function gcFetch1(tok,path,opt){let r;try{r=await fetch(GC_API+path,{...(opt||{}),headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'}});}catch(_){const er=new Error('No internet — Google Calendar will be updated when you are back online');er.net=1;throw er;}let j={};if(r.status!==204){try{j=await r.json();}catch(_){}}
+  if(!r.ok){const e=j.error||{},rs=((e.errors||[])[0]||{}).reason||'',m=e.message||('HTTP '+r.status),er=new Error(m);er.status=r.status;er.rate=/rateLimit|quotaExceeded/i.test(rs);
+    if(r.status===401){try{localStorage.removeItem(gcTokK());}catch(_){}er.message='Google access has ended — tap Update now';er.auth=1;}
+    else if(r.status>=500||r.status===429)er.message='Google Calendar is busy right now — BuildMitr will try again in a minute';
+    else if(/accessNotConfigured|SERVICE_DISABLED|has not been used|is disabled/i.test(rs+m))er.message='The Google Calendar API is not turned on for BuildMitr yet (Google Cloud → APIs → Google Calendar API → Enable).';
+    else if(/insufficient|forbidden/i.test(rs+m)&&r.status===403&&!/rateLimit|quota/i.test(rs))er.message='Google Calendar access was not given — tap Update now and tick the box.';
+    throw er;}
+  return j;}
+/* the events wanted in Google: id → body */
+const gcHex=s=>Array.from(new TextEncoder().encode(String(s))).map(b=>b.toString(16).padStart(2,'0')).join('');
+const gcHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36);};
+function gcWanted(){const d0=today(),end=(()=>{const d=dOf(d0);d.setDate(d.getDate()+365);return isoD(d);})(),tz=gcTz(),out={};
+  const nx=s=>{const d=dOf(s);d.setDate(d.getDate()+1);return isoD(d);},dd=s=>s.replace(/-/g,'');
+  const add=(id,b)=>{b.extendedProperties={private:{bm:'1',h:''}};b.extendedProperties.private.h=gcHash(JSON.stringify(b));out['bm'+gcHex(id)]=b;};
+  const ds=(day,t,min)=>{const [h,m]=t.split(':').map(Number),x=dOf(day);x.setHours(h||0,(m||0)+(min||0),0,0);return isoD(x)+'T'+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')+':00';};
+  calMyItems().forEach(c=>{if(c.fin||c.start>end)return;const ak=c.id.startsWith('tasks-')?'tasks:'+c.id.slice(6):c.id.startsWith('dtasks-')?'dtasks:'+c.id.slice(7):c.id.startsWith('pt-')?'ptask:'+c.id.slice(3):'cal:'+c.id;
+    const al=alSet().on&&!c.noAl?alLead(ak,ak.startsWith('cal:')?c:null):null,src=c.id.startsWith('tasks-')||c.id.startsWith('dtasks-')||c.id.startsWith('pt-');
+    const b={status:'confirmed',summary:c.title+(c.project?' — '+pname(c.project):''),description:((c.kind||'')+(c.notes?'\n'+c.notes:'')+'\n\nFrom BuildMitr').trim(),transparency:'opaque',
+      reminders:{useDefault:false,overrides:al!=null?[{method:'popup',minutes:Math.min(40320,al)}]:[]}};
+    const day=src&&c.end&&al!=null?c.end:c.start;   // a task with an alarm rings on its due day, as in the app
+    const t=c.time||(al!=null?alSet().allDay:'');   // no time but an alarm: at the all-day time (Google cannot ring on the same day for all-day events)
+    if(t){b.start={dateTime:ds(day,t),timeZone:tz};b.end={dateTime:ds(day,t,+c.dur||(c.time?60:30)),timeZone:tz};}
+    else{b.start={date:c.start};b.end={date:nx(!c.repeat&&c.end&&c.end>c.start?c.end:c.start)};}
+    const span=!src&&!c.repeat&&t&&c.end&&c.end>c.start;   // several days with a time: every day at that time
+    if((c.repeat||span)&&c.id&&!src){const cc=(D.cal||[]).find(x=>x.id===c.id),rp=span?'daily':c.repeat;const R={daily:'FREQ=DAILY',weekdays:'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'+(hrCfg().sat?',SA':''),weekly:'FREQ=WEEKLY',monthly:(()=>{const md=+c.start.slice(8);return md>28?'FREQ=MONTHLY;BYMONTHDAY='+[28,29,30,31].filter(n=>n<=md).join(',')+';BYSETPOS=-1':'FREQ=MONTHLY';})(),yearly:c.start.slice(5)==='02-29'?'FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=28,29;BYSETPOS=-1':'FREQ=YEARLY'}[rp];
+      if(R&&cc){const un=span?c.end:(c.until&&c.until<end?c.until:end);b.recurrence=['RRULE:'+R+';UNTIL='+(t?new Date(un+'T23:59:59').toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z'):dd(un))];   // RFC 5545: UNTIL in UTC when the start has a time zone
+        const s0=dOf(c.start),ex=[];for(let x=dOf(c.start>d0?c.start:d0),n=0;isoD(x)<=un&&n<400;x.setDate(x.getDate()+1),n++){const k=isoD(x),w=x.getDay();
+          const inR=k===c.start||rp==='daily'||(rp==='weekdays'&&w!==0&&(w!==6||hrCfg().sat))||(rp==='weekly'&&w===s0.getDay())||(rp==='monthly'&&x.getDate()===Math.min(s0.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate()))||(rp==='yearly'&&(k.slice(5)===c.start.slice(5)||(c.start.slice(5)==='02-29'&&k.slice(5)==='02-28'&&!calOn(cc,k.slice(0,4)+'-02-29'))));   // the start day counts in Google even if the rule skips it
+          if(inR&&!calOn(cc,k))ex.push(t?dd(k)+'T'+t.replace(':','')+'00':dd(k));}   // holidays, skipped days
+        if(ex.length)b.recurrence.push((t?'EXDATE;TZID='+tz+':':'EXDATE;VALUE=DATE:')+ex.join(','));}}
+    add(c.id,b);});
+  if(gcSet().hol!==false){const h=coHolidays();Object.keys(h).filter(k=>k>=d0&&k<=end).forEach(k=>add('hol-'+k,{status:'confirmed',summary:h[k]+' (holiday)',description:'Company holiday — from BuildMitr',start:{date:k},end:{date:nx(k)},transparency:'transparent',reminders:{useDefault:false,overrides:[]}}));}
+  return out;}
+/* send the changes */
+async function gcSync(tok,why){if(GC.busy)return;GC.busy=true;let g={...gcSet()};const st={add:0,upd:0,del:0};
+  try{if(!g.cal){const c=await gcFetch(tok,'/calendars',{method:'POST',body:JSON.stringify({summary:'BuildMitr',description:'Your BuildMitr work and company holidays — kept up to date by BuildMitr. Changes made here are replaced.',timeZone:gcTz()})});g.cal=c.id;
+      if(!await alSave({gcal:g},null))throw new Error('Could not save the Google Calendar link — check the internet and try again');try{await gcFetch(tok,'/users/me/calendarList/'+encodeURIComponent(c.id),{method:'PATCH',body:JSON.stringify({colorId:'10'})});}catch(_){}}
+    const cal=encodeURIComponent(g.cal),want=gcWanted(),have={};let pt='';
+    try{do{const j=await gcFetch(tok,`/calendars/${cal}/events?maxResults=2500&showDeleted=false&fields=items(id,recurringEventId,extendedProperties),nextPageToken${pt?'&pageToken='+encodeURIComponent(pt):''}`);(j.items||[]).forEach(e=>{const pr=(e.extendedProperties||{}).private||{};if(e.recurringEventId||String(e.id).includes('_'))return;if(pr.bm!=='1'&&!/^bm/.test(e.id))return;have[e.id]=pr.h||'';});pt=j.nextPageToken||'';}while(pt);}
+    catch(e){if((e.status===404||e.status===410)&&!GC.re){g={...g,cal:''};await alSave({gcal:g},null);GC.busy=false;GC.re=1;try{return await gcSync(tok,why);}finally{GC.re=0;}}throw e;}   // the person deleted the BuildMitr calendar in Google: make it again
+    const jobs=[];Object.entries(want).forEach(([id,b])=>{if(!(id in have))jobs.push(async()=>{try{await gcFetch(tok,`/calendars/${cal}/events`,{method:'POST',body:JSON.stringify({id,...b})});}catch(e){if(e.status===409)await gcFetch(tok,`/calendars/${cal}/events/${id}`,{method:'PUT',body:JSON.stringify(b)});else throw e;}st.add++;});
+      else if(have[id]!==b.extendedProperties.private.h)jobs.push(async()=>{await gcFetch(tok,`/calendars/${cal}/events/${id}`,{method:'PUT',body:JSON.stringify(b)});st.upd++;});});
+    Object.keys(have).filter(id=>!(id in want)).forEach(id=>jobs.push(async()=>{try{await gcFetch(tok,`/calendars/${cal}/events/${id}`,{method:'DELETE'});}catch(e){if(e.status!==404&&e.status!==410)throw e;}st.del++;}));
+    let i=0,err=null,bad=0;const total=jobs.length;const run=async()=>{while(i<jobs.length&&!err){const j=jobs[i++];try{await j();}catch(e){if(e.status===400){bad++;continue;}err=e;}GC.prog=total>20?`Google Calendar: ${Math.min(i,total)}/${total}`:'';}};
+    await Promise.all([run(),run(),run(),run()]);GC.prog='';if(err)throw err;
+    GC.last=gcHash(JSON.stringify(want));try{localStorage.setItem('bm-gch-'+ME.id,GC.last);}catch(_){}
+    g={...g,at:Date.now(),n:Object.keys(want).length-bad,err:bad?`${bad} item${bad===1?'':'s'} could not be added (Google refused them)`:''};if(total||gcSet().err||!gcSet().at||Date.now()-(+gcSet().at||0)>6*3600e3)await alSave({gcal:g},null);
+    if(why==='now')toast(total?`Google Calendar updated — ${st.add} added, ${st.upd} changed, ${st.del} removed`:'Google Calendar is up to date');
+  }catch(e){GC.prog='';if(!e.auth&&gcSet().err!==e.message)await alSave({gcal:{...gcSet(),err:e.message}},null);if(why==='now'||why==='first')toast(e.message);GC.need=!!e.auth;if(e.auth)GC.tap=0;}
+  finally{GC.busy=false;if(document.getElementById('gcForm'))gcShow();}}
+/* every minute: anything changed? (only while switched on, with a key) */
+function gcTick(){if(!ME||!ME.id||!S.ready||S.demo||!gcOn()||GC.busy||!navigator.onLine)return;if(GC.uid!==ME.id){GC.uid=ME.id;GC.last='';GC.need=false;gcPre();}let h='';try{h=gcHash(JSON.stringify(gcWanted()));}catch(_){return;}
+  if(!GC.last){try{GC.last=localStorage.getItem('bm-gch-'+ME.id)||'';}catch(_){}}
+  const t=gcTok(),ch=h!==GC.last;if(!ch&&!(t&&Date.now()-(+gcSet().at||0)>12*3600e3))return;if(t)gcSync(t,'auto');else if(ch)GC.need=true;}
+setInterval(()=>{try{gcTick();}catch(_){}},60e3);setTimeout(()=>{try{gcTick();}catch(_){}},8000);
+/* a key ran out and there is something to send: the next ordinary tap gets a new one (at most every 30 min) */
+document.addEventListener('click',e=>{if(!GC.need||!gcOn()||GC.busy||Date.now()-GC.tap<30*60e3)return;if(e.target.closest&&e.target.closest('input,textarea,select,#gcForm'))return;GC.tap=Date.now();GC.need=false;
+  gcAuth(false).then(t=>gcSync(t,'auto')).catch(()=>{GC.need=true;});},{passive:true});
+function gcPre(){try{loadJs('https://accounts.google.com/gsi/client',()=>window.google&&google.accounts&&google.accounts.oauth2).catch(()=>{});}catch(_){}}   // ready before the tap
+/* the settings drawer */
+function gcShow(){const g=gcSet(),on=!!g.on;gcPre();
+  document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="gcForm"><div class="pane-h"><h2>${ico('calendar')} Google Calendar</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+  <div class="pane-b fhead" style="display:grid;gap:12px">
+    <label class="wide qa-ck"><input type="checkbox" name="on" ${on?'checked':''}> Update my Google Calendar automatically — next 12 months</label>
+    <label class="wide qa-ck"><input type="checkbox" name="hol" ${g.hol!==false?'checked':''}> Include company holidays</label>
+    <div class="wide note">${ico('info')}<span>BuildMitr makes its own calendar called <b>BuildMitr</b> in your Google account and keeps your calendar work, site and design tasks and to-dos in it, with your alarms as Google reminders — so your phone and watch ring even when BuildMitr is closed. It can only see and change that one calendar, never your other Google calendars. It updates by itself whenever BuildMitr is open (after an hour, your next tap lets Google renew the access — a Google window may flash). Work and notes you add in BuildMitr go to your own Google account only. Events you add by hand to the BuildMitr calendar are removed — use your other Google calendars for those.</span></div>
+    <div class="wide code">iPhone: open BuildMitr in Safari (not a Home Screen app) the first time you switch this on — Google's window works best there. When switched off, the BuildMitr calendar stays as it was unless you remove it below.</div>
+    ${on?`<div class="wide"><b>Status:</b> ${GC.busy?'updating…'+(GC.prog?' '+esc(GC.prog):''):g.err?`<span style="color:var(--red-ink)">${esc(g.err)}</span>`:g.at?`up to date — ${esc(String(g.n||0))} events, last updated ${esc(new Date(+g.at).toLocaleString(LOC(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}`:'not updated yet'}</div>
+      <div class="wide srow" style="gap:8px;flex-wrap:wrap;padding:0"><button type="button" class="btn sm" data-gcnow>${ico('refresh-cw')}<span>Update now</span></button>${g.cal?`<a class="btn sm ghost" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener">${ico('calendar')}<span>Open Google Calendar</span></a>`:''}</div>
+      <label class="wide qa-ck"><input type="checkbox" name="rm"> When switching off, also remove the BuildMitr calendar from my Google account</label>`:''}
+    <div class="wide code">To avoid double alarms on your phone, you can switch BuildMitr's own alarms off for the phone in Alarm settings (untick the phone).</div>
+  </div><div class="pane-f"><button class="btn pri">${ico('check')}<span>Save</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gcset],[data-gcnow]');if(!b)return;
+  if(b.dataset.gcset!==undefined){gcShow();return;}
+  if(S.demo){toast('Google Calendar works in the team version, not in the demo');return;}
+  const t=gcTok();(t?Promise.resolve(t):gcAuth(false)).then(t=>gcSync(t,'now')).catch(er=>toast(er.message));gcShow();});
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='gcForm')return;e.preventDefault();const g=gcSet(),on=f.elements.on.checked,hol=f.elements.hol.checked;
+  if(on&&S.demo){toast('Google Calendar works in the team version, not in the demo');return;}
+  if(on&&!g.on){let t='';try{t=await gcAuth(true);}catch(er){toast(er.message);return;}   // inside the Save tap, so the Google window can open
+    if(await alSave({gcal:{...g,on:true,hol,err:''}},'Google Calendar switched on — filling the next 12 months…')){closeLayer();render();gcSync(t,'first').then(()=>{if(!gcSet().err)toast(`Google Calendar is ready — ${gcSet().n||0} events in the BuildMitr calendar`);});}return;}
+  if(!on&&g.on){const rm=f.elements.rm&&f.elements.rm.checked;let msg='Google Calendar updates stopped';
+    let gone=!rm;if(rm&&g.cal){try{const t=gcTok()||await gcAuth(false);await gcFetch(t,'/calendars/'+encodeURIComponent(g.cal),{method:'DELETE'});msg+=' and the BuildMitr calendar removed';gone=true;}catch(er){if(er.status===404||er.status===410)gone=true;else toast(er.message+' — updates stopped, the calendar is still in Google');}}
+    const keep=rm&&gone?{}:{cal:g.cal||''};try{localStorage.removeItem(gcTokK());}catch(_){}if(await alSave({gcal:{...keep,on:false,hol}},msg)){try{localStorage.removeItem('bm-gch-'+ME.id);}catch(_){}GC.last='';closeLayer();render();}return;}
+  if(await alSave({gcal:{...g,hol}},'Saved')){GC.last='';closeLayer();render();gcTick();}});
 
 /* ================= Work to do first (Dashboard) =================
    Open construction tasks and design activities in one list: ⭐ "do first" ones on top, then late, then by due date.
