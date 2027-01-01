@@ -1,7 +1,7 @@
 // BuildMitr offline support: keeps the app and its helper libraries on the phone
-const VER='buildmitr-v112',BUILD='42ae917011e2';   // BUILD is written by the website build on every deploy
+const VER='buildmitr-v112',BUILD='68e56c86e53b';   // BUILD is written by the website build on every deploy
 const CACHE=VER+'-'+BUILD;
-const PACKS=["./packs/42ae917011e2/admin.js", "./packs/42ae917011e2/people.js", "./packs/42ae917011e2/ai.js", "./packs/42ae917011e2/cameras.js", "./packs/42ae917011e2/chat.js", "./packs/42ae917011e2/drawings.js", "./packs/42ae917011e2/estimates.js", "./packs/42ae917011e2/extras.js", "./packs/42ae917011e2/forms.js", "./packs/42ae917011e2/library.js", "./packs/42ae917011e2/marketing.js", "./packs/42ae917011e2/meetings.js", "./packs/42ae917011e2/office.js", "./packs/42ae917011e2/planning.js", "./packs/42ae917011e2/reports.js"];   // the other pages' code files — written by the website build
+const PACKS=["./packs/68e56c86e53b/admin.js", "./packs/68e56c86e53b/people.js", "./packs/68e56c86e53b/ai.js", "./packs/68e56c86e53b/cameras.js", "./packs/68e56c86e53b/chat.js", "./packs/68e56c86e53b/drawings.js", "./packs/68e56c86e53b/estimates.js", "./packs/68e56c86e53b/extras.js", "./packs/68e56c86e53b/forms.js", "./packs/68e56c86e53b/library.js", "./packs/68e56c86e53b/marketing.js", "./packs/68e56c86e53b/meetings.js", "./packs/68e56c86e53b/office.js", "./packs/68e56c86e53b/planning.js", "./packs/68e56c86e53b/reports.js"];   // the other pages' code files — written by the website build
 const CORE=['./','./index.html','./app.js','./config.js','./agents.js','./coach.js','./dcheck-engine.js','./dcheck-deep.js','./dcheck-draft.js','./dcheck-clash.js','./dcheck-view.js','./dcheck-room.js','./dcheck-mep.js','./dcheck-words.js','./dcheck-roomv.js','./dcheck-sim.js','./dcheck-simv.js','./dcheck-pdf.js','./dcheck-rev.js','./dcheck.js','./dcheck-auto.js','./dcheck-worker.js','./qbank.js','./qn.js','./crm.js','./pres.js','./pres-draw.js','./reports.js','./manifest.json'].concat(PACKS);
 const CORE_SET=new Set(CORE.map(p=>new URL(p,self.location).pathname));
 // a new version is saved only when the page, the app code and every page file are from the same build (checked by their build mark)
@@ -27,6 +27,7 @@ self.addEventListener('fetch',e=>{
   if(/cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(u.host)){e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(!(n.ok||n.type==='opaque'))return n;const c=n.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return n;})));}
 });
 // tapping a BuildMitr notification opens (or brings forward) the app on the right page
-self.addEventListener('notificationclick',e=>{e.notification.close();const v=(e.notification.data&&e.notification.data.view)||'';
+self.addEventListener('notificationclick',e=>{e.notification.close();const v=(e.notification.data&&e.notification.data.view)||'',al=e.notification.data&&e.notification.data.al;
+  if(al&&/^snz\d+$/.test(e.action||'')){e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{if(cs.length){cs[0].postMessage({bmAl:{act:e.action,k:al}});return;}return self.clients.openWindow('./#v=calendar');}));return;}   // app closed: open it (the alarm box shows there)   // alarm Snooze: the open app rings again later
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs[0];
     if(c){c.postMessage({bmView:v});return c.focus();}return self.clients.openWindow('./'+(v?'#v='+v:''));}));});

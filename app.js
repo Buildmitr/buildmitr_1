@@ -1,10 +1,10 @@
-/* bm-build:42ae917011e2 */
+/* bm-build:68e56c86e53b */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='42ae917011e2';
+const BM_BUILD='68e56c86e53b';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -1457,7 +1457,7 @@ function vSchedule(){const DS=S.view==='designsched',VK=DS?'designsched':'schedu
   const tdy=day(today());
   if(!ts.length)return header(label(VK),btn)+secBar+`<div class="box"><div class="empty">Nothing in this section${S.schWho&&S.schWho!=='all'?' for this person':''}.</div></div>`;
   if(S.schedTable&&ed)return header(label(VK),btn)+secBar+schedTable(ts,DS);
-  const SE=DS?{ds:1,rain:{},bands:'',hl:'',wet:()=>false,warn:[],hs:Object.entries(plHolidays()).filter(([d])=>d>=ts[0].s&&d<=ts[ts.length-1].e),city:''}:schedSeason(ts,min,max,pos);
+  const SE=DS?{ds:1,rain:{},bands:'',hl:'',wet:()=>false,warn:[],hs:Object.entries(coHolidays()).filter(([d])=>d>=ts[0].s&&d<=ts[ts.length-1].e),city:''}:schedSeason(ts,min,max,pos);
   if(!S.dsFold)S.dsFold=new Set();
   const grp=DS&&(!S.dsSec||S.dsSec==='all');let tsR=ts;if(grp){const order=[...dsSecs(),...new Set(ts.map(secOf))];tsR=[...ts].sort((a,b)=>order.indexOf(secOf(a))-order.indexOf(secOf(b)));}
   let lastSec=null;
@@ -1484,7 +1484,7 @@ const SCH_POUR=/slab|casting|concret|column|beam|footing|raft/i;
 function schedCity(ts){for(const t of ts){const m=String(t.source||'').match(/planner \(([^,)]+)/);if(m&&PL_RAIN[m[1]])return m[1];}
   const p=proj(ts[0]&&ts[0].project)||{},a=String((p.address||'')+' '+(p.city||'')+' '+(orgMain().address||''));
   return /bangal|bengal/i.test(a)?'Bangalore':/guntur|vijayawada|tier/i.test(a)?'Tier-2 town (Guntur, Vijayawada…)':'Hyderabad';}
-function schedSeason(ts,min,max,pos){const city=schedCity(ts),rain=PL_RAIN[city]||{},hol=plHolidays(),day=s=>new Date(s+'T00:00').getTime()/864e5;
+function schedSeason(ts,min,max,pos){const city=schedCity(ts),rain=PL_RAIN[city]||{},hol=coHolidays(),day=s=>new Date(s+'T00:00').getTime()/864e5;
   const iso=d=>isoDate(d);const bands=[];const d0=new Date(min*864e5);d0.setDate(1);
   for(let d=new Date(d0);d.getTime()/864e5<=max;d.setMonth(d.getMonth()+1)){const f=rain[d.getMonth()];if(f>1){const a=Math.max(min,d.getTime()/864e5),e=new Date(d);e.setMonth(e.getMonth()+1);const b=Math.min(max,e.getTime()/864e5);
     bands.push(`<span class="pl-rain ${f>=1.3?'hv':''}" style="left:${pos(a)};width:${((b-a)/(max-min)*100).toFixed(2)}%"></span>`);}}
@@ -3807,8 +3807,36 @@ const PL_SCOPE=[
 /* rainy months per location: 0..11 -> extra-time factor for weather-sensitive works */
 const PL_RAIN={Hyderabad:{5:1.15,6:1.35,7:1.35,8:1.15,9:1.05},Bangalore:{5:1.15,6:1.15,7:1.15,8:1.35,9:1.35,10:1.15},'Tier-2 town (Guntur, Vijayawada…)':{5:1.15,6:1.35,7:1.35,8:1.35,9:1.35,10:1.15}};
 const PL_HOT=[3,4];   // April–May: hot — longer curing, avoid noon pours
-/* site holidays (tentative — check against the official list; sites usually close 3–4 days for Sankranti) */
-const PL_HOL_DEFAULT=`2026-01-14 Bhogi
+/* site holidays. 2027: Telangana government general holidays, G.O.Rt.No.1743 (GA SPL.E Dept.) dated 28-11-2026 — Eid dates
+   move with the moon and the government announces any change. 2026 dates kept for the past days. The company's own list
+   (Attendance & leave → Setup → Holidays, saved on org main as holList) is used when set. */
+const PL_HOL_TS={2027:`2027-01-14 Bhogi
+2027-01-15 Sankranti
+2027-01-26 Republic Day
+2027-03-06 Maha Shivaratri
+2027-03-10 Eid-ul-Fitr (Ramzan)
+2027-03-11 Following day of Ramzan
+2027-03-23 Holi
+2027-03-26 Good Friday
+2027-04-05 Babu Jagjivan Ram's Birthday
+2027-04-07 Ugadi
+2027-04-14 Dr. B.R. Ambedkar's Birthday
+2027-04-15 Sri Rama Navami
+2027-05-17 Eid-ul-Azha (Bakrid)
+2027-06-16 Shahadat Imam Hussain (10th Muharram)
+2027-08-02 Bonalu
+2027-08-15 Independence Day / Eid Milad-un-Nabi
+2027-08-26 Sri Krishna Ashtami
+2027-09-04 Vinayaka Chavithi
+2027-10-02 Gandhi Jayanti
+2027-10-07 Saddula Bathukamma (Durgashtami)
+2027-10-09 Vijaya Dasami (Dussehra)
+2027-10-10 Following day of Vijaya Dasami
+2027-10-29 Deepavali
+2027-11-14 Kartika Purnima / Guru Nanak Jayanti
+2027-12-25 Christmas
+2027-12-26 Following day of Christmas`};
+const PL_HOL_2026=`2026-01-14 Bhogi
 2026-01-15 Sankranti
 2026-01-16 Kanuma
 2026-01-26 Republic Day
@@ -3821,22 +3849,8 @@ const PL_HOL_DEFAULT=`2026-01-14 Bhogi
 2026-10-20 Dussehra
 2026-10-21 Day after Dussehra
 2026-11-08 Deepavali
-2026-12-25 Christmas
-2027-01-13 Bhogi
-2027-01-14 Sankranti
-2027-01-15 Sankranti
-2027-01-16 Kanuma
-2027-01-26 Republic Day
-2027-03-09 Ramzan
-2027-03-22 Holi
-2027-04-07 Ugadi
-2027-05-01 May Day
-2027-05-17 Bakrid
-2027-09-04 Vinayaka Chavithi
-2027-10-02 Gandhi Jayanti
-2027-10-09 Dussehra
-2027-10-29 Deepavali
-2027-12-25 Christmas`;
+2026-12-25 Christmas`;
+const PL_HOL_DEFAULT=PL_HOL_2026+'\n'+PL_HOL_TS[2027];
 const PL={ptype:'Residential house',pid:'',start:'',months:'6',city:0,sun:true,floors:[{n:'Ground floor',a:''},{n:'First floor',a:''}],rooms:'4',toilets:'3',kitchens:'1',lifts:'0',scope:{},hol:'',ed:{},showHol:false};
 PL_SCOPE.forEach(([k,,,on])=>PL.scope[k]=!!on);
 const plStd=()=>{const o=(D.org.find(x=>x.id==='main')||{}).plStd;return o&&typeof o==='object'?o:{};};
@@ -3845,7 +3859,16 @@ const plCus=()=>PL.custom||plStd().custom||[];
 const plCities=()=>Object.keys(PL_RAIN);
 const isoD=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const dOf=s=>new Date(s+'T00:00');
-function plHolidays(){const m={};String(PL.hol||PL_HOL_DEFAULT).split('\n').forEach(l=>{const x=l.trim().match(/^(\d{4}-\d{2}-\d{2})\s*(.*)$/);if(x)m[x[1]]=x[2]||'Holiday';});return m;}
+const plHolText=()=>String(PL.hol||(typeof orgMain==='function'&&orgMain().holList)||PL_HOL_DEFAULT);
+const PLH={k:null,m:{}};   // parsed once per list (the calendar asks for it thousands of times)
+const coHolText=()=>String((typeof orgMain==='function'&&orgMain().holList)||PL_HOL_DEFAULT);
+const COH={k:null,m:{}};
+function plHolParse(t,C){if(C.k===t)return C.m;const m={};t.split('\n').forEach(l=>{const x=l.trim().match(/^(\d{4}-\d{2}-\d{2})\s*[-–:·]?\s*(.*)$/);if(x)m[x[1]]=m[x[1]]&&x[2]&&!m[x[1]].includes(x[2])?m[x[1]]+' / '+x[2]:(m[x[1]]||x[2]||'Holiday');});C.k=t;C.m=Object.freeze(m);return C.m;}
+const coHolidays=()=>plHolParse(coHolText(),COH);   // the company list — calendar, attendance, log book (a plan's own edits stay in the plan)
+function plHolidays(){return plHolParse(plHolText(),PLH);}
+/* put the Telangana government list of a year into a holiday list: that year's old lines go, other years stay */
+function plHolTs(text,y){const lines=String(text||'').split('\n').map(l=>l.trim()).filter(Boolean),have=new Set(lines.map(l=>l.slice(0,10)));
+  return lines.concat(PL_HOL_TS[y].split('\n').filter(l=>!have.has(l.slice(0,10)))).sort().join('\n');}   // the company's own days stay; government dates already in the list are not doubled
 /* the activity network (before the calendar): key, title, scope, working days, after [keys], lag (calendar days), wet, floor */
 function plNetwork(){
   const fl=PL.floors.filter(f=>n(f.a)),F=fl.length,A=fl.map(f=>n(f.a)),AT=A.reduce((s,x)=>s+x,0),GF=A[0]||0,TOP=A[F-1]||0;
@@ -6985,7 +7008,7 @@ const DS_T=[
  ['pm9','Project management','Handover of drawings to site & construction kick-off',2,['ar10','hs5','ar6']]];
 const DSG={pid:'',type:'Residential house',start:'',sect:{},sure:0};
 /* → planning: dsOpen */
-function dsBuild(){const fl=dlFloors(DSG.pid),f=DS_FACTOR[DSG.type]||1,T=DSG.type,hol=plHolidays();
+function dsBuild(){const fl=dlFloors(DSG.pid),f=DS_FACTOR[DSG.type]||1,T=DSG.type,hol=coHolidays();
   const inc=it=>{const o=it[5]||{};if(!DSG.sect[it[1]])return false;if(o.types&&!o.types.includes(T))return false;if(o.not&&o.not.includes(T))return false;return true;};
   const items=[];DS_T.filter(inc).forEach(it=>{const o=it[5]||{};if(o.pf&&fl.length>1)fl.forEach((fn,i)=>items.push({key:it[0]+'_'+i,base:it[0],disc:it[1],title:`${it[2]} — ${/slab|beam/i.test(it[2])?dlRoof(fn):fn}`,wd:it[3],after:i?[it[0]+'_'+(i-1)]:it[4],pf:1}));else items.push({key:it[0],base:it[0],disc:it[1],title:it[2],wd:it[3],after:it[4]});});
   const keys=new Set(items.map(x=>x.key)),lastOf={};items.forEach(x=>lastOf[x.base]=x.key);
@@ -7258,7 +7281,7 @@ const toMin=s=>{const [h,m]=String(s||'0:0').split(':').map(Number);return (h||0
 /* first log-in of a person on a date */
 function checkIn(uid,date){const xs=(D.attlog||[]).filter(x=>x.user===uid&&x.date===date);if(!xs.length)return null;const f=xs.reduce((a,b)=>(+a.start<=+b.start?a:b));const last=xs.reduce((m,x)=>Math.max(m,+x.end||+x.last||+x.start),0);return {start:+f.start,last,place:f.place||'',dev:f.dev||''};}
 const isLate=ms=>minOfDay(ms)>toMin(hrCfg().start)+(+hrCfg().grace||0);
-function workDays(from,to){const hol=plHolidays(),c=hrCfg(),out=[];for(let d=dOf(from);isoD(d)<=to;d.setDate(d.getDate()+1)){const k=isoD(d),w=d.getDay();if(w===0||(w===6&&!c.sat)||hol[k])continue;out.push(k);}return out;}
+function workDays(from,to){const hol=coHolidays(),c=hrCfg(),out=[];if(isNaN(dOf(from)))return out;for(let d=dOf(from),n=0;isoD(d)<=to&&n<4000;d.setDate(d.getDate()+1),n++){const k=isoD(d),w=d.getDay();if(w===0||(w===6&&!c.sat)||hol[k])continue;out.push(k);}return out;}
 const leavesOf=uid=>(D.leave||[]).filter(l=>l.user===uid);
 function onLeave(uid,date){return leavesOf(uid).find(l=>l.status==='Approved'&&l.from<=date&&(l.to||l.from)>=date);}
 function attStats(uid,from,to){const days=workDays(from,to>today()?today():to).filter(d=>d<today()||checkIn(uid,d));let p=0,late=0,lv=0;days.forEach(d=>{if(onLeave(uid,d)){lv++;return;}const c=checkIn(uid,d);if(c){p++;if(isLate(c.start))late++;}});
@@ -7697,12 +7720,12 @@ function vAttend(){
   const bar=`<div class="box"><div class="srow" style="flex-wrap:wrap;gap:6px">${tabs.map(([k,l])=>`<button type="button" class="btn sm ${AT.tab===k?'pri':''}" data-attab="${k}">${l}</button>`).join('')}
     ${['month','hours'].includes(AT.tab)?`<input type="month" id="atMonth" value="${esc(AT.month)}" style="margin-left:auto">`:AT.tab==='today'?`<input type="date" id="atDate" value="${esc(AT.date)}" style="margin-left:auto">`:''}</div></div>`;
   let body='';const c=hrCfg();
-  if(AT.tab==='today'){const d=AT.date,rows=ppl.map(t=>{const ci=checkIn(t.account,d),lv=onLeave(t.account,d),eod=(D.eod||[]).find(x=>x.user===t.account&&x.date===d),rt=(D.rtick||[]).find(x=>x.user===t.account&&x.date===d),R=routineFor(t.role).length;
-      return {t,ci,lv,eod,rt,R,st:lv?'Leave':ci?(isLate(ci.start)?'Late':'On time'):'Not in'};});
+  if(AT.tab==='today'){const d=AT.date,offD=coHolidays()[d]||(dOf(d).getDay()===0?'Sunday':!workDays(d,d).length?'Saturday off':''),rows=ppl.map(t=>{const ci=checkIn(t.account,d),lv=onLeave(t.account,d),eod=(D.eod||[]).find(x=>x.user===t.account&&x.date===d),rt=(D.rtick||[]).find(x=>x.user===t.account&&x.date===d),R=routineFor(t.role).length;
+      return {t,ci,lv,eod,rt,R,st:lv?'Leave':ci?(isLate(ci.start)?'Late':'On time'):offD?'Day off':'Not in'};});
     const n=k=>rows.filter(r=>r.st===k).length;
-    body=`<div class="box tiles"><div class="tile"><b>${n('On time')}</b><span>On time</span></div><div class="tile"><b style="color:${n('Late')?'var(--amber-ink)':'inherit'}">${n('Late')}</b><span>Late</span></div><div class="tile"><b style="color:${n('Not in')?'var(--red-ink)':'inherit'}">${n('Not in')}</b><span>Not in</span></div><div class="tile"><b>${n('Leave')}</b><span>On leave</span></div><div class="tile"><b>${rows.filter(r=>r.eod).length}/${rows.length-n('Leave')}</b><span>Reports sent</span></div></div>
+    body=`${offD?`<div class="note">${ico('calendar')}<span>${esc(fd(d))} is a day off — ${esc(offD)}. Nobody is marked absent.</span></div>`:''}<div class="box tiles"><div class="tile"><b>${n('On time')}</b><span>On time</span></div><div class="tile"><b style="color:${n('Late')?'var(--amber-ink)':'inherit'}">${n('Late')}</b><span>Late</span></div><div class="tile"><b style="color:${n('Not in')?'var(--red-ink)':'inherit'}">${n('Not in')}</b><span>Not in</span></div><div class="tile"><b>${n('Leave')}</b><span>On leave</span></div><div class="tile"><b>${rows.filter(r=>r.eod).length}/${rows.length-n('Leave')}</b><span>Reports sent</span></div></div>
     <div class="box"><div class="tbl-wrap"><table><thead><tr><th>Person</th><th>Status</th><th>Started</th><th>Last seen</th><th>Where</th><th>Routine</th><th>End-of-day report</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.t.name)}</b><div class="code">${esc(r.t.role)}${r.t.kind&&r.t.kind!=='Staff'?' · '+esc(r.t.kind):''}</div></td>
-      <td><span class="pill ${r.st==='On time'?'p-green':r.st==='Late'?'p-amber':r.st==='Leave'?'p-blue':'p-red'}">${r.st==='Leave'?esc(r.lv.type):r.st}</span></td><td>${r.ci?tmOfDay(r.ci.start):'—'}</td><td>${r.ci&&r.ci.last?tmOfDay(r.ci.last):'—'}</td><td class="code">${esc((r.ci&&(r.ci.place||r.ci.dev))||'')}</td>
+      <td><span class="pill ${r.st==='On time'?'p-green':r.st==='Late'?'p-amber':r.st==='Leave'?'p-blue':r.st==='Day off'?'p-grey':'p-red'}">${r.st==='Leave'?esc(r.lv.type):r.st}</span></td><td>${r.ci?tmOfDay(r.ci.start):'—'}</td><td>${r.ci&&r.ci.last?tmOfDay(r.ci.last):'—'}</td><td class="code">${esc((r.ci&&(r.ci.place||r.ci.dev))||'')}</td>
       <td>${r.R?`${r.rt?(r.rt.done||[]).length:0}/${r.R}`:'—'}</td><td>${r.eod?`<button type="button" class="linkish" data-ateod="${esc(r.eod.id)}">Sent ${tmOfDay(r.eod.at||r.eod.srv)}${r.eod.hrs?' · '+r.eod.hrs+' h':''}</button>`:d===today()&&minOfDay(Date.now())<toMin(c.end)?'<span class="code">Due by '+esc(c.end)+'</span>':'<span class="pill p-red">Not sent</span>'}</td></tr>`).join('')}</tbody></table></div></div>`;}
   if(AT.tab==='month'){const [a,b]=monthRange(AT.month);const rows=ppl.map(t=>({t,s:attStats(t.account,a,b),e:(D.eod||[]).filter(x=>x.user===t.account&&x.date>=a&&x.date<=b).length}));
     body=`<div class="box"><div class="box-h"><h2>${esc(new Date(a+'T00:00').toLocaleDateString(LOC(),{month:'long',year:'numeric'}))}</h2><span class="code">${workDays(a,b>today()?today():b).length} working days so far · office ${esc(c.start)} (+${c.grace} min grace)</span><button type="button" class="btn sm" id="atXls">${ico('file-down')}<span>Download Excel</span></button></div>
@@ -7723,11 +7746,19 @@ function vAttend(){
       <label>Office starts<input type="time" name="start" value="${esc(c.start)}"></label><label>Office ends<input type="time" name="end" value="${esc(c.end)}"></label><label>Grace (minutes)<input name="grace" value="${esc(c.grace)}" inputmode="numeric"></label>
       <label class="pl-chk"><input type="checkbox" name="sat" ${c.sat?'checked':''}> Saturday is a working day</label><span class="code">Daily log book: Admin panel → Daily log book${isAdmin()?` <button type="button" class="btn sm" data-lbsetup="1">${ico('sliders-horizontal')}<span>Set up</span></button>`:''}</span>
       ${Object.entries(c.quota).map(([k,v])=>`<label>${esc(k)} per year<input name="q:${esc(k)}" value="${esc(v)}" inputmode="numeric"></label>`).join('')}
-      <div class="code wide">Holidays come from the holiday list in the Schedule planner. Sundays are always off.</div><button class="btn pri">${ico('check')}<span>Save</span></button></form></div>
+      <div class="code wide">Sundays are always off. Holidays come from the holiday list below.</div><button class="btn pri">${ico('check')}<span>Save</span></button></form></div>
+    <div class="box" id="holBox"><div class="box-h">${ico('calendar')}<h2>Holidays</h2><span class="code">${Object.keys(coHolidays()).filter(k=>k.startsWith(String(new Date().getFullYear()))).length} in ${new Date().getFullYear()}${orgMain().holList?'':' · built-in list (2027 = Telangana government)'}</span></div>
+      <form id="holForm" style="padding:0 16px 16px"><div class="srow" style="padding:0 0 8px;flex-wrap:wrap;gap:6px"><button type="button" class="btn sm" data-holts="0">${ico('download')}<span>Telangana government 2027 list</span></button></div>
+      <label class="code">One holiday per line: date, then the name (e.g. 2027-01-16 Kanuma). Add or remove lines for your own site and office days off.<textarea name="hol" rows="12" style="width:100%;font-family:inherit">${esc(coHolText().trim())}</textarea></label>
+      <div class="code" style="margin:4px 0 8px">2027 list: Telangana G.O.Rt.No.1743 dated 28-11-2026 — 27 general holidays on 26 dates (15 Aug has two). Optional holidays are not added: they are per person. Eid dates depend on the moon — change them here if the government moves them.</div>
+      <button class="btn pri">${ico('check')}<span>Save holidays</span></button></form></div>
     <div class="box"><div class="box-h"><h2>Daily routine by role</h2></div><div class="ra-roles" style="padding:0 16px">${[...RA_MAIN,...RA_MORE,'Senior architect','Draftsman','Project manager'].filter((x,i,a)=>a.indexOf(x)===i&&x!=='Client').map(r=>`<button type="button" class="ra-chip sm ${R===r?'on':''}" data-atrr="${esc(r)}">${esc(r)}</button>`).join('')}</div>
       <form id="rtForm" style="padding:0 16px 16px"><label class="code">One item per line — ${esc(R)}<textarea name="items" rows="8" style="width:100%">${esc(routineFor(R).join('\n'))}</textarea></label><button class="btn pri">${ico('check')}<span>Save routine</span></button></form></div>`;}
   return header('Attendance & leave')+bar+body;
 }
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-calhol]')){AT.tab='setup';setTimeout(()=>{const h=document.getElementById('holBox');if(h)h.scrollIntoView({block:'start'});},120);}},true);   // before the page opens: straight to the holiday list
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-holts]');if(!b)return;const f=document.getElementById('holForm');if(!f)return;
+  const before=f.elements.hol.value.split('\n').filter(x=>x.trim()).length;f.elements.hol.value=plHolTs(f.elements.hol.value,2027);const n=f.elements.hol.value.split('\n').length-before;toast(n?`${n} Telangana 2027 holiday${n===1?'':'s'} added — press Save holidays`:'All Telangana 2027 holidays are already in the list');});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-attab],[data-atlv],[data-ateod],[data-atcert],[data-atrr],#atXls');if(!b)return;const ds=b.dataset;
   if(ds.attab){AT.tab=ds.attab;render();return;}
   if(ds.atrr){AT.rrole=ds.atrr;render();return;}
@@ -7739,7 +7770,11 @@ document.addEventListener('change',e=>{if(e.target.id==='atMonth'){AT.month=e.ta
 document.addEventListener('submit',async e=>{const f=e.target;
   if(f.id==='hrForm'){e.preventDefault();const g=k=>f.elements[k],q={};[...f.elements].filter(x=>x.name&&x.name.startsWith('q:')).forEach(x=>q[x.name.slice(2)]=Math.max(0,+x.value||0));
     const hr={start:g('start').value||'09:30',end:g('end').value||'18:30',grace:Math.max(0,+g('grace').value||0),sat:g('sat').checked,eodReq:g('eodReq')?g('eodReq').checked:hrCfg().eodReq,quota:q};
-    await write(()=>db.doc('org/main').update({hr}),'Office settings saved');render();return;}
+    await write(()=>db.doc('org/main').update({hr}),'Office settings saved');CSAT.at=0;render();return;}
+  if(f.id==='holForm'){e.preventDefault();const bad=[],seen=new Set(),ok=[];f.elements.hol.value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(l=>{const m=/^(\d{4}-\d{2}-\d{2})\s*[-–:·]?\s*(.*)$/.exec(l);if(!m||isNaN(dOf(m[1]))||isoD(dOf(m[1]))!==m[1]){bad.push(l);return;}const k=m[1]+' '+(m[2]||'Holiday');if(!seen.has(k)){seen.add(k);ok.push(k);}});
+    if(bad.length){toast(`Check ${bad.length===1?'this line':'these lines'}: ${bad.slice(0,3).join(' · ')} — use YYYY-MM-DD then the name`);return;}
+    if(ok.length>600){toast('Up to 600 holidays — remove old years first');return;}const holList=ok.sort().join('\n')||'\n';   // an empty box = no holidays (not the built-in list)
+    if(await write(()=>db.doc('org/main').update({holList}),ok.length?`Holidays saved — ${ok.length} days`:'Holiday list cleared — no holidays')){const m=D.org.find(o=>o.id==='main');if(m)m.holList=holList;render();}return;}
   if(f.id==='rtForm'){e.preventDefault();const R=AT.rrole||'Site engineer',items=f.elements.items.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20);
     await write(()=>db.doc('routine/'+ROLE_KEY(R)).set({role:R,items,by:ME.id,at:Date.now()}),`Routine saved for ${R}`);render();}});
 async function atXls(){try{await loadSheetJS();}catch(_){toast('Could not load the Excel tool');return;}
@@ -7805,23 +7840,26 @@ function calOn(c,d){
   const r=c.repeat||'';if(!r)return d<=(c.end&&c.end>=c.start?c.end:c.start);
   const a=dOf(c.start),b=dOf(d);
   if(r==='daily')return true;
-  if(r==='weekdays'){const w=b.getDay();return w!==0&&!(w===6&&!hrCfg().sat)&&!plHolidays()[d];}
+  if(r==='weekdays'){const w=b.getDay();return w!==0&&!(w===6&&!calSat())&&!coHolidays()[d];}
   if(r==='weekly')return a.getDay()===b.getDay();
   if(r==='monthly'){const dd=Math.min(a.getDate(),dimOf(b.getFullYear(),b.getMonth()+1));return b.getDate()===dd;}
   if(r==='yearly')return c.start.slice(5)===d.slice(5)||(c.start.slice(5)==='02-29'&&d.slice(5)==='02-28'&&dimOf(b.getFullYear(),2)===28);
   return false;}
 const calAll=()=>actBoss();
+const CSAT={at:0,v:false};const calSat=()=>{const n=Date.now();if(n-CSAT.at>500){CSAT.v=!!hrCfg().sat;CSAT.at=n;}return CSAT.v;};   // read once per draw, not once per day × work
 const calWhoOK=xs=>{const w=calAll()?CAL.who:'me';return w==='all'||(xs||[]).includes(w==='me'?ME.id:w);};
 /* everything on the calendar between two dates, one entry per day */
 const calTkOK=t=>!calShown(t)||(t.status==='Changes requested'&&!(D.cal||[]).some(c=>c.id===t.calId&&calOn(c,today())));   // calendar work already shows it — except a sent-back task, which shows until corrected
 const calPtOK=t=>S.proj==='all'?(!t.project||(projOK(t.project)&&!projArch(t.project))):t.project===S.proj;
 function calItems(from,to){
-  const out=[],days=[];for(let d=dOf(from);isoD(d)<=to;d.setDate(d.getDate()+1))days.push(isoD(d));
+  const out=[],days=[];if(!/^\d{4}-\d{2}-\d{2}$/.test(from||'')||!/^\d{4}-\d{2}-\d{2}$/.test(to||'')||isNaN(dOf(from))||isNaN(dOf(to)))return out;
+  for(let d=dOf(from);isoD(d)<=to&&days.length<400;d.setDate(d.getDate()+1))days.push(isoD(d));
+  const ix=k=>{let lo=0,hi=days.length;while(lo<hi){const m=(lo+hi)>>1;if(days[m]<k)lo=m+1;else hi=m;}return lo;};   // first day on or after k
   const inP=r=>inProj(r)||(r.who||[]).includes(ME.id);
   (D.cal||[]).filter(c=>inP(c)&&(calWhoOK(c.who)||(!calAll()&&c.by===ME.id))).forEach(c=>days.forEach(d=>{if(calOn(c,d))out.push({src:'cal',id:c.id,c,date:d,title:c.title,project:c.project,who:c.who||[],kind:c.kind,time:c.time,dur:+c.dur||0});}));
   if(CAL.sched){const d0=today(),inR=d0>=from&&d0<=to,big=days.length>62;
     const put=(src,t,a,b,kind,who,st,carry,only)=>{const back=st==='back',done=st==='done',rv=st==='review';
-      if(a&&!only&&!(big&&(done||rv))&&b>=from&&a<=to)days.forEach(d=>{if(d>=a&&d<=b)out.push({src,id:t.id,date:d,title:t.title,project:t.project,who,kind,done,rv,back,first:d===a||d===from,last:d===b});});
+      if(a&&!only&&!(big&&(done||rv))&&b>=from&&a<=to)for(let i=ix(a);i<days.length&&days[i]<=b;i++){const d=days[i];out.push({src,id:t.id,date:d,title:t.title,project:t.project,who,kind,done,rv,back,first:d===a||d===from,last:d===b});}
       if(carry&&inR&&(only||!(a&&d0>=a&&d0<=b)))out.push({src,id:t.id,date:d0,title:t.title,project:t.project,who,kind,back,carry,first:true,last:true});};   // every open task is on the calendar: no date / overdue / sent back → also on today until it is finished
     [['tasks','Site'],['dtasks','Design']].forEach(([col,lab])=>{const vw=canView(col==='tasks'?'schedule':'designsched')||canView(col);
       (D[col]||[]).filter(t=>(vw||isWho(t,ME.id))&&calTkOK(t)&&(inProj(t)||S.proj==='all'&&isWho(t,ME.id))&&calWhoOK(whoAll(t))).forEach(t=>{const due=t.due||'',a=t.start||due,b=due&&due>=a?due:a,
@@ -7831,7 +7869,7 @@ function calItems(from,to){
       put('ptask',t,a,a,'My to-do',[ME.id],t.done?'done':'',t.done?'':!a?'No date':a<d0?'Overdue':'');});}
   return out;}
 function calLeaves(d){return (D.leave||[]).filter(l=>l.status==='Approved'&&l.from<=d&&(l.to||l.from)>=d);}
-function calLoad(d){const m={};calItems(d,d).filter(x=>!x.carry&&!x.done&&!x.rv&&x.src!=='ptask').forEach(x=>x.who.forEach(u=>m[u]=(m[u]||0)+1));return m;}
+function calLoad(d,xs){const m={};(xs||calItems(d,d)).filter(x=>!x.carry&&!x.done&&!x.rv&&x.src!=='ptask').forEach(x=>x.who.forEach(u=>m[u]=(m[u]||0)+1));return m;}
 /* today's calendar work for one person (My day) */
 function calMine(d,uid){uid=uid||ME.id;return (D.cal||[]).filter(c=>(c.who||[]).includes(uid)&&calOn(c,d)).map(c=>({src:'cal',id:c.id+'|'+d,cid:c.id,date:d,title:c.title,project:c.project,pn:c.pn,due:d,start:d,time:c.time,kind:c.kind,done:!!calDone(c.id,d,uid)}));}
 function calMissed(uid){const d0=today(),out=[];for(let k=1;k<=7;k++){const d=new Date(dOf(d0));d.setDate(d.getDate()-k);const ds=isoD(d);
@@ -7843,7 +7881,7 @@ const calTkBox=(x,st)=>x.src==='ptask'?`<input type="checkbox" data-mdpt="${esc(
 const calTag=x=>(x.done&&x.src!=='cal'?' <span class="pill p-green">Done</span>':'')+(x.rv?' <span class="pill p-grey">For review</span>':'')+(x.back?' <span class="pill p-red">Sent back</span>':'')+(x.carry&&x.carry!=='Sent back'?` <span class="pill ${x.carry==='No date'?'p-grey':'p-red'}">${esc(x.carry)}</span>`:'');
 const calTkBtn=x=>x.src==='ptask'?(canView('myday')?`<button type="button" class="btn sm" data-go="myday">My day</button>`:''):`<button type="button" class="btn sm ghost" data-tropen="${x.src}|${esc(x.id)}">${ico('message-square')}<span>Details</span></button>${canView(x.src==='dtasks'?'designsched':'schedule')?`<button type="button" class="btn sm" data-go="${x.src==='dtasks'?'designsched':'schedule'}" ${x.project?`data-pid="${esc(x.project)}"`:''} data-mopen>Open</button>`:''}`;
 function calBox(where){
-  const d0=today();if(!CAL.m)CAL.m=ymOf(d0);if(!CAL.sel)CAL.sel=d0;
+  const d0=today();if(CAL.d0!==d0||(CAL.fresh&&(Date.now()-(CAL.at||0)>10*60e3||(CAL.sel||'')<d0))){CAL.sel=d0;CAL.m=ymOf(d0);CAL.gScroll=null;}CAL.fresh=0;CAL.d0=d0;CAL.at=Date.now();   // opened again after 10 minutes, or on a past day, or the next morning: starts on today; a quick look at a task and back keeps the place   // every time the calendar is opened, and the next morning, it starts on today — new work no longer lands on a day picked earlier
   const people=calPeople(),canAdd=calCanEdit(null);
   const [y,m]=CAL.m.split('-').map(Number);
   const wk0=calWeek(CAL.sel||d0),fdm=(x,o)=>new Date(x+'T00:00').toLocaleDateString(LOC(),o);
@@ -7858,12 +7896,12 @@ function calBox(where){
   else if(CAL.mode==='year')body=calYear(y);
   else if(CAL.mode==='list')body=calList();
   else body=calMonth(y,m)+calDay(CAL.sel);}
-  const head=`<div class="box-h">${where!=='page'?foldBtn(fk):''}${ico('calendar')}<h2>Calendar</h2>${fo?`<span class="code">${calItems(d0,d0).filter(x=>!x.done&&!x.rv&&(x.src==='cal'?x.who.includes(ME.id)&&!calDone(x.id,d0):x.who.includes(ME.id))).length} for you today</span>`:''}${canAdd&&where==='page'?`<button type="button" class="btn sm" data-calother="${esc(CAL.sel)}">${ico('plus')}<span>My other work</span></button>`:''}${canAdd&&where==='page'&&calAll()?`<button type="button" class="btn sm pri" data-caladd="${esc(CAL.sel)}" data-caltask="1">${ico('list-checks')}<span>New task</span></button>`:''}${where!=='page'&&canView('calendar')?`<button type="button" class="btn sm" data-go="calendar">Open full calendar</button>`:''}</div>`;
+  const head=`<div class="box-h">${where!=='page'?foldBtn(fk):''}${ico('calendar')}<h2>Calendar</h2>${fo?`<span class="code">${calItems(d0,d0).filter(x=>!x.done&&!x.rv&&(x.src==='cal'?x.who.includes(ME.id)&&!calDone(x.id,d0):x.who.includes(ME.id))).length} for you today</span>`:''}${canAdd&&where==='page'?`<button type="button" class="btn sm" data-calother="${esc(CAL.sel)}" title="Adds your own work on ${esc(fd(CAL.sel))}">${ico('plus')}<span>My other work${CAL.sel!==d0?' · '+esc(new Date(CAL.sel+'T00:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'})):''}</span></button>`:''}${canAdd&&where==='page'&&calAll()?`<button type="button" class="btn sm pri" data-caladd="${esc(CAL.sel)}" data-caltask="1">${ico('list-checks')}<span>New task</span></button>`:''}${where==='page'&&isAdmin()&&canView('attend')?`<button type="button" class="btn sm ghost" data-go="attend" data-calhol title="Company holiday list (Telangana government list built in)">${ico('calendar-range')}<span>Holidays</span></button>`:''}${where!=='page'&&canView('calendar')?`<button type="button" class="btn sm" data-go="calendar">Open full calendar</button>`:''}</div>`;
   if(fo)return `<div class="box cal">${head}</div>`;
   return `<div class="box cal ${where==='page'?'cal-page':''}">${head}${tools}${body}</div>`;}
 function calChip(x){const done=x.src==='cal'?x.who.includes(ME.id)&&calDone(x.id,x.date):!!(x.done||x.rv);const col=calColor(x.project);
   const drag=x.src==='cal'&&!x.c.repeat&&calCanEdit(x.c);
-  return `<span class="cal-ch ${x.src!=='cal'?'sch':''} ${done?'done':''}" style="--c:${col}" ${drag?`draggable="true" data-caldrag="${esc(x.id)}"`:''} title="${esc(x.title+(x.project?' · '+pname(x.project):''))}">${x.time?`<i>${esc(x.time)}</i> `:''}${x.back?'↩ ':x.carry==='Overdue'?'⚠ ':''}${esc(x.title)}</span>`;}
+  return `<span class="cal-ch ${x.src!=='cal'?'sch':''} ${done?'done':''}" style="--c:${col}" ${drag?`draggable="true" data-caldrag="${esc(x.id)}"`:''} title="${esc(x.title+(x.project?' · '+pname(x.project):''))}">${x.who.includes(ME.id)&&alLead(x.src+':'+x.id,x.c)!=null?'🔔':''}${x.time?`<i>${esc(x.time)}</i> `:''}${x.back?'↩ ':x.carry==='Overdue'?'⚠ ':''}${esc(x.title)}</span>`;}
 /* ---- Teams-style time grid (day and week): each work is a block at its time, as long as it lasts; untimed work, tasks,
    leave and holidays sit in the "All day" row; a red line shows the time now; tap an empty half hour to add work at that time ---- */
 const CALH=48;   // pixels per hour
@@ -7876,7 +7914,7 @@ function calLanes(xs){const minE=Math.ceil(20/CALH*60);xs.forEach(x=>{x.le=Math.
   const flush=()=>{const lanes=[];grp.forEach(x=>{let i=lanes.findIndex(e=>e<=x.s);if(i<0){i=lanes.length;lanes.push(0);}lanes[i]=x.le;x.lane=i;});grp.forEach(x=>{x.n=lanes.length;out.push(x);});grp=[];};
   xs.forEach(x=>{if(grp.length&&x.s>=end){flush();end=-1;}grp.push(x);end=Math.max(end,x.le);});if(grp.length)flush();return out;}
 function calGrid(days){const first=days[0],last=days[days.length-1],prev=(()=>{const d=dOf(first);d.setDate(d.getDate()-1);return isoD(d);})();
-  const all=calItems(prev,last),hol=plHolidays(),c=hrCfg(),d0=today(),one=days.length===1,MAXL=one?6:2;
+  const all=calItems(prev,last),hol=coHolidays(),c=hrCfg(),d0=today(),one=days.length===1,MAXL=one?6:2;
   const timed={},untimed={};days.forEach(d=>{timed[d]=[];untimed[d]=[];});
   const nextD=d=>{const x=dOf(d);x.setDate(x.getDate()+1);return isoD(x);};
   all.forEach(x=>{const s=calMin(x.time);if(s==null){if(untimed[x.date])untimed[x.date].push(x);return;}const e=s+Math.max(15,x.dur||60);
@@ -7917,6 +7955,7 @@ function calGridScroll(){const b=document.getElementById('cgBody');if(!b)return;
   const nw=new Date();let top;if(b.querySelector('.cg-now'))top=((nw.getHours()*60+nw.getMinutes()-60)-lo)/60*CALH;else{const ev=b.querySelector('.cg-ev');top=ev?parseFloat(ev.style.top)-20:(8*60-lo)/60*CALH;}
   b.scrollTop=Math.max(0,top);CAL.gScroll={key,top:b.scrollTop};}
 /* the red line moves every minute; at midnight, or past the hours shown, the page redraws */
+setInterval(()=>{const ae=document.activeElement;if(CAL.d0&&CAL.d0!==today()&&document.querySelector('.box.cal')&&!document.querySelector('#layer .drawer')&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)))render();},30e3);   // midnight: month / list / phone week move to the new day too
 setInterval(()=>{const b=document.getElementById('cgBody');if(!b)return;const nw=new Date(),nm=nw.getHours()*60+nw.getMinutes(),lo=+b.dataset.lo||0,hi=+b.dataset.hi||1440,n=b.querySelector('.cg-now');
   const stale=b.dataset.day!==today()||(n&&(nm<lo||nm>hi));if(stale){if(S.view==='calendar'&&!document.querySelector('#layer .drawer'))render();else if(n)n.remove();return;}
   if(n)n.style.top=((nm-lo)/60*CALH)+'px';},60e3);
@@ -7928,7 +7967,7 @@ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest
 /* the 7 days (Mon–Sun) of the week a date is in */
 function calWeek(d){const x=dOf(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return [...Array(7)].map((_,i)=>{const y=new Date(x);y.setDate(x.getDate()+i);return isoD(y);});}
 /* week view: one column per day with every work of that day (phone: one row per day) */
-function calWeekView(days){const items=calItems(days[0],days[6]),by={};items.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));const hol=plHolidays(),c=hrCfg(),d0=today();
+function calWeekView(days){const items=calItems(days[0],days[6]),by={};items.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));const hol=coHolidays(),c=hrCfg(),d0=today();
   return `<div class="cal-wk">${days.map(d=>{const dt=dOf(d),w=dt.getDay(),off=w===0||(w===6&&!c.sat)||hol[d],xs=(by[d]||[]).sort((a,b)=>(a.back?0:1)-(b.back?0:1)||String(a.time||'99').localeCompare(String(b.time||'99'))||String(a.title).localeCompare(String(b.title))),lv=calLeaves(d).length;
     return `<button type="button" class="cal-wc ${off?'off':''} ${d===d0?'td':''} ${d===CAL.sel?'sel':''}" data-calday="${d}" data-caldrop="${d}"><span class="cal-wh"><b>${esc(dt.toLocaleDateString(LOC(),{weekday:'short'}))}</b> ${dt.getDate()}${hol[d]?` <em>${esc(hol[d])}</em>`:''}${xs.length?` <span class="code">· ${xs.length}</span>`:''}</span>
       ${xs.map(calChip).join('')||'<span class="code cal-none">—</span>'}${lv?`<span class="cal-lv">🌴 ${lv} on leave</span>`:''}</button>`;}).join('')}</div>`;}
@@ -7937,7 +7976,7 @@ function calMonth(y,m){
   const cells=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);cells.push(isoD(d));}
   while(cells.length>35&&cells.slice(-7).every(d=>+d.slice(5,7)!==m))cells.splice(-7);
   const items=calItems(cells[0],cells[cells.length-1]),by={};items.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
-  const hol=plHolidays(),c=hrCfg(),d0=today();
+  const hol=coHolidays(),c=hrCfg(),d0=today();
   const wk=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   return `<div class="cal-g" role="grid">${wk.map(w=>`<div class="cal-wd">${w}</div>`).join('')}${cells.map(d=>{const dt=dOf(d),w=dt.getDay(),off=w===0||(w===6&&!c.sat)||hol[d];
     const xs=(by[d]||[]).sort((a,b)=>(a.back?0:1)-(b.back?0:1)||(a.done||a.rv?1:0)-(b.done||b.rv?1:0)||(a.src==='cal'?0:1)-(b.src==='cal'?0:1)||String(a.time||'').localeCompare(String(b.time||''))),lv=calLeaves(d).length;
@@ -7947,7 +7986,7 @@ function calMonth(y,m){
       <span class="cal-dots">${xs.slice(0,5).map(x=>`<i style="background:${calColor(x.project)}"></i>`).join('')}</span>
       ${lv&&calAll()?`<span class="cal-lv">${lv} on leave</span>`:''}</button>`;}).join('')}</div>`;}
 function calDay(d){
-  const xs=calItems(d,d),lv=calLeaves(d),load=calLoad(d),hol=plHolidays()[d];
+  const xs=calItems(d,d),lv=calLeaves(d),load=calLoad(d,xs),hol=coHolidays()[d];
   const busy=Object.entries(load).filter(([,k])=>k>=4);
   const row=x=>{const c=x.c,mine=x.src==='cal'&&x.who.includes(ME.id),dn=mine&&calDone(x.id,d);
     const doneN=x.src==='cal'?x.who.filter(u=>calDone(x.id,d,u)).length:0;
@@ -7956,7 +7995,7 @@ function calDay(d){
       <div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}</b>${calTag(x)}
       <div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${c&&c.repeat?' · '+esc((CAL_REP.find(r=>r[0]===c.repeat)||[])[1]||''):''}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')+(onLeave(u,d)?' (on leave)':'')).join(', '):''}${x.src==='cal'&&x.who.length>1?` · ${doneN}/${x.who.length} done`:''}</div>
       ${c&&c.notes?`<div class="code" style="white-space:pre-wrap">${esc(c.notes)}</div>`:''}${c&&(c.files||[]).length?`<div class="dl-files">${c.files.map(f=>`<span class="dl-f"><a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${ico(fileIco(f))}${esc(f.name)}</a></span>`).join('')}</div>`:''}</div>
-      ${x.src==='cal'&&(calCanEdit(c)||mine)?`<div class="cal-act">${mine&&!dn&&x.project&&!REL_ROLES.includes(curRole())?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}" title="Not on this day">Skip day</button>`:''}`:''}</div>`:x.src!=='cal'?`<div class="cal-act">${calTkBtn(x)}</div>`:''}</div>`;};
+      ${x.who.includes(ME.id)&&!x.done&&!x.rv&&!(x.carry&&x.src!=='cal')&&!(x.src==='cal'&&calDone(x.id,d))?`<div class="cal-act">${alBell(x.src+':'+x.id,x.src==='cal'?c:null)}</div>`:''}${x.src==='cal'&&(calCanEdit(c)||mine)?`<div class="cal-act">${mine&&!dn&&x.project&&!REL_ROLES.includes(curRole())?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}" title="Not on this day">Skip day</button>`:''}`:''}</div>`:x.src!=='cal'?`<div class="cal-act">${calTkBtn(x)}</div>`:''}</div>`;};
   return `<div class="cal-day"><div class="srow"><b style="flex:1">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}${hol?` · ${esc(hol)}`:''}</b>${calCanEdit(null)?`<button type="button" class="btn sm ghost" data-calother="${d}">${ico('plus')}<span>Other work</span></button>`:''}${calCanEdit(null)&&calAll()?`<button type="button" class="btn sm" data-caladd="${d}" data-caltask="1">${ico('plus')}<span>New task this day</span></button>`:''}</div>
     ${busy.length&&calAll()?`<div class="note">${ico('alert-triangle')}<span>Busy day: ${busy.map(([u,k])=>`${esc(pnm(u))} has ${k} works`).join(', ')}.</span></div>`:''}
     ${xs.length>1?`<div class="srow" style="padding-top:0"><label class="code" style="display:flex;gap:6px;align-items:center">Sort<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div>`:''}
@@ -7964,16 +8003,17 @@ function calDay(d){
     ${lv.length?`<div class="srow"><span class="code">${ico('calendar')} On leave: ${lv.map(l=>esc(pnm(l.user))+' ('+esc(l.type)+')').join(', ')}</span></div>`:''}</div>`;}
 function calYear(y){
   const items=calItems(`${y}-01-01`,`${y}-12-31`).filter(x=>!x.done&&!x.rv&&!x.carry),cnt={};items.forEach(x=>cnt[x.date]=(cnt[x.date]||0)+1);
-  const d0=today();
-  return `<div class="cal-y">${Array.from({length:12},(_,i)=>{const m=i+1,f=new Date(y,i,1),pad=(f.getDay()+6)%7,n=dimOf(y,m);
+  const d0=today(),hol=coHolidays();
+  return `<div class="cal-y">${Array.from({length:12},(_,i)=>{const m=i+1,f=new Date(y,i,1),pad=(f.getDay()+6)%7,n=dimOf(y,m),mk=`${y}-${String(m).padStart(2,'0')}`,hs=Object.keys(hol).filter(k=>k.startsWith(mk)).sort().map(k=>+k.slice(8)+' '+hol[k]).join(', ');
     const tot=Object.keys(cnt).filter(k=>k.startsWith(`${y}-${String(m).padStart(2,'0')}`)).reduce((s,k)=>s+cnt[k],0);
     return `<button type="button" class="cal-ym" data-calym="${y}-${String(m).padStart(2,'0')}"><b>${esc(f.toLocaleDateString(LOC(),{month:'long'}))}</b><span class="code">${tot?tot+' scheduled':''}</span>
-      <span class="cal-yg">${'<i></i>'.repeat(pad)}${Array.from({length:n},(_,k)=>{const ds=`${y}-${String(m).padStart(2,'0')}-${String(k+1).padStart(2,'0')}`,c=cnt[ds]||0;return `<i class="${ds===d0?'td':''}" style="${c?`background:color-mix(in srgb,var(--green) ${Math.min(25+c*18,100)}%,transparent)`:''}"></i>`;}).join('')}</span></button>`;}).join('')}</div>`;}
+      <span class="cal-yg">${'<i></i>'.repeat(pad)}${Array.from({length:n},(_,k)=>{const ds=`${y}-${String(m).padStart(2,'0')}-${String(k+1).padStart(2,'0')}`,c=cnt[ds]||0;const h=hol[ds];return `<i class="${ds===d0?'td':''} ${h?'hol':''}" ${h?`title="${esc(fd(ds)+' · '+h)}"`:''} style="${c?`background:color-mix(in srgb,var(--green) ${Math.min(25+c*18,100)}%,transparent)`:''}"></i>`;}).join('')}</span>${hs?`<span class="code cal-yh">${esc(hs)}</span>`:''}</button>`;}).join('')}</div>`;}
 function calList(){
   const a=CAL.sel||today(),b=(()=>{const d=dOf(a);d.setDate(d.getDate()+59);return isoD(d);})();
-  const xs=calItems(a,b).filter(x=>x.src==='cal'||x.first),by={};xs.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
+  const xs=calItems(a,b).filter(x=>x.src==='cal'||x.first),by={},hol=coHolidays();xs.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
+  Object.keys(hol).forEach(d=>{if(d>=a&&d<=b&&!by[d])by[d]=[];});   // holidays show even on a day with no work
   const ds=Object.keys(by).sort();
-  return `<div class="srow"><label class="code" style="display:flex;gap:6px;align-items:center">Sort each day<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div><div class="cal-list">${ds.length?ds.map(d=>`<div class="md-g">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}))}</div>${calSortRows(by[d],x=>{const mine=x.src==='cal'&&x.who.includes(ME.id),c=x.c,st=x.src!=='cal'?trRec(x.src,x.id):null;return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${calDone(x.id,d)?'checked':''} aria-label="Done">`:calTkBox(x,st)}<div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}${x.src!=='cal'&&!x.carry&&!x.done&&!x.rv?' <span class="pill p-grey">starts</span>':''}</b>${calTag(x)}<div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')).join(', '):''}</div></div>
+  return `<div class="srow"><label class="code" style="display:flex;gap:6px;align-items:center">Sort each day<select data-calsort><option value="time" ${CAL.sort!=='project'?'selected':''}>By time</option><option value="project" ${CAL.sort==='project'?'selected':''}>By project</option></select></label></div><div class="cal-list">${ds.length?ds.map(d=>`<div class="md-g">${esc(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}))}${hol[d]?` <span class="pill p-amber">${esc(hol[d])}</span>`:''}</div>${calSortRows(by[d],x=>{const mine=x.src==='cal'&&x.who.includes(ME.id),c=x.c,st=x.src!=='cal'?trRec(x.src,x.id):null;return `<div class="cal-r" style="--c:${calColor(x.project)}">${mine?`<input type="checkbox" data-calck="${esc(x.id)}|${d}" ${calDone(x.id,d)?'checked':''} aria-label="Done">`:calTkBox(x,st)}<div style="flex:1;min-width:0"><b>${x.time?esc(x.time)+' · ':''}${esc(x.title)}${x.src!=='cal'&&!x.carry&&!x.done&&!x.rv?' <span class="pill p-grey">starts</span>':''}</b>${calTag(x)}<div class="code">${calPn(x)?esc(calPn(x))+' · ':''}${esc(x.kind||'')}${x.who.length?' · '+x.who.map(u=>esc(pnm(u))+(x.src==='cal'&&calDone(x.id,d,u)?' ✓':'')).join(', '):''}</div></div>
       <div class="cal-act">${mine&&!calDone(x.id,d)&&x.project&&!REL_ROLES.includes(curRole())?`<button type="button" class="btn sm" data-fin="cal|${esc(x.id)}|${d}">${ico('upload')}<span>Upload & finish</span></button>`:''}${x.src==='cal'&&calCanEdit(c)?`<button type="button" class="btn sm" data-caledit="${esc(x.id)}">${ico('pencil')}<span>Edit</span></button>${c.repeat?`<button type="button" class="btn sm ghost" data-calskip="${esc(x.id)}|${d}">Skip day</button>`:''}`:''}${x.src!=='cal'?calTkBtn(x):''}<button type="button" class="btn sm ghost" data-calday="${d}" data-calmode2="month">Day</button></div></div>`;})}`).join(''):`<div class="empty">Nothing in the next 60 days.</div>`}</div>`;}
 /* ================= Ready-made project templates for each kind of company =================
    A new project can start from a template: a construction schedule (construction companies), a design schedule
@@ -8092,7 +8132,7 @@ function calIntoTasks(h){try{calBackfill();}catch(_){}if(!canView('calendar'))re
   const i=h.indexOf('<div class="box');return i<0?h+box:h.slice(0,i)+box+h.slice(i);}
 function vCalendar(){try{setTimeout(calBackfill,1500);}catch(_){}
   const mineN=calMine(today()).filter(x=>!x.done).length;
-  return header('Calendar',`<button type="button" class="btn" data-calics>${ico('download')}<span>Add my work to phone calendar</span></button>`)
+  return header('Calendar',`<button type="button" class="btn" data-alset>${ico('bell')}<span>Alarms</span></button><button type="button" class="btn" data-calics>${ico('download')}<span>Add my work to phone calendar</span></button>`)
     +(mineN?`<div class="note">${ico('list-checks')}<span>${mineN} work${mineN>1?'s':''} scheduled for you today — they are also in My day.</span>${canView('myday')?`<button type="button" class="btn sm" data-go="myday">My day</button>`:''}</div>`:'')
     +calBox('page');}
 
@@ -8109,6 +8149,8 @@ function calForm(c,date,task,other){c=c||{};other=!!(other||c.other);if(c.id&&!c
     <label>How long<select name="dur" ${c.time?'':'disabled'}>${(CAL_DURS.some(([m])=>m===(+c.dur||60))?CAL_DURS:[...CAL_DURS,[+c.dur,(+c.dur)+' min']].sort((p,q)=>p[0]-q[0])).map(([m,l])=>`<option value="${m}" ${(+c.dur||60)===m?'selected':''}>${l}</option>`).join('')}</select></label>
     <label>Repeat<select name="repeat">${CAL_REP.map(([k,l])=>`<option value="${k}" ${(c.repeat||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>
     <label>Repeat until (blank = no end)<input type="date" name="until" value="${esc(c.until||'')}"></label>
+    ${(()=>{const has=c.id?(c.alarm!=null&&c.alarm!==''&&c.alarm!==false):alNewDef()!=null,ld=c.id&&has?+c.alarm:(alNewDef()!=null?alNewDef():alSet().def);
+      return `<label class="qa-ck"><input type="checkbox" name="alarm" ${has?'checked':''}> ${ico('bell')} Alarm${solo?'':' (for everyone on it)'}</label><label>When<select name="alLead" data-allead>${alLeadOpts(ld,true)}</select></label><label class="al-cus" hidden>Minutes before (1–1440)<input name="alCus" type="number" min="1" max="1440" inputmode="numeric" value="${esc(ld||15)}"></label>`;})()}
     ${solo?`<div class="wide code">${(c.id&&(c.who||[]).length?c.who:[ME.id]).map(u=>`<input type="checkbox" name="who" value="${esc(u)}" checked hidden>`).join('')}${ico('user')} For: <b>${esc((c.id&&(c.who||[]).length?c.who:[ME.id]).map(u=>pnm(u)).join(', '))}</b>${c.id&&(c.who||[]).length>1?'':' only'}</div>`:`<div class="wide"><div class="code" style="margin-bottom:6px">${other?'Who — it shows in their calendar and My day on each date':'Assign to — it shows in their My day on each date'}</div>
       <div class="cal-ppl" id="calPpl">${calPplHtml(pid,who)}</div><div class="code" id="calShp" style="margin-top:4px"></div></div>`}
     ${other?`<input type="checkbox" name="mktask" hidden>`:`<label class="wide qa-ck"><input type="checkbox" name="mktask" ${c.id?(calWantsTask(c)?'checked':''):'checked'}> Also add to Tasks — each person gets a task (shows in Tasks and Work to do first)</label>`}
@@ -8122,8 +8164,8 @@ function calWarn(){const f=document.getElementById('calForm');if(!f)return;const
   const who=[...f.querySelectorAll('input[name=who]:checked')].map(x=>x.value);const lv=who.filter(u=>onLeave(u,d)),load=calLoad(d),busy=who.filter(u=>(load[u]||0)>=3);
   w.innerHTML=(lv.length?`⚠ On leave that day: ${lv.map(u=>esc(pnm(u))).join(', ')}. `:'')+(busy.length?`⚠ Already busy that day: ${busy.map(u=>esc(pnm(u))+' ('+load[u]+')').join(', ')}.`:'');}
 function calIcs(){const d0=today(),xs=(D.cal||[]).filter(c=>(c.who||[]).includes(ME.id)&&(c.repeat?(!c.until||c.until>=d0):(c.end||c.start)>=d0));
-  [['tasks','Site'],['dtasks','Design']].forEach(([col,lab])=>(D[col]||[]).filter(t=>isWho(t,ME.id)&&!trTicked(col,t)&&calTkOK(t)&&(!t.project||(projOK(t.project)&&!projArch(t.project)))).forEach(t=>{const st=t.start&&t.start>d0?t.start:d0,due=t.due&&t.due>st?t.due:st;xs.push({id:col+'-'+t.id,title:t.title,project:t.project,start:st,end:due>st?due:'',kind:lab+' task'+(t.status==='Changes requested'?' — sent back':''),notes:t.notes||''});}));   // my open tasks too (overdue / no date → today)
-  (D.ptask||[]).filter(t=>t.user===ME.id&&!t.done&&(!t.project||(projOK(t.project)&&!projArch(t.project)))).forEach(t=>xs.push({id:'pt-'+t.id,title:t.title,project:t.project,start:t.due&&t.due>=d0?t.due:d0,kind:'My to-do'}));
+  [['tasks','Site'],['dtasks','Design']].forEach(([col,lab])=>(D[col]||[]).filter(t=>isWho(t,ME.id)&&!trTicked(col,t)&&calTkOK(t)&&(!t.project||(projOK(t.project)&&!projArch(t.project)))).forEach(t=>{const st=t.start&&t.start>d0?t.start:d0,due=t.due&&t.due>st?t.due:st;xs.push({id:col+'-'+t.id,noAl:!(t.due||t.start)||(t.due||t.start)<d0,title:t.title,project:t.project,start:st,end:due>st?due:'',kind:lab+' task'+(t.status==='Changes requested'?' — sent back':''),notes:t.notes||''});}));   // my open tasks too (overdue / no date → today)
+  (D.ptask||[]).filter(t=>t.user===ME.id&&!t.done&&(!t.project||(projOK(t.project)&&!projArch(t.project)))).forEach(t=>xs.push({id:'pt-'+t.id,noAl:!t.due||t.due<d0,title:t.title,project:t.project,start:t.due&&t.due>=d0?t.due:d0,kind:'My to-do'}));
   if(!xs.length){toast('Nothing is scheduled for you yet');return;}
   const z=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n'),dd=s=>s.replace(/-/g,'');
   const nx=s=>{const d=dOf(s);d.setDate(d.getDate()+1);return dd(isoD(d));};
@@ -8132,7 +8174,10 @@ function calIcs(){const d0=today(),xs=(D.cal||[]).filter(c=>(c.who||[]).includes
   xs.forEach(c=>{L.push('BEGIN:VEVENT','UID:'+c.id+'@buildmitr','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z');
     if(c.time){const t=c.time.replace(':','')+'00';L.push('DTSTART:'+dd(c.start)+'T'+t,'DURATION:PT'+(+c.dur||60)+'M');}else L.push('DTSTART;VALUE=DATE:'+dd(c.start),'DTEND;VALUE=DATE:'+nx(!c.repeat&&c.end&&c.end>c.start?c.end:c.start));
     if(c.repeat&&RR[c.repeat])L.push('RRULE:'+RR[c.repeat]+(c.until?';UNTIL='+dd(c.until):''));
-    L.push('SUMMARY:'+z(c.title+(c.project?' — '+pname(c.project):'')),'DESCRIPTION:'+z((c.kind||'')+(c.notes?'\n'+c.notes:'')),'END:VEVENT');});
+    L.push('SUMMARY:'+z(c.title+(c.project?' — '+pname(c.project):'')),'DESCRIPTION:'+z((c.kind||'')+(c.notes?'\n'+c.notes:'')));
+    const ak=c.id.startsWith('tasks-')?'tasks:'+c.id.slice(6):c.id.startsWith('dtasks-')?'dtasks:'+c.id.slice(7):c.id.startsWith('pt-')?'ptask:'+c.id.slice(3):'cal:'+c.id,al=alSet().on&&!c.noAl?alLead(ak,ak.startsWith('cal:')?c:null):null;   // the alarm rings from the phone calendar too (and on a paired watch)
+    if(al!=null){const tr=c.time?'-PT'+al+'M':(()=>{const m=calMin(alSet().allDay)-al;return m>=0?'PT'+m+'M':'-PT'+(-m)+'M';})();L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+z(c.title),'TRIGGER:'+tr,'END:VALARM');}
+    L.push('END:VEVENT');});
   L.push('END:VCALENDAR');saveFile('BuildMitr - my work.ics',new Blob([L.join('\r\n')],{type:'text/calendar'}));}
 /* bell: my work today */
 {const _ca=computeAlerts;computeAlerts=function(){const A_=_ca();try{if(canView('calendar'))calMine(today()).filter(x=>!x.done&&projLive(x.project)).forEach(x=>A_.push({sev:'med',txt:`Today: ${x.title}${x.project?' ('+pname(x.project)+')':''}`,view:canView('myday')?'myday':'calendar',pid:x.project}));}catch(_){}return A_;};}
@@ -8155,7 +8200,8 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset)return;
   if(t.dataset.calsort!==undefined){CAL.sort=t.value;render();return;}
   if(t.closest&&t.closest('#calForm')){calWarn();const f=t.closest('#calForm');if(t.name==='time'&&f.elements.dur)f.elements.dur.disabled=!t.value;}});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-calm],[data-caltoday],[data-calmode],[data-calday],[data-calym],[data-caladd],[data-calother],[data-caledit],[data-caldel],[data-calskip],[data-calics]');if(!b)return;const ds=b.dataset;
-  if(ds.calm){const k=+ds.calm;if(CAL.mode==='day'||CAL.mode==='week'){const d=dOf(CAL.sel||today());d.setDate(d.getDate()+(CAL.mode==='week'?7:1)*k);CAL.sel=isoD(d);CAL.m=ymOf(CAL.sel);}else if(CAL.mode==='year')CAL.m=calAddM(CAL.m,12*k);else if(CAL.mode==='list'){const d=dOf(CAL.sel||today());d.setDate(d.getDate()+60*k);CAL.sel=isoD(d);CAL.m=ymOf(CAL.sel);}else CAL.m=calAddM(CAL.m,k);render();return;}
+  if(CAL.d0&&CAL.d0!==today()&&(ds.calother!==undefined||ds.caladd!==undefined)&&b.closest('.box-h')){render();if(ds.calother!==undefined)calForm(null,today(),false,true);else calForm(null,today(),true);return;}   // the page was left open overnight: the top buttons add to today
+  if(ds.calm){const k=+ds.calm;if(CAL.mode==='day'||CAL.mode==='week'){const d=dOf(CAL.sel||today());d.setDate(d.getDate()+(CAL.mode==='week'?7:1)*k);CAL.sel=isoD(d);CAL.m=ymOf(CAL.sel);}else if(CAL.mode==='year')CAL.m=calAddM(CAL.m,12*k);else if(CAL.mode==='list'){const d=dOf(CAL.sel||today());d.setDate(d.getDate()+60*k);CAL.sel=isoD(d);CAL.m=ymOf(CAL.sel);}else{CAL.m=calAddM(CAL.m,k);CAL.sel=CAL.m===ymOf(today())?today():CAL.m+'-01';}render();return;}
   if(ds.caltoday!==undefined){CAL.sel=today();CAL.m=ymOf(CAL.sel);render();return;}
   if(ds.calmode){CAL.mode=ds.calmode;render();return;}
   if(ds.calym){CAL.m=ds.calym;CAL.mode='month';CAL.sel=ds.calym+'-01';render();return;}
@@ -8180,8 +8226,9 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='calForm
   const fo=oth?'':f.elements.forOrg?f.elements.forOrg.value:(g('project')===(old.project||'')?(old.forOrg||''):'');   // company list not loaded: keep the company if the project is unchanged
   const rec={files,mkTask:mk,...(f.dataset.other?{other:1}:{}),by:old.by||ME.id,forOrg:fo,title:g('title'),project:g('project'),pn:g('project')?pname(g('project')):'',kind:g('kind'),start,end:!rep&&end&&end>start?end:'',time:g('time'),dur:g('time')?(+g('dur')||60):0,repeat:rep,until:rep?g('until'):'',who,notes:g('notes'),skip:old.skip||[]};
   if(!rec.title)return;
+  if(f.elements.alarm){if(f.elements.alarm.checked){const l=alLeadOf(f);if(l==null){toast('Type the minutes before the alarm — 1 to 1440');return;}rec.alarm=l;}else rec.alarm=null;}else if(old.alarm!=null)rec.alarm=old.alarm;
   const ok=await write(()=>db.doc('cal/'+id).set(rec),f.dataset.id?'Saved':`Scheduled${who.length?' — sent to '+who.map(u=>pnm(u)).join(', '):''}`);
-  if(ok){CAL.sel=start;CAL.m=ymOf(start);closeLayer();render();const n=await calSyncTasks({...old,...rec,id,by:old.by||ME.id});if(n)toast(`Scheduled — ${n} task${n>1?'s':''} created / updated for ${who.map(u=>pnm(u)).join(', ')}`);}});
+  if(ok){CAL.sel=start;CAL.m=ymOf(start);closeLayer();render();{const fl=alFired();Object.keys(fl).forEach(k=>{if(k.startsWith('cal:'+id+'|'))delete fl[k];});alPut('bm-alf',fl);}if(rec.alarm!=null&&who.includes(ME.id))alAsk();const n=await calSyncTasks({...old,...rec,id,by:old.by||ME.id});if(n)toast(`Scheduled — ${n} task${n>1?'s':''} created / updated for ${who.map(u=>pnm(u)).join(', ')}`);}});
 /* drag a one-time work to another day (computer) */
 document.addEventListener('dragstart',e=>{const b=e.target.closest&&e.target.closest('[data-caldrag]');if(b&&e.dataTransfer){e.dataTransfer.setData('text/plain','cal:'+b.dataset.caldrag);e.dataTransfer.effectAllowed='move';}});
 document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('[data-caldrop]');if(c){e.preventDefault();c.classList.add('drop');}});
@@ -8192,6 +8239,124 @@ document.addEventListener('drop',async e=>{const c=e.target.closest&&e.target.cl
   if(to===x.start&&(!tm||tm===x.time))return;
   const sh=Math.round((dOf(to)-dOf(x.start))/864e5),ne=x.end?(()=>{const d=dOf(x.end);d.setDate(d.getDate()+sh);return isoD(d);})():'',up={start:to,end:ne,...(tm?{time:tm}:{})};
   await write(()=>db.doc('cal/'+x.id).update(up),`Moved to ${fd(to)}${tm?' '+calHM(calMin(tm)):''}`);CAL.sel=to;render();calSyncTasks({...x,...up});});
+
+/* ================= Alarms (calendar work, tasks, my to-dos) =================
+   A work gets an alarm when its "Alarm" box is ticked (calendar work: for everyone on it) or when a person turns on the
+   bell on it in the calendar (tasks, design activities, my to-dos — just for them). Each person can change how long before
+   (at the start, 5 min … 1 day, or any number of minutes) and which of their devices ring (phone, PC, laptop).
+   Rings while BuildMitr is open (on screen or in the background): a sound and a box with Snooze on screen, a phone /
+   Windows notification otherwise — a smart watch paired with the phone shows that notification and vibrates.
+   When the app is fully closed the browser cannot ring, so "Add my work to phone calendar" also carries the alarms:
+   the phone's own calendar then rings (and the watch) even with BuildMitr closed.
+   Kept in the person's own settings record (nprefs/<me>_n): al = {key: minutes, -1 = off}, alSet = {def, on, allDay, snd, devs}. */
+Object.assign(ICONS,{'bell-off':'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"/><path d="m2 2 20 20"/><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"/>',watch:'<circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/>'});
+const AL_LEADS=[[0,'At the start time'],[5,'5 min before'],[10,'10 min before'],[15,'15 min before'],[20,'20 min before'],[30,'30 min before'],[45,'45 min before'],[60,'1 hour before'],[120,'2 hours before'],[1440,'1 day before']];
+const AL_SNOOZE=[5,10,15,30,60];
+const alSet=()=>{const s=myNPrefs().alSet||{};return {def:Number.isFinite(+s.def)?+s.def:15,on:s.on!==false,allDay:/^\d{2}:\d{2}$/.test(s.allDay||'')?s.allDay:(hrCfg().start||'09:30'),snd:s.snd!==false,devs:s.devs&&typeof s.devs==='object'?s.devs:{}};};
+const alMap=()=>{const m=myNPrefs().al;return m&&typeof m==='object'?m:{};};
+const alLeadTxt=m=>{m=+m;const f=AL_LEADS.find(x=>x[0]===m);if(f)return f[1];return m>=60&&m%60===0?(m/60)+' hours before':m+' min before';};
+const alLeadOpts=(cur,custom)=>{const has=AL_LEADS.some(x=>x[0]===+cur);return AL_LEADS.map(([m,l])=>`<option value="${m}" ${+cur===m?'selected':''}>${l}</option>`).join('')+(has?'':`<option value="${+cur}" selected>${esc(alLeadTxt(cur))}</option>`)+(custom?'<option value="custom">Other — type minutes…</option>':'');};
+/* this device */
+function alDevId(){try{let i=localStorage.getItem('bm-dev');if(!i){i='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);localStorage.setItem('bm-dev',i);}return i;}catch(_){return 'd0';}}
+function alDevName(){const u=navigator.userAgent||'';const w=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?(/Mobile/.test(u)?'Android phone':'Android tablet'):/Windows/.test(u)?'Windows PC / laptop':/Mac/.test(u)?'Mac':/Linux/.test(u)?'Linux computer':'This device';
+  const b=/Edg\//.test(u)?'Edge':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'';let app='';try{if(matchMedia('(display-mode: standalone)').matches)app='app';}catch(_){}return w+(app?' · app':b?' · '+b:'');}
+const alDevOn=()=>{const d=alSet().devs[alDevId()];return !d||d.on!==false;};   // a new device rings until the person switches it off
+async function alSave(patch,msg){const cur={...myNPrefs(),...patch};delete cur.id;const ok=await write(()=>db.doc('nprefs/'+ME.id+'_n').set(cur),msg===undefined?'Saved':msg);
+  if(ok){const i=(D.nprefs||[]).findIndex(x=>x.id===ME.id+'_n'),rec={...cur,id:ME.id+'_n'};if(i>=0)D.nprefs[i]=rec;else (D.nprefs=D.nprefs||[]).push(rec);}return ok;}
+function alRegister(){if(!ME||!ME.id||!S.ready||!db||ALS.reg===ME.id||S.demo||!CANW)return;if(!myNPrefs().id)return;ALS.reg=ME.id;   // no record yet (or not loaded): the device is added when the person saves Alarm settings — never a write that could wipe their other settings
+  const s=alSet(),id=alDevId(),d=s.devs[id],n=alDevName();
+  if(d&&d.n===n&&Date.now()-(+d.at||0)<7*864e5)return;   // seen this week: no write
+  alSave({alSet:{...(myNPrefs().alSet||{}),devs:{...s.devs,[id]:{n:(d&&d.own)?d.n:n,own:d&&d.own||0,on:d?d.on!==false:true,at:Date.now()}}}},null);}
+/* the alarm of one work for me: minutes before, or null */
+function alLead(key,c){const o=alMap()[key];if(o===-1||o==='off')return null;if(o!=null&&o!==''&&Number.isFinite(+o))return Math.max(0,+o);if(c&&c.alarm!=null&&c.alarm!==''&&c.alarm!==false&&Number.isFinite(+c.alarm))return Math.max(0,+c.alarm);return null;}
+/* my works on a day that can ring: [{key, date, title, time, lead, c}] */
+function alDay(d){const me=ME.id,out=[];
+  (D.cal||[]).forEach(c=>{if(!(c.who||[]).includes(me)||!calOn(c,d)||calDone(c.id,d))return;const l=alLead('cal:'+c.id,c);if(l!=null)out.push({key:'cal:'+c.id,date:d,title:c.title,time:c.time||'',lead:l,pid:c.project});});
+  [['tasks','schedule'],['dtasks','designsched']].forEach(([col])=>(D[col]||[]).forEach(t=>{if(!isWho(t,me)||trIsDone(col,t)||t.status==='For review')return;const l=alLead(col+':'+t.id);if(l==null)return;const day=t.due||t.start;if(day===d)out.push({key:col+':'+t.id,date:d,title:t.title,time:t.time||'',lead:l,pid:t.project});}));
+  (D.ptask||[]).forEach(t=>{if(t.user!==me||t.done)return;const l=alLead('ptask:'+t.id);if(l!=null&&t.due===d)out.push({key:'ptask:'+t.id,date:d,title:t.title,time:'',lead:l,pid:t.project});});
+  return out;}
+const alAt=x=>{const t=x.time||alSet().allDay,[h,m]=t.split(':').map(Number);const d=dOf(x.date);d.setHours(h||0,m||0,0,0);return d.getTime()-x.lead*60e3;};
+const ALS={reg:'',t:0,q:[],beep:0};
+const alFired=()=>{try{return JSON.parse(localStorage.getItem('bm-alf')||'{}')||{};}catch(_){return {};}};
+const alSnz=()=>{try{return JSON.parse(localStorage.getItem('bm-alsn')||'{}')||{};}catch(_){return {};}};
+const alPut=(k,o)=>{try{const n=Date.now();Object.keys(o).forEach(x=>{if(n-(+o[x]||0)>3*864e5&&!(+o[x]>n))delete o[x];});localStorage.setItem(k,JSON.stringify(o));}catch(_){}};
+/* every 20 s: anything due now? (a missed one still rings if the app opens within 15 minutes) */
+function alTick(){if(!ME||!ME.id||!S.ready||typeof D==='undefined'||!D.cal)return;alRegister();const s=alSet();if(!s.on||!alDevOn())return;
+  const n=Date.now(),d0=today(),t1=(()=>{const x=dOf(d0);x.setDate(x.getDate()+1);return isoD(x);})(),y=(()=>{const x=dOf(d0);x.setDate(x.getDate()-1);return isoD(x);})();
+  const f=alFired(),sz=alSnz();let ch=false;
+  [y,d0,t1].forEach(d=>alDay(d).forEach(x=>{const k=x.key+'|'+x.date,at=alAt(x);if(f[k])return;if(at<=n&&n-at<15*60e3){f[k]=n;ch=true;alRing(x,k);}}));
+  Object.keys(sz).forEach(k=>{if(+sz[k]<=n){const i=k.lastIndexOf('|'),key=k.slice(0,i),date=k.slice(i+1),x=key==='test'?{key,date:today(),title:'Test alarm',time:'',lead:0}:alDay(date).find(z=>z.key===key);delete sz[k];alPut('bm-alsn',sz);if(x)alRing(x,k,true);}});
+  if(ch)alPut('bm-alf',f);}
+function alWhen(x){const st=x.time?calHM(calMin(x.time)):'';return (x.date===today()?'Today':fd(x.date))+(st?' '+st:'');}
+function alRing(x,k,snoozed){const pn=x.pid?pname(x.pid):'',body=`${alWhen(x)}${pn&&pn!=='—'?' · '+pn:''}${x.lead&&!snoozed?' · '+alLeadTxt(x.lead).replace(' before',' to go'):''}`;
+  {const q0=ALS.q.find(q=>q.k===k);if(q0){q0.x=x;q0.body=body;}else ALS.q.push({x,k,body});}   // a box still open gets the new time
+  const vis=document.visibilityState==='visible';
+  if(vis){alShow();if(alSet().snd)alBeep();}
+  if(!vis||!(document.hasFocus&&document.hasFocus())){if(typeof Notification!=='undefined'&&Notification.permission==='granted'){const o={body,tag:'bm-al-'+k,icon:'icon-192.png',badge:'icon-192.png',requireInteraction:true,renotify:true,vibrate:[300,120,300,120,600],data:{view:'calendar',al:k},actions:[{action:'snz5',title:'Snooze 5 min'},{action:'snz15',title:'Snooze 15 min'}]};
+    try{if(navigator.serviceWorker&&navigator.serviceWorker.controller){const o2={...o};delete o2.actions;navigator.serviceWorker.ready.then(r=>r.showNotification('⏰ '+x.title,o)).catch(()=>{try{new Notification('⏰ '+x.title,o2);}catch(_){}});}else{const o2={...o};delete o2.actions;const nn=new Notification('⏰ '+x.title,o2);nn.onclick=()=>{try{window.focus();}catch(_){}alShow();nn.close();};}}catch(_){}}}
+  try{if(navigator.vibrate)navigator.vibrate([300,120,300]);}catch(_){}}
+function alBeep(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=ALS.ac||(ALS.ac=new AC());if(ac.state==='suspended')ac.resume().catch(()=>{});
+  const t=ac.currentTime;for(let r=0;r<3;r++)for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain(),s=t+r*1.2+i*0.22;o.type='sine';o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(0.25,s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+0.18);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+0.2);}}catch(_){}}
+function alShow(){let b=document.getElementById('alBox');if(!ALS.q.length){if(b)b.remove();return;}if(!b){b=document.createElement('div');b.id='alBox';b.setAttribute('role','alertdialog');b.setAttribute('aria-live','assertive');document.body.appendChild(b);}
+  b.innerHTML=ALS.q.map(q=>`<div class="al-card"><div class="al-h">⏰ <b>${esc(q.x.title)}</b></div><div class="code">${esc(q.body)}</div>
+    <div class="al-b"><span class="code">Snooze</span>${AL_SNOOZE.map(m=>`<button type="button" class="btn sm" data-alsnz="${esc(q.k)}|${m}">${m<60?m+' min':'1 hour'}</button>`).join('')}<button type="button" class="btn sm pri" data-alok="${esc(q.k)}">OK</button></div></div>`).join('');}
+function alSnooze(k,m){const sz=alSnz();sz[k]=Date.now()+m*60e3;alPut('bm-alsn',sz);ALS.q=ALS.q.filter(q=>q.k!==k);alShow();toast(`Snoozed — rings again in ${m<60?m+' min':'1 hour'}`);}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-alsnz],[data-alok]');if(!b)return;
+  if(b.dataset.alok){ALS.q=ALS.q.filter(q=>q.k!==b.dataset.alok);alShow();return;}
+  const s=b.dataset.alsnz,i=s.lastIndexOf('|');alSnooze(s.slice(0,i),+s.slice(i+1));});
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const a=e.data&&e.data.bmAl;if(!a||!a.k)return;if(/^snz\d+$/.test(a.act||''))alSnooze(a.k,+a.act.slice(3));});}catch(_){}
+setInterval(()=>{try{alTick();}catch(_){}},20e3);
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{try{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&myNPrefs().al&&Object.keys(myNPrefs().al).length||AC&&(D.cal||[]).some(c=>c.alarm!=null)){ALS.ac=ALS.ac||new AC();if(ALS.ac.state==='suspended')ALS.ac.resume().catch(()=>{});}}catch(_){}},{once:true,passive:true}));   // browsers allow sound only after a first tap
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){try{alTick();alShow();}catch(_){}}});
+setTimeout(()=>{try{alTick();}catch(_){}},4000);
+/* the bell on one work (calendar day list): on / off and how long before, just for me */
+function alBell(key,c){const l=alLead(key,c);return `<button type="button" class="btn sm ghost al-bell ${l!=null?'on':''}" data-albell="${esc(key)}" title="${l!=null?'Alarm: '+esc(alLeadTxt(l))+' — tap to change':'No alarm — tap to set one'}" aria-label="${l!=null?'Alarm on':'Set an alarm'}">${ico(l!=null?'bell':'bell-off')}${l!=null?`<span>${l?esc(l<60?l+'m':(l%60?l+'m':l/60+'h')):'⏰'}</span>`:''}</button>`;}
+function alBellForm(key){const [col,id]=[key.slice(0,key.indexOf(':')),key.slice(key.indexOf(':')+1)];const c=col==='cal'?(D.cal||[]).find(x=>x.id===id):null,t=col==='cal'?c:(D[col]||[]).find(x=>x.id===id);if(!t)return;
+  const l=alLead(key,c),cur=l!=null?l:alSet().def,untimed=!(t.time);
+  document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="alForm" data-key="${esc(key)}"><div class="pane-h"><h2>${ico('bell')} Alarm</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+  <div class="pane-b fhead" style="display:grid;gap:12px"><div class="wide"><b>${esc(t.title)}</b><div class="code">${col==='cal'&&c.alarm!=null&&c.alarm!==''?'The person who added it set an alarm '+esc(alLeadTxt(c.alarm))+' for everyone on it. Your change is only for you.':'Only for you.'}</div></div>
+    <label class="wide qa-ck"><input type="checkbox" name="on" ${l!=null?'checked':''}> Ring an alarm for this work</label>
+    <label>When<select name="lead" data-allead>${alLeadOpts(cur,true)}</select></label><label class="al-cus" hidden>Minutes before (1–1440)<input name="cus" type="number" min="1" max="1440" inputmode="numeric" value="${esc(cur)}"></label>
+    ${untimed?`<div class="wide code">${ico('info')} No time is set for this work, so the alarm counts from ${esc(calHM(calMin(alSet().allDay)))} (your time for all-day work — change it in Alarm settings).</div>`:''}
+  </div><div class="pane-f"><button class="btn pri">${ico('check')}<span>Save</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;}
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-allead]')){const f=t.form,c=f&&f.querySelector('.al-cus');if(c){c.hidden=t.value!=='custom';if(t.value==='custom'){const i=c.querySelector('input');i&&i.focus();}}
+  const on=f&&f.elements[f.id==='calForm'?'alarm':'on'];if(on&&!on.checked)on.checked=true;}});
+const alLeadOf=f=>{const v=f.elements.lead?f.elements.lead.value:f.elements.alLead.value;if(v!=='custom')return Math.max(0,+v||0);const n=Math.round(+(f.elements.cus||f.elements.alCus).value);return Number.isFinite(n)&&n>=1&&n<=1440?n:null;};
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='alForm')return;e.preventDefault();const key=f.dataset.key,col=key.slice(0,key.indexOf(':')),id=key.slice(key.indexOf(':')+1),c=col==='cal'?(D.cal||[]).find(x=>x.id===id):null;
+  const on=f.elements.on.checked,lead=alLeadOf(f);if(on&&lead==null){toast('Type the minutes before — 1 to 1440');return;}
+  const m={...alMap()},dflt=c&&c.alarm!=null&&c.alarm!==''?+c.alarm:null;
+  if(!on){if(dflt!=null)m[key]=-1;else delete m[key];}else if(dflt!=null&&lead===dflt)delete m[key];else m[key]=lead;
+  if(await alSave({al:m},on?`Alarm set — ${alLeadTxt(lead)}${alDevOn()?'':' (this device is switched off for alarms)'}`:'Alarm off')){const fl=alFired();Object.keys(fl).forEach(k=>{if(k.startsWith(key+'|'))delete fl[k];});alPut('bm-alf',fl);closeLayer();render();alAsk();}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-albell]');if(b){e.preventDefault();e.stopPropagation();alBellForm(b.dataset.albell);}},true);
+/* ask for notifications the first time an alarm is set */
+function alAsk(){try{if(typeof Notification!=='undefined'&&Notification.permission==='default')Notification.requestPermission().then(r=>{if(r==='granted'){try{localStorage.setItem('bm-notif','on');}catch(_){}}});}catch(_){}try{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&!ALS.ac)ALS.ac=new AC();}catch(_){}}
+/* Alarm settings: defaults, time for all-day work, sound, which devices ring */
+function alSettings(){const s=alSet(),me=alDevId(),devs=Object.entries(s.devs).sort((a,b)=>(a[0]===me?-1:b[0]===me?1:(+b[1].at||0)-(+a[1].at||0)));
+  if(!s.devs[me])devs.unshift([me,{n:alDevName(),on:true,at:Date.now()}]);
+  const np=typeof Notification==='undefined'?'none':Notification.permission;
+  document.getElementById('layer').innerHTML=`<div class="drawer"><form class="pane" id="alSetForm"><div class="pane-h"><h2>${ico('bell')} Alarm settings</h2><button type="button" class="btn ghost" data-close aria-label="Close">${ico('x')}</button></div>
+  <div class="pane-b fhead" style="display:grid;gap:12px">
+    <label class="wide qa-ck"><input type="checkbox" name="on" ${s.on?'checked':''}> Alarms on (all my devices ticked below)</label>
+    <label>Alarm for new work by default<select name="def"><option value="-1" ${myNPrefs().alSet&&myNPrefs().alSet.newOff?'selected':''}>No — I tick it myself</option>${myNPrefs().alSet&&myNPrefs().alSet.newOff?alLeadOpts(s.def,false).replace(/ selected/g,''):alLeadOpts(s.def,false)}</select></label>
+    <label>Time for all-day work (no time set)<input type="time" name="allDay" value="${esc(s.allDay)}"></label>
+    <label class="qa-ck"><input type="checkbox" name="snd" ${s.snd?'checked':''}> Sound when BuildMitr is on screen</label>
+    <div class="wide"><div class="code" style="margin-bottom:6px">Ring on these devices — untick a phone, PC or laptop where you do not want alarms</div>
+      ${devs.map(([id,d])=>`<div class="srow" style="padding:4px 0;gap:8px"><label class="pl-chk" style="flex:1"><input type="checkbox" name="dev" value="${esc(id)}" ${d.on!==false?'checked':''}> <input name="dn:${esc(id)}" value="${esc(d.n||'Device')}" maxlength="40" aria-label="Device name" style="max-width:220px"> ${id===me?'<span class="pill p-green">this device</span>':`<span class="code">last used ${esc(fd(isoD(new Date(+d.at||Date.now()))))}</span>`}</label>${id!==me?`<button type="button" class="btn sm ghost" data-aldevdel="${esc(id)}" title="Remove from the list">${ico('x')}</button>`:''}</div>`).join('')}
+      <div class="code">A device is added here the first time you open BuildMitr on it.</div></div>
+    <div class="wide note">${ico('info')}<span>Notifications on this device: <b>${np==='granted'?'allowed':np==='denied'?'blocked — allow them for BuildMitr in the browser / phone settings':np==='none'?'not possible in this browser':'not allowed yet'}</b>${np==='default'?' <button type="button" class="btn sm pri" id="ntAsk">Allow</button>':''} <button type="button" class="btn sm" data-altest>Test alarm</button></span></div>
+    <div class="wide code">${ico('watch')} <b>Smart watch:</b> a watch paired with your phone shows BuildMitr alarms like any phone notification (turn on notifications for Chrome / the BuildMitr app in the watch app on the phone). On iPhone, add BuildMitr to the Home Screen (Share → Add to Home Screen) — a Safari bookmark cannot show notifications.<br>
+      ${ico('smartphone')} <b>App closed:</b> a browser can only ring while BuildMitr is open (also in the background). So that alarms ring even when it is closed, use <b>Add my work to phone calendar</b> on the Calendar page — it now carries your alarms, so the phone's calendar rings (and the watch) — works best with the iPhone / Samsung calendar; Google Calendar drops alarms from imported files, so set them there if needed. Add it again after big changes. With BuildMitr open, both may ring for the same work.</div>
+  </div><div class="pane-f"><button class="btn pri">${ico('check')}<span>Save</span></button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div>`;}
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='alSetForm')return;e.preventDefault();const s=alSet(),me=alDevId(),on=new Set([...f.querySelectorAll('input[name=dev]:checked')].map(x=>x.value));
+  const devs={};[...f.querySelectorAll('input[name=dev]')].forEach(i=>{const o=s.devs[i.value]||{n:alDevName(),at:Date.now()},nn=(f.elements['dn:'+i.value]||{}).value||o.n;devs[i.value]={...o,n:String(nn).trim().slice(0,40)||o.n,own:nn!==o.n?1:(o.own||0),on:on.has(i.value)};});
+  const dv=+f.elements.def.value,alS={...(myNPrefs().alSet||{}),on:f.elements.on.checked,def:dv>=0?dv:s.def,newOff:dv<0,allDay:f.elements.allDay.value||s.allDay,snd:f.elements.snd.checked,devs};
+  if(await alSave({alSet:alS},`Alarm settings saved${!on.has(me)?' — this device will not ring':''}`)){closeLayer();render();if(on.has(me))alAsk();}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-alset],[data-altest],[data-aldevdel]');if(!b)return;
+  if(b.dataset.alset!==undefined){alSettings();return;}
+  if(b.dataset.aldevdel){const r=b.closest('.srow');if(r)r.remove();return;}
+  if(b.dataset.altest!==undefined){alAsk();toast('A test alarm rings in 5 seconds — you can switch to another app to see the notification');setTimeout(()=>alRing({key:'test',date:today(),title:'Test alarm',time:'',lead:0},'test|'+today(),true),5000);}});
+/* the alarm box when a new calendar work is made: ticked by default (the person's setting) */
+const alNewDef=()=>{const p=myNPrefs().alSet||{};return p.newOff?null:alSet().def;};
 
 /* ================= Work to do first (Dashboard) =================
    Open construction tasks and design activities in one list: ⭐ "do first" ones on top, then late, then by due date.
@@ -9403,6 +9568,7 @@ function stMorphTbl(ow,nw){const ot=ow.querySelector('.st-tbl'),nt=nw.querySelec
   while(cur){const nx=cur.nextElementSibling;cur.remove();cur=nx;}}
 function render(){try{if(typeof pinLay==='function'&&document.getElementById('mkPins'))pinLay();}catch(_){}if(typeof DLPICK!=='undefined'&&DLPICK.open){DLPICK.later=true;return;}   // the file-open window is up: redraw when it closes
   try{DLNEW.t=0;}catch(_){}
+  try{if(CAL.pv!==S.view){CAL.pv=S.view;CAL.fresh=1;}}catch(_){}   // another page opened: its calendar starts on today
   document.documentElement.lang=LANG;
   if(S.chatTh)try{thRefresh();}catch(_){}
   if(S.cloud&&S.authStep){if(!LG.warm&&CLOUD.url){LG.warm=1;try{fetch(CLOUD.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'{"action":"ping"}'}).catch(()=>{});}catch(_){}}   // wakes the server while the person types

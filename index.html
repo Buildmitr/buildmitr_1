@@ -4,7 +4,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 
 <script src="config.js"></script>
-<meta name="bm-build" content="bm-build:42ae917011e2"></head><body>
+<meta name="bm-build" content="bm-build:68e56c86e53b"></head><body>
 <title>BuildMitr</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,6 +239,14 @@ table.dpr-mt{font-size:13px;max-width:640px}table.dpr-mt td,table.dpr-mt th{padd
 .pl-w.high{background:var(--red);color:var(--red-ink)}.pl-w.med{background:var(--amber);color:var(--amber-ink)}.pl-w.low{background:var(--blue);color:var(--blue-ink)}.pl-w svg{flex:none;width:16px;height:16px;margin-top:2px}
 .pl-tbl td{vertical-align:top}.pl-tbl input,.pl-tbl textarea{font-size:13px;padding:6px 8px}.pl-off td{opacity:.45}.pl-off td:first-child{opacity:1}
 .pl-rain{position:absolute;top:0;bottom:0;background:rgba(56,132,220,.08);pointer-events:none}.pl-rain.hv{background:rgba(56,132,220,.17)}
+#alBox{position:fixed;z-index:100000;right:16px;top:16px;display:grid;gap:10px;max-width:min(380px,calc(100vw - 32px))}
+.al-card{background:var(--panel,#fff);color:var(--ink,inherit);border:2px solid var(--amber,#d97706);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:alPop .25s ease-out}
+.al-h{font-size:16px;margin-bottom:4px}.al-b{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+@keyframes alPop{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+.al-bell{color:var(--muted,#64748b)}.al-bell.on{color:var(--amber-ink,#b45309)}.al-bell span{font-size:11px;margin-left:2px}
+.al-cus[hidden]{display:none}
+.cal-yg i.hol{box-shadow:inset 0 0 0 2px rgba(217,119,6,.75)}.cal-yh{display:block;margin-top:4px;color:var(--amber-ink);white-space:normal;text-align:left}
+@media(max-width:700px){#alBox{top:auto;bottom:84px;left:12px;right:12px;max-width:none}}
 .pl-hol{position:absolute;top:0;bottom:0;width:2px;background:rgba(220,120,40,.45);pointer-events:none}
 .g-bar.pl-wet{border-color:#3884dc;background:rgba(56,132,220,.22)}
 .pl-key{display:inline-block;width:12px;height:10px;border-radius:2px;vertical-align:middle;margin:0 3px 0 10px}.pl-key.rain{background:rgba(56,132,220,.12)}.pl-key.hv{background:rgba(56,132,220,.3)}.pl-key.hol{background:rgba(220,120,40,.6);width:3px}
