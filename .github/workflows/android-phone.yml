@@ -1,0 +1,67 @@
+# Builds "BuildMitr Phone" (company Android phones: BuildMitr + call log and app screen time, after the person agrees) whenever
+# android-phone/ changes, and publishes BuildMitr-Phone.apk as the "phone-latest" release. Not for Google Play (call-log permission).
+# Its signing key is created once and kept in a private draft release "phone-signing-key".
+name: BuildMitr Phone (Android)
+on:
+  push:
+    branches: [main]
+    paths: ['android-phone/**', '.github/workflows/android-phone.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Signing key
+        shell: bash
+        run: |
+          set -e
+          mkdir -p keys
+          if gh release download phone-signing-key -p phone.jks -p key.txt -D keys; then echo "Using the saved key"; else
+            PASS=$(openssl rand -hex 16); echo -n "$PASS" > keys/key.txt
+            keytool -genkeypair -keystore keys/phone.jks -alias phone -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$PASS" -keypass "$PASS" -dname "CN=BuildMitr Phone, O=BuildMitr, C=IN"
+            gh release create phone-signing-key --draft --title "BuildMitr Phone signing key (private - do not publish)" --notes "Keep private. Needed to update BuildMitr Phone." keys/phone.jks keys/key.txt
+          fi
+      - name: Build
+        working-directory: android-phone
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle assembleRelease -Pvcode=$((10 + GITHUB_RUN_NUMBER)) --no-daemon --stacktrace 2>&1 | tee -a ../build.log
+      - name: Sign
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            set -e
+            SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+            BT=$(dirname "$(find "$SDK/build-tools" -name apksigner -type f | sort -V | tail -1)")
+            APK=$(find "$GITHUB_WORKSPACE/android-phone" -name '*release*.apk' | head -1); echo "apk: $APK"
+            [ -n "$APK" ] || exit 3
+            export KSP="$(cat keys/key.txt)"
+            "$BT/zipalign" -p -f 4 "$APK" aligned.apk
+            "$BT/apksigner" sign --ks keys/phone.jks --ks-pass env:KSP --ks-key-alias phone --key-pass env:KSP --out BuildMitr-Phone.apk aligned.apk
+            "$BT/apksigner" verify --print-certs BuildMitr-Phone.apk
+          } 2>&1 | tee -a build.log
+      - name: Publish
+        shell: bash
+        run: |
+          gh release delete phone-latest -y --cleanup-tag || true
+          gh release create phone-latest --title "BuildMitr Phone (company Android phones)" \
+            --notes "BuildMitr-Phone.apk: install on company Android phones (allow install from this source when asked). Records calls and app screen time in working hours only after the person agrees in the app. Version code $((10 + GITHUB_RUN_NUMBER)), commit ${GITHUB_SHA::7}." \
+            BuildMitr-Phone.apk
+      - name: Save the log if the build failed
+        if: failure()
+        run: |
+          gh release delete phone-ci-log -y --cleanup-tag || true
+          gh release create phone-ci-log --draft --title "BuildMitr Phone build log" --notes "Build failed" build.log

@@ -1,10 +1,10 @@
-/* bm-build:bfec339ff6f4 */
+/* bm-build:04b154ed8c9a */
 /* ---- page code in separate files (packs/*.js) ----
    The main screens are in this file. Other pages' code comes from small separate files that load in the background
    right after the app starts. Until a file has arrived, a stand-in with the same name takes its place:
    while a page is being drawn it notes the gap and the page shows "Loading…" for a moment, then draws in full;
    on a tap or other action it fetches that file at once. */
-const BM_BUILD='bfec339ff6f4';
+const BM_BUILD='04b154ed8c9a';
 const PK=(()=>{
   const P={"people":["vAssets","vKb","vTraining","vPerf","pplDayBox"],"reports":["wcrOpen","vReports","downloadDoc","vWages","vBalances","vBudgetVA","cashFlow","gstSplit"],"extras":["waLink","convertLead","findPlace","vAttBulk","saveAttBulk","vAudit"],"planning":["whoPickOpen","setRows","parseXml","parseXer","readImportFile","parsePaste","impBuild","impRender","openImport","impMatch","runImport","schedExport","schSave","makeSchedule","scheduleRecords","e2MakeProject","schedDialog","schedMake","plSetType","plStdApply","vPlanner","plGantt","plMonths","plSave","plFromEst","plOpen","taskComments","taskCommentAdd","plRe","dsSecForm","stCellMove","stMoveSel","stCopy","stPaste","stMerge","schedShiftDialog","dsOpen","dsDraw"],"forms":["accDoc","formLevel","projTeam","autoHead","vForms","openAccess","saveAccess","newForm","openForm2","itemList","vForm","saveFormDoc","exportFormXlsx","printForm","uploadTemplate"],"admin":["backupXlsx","backupJson","restoreJson","vAdminPanel","adminSetRole","adminPhone","shareSheet","shareTo","orgsBox","orgsLoad","orgsDraw","orgCreate","orgSave","vInstall","instQR","orgLinkShare","dlCanDel","dlDelBtn","dlDelete","dlMarkDel","feedLoad","upiDialog","digLoad","digBox"],"marketing":["vPipeline","vFollowups","followDone","vEstimator","vEstQuick","estDoc","vContent","vMktDash","vLeadImp","leadMap","runLeadImport","portfolioDoc","readLeadFile"],"chat":["tickState","projPeople","chatProjects","vMessages","thSend","chatMarkSeen","chatSend","openChatGroup","openRoleGroup","quoteHtml","renderMsgs","pinBar","openMsgMenu","openForward","doForward","msgAction","msgReact","setLang"],"cameras":["loadHls","vCctv","hlsInto","playCam","camFull","camParseQR","camScanDialog","qrStart","camFromQR"],"ai":["aiPrompt","aiMsg","aiAsk","aiTool","aiPrepareForm","aiOpenRecord","aiTrim","aiAskGemini","aiMd","aiFill","aiUsageLine","aiClear"],"estimates":["estModeBtns","vEstDetailed","e2Xls","e2Doc","e2Editor","e2Touch","e2SaveRates","e2Rerender","docTplPick","docTplSave","docTpl","docBlank","docFromRec","docOpen","docNew","docClient","docPdfBlob","docPdf","docPptx","docShareFile","docSave","vDocMaker","docUpPage","docUpShow","docUpBlob","docUpFile","lhSave"],"drawings":["pinGo","pinLay","pinNew","spGo","spNew","relBadge","relBtn","relSet","dleOpen","dleDraw","dleSave","dlMissing","vDlMissing","vDrawLib","dlFloorBox","dlUpload","dlPickOpen","apChips","apButtons","mkCopyMine","mkCopyFiles","apLog","apDialog","apBackWho","apBackBox","sbaAdd","sbaKeep","sbaReopen","mkOpen","mkImage","mkPage","mkReady","mkMove","mkXf","mkXfStart","mkXfMove","mkDup","mkCalLoad","mkTurn","loadPdfLib","mkRotCanvas","mkCopyName","mkSaveCopyPdf","mkSaveSame","mkUndoSame","mkPen","mkDrawSoon","mkDel","mkQsArm","mkGReset","mkGestStart","mkRecent","mkAuto","mkUnsave","mkSave","mkSave2","mkUndoSave","mkLeave","mkClose","finForm","finNew"],"office":["ntHash","ntPeople","llCsv","vNotices","ntOne","ntPdf","ntSign","ntForm","ntSave"],"library":["stdAccTxt","vStdLib","stdUpForm","stdFolderForm","stdFolderForm2","stdCollect","stdToProj","stdPjDisc","stdPinForm","stdLogView","stdRevForm"],"meetings":["momText","vMeetings","momOpen","momSave","pnAdd","pnPatch","snapSave","mrChip","mrSegStart","mrStart","mrStop","mrPanelRefresh","mrGo","mrFill","mrListen","mrText"]};const by={};Object.keys(P).forEach(p=>P[p].forEach(n=>{by[n]=p;}));
   const st={},waits={},hits=[],hitP=new Set();let inR=0;
@@ -2847,7 +2847,7 @@ async function lgVerify(){
   await cloudEnter(j.user,j.org||null,j.mems,j.data?{rows:j.data.rows,now:j.data.now}:null);
 }
 /* ---- Sign in with Google (for people already in a company; new people still join through the company link) ---- */
-function gsiOK(){const c=window.BM_CONFIG||{};if(!c.googleClientId||!/\.apps\.googleusercontent\.com$/.test(c.googleClientId))return false;
+function gsiOK(){if(window.bmPhone)return false;   /* Google does not allow its sign-in inside an app's web view (BuildMitr Phone): email + code there */ const c=window.BM_CONFIG||{};if(!c.googleClientId||!/\.apps\.googleusercontent\.com$/.test(c.googleClientId))return false;
   const ua=navigator.userAgent||'';if(/Electron|; wv\)|BuildMitrApp/.test(ua))return false;   // Google blocks its sign-in inside app windows: use email there
   return location.protocol==='https:'&&(c.googleOrigins||['https://buildmitr.github.io']).includes(location.origin);}
 let GSI_P=null,GSI_INIT=false;
@@ -6535,7 +6535,7 @@ function wtSetupBox(){const on=wtOn();if(S.cloud&&WT.srv===null)wtSrv();
       <button type="button" class="btn ghost" id="wtShare">${ico('share-2')}<span>Send install steps to staff</span></button></div>
     <ol class="code" style="margin:10px 0 0 18px"><li>Install BuildMitr-Setup.exe on each office PC.</li><li>Each person opens BuildMitr once and signs in with their login code.</li><li>From then on it starts with Windows and records in the background (closing the window keeps it in the tray).</li></ol></div></div>`;}
 function wtCsv(){const rs=wtRecs().slice().sort((a,b)=>(a.date+wtWho(a.user)).localeCompare(b.date+wtWho(b.user)));
-  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const q=v=>{let x=String(v??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return `"${x.replace(/"/g,'""')}"`;};   // file names never become spreadsheet formulas
   const L=[['Date','Staff','Program','File','Project','Active (min)','Idle (min)','First','Last','PC'].map(q).join(',')].concat(rs.map(r=>[r.date,wtWho(r.user),r.app,r.file,wtProj(r.file),Math.round(n(r.act)/60),Math.round(n(r.idle)/60),r.first?new Date(r.first).toLocaleTimeString('en-IN'):'',r.last?new Date(r.last).toLocaleTimeString('en-IN'):'',r.pc].map(q).join(',')));
   const [a,b]=wtRange();saveFile(`Work time ${a}${a!==b?' to '+b:''}.csv`,new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}));}
 document.addEventListener('click',e=>{if(!e.target.closest)return;let b;
@@ -6557,6 +6557,13 @@ document.addEventListener('change',e=>{const m=e.target.dataset&&e.target.datase
   for(let k=0;k<7;k++){const d=new Date(t);d.setDate(t.getDate()-k);if(d.getDay()===0)continue;const ds=isoDate(d),base=new Date(ds+'T09:30:00').getTime();
     P.forEach(([u,app,files,w],i)=>files.forEach((f,j)=>{const act=Math.round((3600*7*w/files.length)*(0.8+((k*7+i*3+j)%5)/10)/15)*15;L.push({id:`${u}_${ds}_${i}${j}`,user:u,date:ds,app,file:f,act,idle:Math.round(act*.12/15)*15,first:base+j*1800e3,last:base+8*3600e3,pc:'OFFICE-PC'+(i%3+1)});}));
     ['dm2','dm3','dm4'].forEach((u,i)=>{L.push({id:`${u}_${ds}_x`,user:u,date:ds,app:['YouTube','WhatsApp','Excel'][(i+k)%3],file:'',act:900*(1+(i+k)%3),idle:600,first:base,last:base+7*3600e3});L.push({id:`${u}_${ds}_b`,user:u,date:ds,app:'BuildMitr',file:'',act:1200,idle:0,first:base,last:base+7*3600e3});});}
+  /* sample calls and phone use (BuildMitr Phone, phone.js) */
+  const apps=[['WhatsApp',2400],['BuildMitr',1800],['Phone',600],['Gmail',500],['YouTube',700],['Instagram',400],['Google Maps',300],['Camera',200]];
+  for(let k=0;k<7;k++){const d=new Date(t);d.setDate(t.getDate()-k);if(d.getDay()===0)continue;const ds=isoDate(d),base=new Date(ds+'T10:00:00').getTime();
+    ['dm2','dm3','dm4'].forEach((u,i)=>{const lead=(X.leads||[])[(k+i)%Math.max(1,(X.leads||[]).length)];
+      L.push({id:`${u}_${ds}_cL`,user:u,date:ds,app:'Phone call',file:lead?`${lead.name} (Lead)`:'Lead',kind:'Lead',lead:lead&&lead.id,n:2+(k+i)%4,nout:2+(k+i)%3,nin:(k+i)%2,nmiss:(k*i)%2,ok:2,act:300+((k+1)*(i+2)*97)%900,first:base,last:base+5*3600e3,pc:'phone',dev:'Redmi Note 13'});
+      L.push({id:`${u}_${ds}_cO`,user:u,date:ds,app:'Phone call',file:'Other number ••'+(4310+i*17+k),kind:'Other',n:1+(k+i)%3,nout:1,nin:(k+i)%3,nmiss:0,ok:1,act:120+((k+3)*(i+1)*53)%500,first:base+3600e3,last:base+4*3600e3,pc:'phone',dev:'Redmi Note 13'});
+      apps.forEach(([a,s],j)=>L.push({id:`${u}_${ds}_p${j}`,user:u,date:ds,app:a,file:'',act:Math.round(s*(0.6+((k+i+j)%5)/5)),idle:0,first:base,last:base+7*3600e3,pc:'phone',dev:'Redmi Note 13'}));});}
   X.worklog=L;return X;};}
 
 /* ================= Notices to sign + Log-in log =================
@@ -8464,6 +8471,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const t=gcTok();(t?Promise.resolve(t):gcAuth(false)).then(t=>gcSync(t,'now')).catch(er=>toast(er.message));gcShow();});
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='gcForm')return;e.preventDefault();const g=gcSet(),on=f.elements.on.checked,hol=f.elements.hol.checked;
   if(on&&S.demo){toast('Google Calendar works in the team version, not in the demo');return;}
+  if(on&&!g.on&&window.bmPhone){toast('Switch this on from Chrome or the main BuildMitr app — Google sign-in does not open inside BuildMitr Phone');return;}
   if(on&&!g.on){let t='';try{t=await gcAuth(true);}catch(er){toast(er.message);return;}   // inside the Save tap, so the Google window can open
     if(await alSave({gcal:{...g,on:true,hol,err:''}},'Google Calendar switched on — filling the next 12 months…')){closeLayer();render();gcSync(t,'first').then(()=>{if(!gcSet().err)toast(`Google Calendar is ready — ${gcSet().n||0} events in the BuildMitr calendar`);});}return;}
   if(!on&&g.on){const rm=f.elements.rm&&f.elements.rm.checked;let msg='Google Calendar updates stopped';
